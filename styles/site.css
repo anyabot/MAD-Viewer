@@ -42,3 +42,4 @@ body {
 @keyframes mad-prerender-show { to { opacity: 1; } }
 
 .mad-header-art { display: block; width: 96px; height: 96px; object-fit: cover; object-position: top; border-radius: var(--hub-radius-lg); background: var(--hub-surface-raised); }
+.mad-intro-video { display: block; width: 100%; max-width: 960px; aspect-ratio: 13 / 6; border-radius: var(--hub-radius-md); background: var(--hub-bg); }

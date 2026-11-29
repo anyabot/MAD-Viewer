@@ -24,6 +24,7 @@ import { hasIcon } from '@/lib/icons';
 import { nextLink } from '@/lib/hubLink';
 import { StageMeta } from '@/components/stageMeta';
 import { NemesisRooms } from '@/components/nemesisRooms';
+import { NemesisIntro } from '@/components/nemesisIntro';
 import {
   DIFFICULTY_LABEL, DROP_ICON_GROUPS, GROUP_ICON_GROUPS, dropAmount, dropName, enemyCodes, groupByKey,
   groupIsLive, groupLabel, groupWindow, levelRange, modeSummaries, stageDrops,
@@ -365,6 +366,8 @@ function SeasonPage({ season, data, chars, icons, lang, ctx, query, onQuery, tim
       <VStack align="stretch" spacing={4}>
         <StageCrumbs data={data} mode={grouping.group.mode} group={grouping.group} lang={lang} />
         <GroupHeader grouping={grouping} data={data} icons={icons} lang={lang} />
+        <NemesisIntro lang={lang}
+          bosses={grouping.stages.flatMap((s) => s.waves.map((w) => w.bossCode ?? '')).filter(Boolean)} />
         <NemesisRooms grouping={grouping} data={data} chars={chars} icons={icons} lang={lang} />
         {time}
         {detail}

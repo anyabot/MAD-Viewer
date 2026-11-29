@@ -395,6 +395,7 @@ export const UI = {
   skillViewProse: { en: 'Readable', ko: '쉬운 설명' },
   skillViewDetails: { en: 'Game details', ko: '상세 데이터' },
   nemesisRooms: { en: 'Rooms', ko: '구역' },
+  nemesisIntro: { en: 'Boss intro', ko: '보스 등장 연출' },
   nemesisLevel: { en: 'Difficulty', ko: '난이도' },
   enemySize: { en: 'Size {n}', ko: '크기 {n}' },
   enemySizeHint: {
