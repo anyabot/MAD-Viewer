@@ -119,6 +119,10 @@ export function eventArchiveUrls(name: string): string[] {
   return [`${PUBLIC_BASE}/event/${name}.tar.br`];
 }
 
+export function nemesisIntroUrl(boss: string, lang: string): string {
+  return `${PUBLIC_BASE}/nemesis/${boss}_${lang}.mp4`;
+}
+
 export async function sdArchiveUrls(name: string): Promise<string[]> {
   const file = `${name}.tar.br`;
   if (SD_OVERRIDE) return [`${SD_OVERRIDE}/${file}`];

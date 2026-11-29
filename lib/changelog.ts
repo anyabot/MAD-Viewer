@@ -30,6 +30,19 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-11-29',
+    title: { en: 'Nemesis boss intros', ko: '네메시스 보스 등장 연출' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'The Umbra Dei and Marisquerade season pages play the boss entrance cutscene, with the title in the site language.',
+          ko: '움브라 데이·마리스커레이드 시즌 페이지에서 보스 등장 연출 재생, 타이틀은 사이트 언어로 표시',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-23',
     title: { en: 'Viewer export and summon cutscene controls', ko: '뷰어 내보내기와 호출 연출 조작' },
     entries: [
