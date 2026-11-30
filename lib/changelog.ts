@@ -30,6 +30,26 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-11-30',
+    title: { en: 'Chibi viewers', ko: 'SD 뷰어' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'Tied Together by Fate: Yomi\'s room on the event mission panel, with her pose for each point step behind the sliding doors.',
+          ko: '묶고 묶이는 인연: 이벤트 미션 패널에 요미의 방 추가, 포인트 단계별 포즈와 미닫이문 전환',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Viewer: new Chibi tab with every playable and NPC chibi, and an Event chibi tab with the event box draws, lobby chibis, event units and event pages.',
+          ko: '뷰어: 플레이어블·NPC SD 전체를 보는 SD 탭, 이벤트 뽑기·로비 SD·이벤트 유닛·이벤트 페이지를 보는 이벤트 SD 탭 추가',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-29',
     title: { en: 'Nemesis boss intros', ko: '네메시스 보스 등장 연출' },
     entries: [

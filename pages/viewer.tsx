@@ -5,6 +5,7 @@ import {
   Text, VStack, Wrap, WrapItem,
 } from '@altterisk/game-hub/ui';
 import GachaScene from '@/components/gachaScene';
+import { ChibiGallery, EventChibiGallery } from '@/components/chibiTabs';
 import SkinViewer from '@/components/skinViewer';
 import { useSpoilerGate } from '@/components/spoilers';
 import { useSpoilerFilter } from '@/lib/spoilers';
@@ -43,10 +44,14 @@ function ViewerContent() {
       <TabList borderColor="whiteAlpha.200" overflowX="auto">
         <Tab fontSize="sm" whiteSpace="nowrap">{t('tabSkins')}</Tab>
         <Tab fontSize="sm" whiteSpace="nowrap">{t('tabGacha')}</Tab>
+        <Tab fontSize="sm" whiteSpace="nowrap">{t('tabChibi')}</Tab>
+        <Tab fontSize="sm" whiteSpace="nowrap">{t('tabEventChibi')}</Tab>
       </TabList>
       <TabPanels>
         <TabPanel px={0} pt={4}><SkinGallery /></TabPanel>
         <TabPanel px={0} pt={4}><GachaScene /></TabPanel>
+        <TabPanel px={0} pt={4}><ChibiGallery /></TabPanel>
+        <TabPanel px={0} pt={4}><EventChibiGallery /></TabPanel>
       </TabPanels>
     </Tabs>
   );

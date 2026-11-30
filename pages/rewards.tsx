@@ -9,9 +9,10 @@ import {
   Row, Rewards, WindowBadges, bounded, phase, type RewardCtx,
 } from '@/components/seasonRewards';
 import {
-  loadIcons, loadRewards,
-  type IconManifest, type RewardIndex, type RewardMissionSet, type RewardQuest, type RewardWindow,
+  loadEventArt, loadIcons, loadRewards,
+  type HubArt, type IconManifest, type RewardIndex, type RewardMissionSet, type RewardQuest, type RewardWindow,
 } from '@/lib/data';
+import { HubArtView, hubStem } from '@/components/hubArt';
 import { formatMoment } from '@/lib/events';
 import { gameText, useGameLang, type GameLang } from '@/lib/gameText';
 import { useLang, useT, type UiKey } from '@/lib/i18n';
@@ -111,7 +112,7 @@ function QuestRows({ quests, ctx, pointKey }: { quests: RewardQuest[]; ctx: Ctx;
   );
 }
 
-function MissionSet({ set, ctx }: { set: RewardMissionSet; ctx: Ctx }) {
+function MissionSet({ set, ctx, hub }: { set: RewardMissionSet; ctx: Ctx; hub?: HubArt }) {
   const t = useT();
   const title = gameText(set.name, ctx.gameLang)
     || (set.groups.length === 1 && gameText(set.groups[0].name, ctx.gameLang))
@@ -134,6 +135,7 @@ function MissionSet({ set, ctx }: { set: RewardMissionSet; ctx: Ctx }) {
         {bounded(set.open) && (
           <WindowBadges ctx={ctx} items={[[null, set.open]]} />
         )}
+        {hub && <HubArtView art={hub} />}
         {set.point?.steps.length ? (
           <Box>
             <Text fontSize="sm" fontWeight="bold" color="gray.400" mb={1}>
@@ -162,7 +164,7 @@ function MissionSet({ set, ctx }: { set: RewardMissionSet; ctx: Ctx }) {
 
 const PHASE_ORDER = { running: 0, upcoming: 1, ended: 2 } as const;
 
-function MissionsTab({ ctx }: { ctx: Ctx }) {
+function MissionsTab({ ctx, hub }: { ctx: Ctx; hub: Record<string, HubArt> }) {
   const t = useT();
   const [showRetired, setShowRetired] = useState(false);
   const live = useMemo(() => ctx.data.missions.filter((m) => !m.retired)
@@ -171,13 +173,13 @@ function MissionsTab({ ctx }: { ctx: Ctx }) {
   const retired = ctx.data.missions.filter((m) => m.retired);
   return (
     <VStack align="stretch" spacing={4}>
-      {live.map(({ m, i }) => <MissionSet key={i} set={m} ctx={ctx} />)}
+      {live.map(({ m, i }) => <MissionSet key={i} set={m} ctx={ctx} hub={hub[hubStem(m.tab) ?? '']} />)}
       {retired.length > 0 && (
         <Button size="sm" variant="outline" alignSelf="start" onClick={() => setShowRetired((v) => !v)}>
           {showRetired ? t('rewardsHideRetired') : t('rewardsShowRetired', { n: retired.length })}
         </Button>
       )}
-      {showRetired && retired.map((m, i) => <MissionSet key={`r${i}`} set={m} ctx={ctx} />)}
+      {showRetired && retired.map((m, i) => <MissionSet key={`r${i}`} set={m} ctx={ctx} hub={hub[hubStem(m.tab) ?? '']} />)}
     </VStack>
   );
 }
@@ -239,6 +241,7 @@ export default function RewardsPage() {
   const gameLang = useGameLang();
   const [data, setData] = useState<RewardIndex | null>(null);
   const [icons, setIcons] = useState<IconManifest | null>(null);
+  const [hub, setHub] = useState<Record<string, HubArt>>({});
   const [error, setError] = useState<unknown>(null);
   const [serverTime, setServerTime] = useServerTime();
   const now = useNow(60_000);
@@ -250,6 +253,7 @@ export default function RewardsPage() {
   useEffect(() => {
     load();
     loadIcons().then(setIcons).catch(() => setIcons(null));
+    loadEventArt().then((art) => setHub(art.hub ?? {})).catch(() => setHub({}));
   }, []);
 
   const tabItems = [
@@ -276,7 +280,7 @@ export default function RewardsPage() {
         <>
           <UrlTabs tabs={tabItems} active={tab} onChange={setTab} label={t('rewardsTitle')} idBase="rewards" />
           <TabPanel tab={tab} idBase="rewards">
-            {tab === 'missions' && <MissionsTab ctx={ctx} />}
+            {tab === 'missions' && <MissionsTab ctx={ctx} hub={hub} />}
             {tab === 'pass' && <PassTab ctx={ctx} />}
           </TabPanel>
         </>

@@ -721,6 +721,13 @@ export function loadSkinList(): Promise<SkinList> {
   return fetchJson<SkinList>('skin_list.json');
 }
 
+export type SdNpc = Omit<SdCharacter, 'name' | 'cutin' | 'ppu' | 'defaultAnimation' | 'loop'>
+  & { ppu?: number; defaultAnimation?: string; loop?: boolean };
+
+export function loadSdNpcIndex(): Promise<{ characters: Record<string, SdNpc> }> {
+  return fetchJson<{ characters: Record<string, SdNpc> }>('sd_npc.json');
+}
+
 export function loadSdIndex(): Promise<SdIndex> {
   return fetchJson<SdIndex>('sd.json');
 }
@@ -1255,7 +1262,62 @@ export type EventArt = {
   hashes?: Record<string, string>;
 };
 
-export type EventArtIndex = { events: Record<string, EventArt> };
+export type HubImage = {
+  path: string;
+  sprite: string;
+  x: number;
+  y: number;
+  size: [number, number];
+  pivot: [number, number];
+  scale: [number, number];
+  rotation: number;
+  origin: [number, number];
+  alpha: number;
+  active: boolean;
+};
+
+export type HubClip = {
+  duration: number;
+  loop: boolean;
+  rate: number;
+  tracks: Record<string, number[]>;
+  sprites?: string[];
+  events?: { time: number; name: string; int: number }[];
+};
+
+export type HubPlaced = Omit<HubImage, 'path' | 'sprite' | 'origin' | 'alpha' | 'active'>;
+
+export type HubRoom = {
+  key: string;
+  kind: 'room';
+  size: [number, number];
+  rig: {
+    asset: string; skel: string; atlas: string; dataScale: number; ppu: number;
+    animations: string[]; x: number; y: number;
+  };
+  steps: string[];
+  mix: number;
+  rooms: { bright: HubPlaced & { sprite: string }; dark: HubPlaced & { sprite: string } };
+  shadow: { bone: string; images: HubImage[] };
+  door: HubPlaced & { images: HubImage[]; close: HubClip; open: HubClip };
+  sfx: string[];
+  voices: { folder: string; ids: string[] };
+};
+
+export type HubPhoto = {
+  key: string;
+  kind: 'photo';
+  size: [number, number];
+  sprite: string;
+  images: HubImage[];
+  clip: HubClip;
+};
+
+export type HubMission = { id: number; name: GameLocalized; open?: RewardWindow };
+
+export type HubArt = (HubRoom | HubPhoto) & { mission?: HubMission };
+
+export type EventArtIndex = { events: Record<string, EventArt>; hub?: Record<string, HubArt> };
 
 export function loadEventArt(): Promise<EventArtIndex> {
   return fetchJson<EventArtIndex>('event_art.json');

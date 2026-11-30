@@ -1,0 +1,4282 @@
+{
+ "characters": {
+  "NP0101": {
+   "code": "NP0101",
+   "archive": "sd_np0101",
+   "skel": "SDE_maid_novice_101.skel",
+   "atlas": "SDE_maid_novice_101.atlas",
+   "textures": [
+    "SDE_maid_novice_101.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 611.6583,
+    "height": 797.171
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0102": {
+   "code": "NP0102",
+   "archive": "sd_np0102",
+   "skel": "SDE_maid_novice_102.skel",
+   "atlas": "SDE_maid_novice_102.atlas",
+   "textures": [
+    "SDE_maid_novice_102.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -262.7361,
+    "y": -97.3853,
+    "width": 525.4723,
+    "height": 823.1264
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0103": {
+   "code": "NP0103",
+   "archive": "sd_np0103",
+   "skel": "SDE_maid_novice_201.skel",
+   "atlas": "SDE_maid_novice_201.atlas",
+   "textures": [
+    "SDE_maid_novice_201.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -213.4551,
+    "y": -69.8682,
+    "width": 601.9128,
+    "height": 797.1247
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0104": {
+   "code": "NP0104",
+   "archive": "sd_np0104",
+   "skel": "SDE_maid_novice_202.skel",
+   "atlas": "SDE_maid_novice_202.atlas",
+   "textures": [
+    "SDE_maid_novice_202.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 537.5527,
+    "height": 797.1247
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0105": {
+   "code": "NP0105",
+   "archive": "sd_np0105",
+   "skel": "SDE_maid_novice_203.skel",
+   "atlas": "SDE_maid_novice_203.atlas",
+   "textures": [
+    "SDE_maid_novice_203.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -284.0194,
+    "y": -81.1757,
+    "width": 568.0388,
+    "height": 808.4322
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0106": {
+   "code": "NP0106",
+   "archive": "sd_np0106",
+   "skel": "SDE_maid_novice_301.skel",
+   "atlas": "SDE_maid_novice_301.atlas",
+   "textures": [
+    "SDE_maid_novice_301.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 625.5588,
+    "height": 820.4752
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0107": {
+   "code": "NP0107",
+   "archive": "sd_np0107",
+   "skel": "SDE_maid_elite_101.skel",
+   "atlas": "SDE_maid_elite_101.atlas",
+   "textures": [
+    "SDE_maid_elite_101.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 637.7467,
+    "height": 821.345
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0108": {
+   "code": "NP0108",
+   "archive": "sd_np0108",
+   "skel": "SDE_maid_elite_102.skel",
+   "atlas": "SDE_maid_elite_102.atlas",
+   "textures": [
+    "SDE_maid_elite_102.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 821.3451
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0109": {
+   "code": "NP0109",
+   "archive": "sd_np0109",
+   "skel": "SDE_maid_elite_201.skel",
+   "atlas": "SDE_maid_elite_201.atlas",
+   "textures": [
+    "SDE_maid_elite_201.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -855.0936,
+    "y": -69.8682,
+    "width": 1060.684,
+    "height": 798.17
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0110": {
+   "code": "NP0110",
+   "archive": "sd_np0110",
+   "skel": "SDE_maid_elite_202.skel",
+   "atlas": "SDE_maid_elite_202.atlas",
+   "textures": [
+    "SDE_maid_elite_202.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 581.0848,
+    "height": 797.1247
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0111": {
+   "code": "NP0111",
+   "archive": "sd_np0111",
+   "skel": "SDE_maid_elite_203.skel",
+   "atlas": "SDE_maid_elite_203.atlas",
+   "textures": [
+    "SDE_maid_elite_203.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -275.3878,
+    "y": -69.8682,
+    "width": 557.6933,
+    "height": 807.9366
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0112": {
+   "code": "NP0112",
+   "archive": "sd_np0112",
+   "skel": "SDE_maid_elite_301.skel",
+   "atlas": "SDE_maid_elite_301.atlas",
+   "textures": [
+    "SDE_maid_elite_301.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -252.2624,
+    "y": -104.5,
+    "width": 574.5917,
+    "height": 816.8845
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0199": {
+   "code": "NP0199",
+   "archive": "sd_np0199",
+   "skel": "SD_NP0199.skel",
+   "atlas": "SD_NP0199.atlas",
+   "textures": [
+    "SD_NP0199.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_enterance",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -214.4427,
+    "y": -104.5,
+    "width": 631.0997,
+    "height": 841.7681
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP0201": {
+   "code": "NP0201",
+   "archive": "sd_np0201",
+   "skel": "SDE_healthy_blue_101.skel",
+   "atlas": "SDE_healthy_blue_101.atlas",
+   "textures": [
+    "SDE_healthy_blue_101.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -206.8943,
+    "y": -68.1967,
+    "width": 549.7675,
+    "height": 833.2896
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0202": {
+   "code": "NP0202",
+   "archive": "sd_np0202",
+   "skel": "SDE_healthy_blue_102.skel",
+   "atlas": "SDE_healthy_blue_102.atlas",
+   "textures": [
+    "SDE_healthy_blue_102.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 861.3521
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0203": {
+   "code": "NP0203",
+   "archive": "sd_np0203",
+   "skel": "SDE_healthy_blue_201.skel",
+   "atlas": "SDE_healthy_blue_201.atlas",
+   "textures": [
+    "SDE_healthy_blue_201.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -209.5095,
+    "y": -68.1967,
+    "width": 416.4038,
+    "height": 804.2827
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0204": {
+   "code": "NP0204",
+   "archive": "sd_np0204",
+   "skel": "SDE_healthy_blue_202.skel",
+   "atlas": "SDE_healthy_blue_202.atlas",
+   "textures": [
+    "SDE_healthy_blue_202.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -206.8943,
+    "y": -68.1967,
+    "width": 543.5514,
+    "height": 806.8717
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0205": {
+   "code": "NP0205",
+   "archive": "sd_np0205",
+   "skel": "SDE_healthy_blue_204.skel",
+   "atlas": "SDE_healthy_blue_204.atlas",
+   "textures": [
+    "SDE_healthy_blue_204.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 865.435,
+    "height": 844.0975
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0206": {
+   "code": "NP0206",
+   "archive": "sd_np0206",
+   "skel": "SDE_healthy_blue_301.skel",
+   "atlas": "SDE_healthy_blue_301.atlas",
+   "textures": [
+    "SDE_healthy_blue_301.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 476.2037,
+    "height": 795.3986
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0207": {
+   "code": "NP0207",
+   "archive": "sd_np0207",
+   "skel": "SDE_healthy_red_101.skel",
+   "atlas": "SDE_healthy_red_101.atlas",
+   "textures": [
+    "SDE_healthy_red_101.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -286.2168,
+    "y": -104.5,
+    "width": 936.9882,
+    "height": 897.702
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0208": {
+   "code": "NP0208",
+   "archive": "sd_np0208",
+   "skel": "SDE_healthy_red_102.skel",
+   "atlas": "SDE_healthy_red_102.atlas",
+   "textures": [
+    "SDE_healthy_red_102.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.3881,
+    "y": -68.1967,
+    "width": 531.5813,
+    "height": 805.0119
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0209": {
+   "code": "NP0209",
+   "archive": "sd_np0209",
+   "skel": "SDE_healthy_red_201.skel",
+   "atlas": "SDE_healthy_red_201.atlas",
+   "textures": [
+    "SDE_healthy_red_201.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -214.1112,
+    "y": -68.1967,
+    "width": 421.0055,
+    "height": 794.1921
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0210": {
+   "code": "NP0210",
+   "archive": "sd_np0210",
+   "skel": "SDE_healthy_red_202.skel",
+   "atlas": "SDE_healthy_red_202.atlas",
+   "textures": [
+    "SDE_healthy_red_202.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -218.5339,
+    "y": -51,
+    "width": 810.1495,
+    "height": 798.7988
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0211": {
+   "code": "NP0211",
+   "archive": "sd_np0211",
+   "skel": "SDE_healthy_red_204.skel",
+   "atlas": "SDE_healthy_red_204.atlas",
+   "textures": [
+    "SDE_healthy_red_204.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -288.6352,
+    "y": -104.5,
+    "width": 917.7712,
+    "height": 909.1699
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0212": {
+   "code": "NP0212",
+   "archive": "sd_np0212",
+   "skel": "SDE_healthy_red_301.skel",
+   "atlas": "SDE_healthy_red_301.atlas",
+   "textures": [
+    "SDE_healthy_red_301.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -206.8943,
+    "y": -68.1967,
+    "width": 835.9977,
+    "height": 802.1139
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0299": {
+   "code": "NP0299",
+   "archive": "sd_np0299",
+   "skel": "SD_NP0299.skel",
+   "atlas": "SD_NP0299.atlas",
+   "textures": [
+    "SD_NP0299.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_09",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 476,
+    "height": 834.8409
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0301": {
+   "code": "NP0301",
+   "archive": "sd_np0301",
+   "skel": "SD_NP0301.skel",
+   "atlas": "SD_NP0301.atlas",
+   "textures": [
+    "SD_NP0301.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 940.7195
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": true
+  },
+  "NP0302": {
+   "code": "NP0302",
+   "archive": "sd_np0302",
+   "skel": "SD_NP0302.skel",
+   "atlas": "SD_NP0302.atlas",
+   "textures": [
+    "SD_NP0302.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 476,
+    "height": 965.4107
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0303": {
+   "code": "NP0303",
+   "archive": "sd_np0303",
+   "skel": "SD_NP0303.skel",
+   "atlas": "SD_NP0303.atlas",
+   "textures": [
+    "SD_NP0303.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 699.0449,
+    "height": 949.1006
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0304": {
+   "code": "NP0304",
+   "archive": "sd_np0304",
+   "skel": "SD_NP0304.skel",
+   "atlas": "SD_NP0304.atlas",
+   "textures": [
+    "SD_NP0304.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 560.8892,
+    "height": 972.2352
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0305": {
+   "code": "NP0305",
+   "archive": "sd_np0305",
+   "skel": "SD_NP0305.skel",
+   "atlas": "SD_NP0305.atlas",
+   "textures": [
+    "SD_NP0305.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 962.0542
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0306": {
+   "code": "NP0306",
+   "archive": "sd_np0306",
+   "skel": "SD_NP0306.skel",
+   "atlas": "SD_NP0306.atlas",
+   "textures": [
+    "SD_NP0306.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 476,
+    "height": 951.8292
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_skill_01",
+   "loop": true
+  },
+  "NP0307": {
+   "code": "NP0307",
+   "archive": "sd_np0307",
+   "skel": "SD_NP0307.skel",
+   "atlas": "SD_NP0307.atlas",
+   "textures": [
+    "SD_NP0307.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 1044.6132
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_skill_01",
+   "loop": true
+  },
+  "NP0308": {
+   "code": "NP0308",
+   "archive": "sd_np0308",
+   "skel": "SD_NP0308.skel",
+   "atlas": "SD_NP0308.atlas",
+   "textures": [
+    "SD_NP0308.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 476,
+    "height": 1050.0039
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0309": {
+   "code": "NP0309",
+   "archive": "sd_np0309",
+   "skel": "SD_NP0309.skel",
+   "atlas": "SD_NP0309.atlas",
+   "textures": [
+    "SD_NP0309.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 699.0449,
+    "height": 1051.6821
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": true
+  },
+  "NP0310": {
+   "code": "NP0310",
+   "archive": "sd_np0310",
+   "skel": "SD_NP0310.skel",
+   "atlas": "SD_NP0310.atlas",
+   "textures": [
+    "SD_NP0310.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 563.3392,
+    "height": 1075.2493
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0311": {
+   "code": "NP0311",
+   "archive": "sd_np0311",
+   "skel": "SD_NP0311.skel",
+   "atlas": "SD_NP0311.atlas",
+   "textures": [
+    "SD_NP0311.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 547.6761,
+    "height": 1048.9933
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0312": {
+   "code": "NP0312",
+   "archive": "sd_np0312",
+   "skel": "SD_NP0312.skel",
+   "atlas": "SD_NP0312.atlas",
+   "textures": [
+    "SD_NP0312.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -267.6136,
+    "y": -102,
+    "width": 590.6136,
+    "height": 1048
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_skill_03",
+   "loop": true
+  },
+  "NP0399": {
+   "code": "NP0399",
+   "archive": "sd_np0399",
+   "skel": "SD_NP0399.skel",
+   "atlas": "SD_NP0399.atlas",
+   "textures": [
+    "SD_NP0399.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_09"
+   ],
+   "bounds": {
+    "x": -446.185,
+    "y": -102,
+    "width": 684.1851,
+    "height": 1119.0205
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0401": {
+   "code": "NP0401",
+   "archive": "sd_np0401",
+   "skel": "SD_NP0401.skel",
+   "atlas": "SD_NP0401.atlas",
+   "textures": [
+    "SD_NP0401.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 500.6787,
+    "height": 798.8682
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0402": {
+   "code": "NP0402",
+   "archive": "sd_np0402",
+   "skel": "SD_NP0402.skel",
+   "atlas": "SD_NP0402.atlas",
+   "textures": [
+    "SD_NP0402.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 464.7365,
+    "height": 798.8682
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0403": {
+   "code": "NP0403",
+   "archive": "sd_np0403",
+   "skel": "SD_NP0403.skel",
+   "atlas": "SD_NP0403.atlas",
+   "textures": [
+    "SD_NP0403.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 794.8448,
+    "height": 792.8976
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0404": {
+   "code": "NP0404",
+   "archive": "sd_np0404",
+   "skel": "SD_NP0404.skel",
+   "atlas": "SD_NP0404.atlas",
+   "textures": [
+    "SD_NP0404.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -205.5904,
+    "y": -69.8682,
+    "width": 488.0801,
+    "height": 794.515
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0405": {
+   "code": "NP0405",
+   "archive": "sd_np0405",
+   "skel": "SD_NP0405.skel",
+   "atlas": "SD_NP0405.atlas",
+   "textures": [
+    "SD_NP0405.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -219.7402,
+    "y": -69.8682,
+    "width": 558.8605,
+    "height": 804.3433
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0406": {
+   "code": "NP0406",
+   "archive": "sd_np0406",
+   "skel": "SD_NP0406.skel",
+   "atlas": "SD_NP0406.atlas",
+   "textures": [
+    "SD_NP0406.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -417.4413,
+    "y": -69.8682,
+    "width": 623.0316,
+    "height": 804.3433
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_skill_01",
+   "loop": true
+  },
+  "NP0407": {
+   "code": "NP0407",
+   "archive": "sd_np0407",
+   "skel": "SD_NP0407.skel",
+   "atlas": "SD_NP0407.atlas",
+   "textures": [
+    "SD_NP0407.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -247.0419,
+    "y": -69.8682,
+    "width": 452.6323,
+    "height": 809.7162
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0408": {
+   "code": "NP0408",
+   "archive": "sd_np0408",
+   "skel": "SD_NP0408.skel",
+   "atlas": "SD_NP0408.atlas",
+   "textures": [
+    "SD_NP0408.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -247.0419,
+    "y": -66.5923,
+    "width": 453.2595,
+    "height": 806.4158
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0409": {
+   "code": "NP0409",
+   "archive": "sd_np0409",
+   "skel": "SD_NP0409.skel",
+   "atlas": "SD_NP0409.atlas",
+   "textures": [
+    "SD_NP0409.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -267.304,
+    "y": -102,
+    "width": 476,
+    "height": 839.4196
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0410": {
+   "code": "NP0410",
+   "archive": "sd_np0410",
+   "skel": "SD_NP0410.skel",
+   "atlas": "SD_NP0410.atlas",
+   "textures": [
+    "SD_NP0410.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 836.1934
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0411": {
+   "code": "NP0411",
+   "archive": "sd_np0411",
+   "skel": "SD_NP0411.skel",
+   "atlas": "SD_NP0411.atlas",
+   "textures": [
+    "SD_NP0411.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -270.6979,
+    "y": -102,
+    "width": 523.0166,
+    "height": 820.1488
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0412": {
+   "code": "NP0412",
+   "archive": "sd_np0412",
+   "skel": "SD_NP0412.skel",
+   "atlas": "SD_NP0412.atlas",
+   "textures": [
+    "SD_NP0412.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -271.771,
+    "y": -102,
+    "width": 523.0212,
+    "height": 829.3399
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0499": {
+   "code": "NP0499",
+   "archive": "sd_np0499",
+   "skel": "SD_NP0499.skel",
+   "atlas": "SD_NP0499.atlas",
+   "textures": [
+    "SD_NP0499.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damege",
+    "00_damege_in",
+    "00_damege_loop",
+    "00_damege_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05",
+    "00_skill_09",
+    "00_stun",
+    "01_stack_0",
+    "01_stack_1",
+    "01_stack_2",
+    "01_stack_3",
+    "01_stack_4",
+    "01_stack_5"
+   ],
+   "bounds": {
+    "x": -1525.2908,
+    "y": -140.9969,
+    "width": 1759.9385,
+    "height": 1418.9923
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP0501": {
+   "code": "NP0501",
+   "archive": "sd_np0501",
+   "skel": "SD_NP0501.skel",
+   "atlas": "SD_NP0501.atlas",
+   "textures": [
+    "SD_NP0501.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -458.6801,
+    "y": -102,
+    "width": 696.6801,
+    "height": 826.8239
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0502": {
+   "code": "NP0502",
+   "archive": "sd_np0502",
+   "skel": "SD_NP0502.skel",
+   "atlas": "SD_NP0502.atlas",
+   "textures": [
+    "SD_NP0502.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -258.9684,
+    "y": -102,
+    "width": 606.728,
+    "height": 812.278
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": true
+  },
+  "NP0503": {
+   "code": "NP0503",
+   "archive": "sd_np0503",
+   "skel": "SD_NP0503.skel",
+   "atlas": "SD_NP0503.atlas",
+   "textures": [
+    "SD_NP0503.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -414.3888,
+    "y": -105.7617,
+    "width": 951.7565,
+    "height": 819.5008
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0504": {
+   "code": "NP0504",
+   "archive": "sd_np0504",
+   "skel": "SD_NP0504.skel",
+   "atlas": "SD_NP0504.atlas",
+   "textures": [
+    "SD_NP0504.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -258.2181,
+    "y": -102,
+    "width": 584.2726,
+    "height": 845.2645
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0505": {
+   "code": "NP0505",
+   "archive": "sd_np0505",
+   "skel": "SD_NP0505.skel",
+   "atlas": "SD_NP0505.atlas",
+   "textures": [
+    "SD_NP0505.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -245.1342,
+    "y": -102,
+    "width": 485.6581,
+    "height": 821
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0506": {
+   "code": "NP0506",
+   "archive": "sd_np0506",
+   "skel": "SD_NP0506.skel",
+   "atlas": "SD_NP0506.atlas",
+   "textures": [
+    "SD_NP0506.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -261.745,
+    "y": -102,
+    "width": 539.0001,
+    "height": 809.2321
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_skill_01",
+   "loop": true
+  },
+  "NP0507": {
+   "code": "NP0507",
+   "archive": "sd_np0507",
+   "skel": "SD_NP0507.skel",
+   "atlas": "SD_NP0507.atlas",
+   "textures": [
+    "SD_NP0507.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 666.2,
+    "height": 856.9955
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP0508": {
+   "code": "NP0508",
+   "archive": "sd_np0508",
+   "skel": "SD_NP0508.skel",
+   "atlas": "SD_NP0508.atlas",
+   "textures": [
+    "SD_NP0508.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 698.601,
+    "height": 829.7883
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0509": {
+   "code": "NP0509",
+   "archive": "sd_np0509",
+   "skel": "SD_NP0509.skel",
+   "atlas": "SD_NP0509.atlas",
+   "textures": [
+    "SD_NP0509.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -411.3112,
+    "y": -102,
+    "width": 1122.0138,
+    "height": 841.942
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0510": {
+   "code": "NP0510",
+   "archive": "sd_np0510",
+   "skel": "SD_NP0510.skel",
+   "atlas": "SD_NP0510.atlas",
+   "textures": [
+    "SD_NP0510.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 1076.9272,
+    "height": 863.2806
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0511": {
+   "code": "NP0511",
+   "archive": "sd_np0511",
+   "skel": "SD_NP0511.skel",
+   "atlas": "SD_NP0511.atlas",
+   "textures": [
+    "SD_NP0511.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -355.4968,
+    "y": -102,
+    "width": 856.9769,
+    "height": 847.1415
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0512": {
+   "code": "NP0512",
+   "archive": "sd_np0512",
+   "skel": "SD_NP0512.skel",
+   "atlas": "SD_NP0512.atlas",
+   "textures": [
+    "SD_NP0512.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -372.4711,
+    "y": -102,
+    "width": 818.9812,
+    "height": 839.043
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0599": {
+   "code": "NP0599",
+   "archive": "sd_np0599",
+   "skel": "SD_NP0599.skel",
+   "atlas": "SD_NP0599.atlas",
+   "textures": [
+    "SD_NP0599.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -305.5067,
+    "y": -118.9009,
+    "width": 603.4998,
+    "height": 876.1732
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0605": {
+   "code": "NP0605",
+   "archive": "sd_np0605",
+   "skel": "SD_NP0605.skel",
+   "atlas": "SD_NP0605.atlas",
+   "textures": [
+    "SD_NP0605.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -194.3952,
+    "y": -28.8829,
+    "width": 645.4232,
+    "height": 750.9815
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0607": {
+   "code": "NP0607",
+   "archive": "sd_np0607",
+   "skel": "SD_NP0607.skel",
+   "atlas": "SD_NP0607.atlas",
+   "textures": [
+    "SD_NP0607.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -337.0434,
+    "y": -104.5,
+    "width": 573.5434,
+    "height": 854.959
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0608": {
+   "code": "NP0608",
+   "archive": "sd_np0608",
+   "skel": "SD_NP0608.skel",
+   "atlas": "SD_NP0608.atlas",
+   "textures": [
+    "SD_NP0608.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 476,
+    "height": 857.3938
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0610": {
+   "code": "NP0610",
+   "archive": "sd_np0610",
+   "skel": "SD_NP0610.skel",
+   "atlas": "SD_NP0610.atlas",
+   "textures": [
+    "SD_NP0610.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -247.0358,
+    "y": -104.5,
+    "width": 848.5001,
+    "height": 823.2504
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0611": {
+   "code": "NP0611",
+   "archive": "sd_np0611",
+   "skel": "SD_NP0611.skel",
+   "atlas": "SD_NP0611.atlas",
+   "textures": [
+    "SD_NP0611.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -512.991,
+    "y": -169.8888,
+    "width": 1066.0712,
+    "height": 1007.1389
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0701": {
+   "code": "NP0701",
+   "archive": "sd_np0701",
+   "skel": "SD_NP0701.skel",
+   "atlas": "SD_NP0701.atlas",
+   "textures": [
+    "SD_NP0701.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "idle/idle_pose"
+   ],
+   "bounds": {
+    "x": -178.312,
+    "y": -43.151,
+    "width": 346.8871,
+    "height": 791.0413
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0702": {
+   "code": "NP0702",
+   "archive": "sd_np0702",
+   "skel": "SD_NP0702.skel",
+   "atlas": "SD_NP0702.atlas",
+   "textures": [
+    "SD_NP0702.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "00_summon",
+    "00_unsummon",
+    "idle/idle_pose",
+    "RIG/Weapon_1",
+    "RIG/Weapon_2"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 750.4934,
+    "height": 849.8903
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0703": {
+   "code": "NP0703",
+   "archive": "sd_np0703",
+   "skel": "SD_NP0703.skel",
+   "atlas": "SD_NP0703.atlas",
+   "textures": [
+    "SD_NP0703.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 829.2062,
+    "height": 848.7363
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP0704": {
+   "code": "NP0704",
+   "archive": "sd_np0704",
+   "skel": "SD_NP0704.skel",
+   "atlas": "SD_NP0704.atlas",
+   "textures": [
+    "SD_NP0704.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -256.9097,
+    "y": -102,
+    "width": 750.0724,
+    "height": 849.7335
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0705": {
+   "code": "NP0705",
+   "archive": "sd_np0705",
+   "skel": "SD_NP0705.skel",
+   "atlas": "SD_NP0705.atlas",
+   "textures": [
+    "SD_NP0705.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 476,
+    "height": 850.6126
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0706": {
+   "code": "NP0706",
+   "archive": "sd_np0706",
+   "skel": "SD_NP0706.skel",
+   "atlas": "SD_NP0706.atlas",
+   "textures": [
+    "SD_NP0706.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -229.5904,
+    "y": -103.9524,
+    "width": 708.2296,
+    "height": 857.4509
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0707": {
+   "code": "NP0707",
+   "archive": "sd_np0707",
+   "skel": "SD_NP0707.skel",
+   "atlas": "SD_NP0707.atlas",
+   "textures": [
+    "SD_NP0707.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 812.9999,
+    "height": 901.0001
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0708": {
+   "code": "NP0708",
+   "archive": "sd_np0708",
+   "skel": "SD_NP0708.skel",
+   "atlas": "SD_NP0708.atlas",
+   "textures": [
+    "SD_NP0708.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -126,
+    "width": 930.25,
+    "height": 992.5
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0709": {
+   "code": "NP0709",
+   "archive": "sd_np0709",
+   "skel": "SD_NP0709.skel",
+   "atlas": "SD_NP0709.atlas",
+   "textures": [
+    "SD_NP0709.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 1067.9991,
+    "height": 846.0001
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0710": {
+   "code": "NP0710",
+   "archive": "sd_np0710",
+   "skel": "SD_NP0710.skel",
+   "atlas": "SD_NP0710.atlas",
+   "textures": [
+    "SD_NP0710.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -270.5,
+    "y": -102,
+    "width": 980,
+    "height": 842
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0711": {
+   "code": "NP0711",
+   "archive": "sd_np0711",
+   "skel": "SD_NP0711.skel",
+   "atlas": "SD_NP0711.atlas",
+   "textures": [
+    "SD_NP0711.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238.0078,
+    "y": -101.9999,
+    "width": 1032.0059,
+    "height": 902.5
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0712": {
+   "code": "NP0712",
+   "archive": "sd_np0712",
+   "skel": "SD_NP0712.skel",
+   "atlas": "SD_NP0712.atlas",
+   "textures": [
+    "SD_NP0712.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdonw",
+    "00_knockdonw_in",
+    "00_knockdonw_loop",
+    "00_knockdonw_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 753.0421,
+    "height": 904.3621
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_damage_out",
+   "loop": false
+  },
+  "NP0799": {
+   "code": "NP0799",
+   "archive": "sd_np0799",
+   "skel": "SD_NP0799.skel",
+   "atlas": "SD_NP0799.atlas",
+   "textures": [
+    "SD_NP0799.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_groggy_in",
+    "00_groggy_loop",
+    "00_groggy_out",
+    "00_idle",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04"
+   ],
+   "bounds": {
+    "x": -313.0441,
+    "y": -142.8308,
+    "width": 1953.6877,
+    "height": 935.8646
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0801": {
+   "code": "NP0801",
+   "archive": "sd_np0801",
+   "skel": "SD_NP0801.skel",
+   "atlas": "SD_NP0801.atlas",
+   "textures": [
+    "SD_NP0801.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_common_change",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -300.9962,
+    "y": -104.5,
+    "width": 537.4962,
+    "height": 904.5858
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP0802": {
+   "code": "NP0802",
+   "archive": "sd_np0802",
+   "skel": "SD_NP0802.skel",
+   "atlas": "SD_NP0802.atlas",
+   "textures": [
+    "SD_NP0802.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 815.1852
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0803": {
+   "code": "NP0803",
+   "archive": "sd_np0803",
+   "skel": "SD_NP0803.skel",
+   "atlas": "SD_NP0803.atlas",
+   "textures": [
+    "SD_NP0803.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -264.4999,
+    "y": -102,
+    "width": 1006.9999,
+    "height": 824.5
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0804": {
+   "code": "NP0804",
+   "archive": "sd_np0804",
+   "skel": "SD_NP0804.skel",
+   "atlas": "SD_NP0804.atlas",
+   "textures": [
+    "SD_NP0804.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 831.5
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0805": {
+   "code": "NP0805",
+   "archive": "sd_np0805",
+   "skel": "SD_NP0805.skel",
+   "atlas": "SD_NP0805.atlas",
+   "textures": [
+    "SD_NP0805.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -209.5095,
+    "y": -68.1967,
+    "width": 416.4038,
+    "height": 804.2858
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP0806": {
+   "code": "NP0806",
+   "archive": "sd_np0806",
+   "skel": "SD_NP0806.skel",
+   "atlas": "SD_NP0806.atlas",
+   "textures": [
+    "SD_NP0806.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 865.435,
+    "height": 844.0975
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP0807": {
+   "code": "NP0807",
+   "archive": "sd_np0807",
+   "skel": "SD_NP0807.skel",
+   "atlas": "SD_NP0807.atlas",
+   "textures": [
+    "SD_NP0807.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 848.4999
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0808": {
+   "code": "NP0808",
+   "archive": "sd_np0808",
+   "skel": "SD_NP0808.skel",
+   "atlas": "SD_NP0808.atlas",
+   "textures": [
+    "SD_NP0808.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 830.9991
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0809": {
+   "code": "NP0809",
+   "archive": "sd_np0809",
+   "skel": "SD_NP0809.skel",
+   "atlas": "SD_NP0809.atlas",
+   "textures": [
+    "SD_NP0809.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -285,
+    "y": -104.5,
+    "width": 521.5,
+    "height": 842.5795
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP0810": {
+   "code": "NP0810",
+   "archive": "sd_np0810",
+   "skel": "SD_NP0810.skel",
+   "atlas": "SD_NP0810.atlas",
+   "textures": [
+    "SD_NP0810.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -247.0235,
+    "y": -66.5923,
+    "width": 453.241,
+    "height": 806.4158
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP0811": {
+   "code": "NP0811",
+   "archive": "sd_np0811",
+   "skel": "SD_NP0811.skel",
+   "atlas": "SD_NP0811.atlas",
+   "textures": [
+    "SD_NP0811.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -214.1112,
+    "y": -68.1967,
+    "width": 421.0055,
+    "height": 794.1921
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP0812": {
+   "code": "NP0812",
+   "archive": "sd_np0812",
+   "skel": "SD_NP0812.skel",
+   "atlas": "SD_NP0812.atlas",
+   "textures": [
+    "SD_NP0812.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "01_run"
+   ],
+   "bounds": {
+    "x": -288.6352,
+    "y": -104.5,
+    "width": 917.7712,
+    "height": 909.1699
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP6010": {
+   "code": "NP6010",
+   "archive": "sd_np6010",
+   "skel": "SD_NP6010.skel",
+   "atlas": "SD_NP6010.atlas",
+   "textures": [
+    "SD_NP6010.png"
+   ],
+   "animations": [
+    "00_basic",
+    "00_common",
+    "00_death",
+    "00_groggy_in",
+    "00_groggy_loop",
+    "00_groggy_out",
+    "00_idle",
+    "00_prepare",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05"
+   ],
+   "bounds": {
+    "x": -2510.9102,
+    "y": -52.5,
+    "width": 2911.5222,
+    "height": 1583.4617
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": true
+  },
+  "NP6011": {
+   "code": "NP6011",
+   "archive": "sd_np6011",
+   "skel": "SD_NP6011.skel",
+   "atlas": "SD_NP6011.atlas",
+   "textures": [
+    "SD_NP6011.png"
+   ],
+   "animations": [
+    "00_basic",
+    "00_common",
+    "00_death",
+    "00_groggy_in",
+    "00_groggy_loop",
+    "00_groggy_out",
+    "00_idle",
+    "00_prepare",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05"
+   ],
+   "bounds": {
+    "x": -2467.4233,
+    "y": -104.5,
+    "width": 2924.1052,
+    "height": 1410.8414
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": true
+  },
+  "NP6012": {
+   "code": "NP6012",
+   "archive": "sd_np6012",
+   "skel": "SD_NP6012.skel",
+   "atlas": "SD_NP6012.atlas",
+   "textures": [
+    "SD_NP6012.png"
+   ],
+   "animations": [
+    "00_basic",
+    "00_common",
+    "00_death",
+    "00_groggy_in",
+    "00_groggy_loop",
+    "00_groggy_out",
+    "00_idle",
+    "00_prepare",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05",
+    "00_skill_06"
+   ],
+   "bounds": {
+    "x": -753.5729,
+    "y": -825.6584,
+    "width": 1212.3618,
+    "height": 1792.8727
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": true
+  },
+  "NP6020": {
+   "code": "NP6020",
+   "archive": "sd_np6020",
+   "skel": "SD_NP6020.skel",
+   "atlas": "SD_NP6020.atlas",
+   "textures": [
+    "SD_NP6020.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -262.3717,
+    "y": -103.9524,
+    "width": 798.2654,
+    "height": 1233.6815
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP6021": {
+   "code": "NP6021",
+   "archive": "sd_np6021",
+   "skel": "SD_NP6021.skel",
+   "atlas": "SD_NP6021.atlas",
+   "textures": [
+    "SD_NP6021.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -343.4033,
+    "y": -103.9524,
+    "width": 1010.1763,
+    "height": 984.75
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP6022": {
+   "code": "NP6022",
+   "archive": "sd_np6022",
+   "skel": "SD_NP6022.skel",
+   "atlas": "SD_NP6022.atlas",
+   "textures": [
+    "SD_NP6022.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -284.9872,
+    "y": -103.9524,
+    "width": 764.7525,
+    "height": 927.3611
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP6023": {
+   "code": "NP6023",
+   "archive": "sd_np6023",
+   "skel": "SD_NP6023.skel",
+   "atlas": "SD_NP6023.atlas",
+   "textures": [
+    "SD_NP6023.png"
+   ],
+   "animations": [
+    "00_basic",
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_prepare",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05",
+    "00_skill_06",
+    "00_skill_07"
+   ],
+   "bounds": {
+    "x": -382.905,
+    "y": -37.3807,
+    "width": 592.4913,
+    "height": 788.0447
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_basic",
+   "loop": false
+  },
+  "NP6024": {
+   "code": "NP6024",
+   "archive": "sd_np6024",
+   "skel": "SD_NP6024.skel",
+   "atlas": "SD_NP6024.atlas",
+   "textures": [
+    "SD_NP6024.png"
+   ],
+   "animations": [
+    "00_basic",
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_prepare",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_02_tail",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05",
+    "00_skill_07"
+   ],
+   "bounds": {
+    "x": -189.2548,
+    "y": 308.1422,
+    "width": 2356.4832,
+    "height": 2940.9321
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP8004": {
+   "code": "NP8004",
+   "archive": "sd_np8004",
+   "skel": "SD_NP8004.skel",
+   "atlas": "SD_NP8004.atlas",
+   "textures": [
+    "SD_NP8004.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_flee",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 575.7023,
+    "height": 482.4273
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8005": {
+   "code": "NP8005",
+   "archive": "sd_np8005",
+   "skel": "SD_NP8005.skel",
+   "atlas": "SD_NP8005.atlas",
+   "textures": [
+    "SD_NP8005.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_flee",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 603.4091,
+    "height": 516.9708
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8006": {
+   "code": "NP8006",
+   "archive": "sd_np8006",
+   "skel": "SD_NP8006.skel",
+   "atlas": "SD_NP8006.atlas",
+   "textures": [
+    "SD_NP8006.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_flee",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 507.6453,
+    "height": 479.0287
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8007": {
+   "code": "NP8007",
+   "archive": "sd_np8007",
+   "skel": "SD_NP8007.skel",
+   "atlas": "SD_NP8007.atlas",
+   "textures": [
+    "SD_NP8007.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_flee",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -322.9579,
+    "y": -102.2013,
+    "width": 635.3168,
+    "height": 531.3196
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8008": {
+   "code": "NP8008",
+   "archive": "sd_np8008",
+   "skel": "SD_NP8008.skel",
+   "atlas": "SD_NP8008.atlas",
+   "textures": [
+    "SD_NP8008.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_flee",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -265.5484,
+    "y": -102,
+    "width": 534.1543,
+    "height": 515.6307
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8009": {
+   "code": "NP8009",
+   "archive": "sd_np8009",
+   "skel": "SD_NP8009.skel",
+   "atlas": "SD_NP8009.atlas",
+   "textures": [
+    "SD_NP8009.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_flee",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 476,
+    "height": 520.6229
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8010": {
+   "code": "NP8010",
+   "archive": "sd_np8010",
+   "skel": "SD_NP8010.skel",
+   "atlas": "SD_NP8010.atlas",
+   "textures": [
+    "SD_NP8010.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_flee",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 526.1285,
+    "height": 582.6494
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8011": {
+   "code": "NP8011",
+   "archive": "sd_np8011",
+   "skel": "SD_NP8011.skel",
+   "atlas": "SD_NP8011.atlas",
+   "textures": [
+    "SD_NP8011.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_flee",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238.844,
+    "y": -102,
+    "width": 616.6641,
+    "height": 639.2701
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8094": {
+   "code": "NP8094",
+   "archive": "sd_np8094",
+   "skel": "SD_NP8094.skel",
+   "atlas": "SD_NP8094.atlas",
+   "textures": [
+    "SD_NP8094.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02"
+   ],
+   "bounds": {
+    "x": -247.5297,
+    "y": -102,
+    "width": 526.4996,
+    "height": 817.1934
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8095": {
+   "code": "NP8095",
+   "archive": "sd_np8095",
+   "skel": "SD_NP8095.skel",
+   "atlas": "SD_NP8095.atlas",
+   "textures": [
+    "SD_NP8095.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02"
+   ],
+   "bounds": {
+    "x": -332.6404,
+    "y": -102,
+    "width": 1028.3086,
+    "height": 810.3489
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8096": {
+   "code": "NP8096",
+   "archive": "sd_np8096",
+   "skel": "SD_NP8096.skel",
+   "atlas": "SD_NP8096.atlas",
+   "textures": [
+    "SD_NP8096.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -238,
+    "y": -102,
+    "width": 608.4087,
+    "height": 897.1308
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8097": {
+   "code": "NP8097",
+   "archive": "sd_np8097",
+   "skel": "SD_NP8097.skel",
+   "atlas": "SD_NP8097.atlas",
+   "textures": [
+    "SD_NP8097.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02"
+   ],
+   "bounds": {
+    "x": -412.9486,
+    "y": -102,
+    "width": 671.1475,
+    "height": 821.8696
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8098": {
+   "code": "NP8098",
+   "archive": "sd_np8098",
+   "skel": "SD_NP8098.skel",
+   "atlas": "SD_NP8098.atlas",
+   "textures": [
+    "SD_NP8098.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_entrance",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -735.2028,
+    "y": -233.4771,
+    "width": 1441.3694,
+    "height": 2174.9128
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8099": {
+   "code": "NP8099",
+   "archive": "sd_np8099",
+   "skel": "SD_NP8099.skel",
+   "atlas": "SD_NP8099.atlas",
+   "textures": [
+    "SD_NP8099.png"
+   ],
+   "animations": [
+    "00_break_1",
+    "00_break_2",
+    "00_break_3",
+    "00_break_4",
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_entrance",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_phase_0",
+    "00_phase_1",
+    "00_phase_2",
+    "00_phase_3",
+    "00_phase_4",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -914.1086,
+    "y": -234.4771,
+    "width": 1620.2753,
+    "height": 2157.2065
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "NP8101": {
+   "code": "NP8101",
+   "archive": "sd_np8101",
+   "skel": "SD_NP8101.skel",
+   "atlas": "SD_NP8101.atlas",
+   "textures": [
+    "SD_NP8101.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -432.011,
+    "y": -137.6005,
+    "width": 843.4197,
+    "height": 502.5119
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8102": {
+   "code": "NP8102",
+   "archive": "sd_np8102",
+   "skel": "SD_NP8102.skel",
+   "atlas": "SD_NP8102.atlas",
+   "textures": [
+    "SD_NP8102.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -432.011,
+    "y": -137.6005,
+    "width": 843.4197,
+    "height": 495.4216
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8199": {
+   "code": "NP8199",
+   "archive": "sd_np8199",
+   "skel": "SDE_SmallBrother.skel",
+   "atlas": "SDE_SmallBrother.atlas",
+   "textures": [
+    "SDE_SmallBrother.png"
+   ],
+   "animations": [
+    "00_damage",
+    "00_damage2",
+    "00_damage2_in",
+    "00_damage2_loop",
+    "00_damage2_out",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_idle2",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -492.3706,
+    "y": -157.7044,
+    "width": 992.0609,
+    "height": 1285.9647
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "NP8200": {
+   "code": "NP8200",
+   "archive": "sd_np8200",
+   "skel": "SD_NP8200.skel",
+   "atlas": "SD_NP8200.atlas",
+   "textures": [
+    "SD_NP8200.png"
+   ],
+   "animations": [
+    "00_death",
+    "00_idle",
+    "00_run",
+    "00_skill_01",
+    "00_skill_09",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -417.8585,
+    "y": -135.5598,
+    "width": 1210.5525,
+    "height": 1140.4845
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": false
+  },
+  "NP8201": {
+   "code": "NP8201",
+   "archive": "sd_np8201",
+   "skel": "SD_NP8201.skel",
+   "atlas": "SD_NP8201.atlas",
+   "textures": [
+    "SD_NP8201.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun"
+   ],
+   "bounds": {
+    "x": -228.4917,
+    "y": -102.2193,
+    "width": 510.7377,
+    "height": 869.8962
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP8202": {
+   "code": "NP8202",
+   "archive": "sd_np8202",
+   "skel": "SD_NP8202.skel",
+   "atlas": "SD_NP8202.atlas",
+   "textures": [
+    "SD_NP8202.png"
+   ],
+   "animations": [
+    "00_death",
+    "00_groggy_in",
+    "00_groggy_loop",
+    "00_groggy_out",
+    "00_idle",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05"
+   ],
+   "bounds": {
+    "x": -293.4,
+    "y": -68.7425,
+    "width": 643.7288,
+    "height": 380.5052
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_death",
+   "loop": false
+  },
+  "SM0001": {
+   "code": "SM0001",
+   "archive": "sd_sm0001",
+   "skel": "SD_SM0001.skel",
+   "atlas": "SD_SM0001.atlas",
+   "textures": [
+    "SD_SM0001.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_knockdown",
+    "00_knockdown_in",
+    "00_knockdown_loop",
+    "00_knockdown_out",
+    "00_run",
+    "00_stun",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -282.4076,
+    "y": -117.3986,
+    "width": 572.5833,
+    "height": 518.8864
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle",
+   "loop": true
+  },
+  "SM0002": {
+   "code": "SM0002",
+   "archive": "sd_sm0002",
+   "skel": "SD_SM0002.skel",
+   "atlas": "SD_SM0002.atlas",
+   "textures": [
+    "SD_SM0002.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_common_change",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_run",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -172.0786,
+    "y": 777.8441,
+    "width": 301,
+    "height": 285.0463
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "SM0003": {
+   "code": "SM0003",
+   "archive": "sd_sm0003",
+   "skel": "SD_SM0003.skel",
+   "atlas": "SD_SM0003.atlas",
+   "textures": [
+    "SD_SM0003.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_common_change",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_run",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -172.0786,
+    "y": 825.871,
+    "width": 301,
+    "height": 213.973
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "SM0004": {
+   "code": "SM0004",
+   "archive": "sd_sm0004",
+   "skel": "SD_SM0004.skel",
+   "atlas": "SD_SM0004.atlas",
+   "textures": [
+    "SD_SM0004.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_common_change",
+    "00_damage",
+    "00_damage_in",
+    "00_damage_loop",
+    "00_damage_out",
+    "00_death",
+    "00_idle",
+    "00_run",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -173.3896,
+    "y": 788.1658,
+    "width": 320.2494,
+    "height": 237.2192
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "SM0005": {
+   "code": "SM0005",
+   "archive": "sd_sm0005",
+   "skel": "SD_SM0005.skel",
+   "atlas": "SD_SM0005.atlas",
+   "textures": [
+    "SD_SM0005.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 599.5082
+   },
+   "dataScale": 0.009999999776482582
+  },
+  "SM0006": {
+   "code": "SM0006",
+   "archive": "sd_sm0006",
+   "skel": "SD_SM0006.skel",
+   "atlas": "SD_SM0006.atlas",
+   "textures": [
+    "SD_SM0006.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_summon",
+    "00_unsummon"
+   ],
+   "bounds": {
+    "x": -236.5,
+    "y": -104.5,
+    "width": 473,
+    "height": 599.5082
+   },
+   "dataScale": 0.009999999776482582
+  }
+ }
+}
