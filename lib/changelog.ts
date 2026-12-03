@@ -30,6 +30,54 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-03',
+    title: { en: 'Gin (Model) and 1.13.5', ko: '진(모델)과 1.13.5' },
+    entries: [
+      {
+        kind: 'unit',
+        code: 'CH0071',
+        text: {
+          en: 'Gin (Model) added, with her Affection and Desire scenes.',
+          ko: '진(모델) 추가, 어펙션·데자이어 장면 포함',
+        },
+      },
+      {
+        kind: 'scene',
+        text: {
+          en: '1.13.5 data, including the Under, Cover, Wear event and its story.',
+          ko: '1.13.5 데이터 반영, Under, Cover, Wear 이벤트와 스토리 포함',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-03',
+    title: { en: 'New home page and navigation', ko: '새 홈 화면과 메뉴' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'Home: a scene from the game at the top, quick links, and every section as a card with its own picture.',
+          ko: '홈: 상단 게임 장면, 바로가기, 섹션별 이미지 카드',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Navigation grouped into Database, Tools and Site, with a sidebar on wide screens that can collapse to icons.',
+          ko: '메뉴를 데이터베이스·도구·사이트로 정리, 넓은 화면에서 아이콘으로 접을 수 있는 사이드바',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Hover a character or item link to see a small card with its icon and key facts.',
+          ko: '캐릭터·아이템 링크에 마우스를 올리면 아이콘과 주요 정보 카드 표시',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-30',
     title: { en: 'Chibi viewers', ko: 'SD 뷰어' },
     entries: [
@@ -45,6 +93,13 @@ export const RELEASES: Release[] = [
         text: {
           en: 'Viewer: new Chibi tab with every playable and NPC chibi, and an Event chibi tab with the event box draws, lobby chibis, event units and event pages.',
           ko: '뷰어: 플레이어블·NPC SD 전체를 보는 SD 탭, 이벤트 뽑기·로비 SD·이벤트 유닛·이벤트 페이지를 보는 이벤트 SD 탭 추가',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Event chibi: minigame rigs for Summer WITH MAiD (Claire (Swimsuit) on her surfboard, plus the encounter units, maids and objects) and Nightmare Carnival (Dan Xi (Halloween) in the rhythm game, plus its NPCs).',
+          ko: '이벤트 SD: Summer with MAiD 미니게임(서핑보드 위 클레어(수영복), 조우 유닛·메이드·오브젝트)과 Nightmare Carnival 리듬 게임(단희(할로윈), NPC) SD 추가',
         },
       },
     ],

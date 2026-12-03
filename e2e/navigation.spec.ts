@@ -15,8 +15,8 @@ test.describe('site navigation', () => {
     test(`nav link ${name} navigates without a reload`, async ({ page }) => {
       await page.goto('/');
       await page.evaluate(() => { (window as any).__spa = true; });
-      await openMenuIfCollapsed(page);
-      await page.getByRole('link', { name, exact: true }).first().click();
+      const nav = await openMenuIfCollapsed(page);
+      await nav.getByRole('link', { name, exact: true }).click();
       await expect(page).toHaveURL(url);
       expect(await page.evaluate(() => (window as any).__spa)).toBe(true);
     });
@@ -24,18 +24,16 @@ test.describe('site navigation', () => {
 
   test('secondary pages are reachable from the menu', { tag: '@smoke' }, async ({ page }) => {
     await page.goto('/');
-    await openMenuIfCollapsed(page);
-    const etc = page.getByRole('button', { name: 'Etc.' });
-    if (await etc.isVisible()) await etc.click();
-    await page.getByRole('link', { name: 'Battle formulas', exact: true }).click();
+    const nav = await openMenuIfCollapsed(page);
+    await nav.getByRole('link', { name: 'Battle formulas', exact: true }).click();
     await expect(page).toHaveURL(/\/formula\/$/);
     await expect(page.getByRole('heading', { name: 'Battle formulas', exact: true })).toBeVisible();
   });
 
   test('back returns to the previous page', async ({ page }) => {
     await page.goto('/');
-    await openMenuIfCollapsed(page);
-    await page.getByRole('link', { name: 'Characters', exact: true }).first().click();
+    const nav = await openMenuIfCollapsed(page);
+    await nav.getByRole('link', { name: 'Characters', exact: true }).click();
     await expect(page).toHaveURL(/\/characters\/$/);
     await page.goBack();
     await expect(page.getByText('Now running')).toBeVisible();

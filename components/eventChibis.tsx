@@ -1,9 +1,8 @@
 import { Box } from '@altterisk/game-hub/ui';
 import { useEffect, useRef, useState } from 'react';
 
-import { eventArchiveUrls } from '@/lib/cdn';
 import type { ChibiClip, EventArt, EventChibi } from '@/lib/data';
-import { loadArchive, urlFor } from '@/lib/skinArchive';
+import { loadEventArchive, urlFor } from '@/lib/skinArchive';
 
 const HEIGHT = { base: 96, md: 128 };
 
@@ -33,7 +32,7 @@ export default function EventChibis({ art }: { art: EventArt }) {
 
   useEffect(() => {
     let live = true;
-    loadArchive(`event:${art.key}`, () => eventArchiveUrls(art.key)).then((files) => {
+    loadEventArchive(art.key).then((files) => {
       if (!live) return;
       setUrls(Object.fromEntries(spriteNames(art).map((name) => [
         name, urlFor(`event:${art.key}`, files, `${name}.png`),

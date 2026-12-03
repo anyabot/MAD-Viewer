@@ -21,7 +21,7 @@ const VOICE_OVERRIDE = trimSlash(process.env.NEXT_PUBLIC_VOICE_BASE);
 const AUDIO_OVERRIDE = trimSlash(process.env.NEXT_PUBLIC_SCENE_AUDIO_BASE);
 const SD_OVERRIDE = trimSlash(process.env.NEXT_PUBLIC_SD_ARCHIVE_BASE);
 
-type Bucket = { repo: string; ref: string };
+type Bucket = { repo: string; ref: string; owner?: string };
 
 type Family = {
   /** Path segment inside the bucket repository. */
@@ -55,11 +55,12 @@ function bucketBases(
   const entry = manifest?.families?.[family];
   const bucket = entry?.buckets[entry.units[unit] ?? ''];
   if (!entry || !bucket) return [];
+  const owner = bucket.owner ?? manifest!.owner;
   return [
     jsdelivrBase({
-      base: manifest!.base, owner: manifest!.owner, repo: bucket.repo, ref: bucket.ref, dir: entry.dir,
+      base: manifest!.base, owner, repo: bucket.repo, ref: bucket.ref, dir: entry.dir,
     }),
-    `https://raw.githubusercontent.com/${manifest!.owner}/${bucket.repo}/${bucket.ref}/${entry.dir}`,
+    `https://raw.githubusercontent.com/${owner}/${bucket.repo}/${bucket.ref}/${entry.dir}`,
   ];
 }
 
@@ -115,8 +116,11 @@ export function gachaArchiveUrls(name: string): string[] {
   return [`${PUBLIC_BASE}/gacha/${name}.tar.br`];
 }
 
-export function eventArchiveUrls(name: string): string[] {
-  return [`${PUBLIC_BASE}/event/${name}.tar.br`];
+export async function eventArchiveUrls(name: string): Promise<string[]> {
+  const file = `${name}.tar.br`;
+  const local = `${PUBLIC_BASE}/event/${file}`;
+  const remote = bucketBases(await loadCdnManifest(), 'sd', name).map((base) => `${base}/${file}`);
+  return LOCAL_ASSETS ? [local, ...remote] : [...remote, local];
 }
 
 export function nemesisIntroUrl(boss: string, lang: string): string {

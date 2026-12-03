@@ -7,10 +7,9 @@ import {
 import { CanvasStage } from '@altterisk/game-hub/viewer';
 import { useEffect, useRef, useState } from 'react';
 
-import { eventArchiveUrls } from '@/lib/cdn';
 import type { EventArt, EventArtRig } from '@/lib/data';
 import { useT, type UiKey } from '@/lib/i18n';
-import { loadArchive } from '@/lib/skinArchive';
+import { loadEventArchive } from '@/lib/skinArchive';
 
 type Player = { rig: EventArtRig; spine: any };
 type Grade = 1 | 2 | 3;
@@ -49,7 +48,7 @@ export default function EventBoxArt({ art, maxDraws }: { art: EventArt; maxDraws
       const PIXI = await import('pixi.js');
       const spineModule = await import('@esotericsoftware/spine-pixi-v8') as any;
       const archive = `event:${art.key}`;
-      const files = await loadArchive(archive, () => eventArchiveUrls(art.key));
+      const files = await loadEventArchive(art.key);
 
       const build = async (rig: EventArtRig): Promise<Player> => {
         const skeletonData = await loadSkeletonData({

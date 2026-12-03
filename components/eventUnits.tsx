@@ -14,15 +14,15 @@ export default function EventUnits({ art, chars }: { art: EventArt; chars: Chara
   const shown = useMemo(() => ({
     key: art.key, rigs: units.filter((u) => u.asset === asset), chibis: [], stickers: [],
   }), [art.key, units, asset]);
-  const label = (code?: string) => {
+  const label = (code: string | undefined, asset: string) => {
     const entry = code ? chars?.characters[code] ?? null : null;
-    return entry ? `${characterName(entry, lang)} (${code})` : code ?? '';
+    return entry ? `${characterName(entry, lang)} (${code})` : code ?? asset;
   };
   if (!units.length) return null;
   return (
     <>
       <Select size="sm" maxW="sm" mb={2} value={asset} onChange={(e) => setAsset(e.target.value)}>
-        {units.map((u) => <option key={u.asset} value={u.asset}>{label(u.code)}</option>)}
+        {units.map((u) => <option key={u.asset} value={u.asset}>{label(u.code, u.asset)}</option>)}
       </Select>
       <EventBoxArt art={shown} />
     </>

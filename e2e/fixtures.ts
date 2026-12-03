@@ -22,9 +22,14 @@ export const count = async (page: Page) => {
 
 export const stored = (page: Page, key: string) => page.evaluate((k) => localStorage.getItem(k), key);
 
+// The site's own menu: the phone drawer when the bar collapses, else the sidebar.
 export const openMenuIfCollapsed = async (page: Page) => {
   const menu = page.getByRole('button', { name: 'Menu', exact: true });
-  if (await menu.isVisible()) await menu.click();
+  if (await menu.isVisible()) {
+    await menu.click();
+    return page.getByRole('dialog', { name: 'Menu' });
+  }
+  return page.getByRole('navigation', { name: 'Sections' });
 };
 
 export const showSpoilers = async (page: Page) => {

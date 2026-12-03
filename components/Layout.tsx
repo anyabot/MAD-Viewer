@@ -1,53 +1,56 @@
 import { Box, HStack } from '@altterisk/game-hub/ui';
-import { NavMenu, SiteShell, homeLink, routerLinks } from '@altterisk/game-hub';
+import { NavMenu, SiteShell, homeLink, routerLinks, type NavIconName } from '@altterisk/game-hub';
 import NextLink from '@/components/appLink';
 import { useRouter } from 'next/router';
 import type { ReactNode } from 'react';
 import { GameTextPicker } from '@/components/gameTextPicker';
+import { LinkPreview } from '@/components/linkPreview';
 import { SpoilerToggle } from '@/components/spoilers';
 import { SyncButton, SyncConflict } from '@/components/syncButton';
 import { LANGS, useLangStore, useT, type UiKey } from '@/lib/i18n';
 
-type NavItem = { href: string; label: UiKey; match: (p: string) => boolean };
+type NavItem = { href: string; label: UiKey; match: (p: string) => boolean; icon?: NavIconName };
 
-const NAV: NavItem[] = [
-  { href: '/viewer', label: 'navViewer', match: (p: string) => p === '/viewer' },
+const HOME: NavItem = { href: '/', icon: 'home', label: 'navHome', match: (p: string) => p === '/' };
+
+const NAV_GROUPS: { title: UiKey; items: NavItem[] }[] = [
   {
-    href: '/characters',
-    label: 'navCharacters',
-    match: (p: string) => p.startsWith('/character'),
+    title: 'navDatabase',
+    items: [
+      { href: '/viewer', icon: 'cards', label: 'navViewer', match: (p: string) => p === '/viewer' },
+      { href: '/characters', icon: 'units', label: 'navCharacters', match: (p: string) => p.startsWith('/character') },
+      { href: '/story', icon: 'story', label: 'navStory', match: (p: string) => p === '/story' },
+      { href: '/stages', icon: 'stages', label: 'navStages', match: (p: string) => p.startsWith('/stage') || p === '/events' },
+      { href: '/items', icon: 'items', label: 'navItems', match: (p: string) => p === '/items' || p === '/item' },
+      { href: '/effects', icon: 'buffs', label: 'navEffects', match: (p: string) => p === '/effects' },
+      { href: '/artists', icon: 'people', label: 'navArtists', match: (p: string) => p === '/artists' },
+      { href: '/jukebox', icon: 'music', label: 'navJukebox', match: (p: string) => p === '/jukebox' },
+      { href: '/chibis', icon: 'collection', label: 'navChibis', match: (p: string) => p === '/chibis' },
+      { href: '/rewards', icon: 'quests', label: 'navRewards', match: (p: string) => p === '/rewards' },
+      { href: '/shop', icon: 'cost', label: 'navShop', match: (p: string) => p === '/shop' },
+      { href: '/gacha', icon: 'gacha', label: 'navGacha', match: (p: string) => p === '/gacha' },
+    ],
   },
-  { href: '/story', label: 'navStory', match: (p: string) => p === '/story' },
-  { href: '/stages', label: 'navStages', match: (p: string) => p.startsWith('/stage') || p === '/events' },
-  { href: '/items', label: 'navItems', match: (p: string) => p === '/items' || p === '/item' },
-  { href: '/farm', label: 'navFarm', match: (p: string) => p === '/farm' },
-  { href: '/party', label: 'navParty', match: (p: string) => p === '/party' },
-];
-
-const NAV_ETC: NavItem[] = [
-  { href: '/effects', label: 'navEffects', match: (p: string) => p === '/effects' },
-  { href: '/formula', label: 'navFormula', match: (p: string) => p === '/formula' },
-  { href: '/field', label: 'navField', match: (p: string) => p === '/field' },
-  { href: '/dps', label: 'navDps', match: (p: string) => p === '/dps' },
-  { href: '/artists', label: 'navArtists', match: (p: string) => p === '/artists' },
-  { href: '/jukebox', label: 'navJukebox', match: (p: string) => p === '/jukebox' },
-  { href: '/chibis', label: 'navChibis', match: (p: string) => p === '/chibis' },
-  { href: '/rewards', label: 'navRewards', match: (p: string) => p === '/rewards' },
-  { href: '/shop', label: 'navShop', match: (p: string) => p === '/shop' },
-  { href: '/gacha', label: 'navGacha', match: (p: string) => p === '/gacha' },
-  { href: '/changelog', label: 'navChangelog', match: (p: string) => p === '/changelog' },
+  {
+    title: 'navTools',
+    items: [
+      { href: '/farm', icon: 'farm', label: 'navFarm', match: (p: string) => p === '/farm' },
+      { href: '/party', icon: 'team', label: 'navParty', match: (p: string) => p === '/party' },
+      { href: '/dps', icon: 'dps', label: 'navDps', match: (p: string) => p === '/dps' },
+      { href: '/formula', icon: 'statuses', label: 'navFormula', match: (p: string) => p === '/formula' },
+      { href: '/field', icon: 'weather', label: 'navField', match: (p: string) => p === '/field' },
+    ],
+  },
+  {
+    title: 'navSite',
+    items: [
+      { href: '/changelog', icon: 'changelog', label: 'navChangelog', match: (p: string) => p === '/changelog' },
+    ],
+  },
 ];
 
 const nextHome = homeLink(NextLink);
 const nextLinks = routerLinks(NextLink);
-
-function EtcMenu({ pathname }: { pathname: string }) {
-  const t = useT();
-  return (
-    <NavMenu label={t('navEtc')} showActiveLabel renderLink={nextLinks}
-      items={NAV_ETC.map((item) => ({ href: item.href, label: t(item.label), active: item.match(pathname) }))} />
-  );
-}
 
 function LanguagePicker() {
   const t = useT();
@@ -77,9 +80,9 @@ function LanguagePicker() {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { pathname, basePath } = useRouter();
+  const { pathname, asPath, basePath } = useRouter();
   const t = useT();
-  const links = (items: NavItem[]) => items.map((item) => ({ href: item.href, label: t(item.label), active: item.match(pathname) }));
+  const links = (items: NavItem[]) => items.map((item) => ({ href: item.href, label: t(item.label), active: item.match(pathname), icon: item.icon }));
   return (
     <SiteShell
       game="mad"
@@ -89,18 +92,13 @@ export default function Layout({ children }: { children: ReactNode }) {
         menu: t('navMenu'), closeMenu: t('navClose'),
       }}
       renderHomeLink={nextHome}
-      nav={[
-        ...NAV.map((item) => (
-          <NextLink key={item.href} href={item.href}
-            aria-current={item.match(pathname) ? 'page' : undefined}>
-            {t(item.label)}
-          </NextLink>
-        )),
-        <EtcMenu key="etc" pathname={pathname} />,
-      ]}
+      nav={NAV_GROUPS.map((g) => (
+        <NavMenu key={g.title} label={t(g.title)} showActiveLabel renderLink={nextLinks} items={links(g.items)} />
+      ))}
       actions={<><SyncButton /><SpoilerToggle /><GameTextPicker /><LanguagePicker /></>}
-      menu={[{ items: links(NAV) }, { title: t('navEtc'), items: links(NAV_ETC) }]}
+      menu={[{ items: links([HOME]) }, ...NAV_GROUPS.map((g) => ({ title: t(g.title), items: links(g.items) }))]}
       renderLink={nextLinks}
+      sidebar={{ labels: { nav: t('navSections'), collapse: t('navCollapse'), expand: t('navExpand') } }}
       footer={{
         labels: {
           source: t('hubSource'), portfolio: t('hubPortfolio'), allGames: t('hubAllGames'),
@@ -114,6 +112,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       contentWidth="90rem"
       contained>
       <SyncConflict />
+      <LinkPreview key={asPath} />
       {children}
     </SiteShell>
   );

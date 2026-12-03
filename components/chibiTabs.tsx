@@ -9,7 +9,6 @@ import EventChibis from '@/components/eventChibis';
 import EventUnits from '@/components/eventUnits';
 import { HubArtView } from '@/components/hubArt';
 import SdViewer from '@/components/sdViewer';
-import { eventArchiveUrls } from '@/lib/cdn';
 import { characterName } from '@/lib/characters';
 import {
   loadCharacters, loadEventArt, loadEvents, loadSdIndex, loadSdNpcIndex,
@@ -18,7 +17,7 @@ import {
 } from '@/lib/data';
 import { gameText, useGameLang } from '@/lib/gameText';
 import { useLang, useT } from '@/lib/i18n';
-import { loadArchive, urlFor } from '@/lib/skinArchive';
+import { loadEventArchive, urlFor } from '@/lib/skinArchive';
 import { isFuture, useSpoilerFilter, useSpoilerUnit } from '@/lib/spoilers';
 
 type Group = 'playable' | 'npc';
@@ -80,7 +79,7 @@ function EventStickerGrid({ art }: { art: EventArt }) {
   const [urls, setUrls] = useState<Record<string, string> | null>(null);
   useEffect(() => {
     let live = true;
-    loadArchive(`event:${art.key}`, () => eventArchiveUrls(art.key)).then((files) => {
+    loadEventArchive(art.key).then((files) => {
       if (live) {
         setUrls(Object.fromEntries(art.stickers.map((s) => [s.sprite, urlFor(`event:${art.key}`, files, `${s.sprite}.png`)])));
       }
