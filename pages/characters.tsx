@@ -1,11 +1,11 @@
 // Filtered by the axes the game itself uses, each drawn with its in-game icon.
-import { nextFilterMode, nextRouterAdapter, textMatch } from '@altterisk/game-hub/filters';
+import { nextFilterMode, nextRouterAdapter } from '@altterisk/game-hub/filters';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Badge, Box, Text, VStack, Wrap, WrapItem } from '@altterisk/game-hub/ui';
 import {
-  EmptyState, FilterChip, FilterPanel, FilterRow, ListToolbar, LoadState, SearchBox, TabPanel, UnitGrid, UnitTile,
-  UrlTabs, tabParam,
+  EmptyState, FilterChip, FilterPanel, FilterRow, ListToolbar, LoadState, QueryStatus, QuerySyntax, SearchBox, TabPanel,
+  UnitGrid, UnitTile, UrlTabs, compileQuery, tabParam,
 } from '@altterisk/game-hub';
 import { nextLink } from '@/lib/hubLink';
 import CharacterEquipmentTab from '@/components/characterEquipmentTab';
@@ -18,6 +18,7 @@ import {
   typeValue, type TypeTable,
 } from '@/lib/characters';
 import { characterIcon } from '@/lib/icons';
+import { QUERY_EXAMPLES, QUERY_ROWS, characterQuerySpec, revealsNpcs, revealsUnreleased } from '@/lib/characterQuery';
 import { spoilerFacts, useSpoilerFilter } from '@/lib/spoilers';
 import { readData } from '@/lib/staticData';
 import { StaticLinks, type StaticLink } from '@/components/staticLinks';
@@ -84,13 +85,25 @@ function CharactersContent({ links }: { links: StaticLink[] }) {
 
   const byCharacter = useMemo(() => skinsByCharacter(skins), [skins]);
 
+  // quick search opens the list as /characters?q=…
+  const urlQuery = typeof router.query.q === 'string' ? router.query.q : null;
+  useEffect(() => {
+    if (urlQuery != null) set({ query: urlQuery });
+  }, [urlQuery, set]);
+
+  const compiled = useMemo(() => chars && compileQuery(query, characterQuerySpec({
+    chars, skins: byCharacter, collected, favorites, lang,
+  })), [query, chars, byCharacter, collected, favorites, lang]);
+
   const list = useMemo(() => {
     const all = Object.values(chars?.characters ?? {});
+    const showUnreleased = unreleased || revealsUnreleased(query);
+    const showNpcs = npcs || revealsNpcs(query);
     return all.filter((c) => {
       if (isSpoiler(c)) return false;
       if (c.unreleased) {
-        if (!unreleased) return false;
-      } else if (!npcs && !isPlayable(c)) return false;
+        if (!showUnreleased) return false;
+      } else if (!showNpcs && !isPlayable(c)) return false;
       if (skinsOnly && !byCharacter.has(c.code)) return false;
       if (wantCollected !== 0 && !!collected[c.code] !== (wantCollected === 1)) {
         return false;
@@ -104,9 +117,9 @@ function CharactersContent({ links }: { links: StaticLink[] }) {
         if (want == null) continue;
         if (typeValue(c, table as TypeTable) !== want) return false;
       }
-      return textMatch(query, [c.name, c.code, c.nameEn, c.nameUppercase]);
+      return !compiled || compiled.test(c);
     }).sort((a, b) => a.code.localeCompare(b.code));
-  }, [chars, query, npcs, unreleased, skinsOnly, wantCollected, wantFavorite, star,
+  }, [chars, query, compiled, npcs, unreleased, skinsOnly, wantCollected, wantFavorite, star,
     artist, picked, byCharacter, collected, favorites, isSpoiler]);
 
   const artists = useMemo(() => {
@@ -155,7 +168,7 @@ function CharactersContent({ links }: { links: StaticLink[] }) {
       <UrlTabs tabs={tabItems} active={tab} onChange={setTab} label={t('navCharacters')} idBase="chars" />
       <ListToolbar
         search={<SearchBox value={query} onChange={(v) => set({ query: v })}
-          placeholder={t('search')} clearLabel={t('clearSearch')} />}
+          placeholder={t('searchCharactersQuery')} clearLabel={t('clearSearch')} />}
         count={t('countOf', { shown: list.length, total })}
         activeFilters={activeFilters} onClearFilters={reset}
         labels={{ clearFilters: t('clearFilters') }}
@@ -165,6 +178,11 @@ function CharactersContent({ links }: { links: StaticLink[] }) {
             <Text color="gray.500">{markable.length}</Text>
           </FilterChip>
         )} />
+      {compiled && <QueryStatus query={compiled}
+        labels={{ searchingFor: t('querySearchingFor'), ignored: t('queryIgnored') }} />}
+      <QuerySyntax rows={QUERY_ROWS.map(([code, en, ko]) => ({ code, text: lang === 'ko' ? ko : en }))}
+        examples={QUERY_EXAMPLES} onPick={(q) => set({ query: q })}
+        labels={{ summary: t('querySyntax'), examples: t('queryExamples') }} />
       <FilterPanel open={filtersOpen} onToggle={() => setFiltersOpen(!filtersOpen)}
         activeCount={activeFilters}
         labels={{ filters: t('filtersTitle'), show: t('filtersShow'), hide: t('filtersHide') }}>

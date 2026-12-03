@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { SAMPLE, count, openSettled, showSpoilers, stored, withheldCode } from './fixtures';
 
 const tile = (code: string) => `a[href="/character/${code}/"]`;
+const box = 'name or keywords: role:tank star>=3';
 
 test.describe('/characters', () => {
   test.beforeEach(async ({ page }) => {
@@ -11,16 +12,26 @@ test.describe('/characters', () => {
 
   test('search narrows the list and clearing restores it', async ({ page }) => {
     const before = await count(page);
-    await page.getByPlaceholder('search…').fill(SAMPLE.character.name);
+    await page.getByPlaceholder(box).fill(SAMPLE.character.name);
     await expect.poll(async () => (await count(page)).shown).toBeLessThan(before.shown);
     await expect(page.locator(tile(SAMPLE.character.code)).first()).toBeVisible();
 
-    await page.getByPlaceholder('search…').fill('zzz-no-such-unit');
+    await page.getByPlaceholder(box).fill('zzz-no-such-unit');
     await expect(page.getByText('no match')).toBeVisible();
 
     await page.getByRole('button', { name: 'Clear search' }).click();
     await expect(page.getByText('no match')).toBeHidden();
     expect((await count(page)).shown).toBe(before.shown);
+  });
+
+  test('a keyword query filters, reads back and reports unknown terms', async ({ page }) => {
+    const before = await count(page);
+    await page.getByPlaceholder(box).fill('el:urge');
+    await expect(page.getByText('Searching for: Element Urge')).toBeVisible();
+    await expect.poll(async () => (await count(page)).shown).toBeLessThan(before.shown);
+    await expect(page.locator(tile(SAMPLE.character.code)).first()).toBeVisible();
+    await page.getByPlaceholder(box).fill('el:urge nosuch:1');
+    await expect(page.getByText(/Unknown field "nosuch".*\(ignored\)/)).toBeVisible();
   });
 
   test('element filter hides the other elements and toggles off', async ({ page }) => {

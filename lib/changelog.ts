@@ -58,6 +58,20 @@ export const RELEASES: Release[] = [
       {
         kind: 'feature',
         text: {
+          en: 'Quick search in the top bar (Ctrl+K or /) finds any character, item or page; a keyword query such as role:tank star>=3 lists the characters it matches.',
+          ko: '상단 바 빠른 검색(Ctrl+K 또는 /)으로 캐릭터, 아이템, 페이지 검색. role:tank star>=3 같은 키워드로 해당 캐릭터 목록 표시',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Characters: the search box takes keywords (element, role, position, division, faction, rarity, artist, voice, skins, is:collected …) with and, or, - and brackets, and shows how it read them.',
+          ko: '캐릭터: 검색창에서 키워드(속성, 역할, 포지션, 진영, 소속, 등급, 일러스트, 성우, 스킨, is:collected 등)와 and, or, -, 괄호 사용 가능, 해석된 조건 표시',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
           en: 'Home: a scene from the game at the top, quick links, and every section as a card with its own picture.',
           ko: '홈: 상단 게임 장면, 바로가기, 섹션별 이미지 카드',
         },
