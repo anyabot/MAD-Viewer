@@ -99,7 +99,7 @@ function lower(text: string, lang: Lang): string {
 }
 
 // One key per thing a clear or immunity addresses, holding the constant so a selection survives a language change; a clear naming an unnamed state, or one no other character applies, yields none.
-function effectKeys(op: SkillOp, ctx: EffectContext): string[] {
+export function effectKeys(op: SkillOp, ctx: EffectContext): string[] {
   if (!op.op || INTERNAL_OPS.has(op.op)) return [];
   const detail = op.detail;
   if (!detail) return [op.op];
@@ -190,7 +190,7 @@ export function skillFacets(skill: SkillEntry, ctx: EffectContext): SkillFacets 
   return facets;
 }
 
-function allOps(skill: SkillEntry): SkillOp[] {
+export function allOps(skill: SkillEntry): SkillOp[] {
   return [
     ...(skill.behaviour?.hits ?? []).flatMap((hit) => hit.ops),
     ...(skill.behaviour?.triggers ?? []).flatMap((trigger) => trigger.ops),

@@ -72,6 +72,13 @@ export const RELEASES: Release[] = [
       {
         kind: 'feature',
         text: {
+          en: 'Search by skill effect, in the list and in quick search: fx:heal, fx:shield, fx:poison, fx:cleanse, buff:atk, debuff:def, cc:stun, burst:shield.',
+          ko: '스킬 효과로 검색 (목록과 빠른 검색): fx:heal, fx:shield, fx:poison, fx:cleanse, buff:atk, debuff:def, cc:stun, burst:shield',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
           en: 'Home: a scene from the game at the top, quick links, and every section as a card with its own picture.',
           ko: '홈: 상단 게임 장면, 바로가기, 섹션별 이미지 카드',
         },

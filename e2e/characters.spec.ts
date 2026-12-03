@@ -34,6 +34,13 @@ test.describe('/characters', () => {
     await expect(page.getByText(/Unknown field "nosuch".*\(ignored\)/)).toBeVisible();
   });
 
+  test('an effect keyword narrows to the units whose skills apply it', async ({ page }) => {
+    const before = await count(page);
+    await page.getByPlaceholder(box).fill('fx:shield');
+    await expect(page.getByText('Searching for: effect Shield')).toBeVisible();
+    await expect.poll(async () => (await count(page)).shown).toBeLessThan(before.shown);
+  });
+
   test('element filter hides the other elements and toggles off', async ({ page }) => {
     const before = await count(page);
     await page.getByRole('button', { name: 'Passion', exact: true }).click();

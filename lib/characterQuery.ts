@@ -5,6 +5,7 @@ import {
 import { textMatch } from '@altterisk/game-hub/filters';
 import { KIND_ORDER, TYPE_LABEL, filterRows, isPlayable, typeLabel, typeValue, type TypeTable } from '@/lib/characters';
 import { KIND_LABEL, type CharacterData, type CharacterEntry, type SkinListEntry } from '@/lib/data';
+import { EFFECT_ALIASES, effectFields } from '@/lib/effectQuery';
 import type { Lang } from '@/lib/i18n';
 
 export const QUERY_MESSAGES_KO: Partial<QueryMessages> = {
@@ -76,6 +77,7 @@ export function characterQuerySpec(x: CharacterQueryContext): QuerySpec<Characte
     cv: queryTextField(L(lang, 'voice', '성우'), (c) => [c.cv, c.cvEn]),
     skin: queryOptionField(L(lang, 'skin', '스킨'), kinds, (c) => (x.skins.get(c.code) ?? []).map((s) => s.kind)),
     skins: queryNumberField(L(lang, 'skins', '스킨 수'), (c) => x.skins.get(c.code)?.length ?? 0),
+    ...effectFields(chars, lang),
     is: queryFlagField(
       Object.fromEntries(Object.entries(IS_FLAGS).map(([k, f]) => [k, { label: L(lang, f.en, f.ko), test: (c: CharacterEntry) => f.test(c, x) }])),
       { fav: 'favorite', owned: 'collected', pc: 'playable' },
@@ -85,6 +87,7 @@ export function characterQuerySpec(x: CharacterQueryContext): QuerySpec<Characte
     fields,
     aliases: {
       n: 'name', element: 'el', attribute: 'el', attr: 'el', position: 'pos', division: 'div', faction: 'fac',
+      ...EFFECT_ALIASES,
       r: 'star', rarity: 'star', stars: 'star', art: 'artist', illustrator: 'artist', va: 'cv', voice: 'cv', kind: 'skin',
     },
     text: (v) => ({ test: (c) => textMatch(v, [c.name, c.code, c.nameEn, c.nameUppercase]), label: `"${v}"` }),
@@ -97,10 +100,13 @@ export const QUERY_ROWS: [code: string, en: string, ko: string][] = [
   ['star>=3  r:2', 'rarity: = != > >= < <=', '등급: = != > >= < <='],
   ['skin:desire  skins>=3', 'skin kind; number of skins', '스킨 종류; 스킨 수'],
   ['artist:name  cv:name', 'illustrator, voice actor', '일러스트, 성우'],
+  ['fx:heal  fx:poison  fx:cleanse', 'any skill effect or state: heal, shield, dot, poison, burn, cleanse, dispel, immune, stun …', '스킬 효과 또는 상태: heal, shield, dot, poison, burn, cleanse, dispel, immune, stun …'],
+  ['buff:atk  debuff:def  cc:stun  cc:any', 'only buffs (passive stat bonuses included), debuffs or crowd control', '버프(패시브 능력치 포함), 디버프, 군중 제어만'],
+  ['burst:shield  skill:heal  passive:atk  basic:dot', 'an effect on that skill', '해당 스킬의 효과'],
   ['is:unreleased', Object.keys(IS_FLAGS).join(', '), Object.keys(IS_FLAGS).join(', ')],
   ['a b  a or b', 'both; either', '둘 다; 둘 중 하나'],
   ['-term  -(a or b)', 'not', '제외'],
   ['"two words"', 'a value with a space', '공백이 있는 값'],
 ];
 
-export const QUERY_EXAMPLES = ['star:3 role:tank', 'skin:desire -is:collected', 'el:will or el:reason', 'skins>=4'];
+export const QUERY_EXAMPLES = ['fx:cleanse', 'buff:atk role:supporter', 'cc:any -role:tank', 'fx:poison or fx:burn', 'star:3 role:tank', 'skin:desire -is:collected', 'el:will or el:reason', 'skins>=4'];
