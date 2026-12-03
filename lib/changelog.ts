@@ -51,6 +51,13 @@ export const RELEASES: Release[] = [
       {
         kind: 'feature',
         text: {
+          en: 'Under, Cover, Wear: the lobby chibis of Gin, Victoria, Kitty Bully and Laundry Bot Mk.1 under Event units.',
+          ko: 'Under, Cover, Wear: 이벤트 유닛에 진, 빅토리아, 키티 불리, 세탁봇 mk.1 로비 SD 추가',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
           en: 'Home: a scene from the game at the top, quick links, and every section as a card with its own picture.',
           ko: '홈: 상단 게임 장면, 바로가기, 섹션별 이미지 카드',
         },

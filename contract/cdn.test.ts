@@ -55,7 +55,7 @@ describe.skipIf(!LIVE)('cdn buckets serve every unit at the manifest ref', () =>
       const urls = Object.entries(family.units).flatMap(([unit, id]) => {
         const bucket = family.buckets[id];
         const path = file[name](unit);
-        return path ? [`https://raw.githubusercontent.com/${manifest.owner}/${bucket.repo}/${bucket.ref}/${family.dir}/${path}`] : [];
+        return path ? [`https://raw.githubusercontent.com/${bucket.owner ?? manifest.owner}/${bucket.repo}/${bucket.ref}/${family.dir}/${path}`] : [];
       });
       expect(urls.length).toBeGreaterThan(0);
       expect(await unreachable(urls)).toEqual([]);

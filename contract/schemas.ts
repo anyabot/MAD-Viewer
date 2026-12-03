@@ -48,7 +48,7 @@ export const skinList = z.looseObject({
 
 const family = z.looseObject({
   dir: z.string(),
-  buckets: z.record(z.string(), z.object({ repo: z.string(), ref: z.string() })),
+  buckets: z.record(z.string(), z.object({ repo: z.string(), ref: z.string(), owner: z.string().optional() })),
   units: z.record(z.string(), z.string()),
 });
 
