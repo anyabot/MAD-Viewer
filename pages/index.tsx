@@ -4,7 +4,8 @@ import type { GetStaticProps } from 'next';
 import Head from 'next/head';
 import NextLink from '@/components/appLink';
 import { useRouter } from 'next/router';
-import { Badge, Box, Center, Flex, HStack, SimpleGrid, Text, VStack } from '@altterisk/game-hub/ui';
+import { HomeHero, SectionHead, SectionTiles } from '@altterisk/game-hub';
+import { Badge, Box, Center, HStack, SimpleGrid, Text, VStack } from '@altterisk/game-hub/ui';
 import {
   EventCard, TimeControls, useNow, useServerTime,
 } from '@/components/eventsBoard';
@@ -25,6 +26,8 @@ import { isFuture, useHideSpoilers } from '@/lib/spoilers';
 import { groupIsLive, groupLabel, groupWindow } from '@/lib/stages';
 import { characterHref } from '@/lib/routes';
 import { readData } from '@/lib/staticData';
+import { HOME_HERO, HOME_TILE_ART } from '@/lib/homeArt';
+import { nextLink } from '@/lib/hubLink';
 
 const VIEWER_KEYS = ['skin', 'store', 'view', 'speed', 'bg', 'camera', 'aspect', 'body', 'face', 'overlay', 'stage', 'tab'];
 
@@ -36,14 +39,14 @@ const WEBSITE_LD = {
   url: `${SITE_URL}/`,
 };
 
-const SECTIONS: { href: string; label: UiKey; desc: UiKey }[] = [
-  { href: '/viewer', label: 'navViewer', desc: 'homeViewer' },
-  { href: '/characters', label: 'navCharacters', desc: 'homeCharacters' },
-  { href: '/story', label: 'navStory', desc: 'homeStory' },
+const SECTIONS: { href: string; label: UiKey; desc: UiKey; quick?: boolean }[] = [
+  { href: '/viewer', label: 'navViewer', desc: 'homeViewer', quick: true },
+  { href: '/characters', label: 'navCharacters', desc: 'homeCharacters', quick: true },
+  { href: '/story', label: 'navStory', desc: 'homeStory', quick: true },
   { href: '/jukebox', label: 'navJukebox', desc: 'homeJukebox' },
-  { href: '/stages', label: 'navStages', desc: 'homeStages' },
-  { href: '/items', label: 'navItems', desc: 'homeItems' },
-  { href: '/farm', label: 'navFarm', desc: 'homeFarm' },
+  { href: '/stages', label: 'navStages', desc: 'homeStages', quick: true },
+  { href: '/items', label: 'navItems', desc: 'homeItems', quick: true },
+  { href: '/farm', label: 'navFarm', desc: 'homeFarm', quick: true },
   { href: '/effects', label: 'navEffects', desc: 'homeEffects' },
   { href: '/changelog', label: 'navChangelog', desc: 'homeChangelog' },
 ];
@@ -96,6 +99,7 @@ export default function Home({ lead }: { lead: HomeLead | null }) {
   const [chars, setChars] = useState<CharacterData | null>(null);
   const [icons, setIcons] = useState<IconManifest | null>(null);
   const [rewards, setRewards] = useState<RewardIndex | null>(null);
+  const [settled, setSettled] = useState(0);
   const [serverTime, setServerTime] = useServerTime();
   const now = useNow(30_000, lead?.builtAt);
   const hideSpoilers = useHideSpoilers();
@@ -108,12 +112,13 @@ export default function Home({ lead }: { lead: HomeLead | null }) {
   }, [router]);
 
   useEffect(() => {
-    loadEvents().then(setEvents).catch(() => setEvents(null));
-    loadStages().then(setStages).catch(() => setStages(null));
-    loadArchive().then(setArchive).catch(() => setArchive(null));
+    const done = () => setSettled((n) => n + 1);
+    loadEvents().then(setEvents).catch(() => setEvents(null)).finally(done);
+    loadStages().then(setStages).catch(() => setStages(null)).finally(done);
+    loadArchive().then(setArchive).catch(() => setArchive(null)).finally(done);
     loadCharacters().then(setChars).catch(() => setChars(null));
     loadIcons().then(setIcons).catch(() => setIcons(null));
-    loadRewards().then(setRewards).catch(() => setRewards(null));
+    loadRewards().then(setRewards).catch(() => setRewards(null)).finally(done);
   }, []);
 
   const live = (events?.events ?? (lead ? [lead.event] : []))
@@ -138,19 +143,17 @@ export default function Home({ lead }: { lead: HomeLead | null }) {
         <link rel="preload" href={dataUrl('events.json')} as="fetch" crossOrigin="anonymous" />
         <link rel="preload" href={dataUrl('icons.json')} as="fetch" crossOrigin="anonymous" />
       </Head>
-      <VStack spacing={2} textAlign="center" pt={2}>
-        <Text as="h1" fontSize={{ base: '3xl', md: '4xl' }} fontWeight="bold">MAD Viewer</Text>
-        <Text color="gray.400">{t('homeTagline')}</Text>
-      </VStack>
+      <HomeHero scene={{ src: HOME_HERO, pos: 'center 15%' }} eyebrow="MAke Drama: MAD" title="MAD Viewer"
+        sub={t('homeTagline')} linksLabel={t('homeBrowse')} renderLink={nextLink}
+        links={SECTIONS.filter((s) => s.quick).map((s) => ({ href: s.href, label: t(s.label) }))} />
 
-      <Flex align="center" gap={3} wrap="wrap">
-        <Text fontSize="xl" fontWeight="bold">{t('homeNow')}</Text>
-        <Box flex="1" />
-        <TimeControls serverTime={serverTime} onChange={setServerTime} />
-      </Flex>
+      <div className="hub-section-head">
+        <h2>{t('homeNow')}</h2>
+        <Box ml="auto"><TimeControls serverTime={serverTime} onChange={setServerTime} /></Box>
+      </div>
 
       {/* holds the links below the fold until the sections above them have loaded */}
-      <VStack align="stretch" spacing={8} style={{ minHeight: 'calc(100svh - 13rem)' }}>
+      <VStack align="stretch" spacing={8} style={settled < 4 ? { minHeight: 'calc(100svh - 13rem)' } : undefined}>
       {live.length > 0 && (
         <Section title={t('homeEvents')} href="/stages?mode=event">
           <SimpleGrid columns={{ base: 1, xl: 2 }} spacing={3}>
@@ -214,28 +217,19 @@ export default function Home({ lead }: { lead: HomeLead | null }) {
       )}
       </VStack>
 
-      <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing={3}>
-        {SECTIONS.map((s) => (
-          <Box key={s.href} as={NextLink} href={s.href} p={4} borderRadius="lg" borderWidth="1px"
-            borderColor="whiteAlpha.200" bg="whiteAlpha.50" _hover={{ borderColor: 'accent.400' }}>
-            <Text fontWeight="bold" mb={1}>{t(s.label)}</Text>
-            <Text fontSize="sm" color="gray.400">{t(s.desc)}</Text>
-          </Box>
-        ))}
-      </SimpleGrid>
+      <Box>
+        <SectionHead title={t('homeBrowse')} />
+        <SectionTiles renderLink={nextLink}
+          items={SECTIONS.map((s) => ({ href: s.href, title: t(s.label), desc: t(s.desc), art: HOME_TILE_ART[s.href] }))} />
+      </Box>
     </VStack>
   );
 }
 
 function Section({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
   return (
-    <VStack align="stretch" spacing={2}>
-      <HStack spacing={3}>
-        <Text fontSize="sm" fontWeight="bold" color="gray.400" textTransform="uppercase" letterSpacing="wide">
-          {title}
-        </Text>
-        {href && <Text as={NextLink} href={href} fontSize="xs" color="accent.300">›</Text>}
-      </HStack>
+    <VStack align="stretch" spacing={0}>
+      <SectionHead title={title} level={3} renderLink={nextLink} more={href ? { href, label: '›' } : undefined} />
       {children}
     </VStack>
   );

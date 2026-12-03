@@ -116,10 +116,6 @@
       256,
       128
     ],
-    "T_FX_Rectangle_01": [
-      128,
-      128
-    ],
     "T_FX_trail_07": [
       128,
       256
@@ -1436,95 +1432,6 @@
             "rowMode": 1,
             "rowIndex": 0
           },
-          "shaderGraph": {
-            "shader": "Gray_Scale_Tile_Speed_offset_alpha",
-            "hdrOn": true,
-            "hdr": [
-              2.9960787296295166,
-              2.9960787296295166,
-              2.9960787296295166
-            ],
-            "alphaStrength": 1.0,
-            "tile": [
-              {
-                "m": 0,
-                "s": 1.0
-              },
-              {
-                "m": 0,
-                "s": 1.0
-              }
-            ],
-            "offset": [
-              {
-                "m": 2,
-                "s": 1.0,
-                "k": [
-                  [
-                    0.0,
-                    0.002971649169921875,
-                    0.9970283508300781,
-                    0.9970283508300781
-                  ],
-                  [
-                    1.0,
-                    1.0,
-                    0.9970283508300781,
-                    0.9970283508300781
-                  ]
-                ],
-                "j": [
-                  [
-                    0.0,
-                    -1.0,
-                    0.9855049848556519,
-                    0.9855049848556519
-                  ],
-                  [
-                    1.0,
-                    -0.014495015144348145,
-                    0.9855049848556519,
-                    0.9855049848556519
-                  ]
-                ]
-              },
-              {
-                "m": 2,
-                "s": 1.0,
-                "k": [
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0
-                  ],
-                  [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                  ]
-                ],
-                "j": [
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0
-                  ],
-                  [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                  ]
-                ]
-              }
-            ],
-            "maskChannel": "a",
-            "mask": "T_DialogFX_Background_10"
-          },
-          "blend": "normal",
           "order": 0,
           "rendererFlip": [
             0.0,
@@ -2718,53 +2625,6 @@
               }
             }
           },
-          "shaderGraph": {
-            "shader": "Gray_Scale_Tile_Speed_offset_alpha",
-            "hdrOn": false,
-            "hdr": [
-              11.98431396484375,
-              11.98431396484375,
-              11.98431396484375
-            ],
-            "alphaStrength": 1.0,
-            "tile": [
-              {
-                "m": 0,
-                "s": 4.0
-              },
-              {
-                "m": 0,
-                "s": 2.0
-              }
-            ],
-            "offset": [
-              {
-                "m": 0,
-                "s": 0.0
-              },
-              {
-                "m": 1,
-                "s": 1.2999999523162842,
-                "k": [
-                  [
-                    0.0,
-                    0.0,
-                    1.0,
-                    1.0
-                  ],
-                  [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                  ]
-                ]
-              }
-            ],
-            "maskChannel": "a",
-            "mask": "T_FX_Rectangle_01"
-          },
-          "blend": "normal",
           "order": 5,
           "flip": 1
         }
@@ -18398,6 +18258,50 @@
         ]
       }
     },
+    "CH0071": {
+      "look": "Right",
+      "bones": {
+        "Mouth": "Mouth",
+        "OutsideHead": "Face",
+        "InsideHead": "Face"
+      },
+      "offsets": {
+        "Mouth": [
+          -0.4996,
+          -0.5551
+        ],
+        "OutsideHead": [
+          3.6897,
+          -3.0537
+        ],
+        "InsideHead": [
+          2.9885,
+          3.1622
+        ]
+      }
+    },
+    "CH0072": {
+      "look": "Left",
+      "bones": {
+        "Mouth": "mouth",
+        "OutsideHead": "face",
+        "InsideHead": "face"
+      },
+      "offsets": {
+        "Mouth": [
+          -0.5178,
+          -0.2788
+        ],
+        "OutsideHead": [
+          -4.9169,
+          6.1057
+        ],
+        "InsideHead": [
+          4.1733,
+          6.0136
+        ]
+      }
+    },
     "CH0075": {
       "look": "Right",
       "bones": {
@@ -18904,6 +18808,28 @@
         ]
       }
     },
+    "NP8203": {
+      "look": "Left",
+      "bones": {
+        "Mouth": "Face",
+        "OutsideHead": "Face",
+        "InsideHead": "Face"
+      },
+      "offsets": {
+        "Mouth": [
+          -0.7142,
+          0.1775
+        ],
+        "OutsideHead": [
+          -4.114,
+          4.7685
+        ],
+        "InsideHead": [
+          3.7249,
+          4.8542
+        ]
+      }
+    },
     "SC0002": {
       "look": "Right",
       "bones": {
@@ -19319,6 +19245,28 @@
         "InsideHead": [
           2.3835,
           3.605
+        ]
+      }
+    },
+    "SC3008": {
+      "look": "Right",
+      "bones": {
+        "Mouth": "Lip",
+        "OutsideHead": "Face",
+        "InsideHead": "Face"
+      },
+      "offsets": {
+        "Mouth": [
+          0.0,
+          0.0
+        ],
+        "OutsideHead": [
+          6.4016,
+          6.5644
+        ],
+        "InsideHead": [
+          -3.2958,
+          6.5563
         ]
       }
     },

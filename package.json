@@ -30,11 +30,11 @@
     ]
   },
   "dependencies": {
-    "@altterisk/game-hub": "github:Altterisk/game-hub#709348170d7b35a9306d0c100684ea9f788701e6",
+    "@altterisk/game-hub": "github:Altterisk/game-hub#d68327fb50c322fd30312c25075076fd686c0b1c",
     "@esotericsoftware/spine-pixi-v8": "4.2.72",
     "brotli-dec-wasm": "^2.3.2",
     "gifenc": "^1.0.3",
-    "next": "^15.5.18",
+    "next": "^15.5.29",
     "pixi.js": "~8.4.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -47,7 +47,7 @@
     "@types/react-dom": "18.3.5",
     "cross-env": "^7.0.3",
     "eslint": "^8.57.1",
-    "eslint-config-next": "^15.5.2",
+    "eslint-config-next": "^15.5.29",
     "typescript": "^5.7.3",
     "vitest": "^5.1.0",
     "wrangler": "^4.157.0",

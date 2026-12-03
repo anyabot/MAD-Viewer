@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import { Box, Flex, HStack, SimpleGrid, Spinner, Text } from '@altterisk/game-hub/ui';
 import NextLink from '@/components/appLink';
 import ChibiSticker from '@/components/chibiSticker';
-import { eventArchiveUrls } from '@/lib/cdn';
 import type { EventArt, StoryChapter } from '@/lib/data';
 import { gameText, useGameLang } from '@/lib/gameText';
-import { loadArchive, urlFor } from '@/lib/skinArchive';
+import { loadEventArchive, urlFor } from '@/lib/skinArchive';
 
 const TILE = 72;
 
@@ -15,7 +14,7 @@ export default function EventSideStories({ art, chapter }: { art: EventArt; chap
   const [urls, setUrls] = useState<Record<string, string> | null>(null);
   useEffect(() => {
     let live = true;
-    loadArchive(`event:${art.key}`, () => eventArchiveUrls(art.key)).then((files) => {
+    loadEventArchive(art.key).then((files) => {
       if (live) {
         setUrls(Object.fromEntries(art.stickers.map((s) => [s.sprite, urlFor(`event:${art.key}`, files, `${s.sprite}.png`)])));
       }

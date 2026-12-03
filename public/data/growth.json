@@ -14,13 +14,13 @@
   },
   "goods:10001": {
    "name": "장비 경험치 포인트",
-   "nameEn": "Equipment EXP Points",
+   "nameEn": "Gear EXP Points",
    "icon": "Icon_Goods_Friendship_point",
    "kind": "equipExp"
   },
   "goods:6": {
    "name": "이데아의 메모리",
-   "nameEn": "Edea's Memory",
+   "nameEn": "Memory of Edea",
    "icon": "Icon_Goods_Idea_Memory",
    "kind": "goods"
   },
@@ -715,6 +715,12 @@
    "name": "마네의 메모리",
    "nameEn": "Mane's Memory",
    "icon": "Icon_Character_Piece_CH0007",
+   "kind": "piece"
+  },
+  "item:71": {
+   "name": "진(모델)의 메모리",
+   "nameEn": "Gin (Model)'s Memory",
+   "icon": "Icon_Character_Piece_CH0071",
    "kind": "piece"
   },
   "item:75": {
@@ -6203,6 +6209,7 @@
    "CH0063": "item:63",
    "CH0068": "item:68",
    "CH0069": "item:69",
+   "CH0071": "item:71",
    "CH0075": "item:75"
   },
   "exchange": {
@@ -6283,6 +6290,7 @@
     "CH0063",
     "CH0068",
     "CH0069",
+    "CH0071",
     "CH0075"
    ],
    "ladders": null

@@ -2,7 +2,7 @@ import {
   cacheArchive, loadArchive, readBytes, readText, revokeArchiveUrls, urlFor,
   type ArchiveFiles,
 } from '@altterisk/game-hub/archive';
-import { checkedFetch, sdArchiveUrls, skinFileBases } from '@/lib/cdn';
+import { checkedFetch, eventArchiveUrls, sdArchiveUrls, skinFileBases } from '@/lib/cdn';
 
 export { loadArchive, readBytes, readText, urlFor };
 export { loadTexture } from '@altterisk/game-hub/spine';
@@ -42,4 +42,8 @@ export function loadSkinArchive(skin: string): Promise<ArchiveFiles> {
 // The cache is shared, so names must stay unique across asset families.
 export function loadSdArchive(archive: string): Promise<ArchiveFiles> {
   return loadArchive(`sd:${archive}`, () => sdArchiveUrls(archive), { fetch: (url) => checkedFetch(String(url)) });
+}
+
+export function loadEventArchive(key: string): Promise<ArchiveFiles> {
+  return loadArchive(`event:${key}`, () => eventArchiveUrls(key), { fetch: (url) => checkedFetch(String(url)) });
 }

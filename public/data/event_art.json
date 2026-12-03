@@ -639,6 +639,177 @@
   },
   "1004": {
    "rigs": [],
+   "units": [
+    {
+     "asset": "EV1004_CH0020",
+     "code": "CH0020",
+     "skel": "EV1004_CH0020.skel",
+     "atlas": "EV1004_CH0020.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_CH0028",
+     "code": "CH0028",
+     "skel": "EV1004_CH0028.skel",
+     "atlas": "EV1004_CH0028.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_CH0031",
+     "code": "CH0031",
+     "skel": "EV1004_CH0031.skel",
+     "atlas": "EV1004_CH0031.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_CH0042",
+     "code": "CH0042",
+     "skel": "EV1004_CH0042.skel",
+     "atlas": "EV1004_CH0042.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_CH0068",
+     "code": "CH0068",
+     "skel": "EV1004_CH0068.skel",
+     "atlas": "EV1004_CH0068.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_board_loop",
+      "00_end",
+      "00_end_02",
+      "00_end_03",
+      "00_fly_01",
+      "00_fly_02",
+      "00_fly_03",
+      "00_landing",
+      "00_landing_02",
+      "00_meat_active_01",
+      "00_meat_active_02",
+      "00_meat_idle",
+      "00_skidding"
+     ],
+     "role": "unit",
+     "start": "00_board_loop"
+    },
+    {
+     "asset": "EV1004_NP0706",
+     "code": "NP0706",
+     "skel": "EV1004_NP0706.skel",
+     "atlas": "EV1004_NP0706.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_NP0708",
+     "code": "NP0708",
+     "skel": "EV1004_NP0708.skel",
+     "atlas": "EV1004_NP0708.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_NP0709",
+     "code": "NP0709",
+     "skel": "EV1004_NP0709.skel",
+     "atlas": "EV1004_NP0709.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_active_loop",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_NP0799",
+     "code": "NP0799",
+     "skel": "EV1004_NP0799.skel",
+     "atlas": "EV1004_NP0799.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_active_loop",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_NP0800",
+     "code": "NP0800",
+     "skel": "EV1004_NP0800.skel",
+     "atlas": "EV1004_NP0800.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_OBJ0002",
+     "code": "OBJ0002",
+     "skel": "EV1004_OBJ0002.skel",
+     "atlas": "EV1004_OBJ0002.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active",
+      "00_active_loop",
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    },
+    {
+     "asset": "EV1004_OBJ0009",
+     "code": "OBJ0009",
+     "skel": "EV1004_OBJ0009.skel",
+     "atlas": "EV1004_OBJ0009.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_active"
+     ],
+     "role": "unit",
+     "start": "00_active"
+    }
+   ],
    "chibis": [],
    "stickers": [
     {
@@ -3041,6 +3212,45 @@
   "1011": {
    "rigs": [],
    "units": [
+    {
+     "asset": "EV1011_CH0069",
+     "code": "CH0069",
+     "skel": "EV1011_CH0069.skel",
+     "atlas": "EV1011_CH0069.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_basic",
+      "00_common_atk1",
+      "00_common_atk2",
+      "00_knockdown_in",
+      "00_knockdown_loop",
+      "00_run",
+      "00_skill_atk3",
+      "00_skill_atk4",
+      "00_win",
+      "00_win_loop"
+     ],
+     "role": "unit",
+     "start": "00_basic"
+    },
+    {
+     "asset": "EV1011_NP",
+     "skel": "EV1011_NP.skel",
+     "atlas": "EV1011_NP.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "1/SDE_healthy_blue_201_SkeletonData",
+      "1/SDE_maid_novice_202_SkeletonData",
+      "1/SD_NP0402_SkeletonData",
+      "1/SD_NP0406_SkeletonData",
+      "2/SDE_healthy_red_204_SkeletonData",
+      "2/SDE_maid_elite_102_SkeletonData",
+      "2/SDE_maid_elite_301_SkeletonData",
+      "2/SD_NP0412_SkeletonData"
+     ],
+     "role": "unit",
+     "start": "1/SDE_healthy_blue_201_SkeletonData"
+    },
     {
      "asset": "EV1011_NP0801",
      "code": "NP0801",

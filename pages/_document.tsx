@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from 'next/document';
+import { sidebarInitScript } from '@altterisk/game-hub';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -22,6 +23,7 @@ export default function Document() {
         <link rel="preload" href={`${BASE}/fonts/inter-latin.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
         <style dangerouslySetInnerHTML={{ __html: `html{background:#0b0f17;color-scheme:dark}${INTER_FACES}html[data-restoring] .hub-shell__main{visibility:hidden}` }} />
         <script dangerouslySetInnerHTML={{ __html: RESTORE_GATE }} />
+        <script dangerouslySetInnerHTML={{ __html: sidebarInitScript }} />
       </Head>
       <body>
         <Main />

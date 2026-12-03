@@ -5,10 +5,10 @@ import {
 import { CanvasStage } from '@altterisk/game-hub/viewer';
 import { useEffect, useRef, useState } from 'react';
 
-import { eventArchiveUrls, playFrom, voiceClipUrls } from '@/lib/cdn';
+import { playFrom, voiceClipUrls } from '@/lib/cdn';
 import type { HubArt, HubClip, HubImage, HubPhoto, HubPlaced, HubRoom } from '@/lib/data';
 import { useT } from '@/lib/i18n';
-import { loadArchive, urlFor } from '@/lib/skinArchive';
+import { loadEventArchive, urlFor } from '@/lib/skinArchive';
 
 type Frame = [number, number];
 type Over = { x?: number; y?: number; alpha?: number; active?: number };
@@ -70,7 +70,7 @@ function useArchiveUrls(key: string, names: string[]): Record<string, string> | 
   useEffect(() => {
     let live = true;
     setUrls(null);
-    loadArchive(`event:${key}`, () => eventArchiveUrls(key)).then((files) => {
+    loadEventArchive(key).then((files) => {
       if (live) setUrls(Object.fromEntries(wanted.split('\n').map((n) => [n, urlFor(`event:${key}`, files, n)])));
     }).catch(() => { if (live) setUrls(null); });
     return () => { live = false; };
@@ -169,7 +169,7 @@ export function HubRoomView({ room }: { room: HubRoom }) {
       const PIXI = await import('pixi.js');
       const spineModule = await import('@esotericsoftware/spine-pixi-v8') as any;
       const archive = `event:${room.key}`;
-      const files = await loadArchive(archive, () => eventArchiveUrls(room.key));
+      const files = await loadEventArchive(room.key);
       const skeletonData = await loadSkeletonData({
         PIXI, spine: spineModule, name: archive, files, atlas: room.rig.atlas, skeleton: room.rig.skel,
         scale: room.rig.dataScale,

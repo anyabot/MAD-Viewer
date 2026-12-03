@@ -6131,6 +6131,236 @@
     "voc_ch0069_outgame_skilllv_2": "jp/ch0069/outgame",
     "voc_ch0069_outgame_starup_1": "jp/ch0069/outgame",
     "voc_ch0069_outgame_starup_2": "jp/ch0069/outgame",
+    "voc_ch0071_affection_lobby_1": "jp/ch0071/affection",
+    "voc_ch0071_affection_lobby_2": "jp/ch0071/affection",
+    "voc_ch0071_affection_lobby_3": "jp/ch0071/affection",
+    "voc_ch0071_affection_lobby_4": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_1": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_10": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_11": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_12": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_13": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_14": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_15": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_16": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_17": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_18": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_19": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_2": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_20": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_21": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_22": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_23": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_24": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_25": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_26": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_27": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_28": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_29": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_3": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_30": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_30_ver2": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_4": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_5": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_6": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_7": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_8": "jp/ch0071/affection",
+    "voc_ch0071_affection_view_9": "jp/ch0071/affection",
+    "voc_ch0071_desire_enjoy_1": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_10": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_11": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_12": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_13": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_14": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_15": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_15_ver2": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_2": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_3": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_4": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_5": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_6": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_7": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_8": "jp/ch0071/desire",
+    "voc_ch0071_desire_enjoy_9": "jp/ch0071/desire",
+    "voc_ch0071_desire_lobby_1": "jp/ch0071/desire",
+    "voc_ch0071_desire_lobby_2": "jp/ch0071/desire",
+    "voc_ch0071_desire_lobby_3": "jp/ch0071/desire",
+    "voc_ch0071_desire_lobby_4": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_1": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_10": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_11": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_12": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_2": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_3": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_4": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_5": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_6": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_7": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_8": "jp/ch0071/desire",
+    "voc_ch0071_desire_story_9": "jp/ch0071/desire",
+    "voc_ch0071_event_lobby_enter_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_lobby_enter_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_lobby_enter_3": "jp/ch0071/outgame",
+    "voc_ch0071_event_lobby_enter_4": "jp/ch0071/outgame",
+    "voc_ch0071_event_lobby_enter_end_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_lobby_touch_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_lobby_touch_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_lobby_touch_end_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_angry_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_happy_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_happy_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_happy_3": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_happy_4": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_happy_5": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_happy_6": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_happy_7": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_sensual_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_sensual_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_surprise_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_surprise_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_surprise_3": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_think_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_think_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_think_3": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_think_4": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_think_5": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_think_6": "jp/ch0071/outgame",
+    "voc_ch0071_event_merge_think_7": "jp/ch0071/outgame",
+    "voc_ch0071_event_mission_cleared_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_mission_cleared_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_mission_enter_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_mission_enter_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_mission_enter_end_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_mission_touch_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_mission_touch_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_mission_touch_end_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_shop_buy_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_shop_buy_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_shop_enter_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_shop_enter_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_shop_enter_end_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_shop_touch_1": "jp/ch0071/outgame",
+    "voc_ch0071_event_shop_touch_2": "jp/ch0071/outgame",
+    "voc_ch0071_event_shop_touch_end_1": "jp/ch0071/outgame",
+    "voc_ch0071_ingame_burst_1_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_burst_1_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_burst_2_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_burst_2_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_burst_3_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_burst_3_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_die_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_die_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_enter_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_enter_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_lose_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_lose_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_move_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_move_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_skill_1_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_skill_1_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_skill_2_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_skill_2_2": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_win_1": "jp/ch0071/ingame",
+    "voc_ch0071_ingame_win_2": "jp/ch0071/ingame",
+    "voc_ch0071_lobby_enter_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_birthday_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_birthday_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_christmas_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_christmas_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_halloween_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_halloween_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_newyear_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_newyear_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_summer_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_summer_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_valentine_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_enter_valentine_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_3": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_4": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_5": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_6": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_7": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_8": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_birthday_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_birthday_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_christmas_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_christmas_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_halloween_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_halloween_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_newyear_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_newyear_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_summer_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_summer_2": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_valentine_1": "jp/ch0071/lobby",
+    "voc_ch0071_lobby_touch_valentine_2": "jp/ch0071/lobby",
+    "voc_ch0071_outgame_charget_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_charlv_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_charlv_2": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_gift_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_gift_2": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_gift_3": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_gift_4": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_gift_5": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_gift_6": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_intro_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_intro_2": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_list_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_list_2": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_profile_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_profile_2": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_profile_3": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_profile_4": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_rankup_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_rankup_2": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_rankup_3": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_rankup_4": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_rankup_5": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_rankup_6": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_select_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_select_2": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_skilllv_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_skilllv_2": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_starup_1": "jp/ch0071/outgame",
+    "voc_ch0071_outgame_starup_2": "jp/ch0071/outgame",
+    "voc_ch0072_event_lobby_enter_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_lobby_enter_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_lobby_enter_3": "jp/ch0072/outgame",
+    "voc_ch0072_event_lobby_enter_4": "jp/ch0072/outgame",
+    "voc_ch0072_event_lobby_enter_end_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_lobby_touch_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_lobby_touch_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_lobby_touch_end_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_happy_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_happy_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_happy_3": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_happy_4": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_happy_5": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_happy_6": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_happy_7": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_happy_8": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_surprise_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_surprise_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_surprise_3": "jp/ch0072/outgame",
+    "voc_ch0072_event_merge_think_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_mission_cleared_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_mission_cleared_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_mission_enter_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_mission_enter_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_mission_enter_end_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_mission_touch_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_mission_touch_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_mission_touch_end_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_shop_buy_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_shop_buy_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_shop_enter_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_shop_enter_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_shop_enter_end_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_shop_touch_1": "jp/ch0072/outgame",
+    "voc_ch0072_event_shop_touch_2": "jp/ch0072/outgame",
+    "voc_ch0072_event_shop_touch_end_1": "jp/ch0072/outgame",
     "voc_ch0075_affection_lobby_1": "jp/ch0075/affection",
     "voc_ch0075_affection_lobby_2": "jp/ch0075/affection",
     "voc_ch0075_affection_lobby_3": "jp/ch0075/affection",
@@ -7513,6 +7743,88 @@
       "~e4605633": "voc_ch0069_affection_view_9",
       "~f7766138": "voc_ch0069_affection_view_17",
       "~fb253608": "voc_ch0069_affection_view_16"
+    },
+    "relationshipstory/ch0071/ch0071_03_desire_story": {
+      "~1e37246e": "voc_ch0071_desire_story_11",
+      "~321e8ed6": "voc_ch0071_desire_story_8",
+      "~48f2519a": "voc_ch0071_desire_story_12",
+      "~4ad087d5": "voc_ch0071_desire_story_7",
+      "~5ea0fa28": "voc_ch0071_desire_story_4",
+      "~6778d8d": "voc_ch0071_desire_story_10",
+      "~6cb6db6f": "voc_ch0071_desire_story_1",
+      "~6ff4c8b2": "voc_ch0071_desire_story_2",
+      "~76f2cb56": "voc_ch0071_desire_story_9",
+      "~83d9cd7c": "voc_ch0071_desire_story_5",
+      "~ce713b0": "voc_ch0071_desire_story_6",
+      "~d3440c74": "voc_ch0071_desire_story_3"
+    },
+    "relationshipstory/ch0071/ch0071_03_desire_view": {
+      "~3c8b4746": "voc_ch0071_desire_enjoy_14",
+      "~3f49038": "voc_ch0071_desire_enjoy_6",
+      "~4066cf10": "voc_ch0071_desire_enjoy_1",
+      "~474359ca": "voc_ch0071_desire_enjoy_11",
+      "~4a6376aa": "voc_ch0071_desire_enjoy_7",
+      "~5c6f507c": "voc_ch0071_desire_enjoy_8",
+      "~63c535b0": "voc_ch0071_desire_enjoy_2",
+      "~6a0f67d9": "voc_ch0071_desire_enjoy_12",
+      "~6b450a98": "voc_ch0071_desire_enjoy_9",
+      "~8d5bbadc": "voc_ch0071_desire_enjoy_3",
+      "~a54b850e": "voc_ch0071_desire_enjoy_5",
+      "~d31765bf": "voc_ch0071_desire_enjoy_13",
+      "~d773b6a3": "voc_ch0071_desire_enjoy_15",
+      "~eb1d3b3f": "voc_ch0071_desire_enjoy_10",
+      "~ef260f8d": "voc_ch0071_desire_enjoy_4"
+    },
+    "relationshipstory/ch0071/ch0071_05_affection_story": {
+      "~132b2a0e": "voc_ch0071_affection_view_16",
+      "~185a0e75": "voc_ch0071_affection_view_4",
+      "~222750f8": "voc_ch0071_affection_view_6",
+      "~2fa994a8": "voc_ch0071_affection_view_8",
+      "~3a3e589a": "voc_ch0071_affection_view_12",
+      "~3aa61b45": "voc_ch0071_affection_view_17",
+      "~582d28b": "voc_ch0071_affection_view_5",
+      "~7388677a": "voc_ch0071_affection_view_7",
+      "~76b4f27d": "voc_ch0071_affection_view_3",
+      "~79976a30": "voc_ch0071_affection_view_14",
+      "~86be285a": "voc_ch0071_affection_view_13",
+      "~8ae15992": "voc_ch0071_affection_view_15",
+      "~92b344d4": "voc_ch0071_affection_view_9",
+      "~9b07e2ed": "voc_ch0071_affection_view_11",
+      "~c673d5e1": "voc_ch0071_affection_view_2",
+      "~ccd19f04": "voc_ch0071_affection_view_10",
+      "~e814993f": "voc_ch0071_affection_view_1"
+    },
+    "relationshipstory/ch0071/ch0071_05_affection_view": {
+      "~112a9d12": "voc_ch0071_affection_view_18",
+      "~132b2a0e": "voc_ch0071_affection_view_16",
+      "~185a0e75": "voc_ch0071_affection_view_4",
+      "~1eec4c3": "voc_ch0071_affection_view_23",
+      "~222750f8": "voc_ch0071_affection_view_6",
+      "~22838b52": "voc_ch0071_affection_view_24",
+      "~2fa994a8": "voc_ch0071_affection_view_8",
+      "~3a3e589a": "voc_ch0071_affection_view_12",
+      "~3aa61b45": "voc_ch0071_affection_view_17",
+      "~582d28b": "voc_ch0071_affection_view_5",
+      "~65a81b72": "voc_ch0071_affection_view_29",
+      "~7388677a": "voc_ch0071_affection_view_7",
+      "~76b4f27d": "voc_ch0071_affection_view_3",
+      "~79976a30": "voc_ch0071_affection_view_14",
+      "~86be285a": "voc_ch0071_affection_view_13",
+      "~8885c73e": "voc_ch0071_affection_view_22",
+      "~8ae15992": "voc_ch0071_affection_view_15",
+      "~92b344d4": "voc_ch0071_affection_view_9",
+      "~9b07e2ed": "voc_ch0071_affection_view_11",
+      "~9c35a3cf": "voc_ch0071_affection_view_27",
+      "~9d602ba": "voc_ch0071_affection_view_26",
+      "~9e545aa2": "voc_ch0071_affection_view_28",
+      "~bfcafe96": "voc_ch0071_affection_view_30_ver2",
+      "~c14747c8": "voc_ch0071_affection_view_21",
+      "~c673d5e1": "voc_ch0071_affection_view_2",
+      "~cbc1a45c": "voc_ch0071_affection_view_20",
+      "~ccd19f04": "voc_ch0071_affection_view_10",
+      "~dbd2f41c": "voc_ch0071_affection_view_19",
+      "~e814993f": "voc_ch0071_affection_view_1",
+      "~fd7d9e88": "voc_ch0071_affection_view_25"
     },
     "relationshipstory/ch0075/ch0075_03_affection_story": {
       "~182e81cc": "voc_ch0075_affection_view_16",
@@ -9003,7 +9315,7 @@
         "face": "embarrassed",
         "emo": "surprise",
         "wait": 5.0,
-        "textEn": "The cleavage-flashing b— phew... Isabel, making a scene outside the shop.\nIt's alright, that's just her way of doing things."
+        "textEn": "The cleavage-flashing b― phew... Isabel, making a scene outside the shop.\nIt's alright, that's just her way of doing things."
       },
       {
         "id": "CH0009_ST_LOBBY_TOUCH_04",
@@ -9314,7 +9626,7 @@
         "voice": "voc_ch0010_event_shop_touch_1",
         "ani": "active",
         "emo": "hehe",
-        "textEn": "So, how about it? Pretty tempting stuff, right? \n Now, hurry up and go 'score' some more items."
+        "textEn": "So, how about it? Pretty tempting stuff, right? \n Now, hurry up and go \"score\" some more items."
       },
       {
         "id": "CH0010_ST_EV1003_SHOP_TOUCH_02",
@@ -9470,7 +9782,7 @@
         "face": "smile",
         "emo": "respond",
         "wait": 3.0,
-        "textEn": "Perfect timing! I managed to 'score' some beer. \n Care for a glass?"
+        "textEn": "Perfect timing! I managed to \"score\" some beer. \n Care for a glass?"
       },
       {
         "id": "CH0010_ST_LOBBY_ONLOOK_01",
@@ -9894,7 +10206,7 @@
         "text": "아읏…. 마음 속 깊은 곳에서 뭔가가 요동칩니다.…",
         "voice": "voc_ch0011_desire_lobby_1",
         "ani": "active",
-        "textEn": "Ah... Something is surging deep within my heart..."
+        "textEn": "Ah.... Something is surging deep within my heart..."
       },
       {
         "id": "CH0011_DE_LOBBY_TOUCH_02",
@@ -9930,7 +10242,7 @@
         "text": "하아... 하아... 방금... 뭔가... 대단한 게... 왔습니다….",
         "voice": "voc_ch0011_desire_lobby_4",
         "ani": "active",
-        "textEn": "Haa... Haa... Just now... something... incredible... washed over me..."
+        "textEn": "Haa... Haa... Just now... something... incredible... washed over me...."
       },
       {
         "id": "CH0011_AF_LOBBY_TOUCH_01",
@@ -10538,7 +10850,7 @@
         "voice": "voc_ch0016_lobby_touch_1",
         "ani": "idle_boring",
         "emo": "surprise2",
-        "textEn": "Oh my! This is breaking news!\nA large number of files of unknown vintage have been discovered in the folder...!"
+        "textEn": "Oh my! This is breaking news!\nA large number of files of unknown vintage have been discovered in the folder..!"
       },
       {
         "id": "CH0016_ST_LOBBY_TOUCH_02",
@@ -10593,7 +10905,7 @@
         "voice": "voc_ch0016_lobby_enter_1",
         "ani": "active",
         "emo": "respond",
-        "textEn": "Welcome! We're live in 10 minutes!\nToday's topic is 'Why Prices Are Going Crazy'!"
+        "textEn": "Welcome! We're live in 10 minutes!\nToday's topic is \"Why Prices Are Going Crazy\"!"
       },
       {
         "id": "CH0016_ST_LOBBY_ENTER_02",
@@ -11236,7 +11548,7 @@
         "voice": "voc_ch0020_lobby_enter_2",
         "ani": "active",
         "emo": "surprise",
-        "textEn": "I wondered why Sirius seemed so excited today...\nIt was because you came."
+        "textEn": "I wondered why Sirius seemed so excited today....\nIt was because you came."
       },
       {
         "id": "CH0020_ST_LOBBY_ONLOOK_01",
@@ -11249,7 +11561,7 @@
         "voice": "voc_ch0020_outgame_profile_2",
         "ani": "idle_boring",
         "emo": "silence",
-        "textEn": "I wonder if there is a quiet spot to go fishing..."
+        "textEn": "I wonder if there is a quiet spot to go fishing...."
       },
       {
         "id": "CH0020_ST_PARTNER_TOUCH_01",
@@ -11289,7 +11601,7 @@
         "face": "closeeye",
         "emo": "silence",
         "wait": 6.0,
-        "textEn": "There is only one moon in the night sky...\nFufu, perhaps I will soon have two moons of my own."
+        "textEn": "There is only one moon in the night sky....\nFufu, perhaps I will soon have two moons of my own."
       }
     ],
     "CH0021": [
@@ -11519,7 +11831,7 @@
         "ani": "idle_boring",
         "face": "closeeye",
         "emo": "silence",
-        "textEn": "I wonder if the company is running smoothly..."
+        "textEn": "I wonder if the company is running smoothly...."
       },
       {
         "id": "CH0022_DE_LOBBY_TOUCH_01",
@@ -11615,7 +11927,7 @@
         "text": "자고 있으니까 조금만 건드려봐도....",
         "voice": "voc_ch0022_affection_lobby_4",
         "ani": "active",
-        "textEn": "Since you're asleep, maybe if I just poke you a little..."
+        "textEn": "Since you're asleep, maybe if I just poke you a little...."
       },
       {
         "id": "CH0022_ST_PARTNER_TOUCH_01",
@@ -11933,7 +12245,7 @@
         "voice": "voc_ch0024_lobby_touch_1",
         "face": "embarrassed",
         "emo": "depressed",
-        "textEn": "P-Please don't stare at me so closely..."
+        "textEn": "P-Please don't stare at me so closely...."
       },
       {
         "id": "CH0024_ST_LOBBY_TOUCH_02",
@@ -12012,7 +12324,7 @@
         "voice": "voc_ch0024_outgame_profile_1",
         "ani": "idle_boring",
         "emo": "question2",
-        "textEn": "I wonder if there's a nice corner somewhere to play board games..."
+        "textEn": "I wonder if there's a nice corner somewhere to play board games...."
       },
       {
         "id": "CH0024_DE_LOBBY_TOUCH_01",
@@ -12072,7 +12384,7 @@
         "text": "뭔가 조금 부끄러운 자세네요, 흐우우....",
         "voice": "voc_ch0024_affection_lobby_1",
         "ani": "active",
-        "textEn": "This position is a bit embarrassing, whew..."
+        "textEn": "This position is a bit embarrassing, whew...."
       },
       {
         "id": "CH0024_AF_LOBBY_TOUCH_02",
@@ -12122,7 +12434,7 @@
         "ani": "active",
         "emo": "twinkle",
         "wait": 1.7,
-        "textEn": "I-I'll try my b-best...! Whimper..."
+        "textEn": "I-I'll try my b-best...! Whimper...."
       },
       {
         "id": "CH0024_ST_RELATION_RANKUP_TOUCH_01",
@@ -12329,7 +12641,7 @@
         "face": "question",
         "emo": "question",
         "wait": 6.0,
-        "textEn": "Are you getting enough sleep?\nGetting plenty of rest is the most important thing, after all.\n...If you want, I can s-stay by your side until you fall asleep."
+        "textEn": "Are you getting enough sleep?\nGetting plenty of rest is the most important thing, after all.\n......If you want, I can s-stay by your side until you fall asleep."
       },
       {
         "id": "CH0026_ST_LOBBY_TOUCH_04",
@@ -12343,7 +12655,7 @@
         "face": "embarrassed",
         "emo": "sweat3",
         "wait": 5.0,
-        "textEn": "You absolutely need my help? Of course!\nWhat can I do—Huh? ...Wh-What I mean is... That... You have to handle th-that kind of thing yourself!!"
+        "textEn": "You absolutely need my help? Of course!\nWhat can I do-Huh? ......Wh-What I mean is... That... You have to handle th-that kind of thing yourself!!"
       },
       {
         "id": "CH0026_ST_LOBBY_ENTER_01",
@@ -13019,7 +13331,7 @@
         "voice": "voc_ch0030_lobby_enter_1",
         "ani": "active",
         "emo": "respond",
-        "textEn": "My nickname is 'Lucky Seven'.\nDo you also require luck today?"
+        "textEn": "My nickname is \"Lucky Seven\".\nDo you also require luck today?"
       },
       {
         "id": "CH0030_ST_LOBBY_ENTER_02",
@@ -13131,7 +13443,7 @@
         "face": "fear",
         "emo": "sigh",
         "wait": 4.5,
-        "textEn": "But... when will my work ever end?\nNo matter how much I do, there's no end in sight..."
+        "textEn": "But... when will my work ever end?\nNo matter how much I do, there's no end in sight...."
       },
       {
         "id": "CH0031_ST_LOBBY_TOUCH_04",
@@ -13172,7 +13484,7 @@
         "face": "question",
         "emo": "question",
         "wait": 3.0,
-        "textEn": "Oh, you're here? Please wait just a moment.\nI need to finish up what I'm doing right now..."
+        "textEn": "Oh, you're here? Please wait just a moment.\nI need to finish up what I'm doing right now...."
       },
       {
         "id": "CH0031_ST_LOBBY_ONLOOK_01",
@@ -13200,7 +13512,7 @@
         "ani": "active",
         "emo": "chaos",
         "wait": 5.0,
-        "textEn": "An assistant at the office, and an assistant here too... Ahahaha..."
+        "textEn": "An assistant at the office, and an assistant here too... Ahahaha...."
       },
       {
         "id": "CH0031_ST_RELATION_RANKUP_TOUCH_01",
@@ -13228,7 +13540,7 @@
         "face": "shy",
         "emo": "shy",
         "wait": 1.0,
-        "textEn": "Making my heart flutter this much...\nYou have to take responsibility, okay?"
+        "textEn": "Making my heart flutter this much....\nYou have to take responsibility, okay?"
       }
     ],
     "CH0032": [
@@ -14061,7 +14373,7 @@
         "voice": "voc_ch0033_lobby_touch_7",
         "ani": "breast_touch",
         "emo": "love",
-        "textEn": "Ahahaha...!"
+        "textEn": "Ahahaha..!"
       },
       {
         "id": "CH0033_ST_LOBBY_TOUCH_08",
@@ -14749,7 +15061,7 @@
         "text": "으우... 도대체 이게 무슨 일이냐고....",
         "voice": "voc_ch0035_desire_lobby_3",
         "ani": "active",
-        "textEn": "Ugh... What in the world is happening..."
+        "textEn": "Ugh... What in the world is happening...."
       },
       {
         "id": "CH0035_DE_LOBBY_TOUCH_04",
@@ -15099,7 +15411,7 @@
         "voice": "voc_ch0037_outgame_profile_1",
         "ani": "idle_boring",
         "emo": "question",
-        "textEn": "Have you heard the saying, 'time is money'?"
+        "textEn": "Have you heard the saying, \"time is money\"?"
       },
       {
         "id": "CH0037_ST_PARTNER_TOUCH_01",
@@ -15927,7 +16239,7 @@
         "face": "surprised",
         "emo": "respond",
         "wait": 6.0,
-        "textEn": "I've been thinking about this for a while, but you... have a very peculiar scent. ...H-Hah!? W-Why are you calling me a pervert?!! It's because y-you're walking around giving off such a strange scent!!"
+        "textEn": "I've been thinking about this for a while, but you... have a very peculiar scent. ......H-Hah!? W-Why are you calling me a pervert?!! It's because y-you're walking around giving off such a strange scent!!"
       },
       {
         "id": "CH0040_ST_LOBBY_TOUCH_05",
@@ -17618,7 +17930,7 @@
         "voice": "voc_ch0050_outgame_profile_1",
         "ani": "idle_boring",
         "emo": "sweat2",
-        "textEn": "Hmm... Is it time to send my mascot suit in for repairs?\nIt feels like the expression logic is acting up a bit..."
+        "textEn": "Hmm... Is it time to send my mascot suit in for repairs?\nIt feels like the expression logic is acting up a bit...."
       },
       {
         "id": "CH0050_ST_PARTNER_TOUCH_01",
@@ -18393,7 +18705,7 @@
         "voice": "voc_ch0053_lobby_touch_4",
         "face": "shy",
         "emo": "sweat3",
-        "textEn": "...If you keep touching me like that, it makes it rather difficult to work."
+        "textEn": "......If you keep touching me like that, it makes it rather difficult to work."
       },
       {
         "id": "CH0053_ST_LOBBY_ENTER_01",
@@ -18532,7 +18844,7 @@
         "face": "happy",
         "emo": "hehe",
         "wait": 4.0,
-        "textEn": "Who I am today is different from who I'll be tomorrow.\nAfter all, the medium that defines 'me' changes from moment to moment."
+        "textEn": "Who I am today is different from who I'll be tomorrow.\nAfter all, the medium that defines \"me\" changes from moment to moment."
       },
       {
         "id": "CH0054_ST_LOBBY_ENTER_01",
@@ -18921,7 +19233,7 @@
         "text": "......네 녀석, 또 이상한 생각 하고 있군. 나 참... 적당히 하라고.",
         "voice": "voc_ch0057_affection_lobby_2",
         "ani": "active",
-        "textEn": "...You, you are thinking about something indecent again. Seriously... give it a rest."
+        "textEn": "......You, you are thinking about something indecent again. Seriously... give it a rest."
       },
       {
         "id": "CH0057_AF_LOBBY_TOUCH_03",
@@ -19086,7 +19398,7 @@
         "voice": "voc_ch0058_lobby_touch_7",
         "ani": "breast_touch",
         "emo": "love",
-        "textEn": "Ah...!!!"
+        "textEn": "Ah..!!!"
       },
       {
         "id": "CH0058_ST_LOBBY_TOUCH_08",
@@ -19100,7 +19412,7 @@
         "voice": "voc_ch0058_lobby_touch_8",
         "ani": "breast_touch",
         "emo": "shy",
-        "textEn": "Ah...!!!"
+        "textEn": "Ah..!!!"
       },
       {
         "id": "CH0058_ST_LOBBY_ENTER_01",
@@ -19442,7 +19754,7 @@
         "face": "fear",
         "emo": "surprise3",
         "wait": 8.0,
-        "textEn": "—Hyak!!!! Wh-Wh-Where are you t-t-touching?!\n...Y-You didn't know I was here? Th-Th-That's a complete l-lie...!!"
+        "textEn": "―――Hyak!!!! Wh-Wh-Where are you t-t-touching?!\n......Y-You didn't know I was here? Th-Th-That's a complete l-lie...!!"
       },
       {
         "id": "CH0062_ST_LOBBY_TOUCH_03",
@@ -19471,7 +19783,7 @@
         "face": "unique02",
         "emo": "love2",
         "wait": 5.0,
-        "textEn": "Hehe... the new figure that came out today...\nis in pristine cond— ...N-No, it is nothing."
+        "textEn": "Hehe... the new figure that came out today...\nis in pristine cond― ......N-No, it is nothing."
       },
       {
         "id": "CH0062_ST_LOBBY_ENTER_01",
@@ -19652,7 +19964,7 @@
         "voice": "voc_ch0063_outgame_profile_1",
         "ani": "idle_boring",
         "emo": "question",
-        "textEn": "If I knew it'd be like this, I should've at least brought a mini amp..."
+        "textEn": "If I knew it'd be like this, I should've at least brought a mini amp...."
       },
       {
         "id": "CH0063_ST_PARTNER_TOUCH_01",
@@ -19881,7 +20193,7 @@
         "face": "closeeye",
         "emo": "silence",
         "wait": 3.0,
-        "textEn": "Did you come to see me instead of looking at items...? Hmmm..."
+        "textEn": "Did you come to see me instead of looking at items..? Hmmm..."
       },
       {
         "id": "CH0068_ST_EV1004_SHOP_TOUCH_02",
@@ -20037,7 +20349,7 @@
         "voice": "voc_ch0068_lobby_touch_7",
         "ani": "breast_touch",
         "emo": "surprise3",
-        "textEn": "Whoa...!!!"
+        "textEn": "Whoa..!!!"
       },
       {
         "id": "CH0068_ST_LOBBY_TOUCH_08",
@@ -20051,7 +20363,7 @@
         "voice": "voc_ch0068_lobby_touch_8",
         "ani": "breast_touch",
         "emo": "surprise2",
-        "textEn": "Hyaa...!!!"
+        "textEn": "Hyaa..!!!"
       },
       {
         "id": "CH0068_ST_LOBBY_ENTER_01",
@@ -20418,7 +20730,7 @@
     ],
     "CH0069": [
       {
-        "id": "CH0069_ST_EV1010_QUEST_ENTER_01",
+        "id": "CH0069_ST_EV1011_QUEST_ENTER_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20433,7 +20745,7 @@
         "textEn": "You've accomplished quite a lot.\nCome, see for yourself."
       },
       {
-        "id": "CH0069_ST_EV1010_QUEST_ENTER_02",
+        "id": "CH0069_ST_EV1011_QUEST_ENTER_02",
         "filter": [
           "Standing",
           "EV1011",
@@ -20448,7 +20760,7 @@
         "textEn": "Make sure you haven't missed anything.\nLet's make the most of the festival, shall we?"
       },
       {
-        "id": "CH0069_ST_EV1010_QUEST_ENTER_END_01",
+        "id": "CH0069_ST_EV1011_QUEST_ENTER_END_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20462,7 +20774,7 @@
         "textEn": "The festival may end, but our memories will stay with us.\nYou've done well, my friend."
       },
       {
-        "id": "CH0069_ST_EV1010_QUEST_TOUCH_01",
+        "id": "CH0069_ST_EV1011_QUEST_TOUCH_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20477,7 +20789,7 @@
         "textEn": "Heh, shall we make another memory, just the two of us?"
       },
       {
-        "id": "CH0069_ST_EV1010_QUEST_TOUCH_02",
+        "id": "CH0069_ST_EV1011_QUEST_TOUCH_02",
         "filter": [
           "Standing",
           "EV1011",
@@ -20492,7 +20804,7 @@
         "textEn": "Still up to your tricks, even here? You little rascal."
       },
       {
-        "id": "CH0069_ST_EV1010_QUEST_TOUCH_END_01",
+        "id": "CH0069_ST_EV1011_QUEST_TOUCH_END_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20508,7 +20820,7 @@
         "textEn": "Trying to etch those memories into my body, are you?\nHow naughty of you."
       },
       {
-        "id": "CH0069_ST_EV1010_QUEST_CLEAR_01",
+        "id": "CH0069_ST_EV1011_QUEST_CLEAR_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20522,7 +20834,7 @@
         "textEn": "Another one down! Splendid work, my friend."
       },
       {
-        "id": "CH0069_ST_EV1010_QUEST_CLEAR_02",
+        "id": "CH0069_ST_EV1011_QUEST_CLEAR_02",
         "filter": [
           "Standing",
           "EV1011",
@@ -20536,7 +20848,7 @@
         "textEn": "I knew you could do it, my friend."
       },
       {
-        "id": "CH0069_ST_EV1010_SHOP_ENTER_01",
+        "id": "CH0069_ST_EV1011_SHOP_ENTER_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20551,7 +20863,7 @@
         "textEn": "There are plenty of fine wares here.\nPick whatever takes your fancy."
       },
       {
-        "id": "CH0069_ST_EV1010_SHOP_ENTER_02",
+        "id": "CH0069_ST_EV1011_SHOP_ENTER_02",
         "filter": [
           "Standing",
           "EV1011",
@@ -20566,7 +20878,7 @@
         "textEn": "Festivals always have plenty to offer.\nCome, let's enjoy the bounty together."
       },
       {
-        "id": "CH0069_ST_EV1010_SHOP_ENTER_END_01",
+        "id": "CH0069_ST_EV1011_SHOP_ENTER_END_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20582,7 +20894,7 @@
         "textEn": "Did you get everything you needed? Don't worry if you missed anything.\nThere's always another festival to look forward to."
       },
       {
-        "id": "CH0069_ST_EV1010_SHOP_TOUCH_01",
+        "id": "CH0069_ST_EV1011_SHOP_TOUCH_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20598,7 +20910,7 @@
         "textEn": "Ah♡! No need to go that far, my friend. I'm already yours♡"
       },
       {
-        "id": "CH0069_ST_EV1010_SHOP_TOUCH_02",
+        "id": "CH0069_ST_EV1011_SHOP_TOUCH_02",
         "filter": [
           "Standing",
           "EV1011",
@@ -20613,7 +20925,7 @@
         "textEn": "That's just like you, my friend.\nYou certainly know a treasure when you see one♡"
       },
       {
-        "id": "CH0069_ST_EV1010_SHOP_TOUCH_END_01",
+        "id": "CH0069_ST_EV1011_SHOP_TOUCH_END_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20629,7 +20941,7 @@
         "textEn": "Did you get everything you wanted?\nDon't worry if you didn't. You still have me, don't you?♡"
       },
       {
-        "id": "CH0069_ST_EV1010_SHOP_BUY_01",
+        "id": "CH0069_ST_EV1011_SHOP_BUY_01",
         "filter": [
           "Standing",
           "EV1011",
@@ -20643,7 +20955,7 @@
         "textEn": "You have excellent taste!"
       },
       {
-        "id": "CH0069_ST_EV1010_SHOP_BUY_02",
+        "id": "CH0069_ST_EV1011_SHOP_BUY_02",
         "filter": [
           "Standing",
           "EV1011",
@@ -21116,7 +21428,7 @@
     ],
     "CH0071": [
       {
-        "id": "CH0071_ST_EV1010_SHOP_ENTER_01",
+        "id": "CH0071_ST_EV1013_SHOP_ENTER_01",
         "filter": [
           "Standing",
           "EV1013",
@@ -21124,10 +21436,14 @@
           "Enter",
           "Progress"
         ],
-        "text": "필요한 게 있으시다면 말씀해 주세요."
+        "text": "필요한 게 있으시다면 말씀해 주세요.",
+        "voice": "voc_ch0071_event_shop_enter_1",
+        "face": "smile",
+        "emo": "respond",
+        "textEn": "Please let me know if there is anything you need."
       },
       {
-        "id": "CH0071_ST_EV1010_SHOP_ENTER_02",
+        "id": "CH0071_ST_EV1013_SHOP_ENTER_02",
         "filter": [
           "Standing",
           "EV1013",
@@ -21135,10 +21451,14 @@
           "Enter",
           "Progress"
         ],
-        "text": "어서 오세요. 이런 곳에서 이런 복장으로 마주할 줄은... 몰랐습니다."
+        "text": "어서 오세요.\n이런 곳에서 이런 복장으로 마주할 줄은... 몰랐습니다.",
+        "voice": "voc_ch0071_event_shop_enter_2",
+        "face": "shy",
+        "emo": "shy",
+        "textEn": "Welcome.\nI never expected... to meet you in a place like this while dressed this way."
       },
       {
-        "id": "CH0071_ST_EV1010_SHOP_ENTER_END_01",
+        "id": "CH0071_ST_EV1013_SHOP_ENTER_END_01",
         "filter": [
           "Standing",
           "EV1013",
@@ -21146,10 +21466,14 @@
           "Enter",
           "Reward"
         ],
-        "text": "아쉽지만, 제가 드릴 수 있는 것은 이게 다인 것 같군요."
+        "text": "아쉽지만, 제가 드릴 수 있는 것은 이게 다인 것 같군요.",
+        "voice": "voc_ch0071_event_shop_enter_end_1",
+        "face": "closeeye",
+        "emo": "sigh",
+        "textEn": "I am afraid this is all I have left to offer you."
       },
       {
-        "id": "CH0071_ST_EV1010_SHOP_TOUCH_01",
+        "id": "CH0071_ST_EV1013_SHOP_TOUCH_01",
         "filter": [
           "Standing",
           "EV1013",
@@ -21157,10 +21481,14 @@
           "Touch",
           "Progress"
         ],
-        "text": "음? 도움이 필요하신가요?"
+        "text": "음? 도움이 필요하신가요?",
+        "voice": "voc_ch0071_event_shop_touch_1",
+        "face": "question",
+        "emo": "question",
+        "textEn": "Hmm? Do you need assistance?"
       },
       {
-        "id": "CH0071_ST_EV1010_SHOP_TOUCH_02",
+        "id": "CH0071_ST_EV1013_SHOP_TOUCH_02",
         "filter": [
           "Standing",
           "EV1013",
@@ -21168,10 +21496,14 @@
           "Touch",
           "Progress"
         ],
-        "text": "저는 <블러디 메리>의 사용인이기도 하지만... 당신의 친우기도 하니, 도움이 필요하시다면 언제든지 말씀해 주셔도 됩니다."
+        "text": "저는 <블러디 메리>의 사용인이기도 하지만... 당신의 친우기도 하니,\n도움이 필요하시다면 언제든지 말씀해 주셔도 됩니다.",
+        "voice": "voc_ch0071_event_shop_touch_2",
+        "ani": "active",
+        "emo": "shy",
+        "textEn": "I may be a servant of <Bloody Mary>... but I am also a dear friend of yours,\nso please feel free to let me know whenever you need help."
       },
       {
-        "id": "CH0071_ST_EV1010_SHOP_TOUCH_END_01",
+        "id": "CH0071_ST_EV1013_SHOP_TOUCH_END_01",
         "filter": [
           "Standing",
           "EV1013",
@@ -21179,27 +21511,535 @@
           "Touch",
           "Reward"
         ],
-        "text": "다음에 뵐 때는 더 좋은 것을 준비하겠습니다."
+        "text": "다음에 뵐 때는 더 좋은 것을 준비하겠습니다.",
+        "voice": "voc_ch0071_event_shop_touch_end_1",
+        "face": "smile",
+        "emo": "love",
+        "textEn": "I will have something even better ready for you next time."
       },
       {
-        "id": "CH0071_ST_EV1010_SHOP_BUY_01",
+        "id": "CH0071_ST_EV1013_SHOP_BUY_01",
         "filter": [
           "Standing",
           "EV1013",
           "Event_Shop",
           "Buy"
         ],
-        "text": "보는 눈이 있으시군요."
+        "text": "보는 눈이 있으시군요.",
+        "voice": "voc_ch0071_event_shop_buy_1",
+        "face": "happy",
+        "emo": "twinkle",
+        "textEn": "You have a discerning eye."
       },
       {
-        "id": "CH0071_ST_EV1010_SHOP_BUY_02",
+        "id": "CH0071_ST_EV1013_SHOP_BUY_02",
         "filter": [
           "Standing",
           "EV1013",
           "Event_Shop",
           "Buy"
         ],
-        "text": "<블러디 메리> 만큼은 아니지만... 제가 준비할 수 있는 최고의 한잔을 건네드리겠습니다."
+        "text": "<블러디 메리> 만큼은 아니지만…\n제가 준비할 수 있는 최고의 한잔을 건네드리겠습니다.",
+        "voice": "voc_ch0071_event_shop_buy_2",
+        "ani": "active",
+        "emo": "love2",
+        "textEn": "It may not compare to what we have at <Bloody Mary>, but...\nI will serve you the finest drink I can prepare."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_01_01",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_1",
+          "Round1"
+        ],
+        "text": "두부를 구했습니다. 가볍게 챙겨 먹기에는 괜찮겠군요.",
+        "voice": "voc_ch0071_event_merge_think_1",
+        "ani": "active",
+        "emo": "silence",
+        "wait": 2.0,
+        "textEn": "I have acquired some tofu. It should be good for a light bite."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_01_02",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_2",
+          "Round1"
+        ],
+        "text": "샐러드도 곁들였습니다. 영양 밸런스는 중요하니까요.",
+        "voice": "voc_ch0071_event_merge_think_2",
+        "face": "smile",
+        "emo": "love",
+        "wait": 2.0,
+        "textEn": "I also added a salad on the side. Nutritional balance is important, after all."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_01_03",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_3",
+          "Round1"
+        ],
+        "text": "신선한 토마토를 확보했습니다. 식단에 곁들이면 좋겠군요.",
+        "voice": "voc_ch0071_event_merge_happy_1",
+        "face": "closeeye",
+        "emo": "respond",
+        "wait": 2.0,
+        "textEn": "I have secured some fresh tomatoes. They will make a nice addition to the menu."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_01_04",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_4",
+          "Round1"
+        ],
+        "text": "후후... 이렇게 먹으면 제법 든든한 한 끼가 되겠습니다.",
+        "voice": "voc_ch0071_event_merge_happy_2",
+        "face": "happy",
+        "emo": "harmony",
+        "wait": 2.0,
+        "textEn": "Hehe... Eating like this should make for quite a hearty meal."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_01_05",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_5",
+          "Round1"
+        ],
+        "text": "따뜻한 커피는 분명 다들 좋아할 겁니다. 날이 제법 추우니까요.",
+        "voice": "voc_ch0071_event_merge_happy_3",
+        "ani": "active",
+        "emo": "love2",
+        "wait": 2.0,
+        "textEn": "I am sure everyone will appreciate some warm coffee. It is quite chilly out, after all."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_01_06",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_6",
+          "Round1"
+        ],
+        "text": "주방을 빌려 간단하게 뱅쇼를 준비해 봤습니다. 한 잔 어떠신가요?",
+        "voice": "voc_ch0071_event_merge_happy_4",
+        "face": "smile",
+        "emo": "chat",
+        "wait": 2.0,
+        "textEn": "I borrowed the kitchen and whipped up some simple mulled wine. Would you care for a glass?"
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_01_07",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_7",
+          "Round1"
+        ],
+        "text": "푸드 카트를 확보했습니다. 이제 음식을 나눠드릴 준비가 거의 끝났군요.",
+        "voice": "voc_ch0071_event_merge_happy_5",
+        "face": "happy",
+        "emo": "twinkle",
+        "wait": 2.0,
+        "textEn": "I have secured a food cart. Now we are almost ready to hand out the food."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_01_08",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_8",
+          "Round1"
+        ],
+        "text": "...이런 것까지 준비해 주시다니... 다만, 대체 이걸 어떻게 가져오신 거죠...?",
+        "voice": "voc_ch0071_event_merge_surprise_1",
+        "face": "surprised",
+        "emo": "silence",
+        "wait": 2.0,
+        "textEn": "...To think you even prepared something like this... However, how on earth did you bring it here...?"
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_01_01",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_1",
+          "Round1"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_think_1",
+        "ani": "active",
+        "emo": "silence",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_01_02",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_2",
+          "Round1"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_think_2",
+        "face": "smile",
+        "emo": "love",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_01_03",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_3",
+          "Round1"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_happy_1",
+        "face": "closeeye",
+        "emo": "respond",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_01_04",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_4",
+          "Round1"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_happy_2",
+        "face": "happy",
+        "emo": "harmony",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_01_05",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_5",
+          "Round1"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_happy_3",
+        "ani": "active",
+        "emo": "love2",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_01_06",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_6",
+          "Round1"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_happy_4",
+        "face": "smile",
+        "emo": "chat",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_01_07",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_7",
+          "Round1"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_happy_5",
+        "face": "happy",
+        "emo": "twinkle",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_01_08",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_8",
+          "Round1"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_surprise_1",
+        "face": "surprised",
+        "emo": "silence",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_03_01",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_1",
+          "Round3"
+        ],
+        "text": "싸리비를 가져왔습니다. 우선 쌓인 눈부터 쓸어내도록 하죠.",
+        "voice": "voc_ch0071_event_merge_think_3",
+        "ani": "active",
+        "emo": "respond",
+        "wait": 2.0,
+        "textEn": "I brought a twig broom. Let us start by sweeping away the piled-up snow."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_03_02",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_2",
+          "Round3"
+        ],
+        "text": "조금 더 튼튼한 걸로 구했습니다. 길을 정리하기 수월하겠군요.",
+        "voice": "voc_ch0071_event_merge_think_4",
+        "face": "smile",
+        "emo": "love",
+        "wait": 2.0,
+        "textEn": "I found a slightly sturdier one. This should make clearing the path much easier."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_03_03",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_3",
+          "Round3"
+        ],
+        "text": "눈삽을 제공해 주셨습니다. 쌓인 눈을 퍼내는 데 유용하겠군요.",
+        "voice": "voc_ch0071_event_merge_think_5",
+        "face": "happy",
+        "emo": "hehe",
+        "wait": 2.0,
+        "textEn": "You provided a snow shovel. It will come in handy for scooping away the piled-up snow."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_03_04",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_4",
+          "Round3"
+        ],
+        "text": "......? 이, 건... 뭘까요......?",
+        "voice": "voc_ch0071_event_merge_think_6",
+        "face": "unique02",
+        "emo": "question",
+        "wait": 2.0,
+        "textEn": "......? W-What... is this......?"
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_03_05",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_5",
+          "Round3"
+        ],
+        "text": "...크흠, 대신 이걸 사용하죠. 넓은 구역의 눈을 밀어내기 좋을 듯합니다.",
+        "voice": "voc_ch0071_event_merge_surprise_2",
+        "face": "shy",
+        "emo": "sweat",
+        "wait": 2.0,
+        "textEn": "...Ahem, let us use this instead. It seems well-suited for pushing snow across a wide area."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_03_06",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_6",
+          "Round3"
+        ],
+        "text": "바퀴 달린 것도 있었군요. 이거라면 제설 작업도 한결 수월해지겠습니다.",
+        "voice": "voc_ch0071_event_merge_happy_6",
+        "face": "smile",
+        "emo": "yureka",
+        "wait": 2.0,
+        "textEn": "So there was a wheeled one as well. With this, clearing the snow will be much easier."
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_03_07",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_7",
+          "Round3"
+        ],
+        "text": "...이걸 구해오신 건가요? 대, 대체 이건 무슨... 아, 아니... 어, 어디서 구하신 거죠...?",
+        "voice": "voc_ch0071_event_merge_surprise_3",
+        "face": "unique04",
+        "emo": "question2",
+        "wait": 2.0,
+        "textEn": "...Did you bring this? W-What on earth is this... N-No... W-Where did you even get it...?"
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_FIRST_03_08",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_8",
+          "Round3"
+        ],
+        "text": "메이드들이 사용하고 있었다면...... 그래도 정말 괜찮은 걸까요, 이거...?",
+        "voice": "voc_ch0071_event_merge_think_7",
+        "face": "unique05",
+        "emo": "depressed2",
+        "wait": 2.0,
+        "textEn": "If the maids were using it...... Even so, is this really alright...?"
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_03_01",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_1",
+          "Round3"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_think_3",
+        "ani": "active",
+        "emo": "respond",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_03_02",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_2",
+          "Round3"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_think_4",
+        "face": "smile",
+        "emo": "love",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_03_03",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_3",
+          "Round3"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_think_5",
+        "face": "happy",
+        "emo": "hehe",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_03_04",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_4",
+          "Round3"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_think_6",
+        "face": "unique02",
+        "emo": "question",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_03_05",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_5",
+          "Round3"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_surprise_2",
+        "face": "shy",
+        "emo": "sweat",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_03_06",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_6",
+          "Round3"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_happy_6",
+        "face": "smile",
+        "emo": "yureka",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_03_07",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_7",
+          "Round3"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_surprise_3",
+        "face": "unique04",
+        "emo": "question2",
+        "textEn": ""
+      },
+      {
+        "id": "CH0071_ST_EV1013_MERGE_03_08",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_8",
+          "Round3"
+        ],
+        "text": "",
+        "voice": "voc_ch0071_event_merge_think_7",
+        "face": "unique05",
+        "emo": "chaos",
+        "textEn": ""
       },
       {
         "id": "CH0071_ST_LOBBY_TOUCH_01",
@@ -21208,7 +22048,11 @@
           "Lobby",
           "Touch"
         ],
-        "text": "그렇게 뚫어져라 바라보시니.... 조금...부끄럽습니다."
+        "text": "그렇게 뚫어져라 바라보시니.... 조금...부끄럽습니다.",
+        "voice": "voc_ch0071_lobby_touch_1",
+        "ani": "active",
+        "emo": "shy",
+        "textEn": "When you stare at me like that.... it is a little... embarrassing."
       },
       {
         "id": "CH0071_ST_LOBBY_TOUCH_02",
@@ -21217,7 +22061,12 @@
           "Lobby",
           "Touch"
         ],
-        "text": "이 옷은 칵테일을 형상화한 란제리라고 하더군요. 조금 부끄럽지만, <블러디 메리>의 바텐더로서는 마음에 듭니다."
+        "text": "이 옷은 칵테일을 형상화한 란제리라고 하더군요.\n조금 부끄럽지만, <블러디 메리>의 바텐더로서는 마음에 듭니다.",
+        "voice": "voc_ch0071_lobby_touch_2",
+        "face": "serious",
+        "emo": "respond",
+        "wait": 3.0,
+        "textEn": "I was told this outfit is lingerie modeled after a cocktail.\nIt is a little embarrassing, but as the bartender of <Bloody Mary>, I quite like it."
       },
       {
         "id": "CH0071_ST_LOBBY_TOUCH_03",
@@ -21226,7 +22075,12 @@
           "Lobby",
           "Touch"
         ],
-        "text": "추우시다면 말씀해 주세요. 온열 모드로 전환하겠습니다."
+        "text": "추우시다면 말씀해 주세요.\n온열 모드로 전환하겠습니다.",
+        "voice": "voc_ch0071_lobby_touch_3",
+        "face": "question",
+        "emo": "respond",
+        "wait": 2.5,
+        "textEn": "Please let me know if you are cold.\nI will switch to heating mode."
       },
       {
         "id": "CH0071_ST_LOBBY_TOUCH_04",
@@ -21235,7 +22089,12 @@
           "Lobby",
           "Touch"
         ],
-        "text": "흠... 아이스 카빙은 매번 아쉽군요. 이번 휴가 동안 더 연습해야겠습니다."
+        "text": "흠... 아이스 카빙은 매번 아쉽군요.\n이번 휴가 동안 더 연습해야겠습니다.",
+        "voice": "voc_ch0071_lobby_touch_4",
+        "face": "closeeye",
+        "emo": "sigh",
+        "wait": 3.0,
+        "textEn": "Hmm... My ice carving always leaves something to be desired.\nI should practice more during this break."
       },
       {
         "id": "CH0071_ST_LOBBY_TOUCH_05",
@@ -21244,7 +22103,12 @@
           "Lobby",
           "Touch",
           "Breast"
-        ]
+        ],
+        "text": "흠....",
+        "voice": "voc_ch0071_lobby_touch_5",
+        "ani": "breast_touch",
+        "emo": "surprise",
+        "textEn": "Hmm...."
       },
       {
         "id": "CH0071_ST_LOBBY_TOUCH_06",
@@ -21253,7 +22117,12 @@
           "Lobby",
           "Touch",
           "Breast"
-        ]
+        ],
+        "text": "흣...!",
+        "voice": "voc_ch0071_lobby_touch_6",
+        "ani": "breast_touch",
+        "emo": "surprise2",
+        "textEn": "Ngh...!"
       },
       {
         "id": "CH0071_ST_LOBBY_TOUCH_07",
@@ -21262,7 +22131,12 @@
           "Lobby",
           "Touch",
           "Breast"
-        ]
+        ],
+        "text": "흣...♡",
+        "voice": "voc_ch0071_lobby_touch_7",
+        "ani": "breast_touch",
+        "emo": "shy",
+        "textEn": "Ngh...♡"
       },
       {
         "id": "CH0071_ST_LOBBY_TOUCH_08",
@@ -21271,7 +22145,12 @@
           "Lobby",
           "Touch",
           "Breast"
-        ]
+        ],
+        "text": "으응…",
+        "voice": "voc_ch0071_lobby_touch_8",
+        "ani": "breast_touch",
+        "emo": "love",
+        "textEn": "Mmm..."
       },
       {
         "id": "CH0071_ST_LOBBY_ENTER_01",
@@ -21280,7 +22159,12 @@
           "Lobby",
           "Enter"
         ],
-        "text": "오셨군요. 오늘의 기분은 어떠신가요? 부디 평온한 하루 되시길."
+        "text": "오셨군요. 오늘의 기분은 어떠신가요?\n 부디 평온한 하루 되시길.",
+        "voice": "voc_ch0071_lobby_enter_1",
+        "face": "question",
+        "emo": "question",
+        "wait": 2.5,
+        "textEn": "You've arrived. How are you feeling today?\n I hope you have a peaceful day."
       },
       {
         "id": "CH0071_ST_LOBBY_ENTER_02",
@@ -21289,7 +22173,12 @@
           "Lobby",
           "Enter"
         ],
-        "text": "어서 오세요. 당신께서 다시 찾아주시기만을 고대하고 있었습니다."
+        "text": "어서 오세요.\n당신께서 다시 찾아주시기만을 고대하고 있었습니다.",
+        "voice": "voc_ch0071_lobby_enter_2",
+        "face": "smile",
+        "emo": "respond",
+        "wait": 2.0,
+        "textEn": "Welcome.\nI have been eagerly awaiting your return."
       },
       {
         "id": "CH0071_ST_LOBBY_ONLOOK_01",
@@ -21298,7 +22187,11 @@
           "Lobby",
           "Onlook"
         ],
-        "text": "흐음... 이곳도 한번 청소해야겠군요."
+        "text": "흐음... 이곳도 한번 청소해야겠군요.",
+        "voice": "voc_ch0071_outgame_profile_1",
+        "ani": "idle_boring",
+        "emo": "sigh",
+        "textEn": "Hmm... This place could use a good cleaning too."
       },
       {
         "id": "CH0071_ST_LOBBY_ONLOOK_02",
@@ -21307,7 +22200,11 @@
           "Lobby",
           "Onlook"
         ],
-        "text": "... 후우. 가만히 휴식을 취하는 것도 어려운 일이군요."
+        "text": "... 후우. 가만히 휴식을 취하는 것도 어려운 일이군요.",
+        "voice": "voc_ch0071_outgame_profile_2",
+        "ani": "idle_boring",
+        "emo": "sigh",
+        "textEn": "...Phew. It is not easy to just sit back and relax, is it?"
       },
       {
         "id": "CH0071_DE_LOBBY_TOUCH_01",
@@ -21317,7 +22214,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "그읏-! 거기는...! 충전이랑은 관계없습니다-!"
+        "text": "그읏-! 거기는...! 충전이랑은 관계없습니다-!",
+        "voice": "voc_ch0071_desire_lobby_1",
+        "ani": "active",
+        "textEn": "Ghh-! Not there...! That has nothing to do with recharging-!"
       },
       {
         "id": "CH0071_DE_LOBBY_TOUCH_02",
@@ -21327,7 +22227,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "흐읏...! 이. 이것도 충전 과정인가요?"
+        "text": "흐읏...! 이. 이것도 충전 과정인가요?",
+        "voice": "voc_ch0071_desire_lobby_2",
+        "ani": "active",
+        "textEn": "Ngh...! I-Is this part of the recharging process too?"
       },
       {
         "id": "CH0071_DE_LOBBY_TOUCH_03",
@@ -21337,7 +22240,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "하아... 하아... 이런 느낌은 처음입니다...."
+        "text": "하아... 하아... 이런 느낌은 처음입니다....",
+        "voice": "voc_ch0071_desire_lobby_3",
+        "ani": "active",
+        "textEn": "Haa... Haa... I have never felt anything like this before...."
       },
       {
         "id": "CH0071_DE_LOBBY_TOUCH_04",
@@ -21347,7 +22253,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "그, 그만...! 더... 더이상은 무리입니다...!"
+        "text": "그, 그만...! 더... 더이상은 무리입니다...!",
+        "voice": "voc_ch0071_desire_lobby_4",
+        "ani": "active",
+        "textEn": "S-Stop...! I... I cannot take any more of this...!"
       },
       {
         "id": "CH0071_DE_LOBBY_TOUCH_05",
@@ -21357,7 +22266,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "그읏-! 거기는...! 충전이랑은 관계없습니다-!"
+        "text": "그읏-! 거기는...! 충전이랑은 관계없습니다-!",
+        "voice": "voc_ch0071_desire_lobby_1",
+        "ani": "active",
+        "textEn": "Ghh-! Not there...! That has nothing to do with recharging-!"
       },
       {
         "id": "CH0071_DE_LOBBY_TOUCH_06",
@@ -21367,7 +22279,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "흐읏...! 이. 이것도 충전 과정인가요?"
+        "text": "흐읏...! 이. 이것도 충전 과정인가요?",
+        "voice": "voc_ch0071_desire_lobby_2",
+        "ani": "active",
+        "textEn": "Ngh...! I-Is this part of the recharging process too?"
       },
       {
         "id": "CH0071_DE_LOBBY_TOUCH_07",
@@ -21377,7 +22292,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "하아... 하아... 이런 느낌은 처음입니다...."
+        "text": "하아... 하아... 이런 느낌은 처음입니다....",
+        "voice": "voc_ch0071_desire_lobby_3",
+        "ani": "active",
+        "textEn": "Haa... Haa... I have never felt anything like this before...."
       },
       {
         "id": "CH0071_DE_LOBBY_TOUCH_08",
@@ -21387,7 +22305,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "그, 그만...! 더... 더이상은 무리입니다...!"
+        "text": "그, 그만...! 더... 더이상은 무리입니다...!",
+        "voice": "voc_ch0071_desire_lobby_4",
+        "ani": "active",
+        "textEn": "S-Stop...! I... I cannot take any more of this...!"
       },
       {
         "id": "CH0071_AF_LOBBY_TOUCH_01",
@@ -21397,7 +22318,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "으읏...! 더는...! 참을 수가...! 아흑-!"
+        "text": "으읏...! 더는...! 참을 수가...! 아흑-!",
+        "voice": "voc_ch0071_affection_lobby_1",
+        "ani": "active",
+        "textEn": "Mmm...! I cannot... hold back any longer...! Ah-!"
       },
       {
         "id": "CH0071_AF_LOBBY_TOUCH_02",
@@ -21407,7 +22331,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "하으... 아읏! 머, 머릿속이 새하얗습니다...!"
+        "text": "하으... 아읏! 머, 머릿속이 새하얗습니다...!",
+        "voice": "voc_ch0071_affection_lobby_2",
+        "ani": "active",
+        "textEn": "Haa... Ah! M-My mind is going completely blank...!"
       },
       {
         "id": "CH0071_AF_LOBBY_TOUCH_03",
@@ -21417,7 +22344,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "하아... 하아...  이런 모습이라도... 저와 함께 해주실 건가요...?"
+        "text": "하아... 하아...  이런 모습이라도... 저와 함께 해주실 건가요...?",
+        "voice": "voc_ch0071_affection_lobby_3",
+        "ani": "active",
+        "textEn": "Haa... Haa... Even when I am like this... will you stay with me...?"
       },
       {
         "id": "CH0071_AF_LOBBY_TOUCH_04",
@@ -21427,7 +22357,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "아흐으읏-! 몸. 몸이 식지 않습니다...."
+        "text": "아흐으읏-! 몸. 몸이 식지 않습니다....",
+        "voice": "voc_ch0071_affection_lobby_4",
+        "ani": "active",
+        "textEn": "Ahhhh-! My... My body will not cool down..."
       },
       {
         "id": "CH0071_AF_LOBBY_TOUCH_05",
@@ -21437,7 +22370,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "으읏...! 더는...! 참을 수가...! 아흑-!"
+        "text": "으읏...! 더는...! 참을 수가...! 아흑-!",
+        "voice": "voc_ch0071_affection_lobby_1",
+        "ani": "active",
+        "textEn": "Mmm...! I cannot... hold back any longer...! Ah-!"
       },
       {
         "id": "CH0071_AF_LOBBY_TOUCH_06",
@@ -21447,7 +22383,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "하으... 아읏! 머, 머릿속이 새하얗습니다...!"
+        "text": "하으... 아읏! 머, 머릿속이 새하얗습니다...!",
+        "voice": "voc_ch0071_affection_lobby_2",
+        "ani": "active",
+        "textEn": "Haa... Ah! M-My mind is going completely blank...!"
       },
       {
         "id": "CH0071_AF_LOBBY_TOUCH_07",
@@ -21457,7 +22396,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "하아... 하아...  이런 모습이라도... 저와 함께 해주실 건가요...?"
+        "text": "하아... 하아...  이런 모습이라도... 저와 함께 해주실 건가요...?",
+        "voice": "voc_ch0071_affection_lobby_3",
+        "ani": "active",
+        "textEn": "Haa... Haa... Even when I am like this... will you stay with me...?"
       },
       {
         "id": "CH0071_AF_LOBBY_TOUCH_08",
@@ -21467,7 +22409,10 @@
           "Lobby",
           "Touch"
         ],
-        "text": "아흐으읏-! 몸. 몸이 식지 않습니다...."
+        "text": "아흐으읏-! 몸. 몸이 식지 않습니다....",
+        "voice": "voc_ch0071_affection_lobby_4",
+        "ani": "active",
+        "textEn": "Ahhhh-! My... My body will not cool down..."
       },
       {
         "id": "CH0071_ST_PARTNER_TOUCH_01",
@@ -21476,7 +22421,11 @@
           "Partner",
           "Touch"
         ],
-        "text": "제게 맡기실 일이 있으신가요?"
+        "text": "제게 맡기실 일이 있으신가요?",
+        "voice": "voc_ch0071_outgame_select_1",
+        "face": "question",
+        "emo": "question",
+        "textEn": "Do you have a task for me?"
       },
       {
         "id": "CH0071_ST_PARTNER_TOUCH_02",
@@ -21485,7 +22434,11 @@
           "Partner",
           "Touch"
         ],
-        "text": "분부대로 따르죠."
+        "text": "분부대로 따르죠.",
+        "voice": "voc_ch0071_outgame_select_2",
+        "face": "serious",
+        "emo": "respond",
+        "textEn": "As you command."
       },
       {
         "id": "CH0071_ST_RELATION_RANKUP_TOUCH_01",
@@ -21494,7 +22447,12 @@
           "Relation",
           "Rankup"
         ],
-        "text": "당신과 함께 있으면... 감정 조절 장치가 제멋대로 날뛰는 것 같습니다."
+        "text": "당신과 함께 있으면…\n 감정 조절 장치가 제멋대로 날뛰는 것 같습니다.",
+        "voice": "voc_ch0071_outgame_rankup_1",
+        "face": "closeeye",
+        "emo": "shy",
+        "wait": 2.5,
+        "textEn": "Whenever I am with you...\n my emotion control unit seems to run wild on its own."
       },
       {
         "id": "CH0071_ST_RELATION_RANKUP_TOUCH_02",
@@ -21503,12 +22461,16 @@
           "Relation",
           "Rankup"
         ],
-        "text": "<블러디 메리>에 오신다면 언제든지 절 찾아주세요. 당신을 위한 특제 칵테일 한 잔을 준비해 두겠습니다."
+        "text": "<블러디 메리>에 오신다면 언제든지 절 찾아주세요.\n당신을 위한 특제 칵테일 한 잔을 준비해 두겠습니다.",
+        "voice": "voc_ch0071_outgame_rankup_2",
+        "ani": "active",
+        "emo": "love2",
+        "textEn": "Please look for me anytime you visit <Bloody Mary>.\nI will have a special cocktail prepared just for you."
       }
     ],
     "CH0072": [
       {
-        "id": "CH0072_ST_EV1010_QUEST_ENTER_01",
+        "id": "CH0072_ST_EV1013_QUEST_ENTER_01",
         "filter": [
           "Standing",
           "EV1013",
@@ -21516,10 +22478,14 @@
           "Enter",
           "Progress"
         ],
-        "text": "작전명 런웨이. 어때? 조금 요원 같지 않아?"
+        "text": "작전명 런웨이. 어때? 조금 요원 같지 않아?",
+        "voice": "voc_ch0072_event_mission_enter_1",
+        "face": "question",
+        "emo": "question",
+        "textEn": "Operation Runway. What do you think? Don't I sound like a secret agent?"
       },
       {
-        "id": "CH0072_ST_EV1010_QUEST_ENTER_02",
+        "id": "CH0072_ST_EV1013_QUEST_ENTER_02",
         "filter": [
           "Standing",
           "EV1013",
@@ -21527,10 +22493,14 @@
           "Enter",
           "Progress"
         ],
-        "text": "요원 임무도, 모델 역할도 문제없이 해낼거라구."
+        "text": "요원 임무도, 모델 역할도 문제없이 해낼거라구.",
+        "voice": "voc_ch0072_event_mission_enter_2",
+        "ani": "active",
+        "emo": "twinkle",
+        "textEn": "Whether it's a secret mission or a modeling gig, I'll pull it off without a hitch!"
       },
       {
-        "id": "CH0072_ST_EV1010_QUEST_ENTER_END_01",
+        "id": "CH0072_ST_EV1013_QUEST_ENTER_END_01",
         "filter": [
           "Standing",
           "EV1013",
@@ -21538,10 +22508,14 @@
           "Enter",
           "Reward"
         ],
-        "text": "우리의 활약은 비밀로 남겠지만... 네 덕분에 성공할 수 있었어. 고마워."
+        "text": "우리의 활약은 비밀로 남겠지만…\n네 덕분에 성공할 수 있었어. 고마워.",
+        "voice": "voc_ch0072_event_mission_enter_end_1",
+        "face": "closeeye",
+        "emo": "silence",
+        "textEn": "Our big accomplishment will have to stay a secret, but...\nwe pulled it off thanks to you. Thanks."
       },
       {
-        "id": "CH0072_ST_EV1010_QUEST_TOUCH_01",
+        "id": "CH0072_ST_EV1013_QUEST_TOUCH_01",
         "filter": [
           "Standing",
           "EV1013",
@@ -21549,10 +22523,14 @@
           "Touch",
           "Progress"
         ],
-        "text": "아직 할 일이 많네. 우릴 우습게 본 녀석들의 코를 납작하게 만들어 주자고."
+        "text": "아직 할 일이 많네. 우릴 우습게 본 녀석들의 코를 납작하게 만들어 주자고.",
+        "voice": "voc_ch0072_event_mission_touch_1",
+        "ani": "active",
+        "emo": "gogo",
+        "textEn": "Still plenty of work left to do. Let's put those fools who underestimated us in their place."
       },
       {
-        "id": "CH0072_ST_EV1010_QUEST_TOUCH_02",
+        "id": "CH0072_ST_EV1013_QUEST_TOUCH_02",
         "filter": [
           "Standing",
           "EV1013",
@@ -21560,10 +22538,14 @@
           "Touch",
           "Progress"
         ],
-        "text": "후훗, 두부단 애들이 보면 깜짝 놀라겠지? 돌아가면 잔뜩 놀려주자!"
+        "text": "후훗, 두부단 애들이 보면 깜짝 놀라겠지?\n돌아가면 잔뜩 놀려주자!",
+        "voice": "voc_ch0072_event_mission_touch_2",
+        "face": "question",
+        "emo": "chat",
+        "textEn": "Hehe, the Tofu Troupe girls would be shocked if they saw me now, right?\nLet's tease them like crazy when we get back!"
       },
       {
-        "id": "CH0072_ST_EV1010_QUEST_TOUCH_END_01",
+        "id": "CH0072_ST_EV1013_QUEST_TOUCH_END_01",
         "filter": [
           "Standing",
           "EV1013",
@@ -21571,27 +22553,691 @@
           "Touch",
           "Reward"
         ],
-        "text": "네가 아니었으면 이렇게 못했을 거야. 고마워. 그리고... 다음에도 잘 부탁해?"
+        "text": "네가 아니었으면 이렇게 못했을 거야.\n고마워. 그리고... 다음에도 잘 부탁해?",
+        "voice": "voc_ch0072_event_mission_touch_end_1",
+        "face": "shy",
+        "emo": "shy",
+        "textEn": "I couldn't have done it like this without you.\nThanks. And... I'm counting on you next time too, okay?"
       },
       {
-        "id": "CH0072_ST_EV1010_QUEST_CLEAR_01",
+        "id": "CH0072_ST_EV1013_QUEST_CLEAR_01",
         "filter": [
           "Standing",
           "EV1013",
           "Event_Quest",
           "Cleared"
         ],
-        "text": "얏호~! 또 하나 클리어~!"
+        "text": "얏호~! 또 하나 클리어~!",
+        "voice": "voc_ch0072_event_mission_cleared_1",
+        "ani": "active",
+        "emo": "hehe",
+        "textEn": "Woohoo! Another one cleared!"
       },
       {
-        "id": "CH0072_ST_EV1010_QUEST_CLEAR_02",
+        "id": "CH0072_ST_EV1013_QUEST_CLEAR_02",
         "filter": [
           "Standing",
           "EV1013",
           "Event_Quest",
           "Cleared"
         ],
-        "text": "임무 완료~ 나, 에이스가 돼버릴 지도~?"
+        "text": "임무 완료~ 나, 에이스가 돼버릴 지도~?",
+        "voice": "voc_ch0072_event_mission_cleared_2",
+        "ani": "active",
+        "emo": "twinkle",
+        "textEn": "Mission complete! At this rate, I might just become an ace!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_02_01",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_1",
+          "Round2"
+        ],
+        "text": "필름 구해왔어! 히힛☆, 이제 준비를 시작해 볼까~~!?",
+        "voice": "voc_ch0072_event_merge_happy_1",
+        "ani": "active",
+        "emo": "gogo",
+        "wait": 2.0,
+        "textEn": "I got some film! Hehe☆, shall we start getting ready now~~!?"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_02_02",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_2",
+          "Round2"
+        ],
+        "text": "슬레이트도 챙겼어! 우와, 진짜 촬영장 느낌~~!",
+        "voice": "voc_ch0072_event_merge_surprise_1",
+        "face": "question",
+        "emo": "surprise",
+        "wait": 2.0,
+        "textEn": "I grabbed a clapperboard too! Whoa, it really feels like a film set~~!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_02_03",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_3",
+          "Round2"
+        ],
+        "text": "카메라도 구했어! 이걸로 이 빅토리아 님의 멋진 모습을 잔뜩 찍으라구☆",
+        "voice": "voc_ch0072_event_merge_happy_2",
+        "face": "smile",
+        "emo": "harmony",
+        "wait": 2.0,
+        "textEn": "I got a camera too! Use it to take tons of gorgeous shots of the great Victoria☆"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_02_04",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_4",
+          "Round2"
+        ],
+        "text": "우와, 엄청 본격적인데!?! 역시 모델 촬영이라면 이 정도는 있어야지♪",
+        "voice": "voc_ch0072_event_merge_happy_3",
+        "face": "unique03",
+        "emo": "twinkle",
+        "wait": 2.0,
+        "textEn": "Whoa, this is super legit!?! A real model shoot definitely needs at least this much♪"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_02_05",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_5",
+          "Round2"
+        ],
+        "text": "조명 확보 완료~! 이러면 더 예쁘게 비춰줄 수 있겠네~!",
+        "voice": "voc_ch0072_event_merge_happy_4",
+        "ani": "active",
+        "emo": "hehe",
+        "wait": 2.0,
+        "textEn": "Lighting secured~! Now we can make everything look even prettier~!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_02_06",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_6",
+          "Round2"
+        ],
+        "text": "어, 엄청 크다아...!! 이거 막 영화 찍을 때나 쓰는 거 아니야!?!",
+        "voice": "voc_ch0072_event_merge_surprise_2",
+        "face": "surprised",
+        "emo": "surprise3",
+        "wait": 2.0,
+        "textEn": "I-It's huuuge...!! Isn't this the kind of thing they only use when shooting movies!?!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_02_07",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_7",
+          "Round2"
+        ],
+        "text": "배경까지 가져왔어! 이제 준비는 거의 다 끝난 것 같아~!",
+        "voice": "voc_ch0072_event_merge_happy_5",
+        "face": "happy",
+        "emo": "love2",
+        "wait": 2.0,
+        "textEn": "I even brought a backdrop! Looks like we're just about done setting up~!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_02_08",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_8",
+          "Round2"
+        ],
+        "text": "짜잔~ 촬영 준비 끝! 후훗, 진이랑 나의 멋진 모습, 기대하라구~♪",
+        "voice": "voc_ch0072_event_merge_happy_6",
+        "ani": "active",
+        "emo": "love",
+        "wait": 2.0,
+        "textEn": "Ta-da~ All ready for the shoot! Hehe, look forward to seeing how amazing Gin and I look~♪"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_02_01",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_1",
+          "Round2"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_1",
+        "ani": "active",
+        "emo": "gogo",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_02_02",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_2",
+          "Round2"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_surprise_1",
+        "face": "question",
+        "emo": "surprise",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_02_03",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_3",
+          "Round2"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_2",
+        "face": "smile",
+        "emo": "harmony",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_02_04",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_4",
+          "Round2"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_3",
+        "face": "unique03",
+        "emo": "twinkle",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_02_05",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_5",
+          "Round2"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_4",
+        "ani": "active",
+        "emo": "hehe",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_02_06",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_6",
+          "Round2"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_surprise_2",
+        "face": "surprised",
+        "emo": "surprise3",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_02_07",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_7",
+          "Round2"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_5",
+        "face": "happy",
+        "emo": "love2",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_02_08",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_8",
+          "Round2"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_6",
+        "ani": "active",
+        "emo": "love",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_04_01",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_1",
+          "Round4"
+        ],
+        "text": "털실 가져왔어~! 이 정도면 조금은 관심을 끌겠지~?",
+        "voice": "voc_ch0072_event_merge_happy_4",
+        "ani": "active",
+        "emo": "respond",
+        "wait": 2.0,
+        "textEn": "I brought some yarn~! This oughta catch their attention at least a little, right~?"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_04_02",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_2",
+          "Round4"
+        ],
+        "text": "공으로 만들었어! 히힛☆ 데굴데굴 굴려주면 좋아하겠는걸~?",
+        "voice": "voc_ch0072_event_merge_happy_7",
+        "face": "smile",
+        "emo": "harmony",
+        "wait": 2.0,
+        "textEn": "I rolled it into a ball! Hehe☆ They'll love it if we roll it around, don't you think~?"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_04_03",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_3",
+          "Round4"
+        ],
+        "text": "낚싯대도 구했어~ 살랑살랑 흔들면 시선을 확 끌 수 있을 거야!",
+        "voice": "voc_ch0072_event_merge_happy_8",
+        "face": "happy",
+        "emo": "chat",
+        "wait": 2.0,
+        "textEn": "I got a fishing rod too~ If we wiggle it around gently, it'll catch their eye for sure!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_04_04",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_4",
+          "Round4"
+        ],
+        "text": "우와아! 꽤 그럴 듯... 해진 건가? 그래도 분명 더 좋아하겠지?!",
+        "voice": "voc_ch0072_event_merge_think_1",
+        "face": "unique01",
+        "emo": "question2",
+        "wait": 2.0,
+        "textEn": "Whoa! Did it turn out... pretty legit? Still, they're definitely gonna like this even more, right?!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_04_05",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_5",
+          "Round4"
+        ],
+        "text": "여기, 빗 구해왔어! 이걸로 긁어주면 좋아하지 않을까!?!",
+        "voice": "voc_ch0072_event_merge_happy_6",
+        "ani": "active",
+        "emo": "surprise",
+        "wait": 2.0,
+        "textEn": "Here, I got a brush! Don't you think they'll love getting scratched with this!?!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_04_06",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_6",
+          "Round4"
+        ],
+        "text": "아, 이거라면 나두 가끔 쓰는― 아, 아무것두 아냐!!",
+        "voice": "voc_ch0072_event_merge_surprise_3",
+        "face": "unique04",
+        "emo": "shy",
+        "wait": 2.0,
+        "textEn": "Oh, I actually use one like this sometimes too― N-Never mind, it's nothing!!"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_04_07",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_7",
+          "Round4"
+        ],
+        "text": "참치 캔 발견~! 후훗, 냄새만 맡아도 뿅 가버리겠지~☆",
+        "voice": "voc_ch0072_event_merge_happy_3",
+        "face": "unique03",
+        "emo": "love2",
+        "wait": 2.0,
+        "textEn": "Canned tuna found~! Hehe, just one whiff of this will knock 'em right out~☆"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_FIRST_04_08",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_First_8",
+          "Round4"
+        ],
+        "text": "찾았다아! 이거면 저 깐깐한 경비도 하트 눈이 될 거야~♪",
+        "voice": "voc_ch0072_event_merge_happy_2",
+        "ani": "active",
+        "emo": "love",
+        "wait": 2.0,
+        "textEn": "Found iiit! With this, even that uptight guard will get heart-eyes~♪"
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_04_01",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_1",
+          "Round4"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_4",
+        "ani": "active",
+        "emo": "respond",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_04_02",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_2",
+          "Round4"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_7",
+        "face": "smile",
+        "emo": "harmony",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_04_03",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_3",
+          "Round4"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_8",
+        "face": "happy",
+        "emo": "chat",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_04_04",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_4",
+          "Round4"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_think_1",
+        "face": "unique01",
+        "emo": "question2",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_04_05",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_5",
+          "Round4"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_6",
+        "ani": "active",
+        "emo": "surprise",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_04_06",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_6",
+          "Round4"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_surprise_3",
+        "face": "unique04",
+        "emo": "shy",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_04_07",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_7",
+          "Round4"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_3",
+        "face": "unique03",
+        "emo": "love2",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1013_MERGE_04_08",
+        "filter": [
+          "Standing",
+          "EV1013",
+          "Event_Merge",
+          "Merge_8",
+          "Round4"
+        ],
+        "text": "",
+        "voice": "voc_ch0072_event_merge_happy_2",
+        "ani": "active",
+        "emo": "love",
+        "textEn": ""
+      },
+      {
+        "id": "CH0072_ST_EV1014_QUEST_ENTER_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Quest",
+          "Enter",
+          "Progress"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_QUEST_ENTER_02",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Quest",
+          "Enter",
+          "Progress"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_QUEST_ENTER_END_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Quest",
+          "Enter",
+          "Reward"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_QUEST_TOUCH_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Quest",
+          "Touch",
+          "Progress"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_QUEST_TOUCH_02",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Quest",
+          "Touch",
+          "Progress"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_QUEST_TOUCH_END_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Quest",
+          "Touch",
+          "Reward"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_QUEST_CLEAR_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Quest",
+          "Cleared"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_QUEST_CLEAR_02",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Quest",
+          "Cleared"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_SHOP_ENTER_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Shop",
+          "Enter",
+          "Progress"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_SHOP_ENTER_02",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Shop",
+          "Enter",
+          "Progress"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_SHOP_ENTER_END_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Shop",
+          "Enter",
+          "Reward"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_SHOP_TOUCH_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Shop",
+          "Touch",
+          "Progress"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_SHOP_TOUCH_02",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Shop",
+          "Touch",
+          "Progress"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_SHOP_TOUCH_END_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Shop",
+          "Touch",
+          "Reward"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_SHOP_BUY_01",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Shop",
+          "Buy"
+        ]
+      },
+      {
+        "id": "CH0072_ST_EV1014_SHOP_BUY_02",
+        "filter": [
+          "Standing",
+          "EV1014",
+          "Event_Shop",
+          "Buy"
+        ]
       },
       {
         "id": "CH0072_ST_LOBBY_TOUCH_01",
@@ -21599,8 +23245,7 @@
           "Standing",
           "Lobby",
           "Touch"
-        ],
-        "text": "이 빅토리아님의 매력에 빠져들게 해줄게☆"
+        ]
       },
       {
         "id": "CH0072_ST_LOBBY_TOUCH_02",
@@ -21608,8 +23253,7 @@
           "Standing",
           "Lobby",
           "Touch"
-        ],
-        "text": "아, 손길이 음흉해~"
+        ]
       },
       {
         "id": "CH0072_ST_LOBBY_TOUCH_03",
@@ -21617,8 +23261,7 @@
           "Standing",
           "Lobby",
           "Touch"
-        ],
-        "text": "훗후, 조심해... 나 같은 미녀에겐 치명적인 비밀이 있기 마련이라고!"
+        ]
       },
       {
         "id": "CH0072_ST_LOBBY_TOUCH_04",
@@ -21626,8 +23269,7 @@
           "Standing",
           "Lobby",
           "Touch"
-        ],
-        "text": "헤, 헷츄! ...들었어?! 모, 못들었지? 못들었다고 말해~!"
+        ]
       },
       {
         "id": "CH0072_ST_LOBBY_TOUCH_05",
@@ -21671,8 +23313,7 @@
           "Standing",
           "Lobby",
           "Enter"
-        ],
-        "text": "야호~! 같이 런웨이에 오를 준비는 됐어?"
+        ]
       },
       {
         "id": "CH0072_ST_LOBBY_ENTER_02",
@@ -21680,8 +23321,7 @@
           "Standing",
           "Lobby",
           "Enter"
-        ],
-        "text": "어서와! 오늘도 무대에서 반짝반짝하는 모습을 보여주자구."
+        ]
       },
       {
         "id": "CH0072_ST_LOBBY_ONLOOK_01",
@@ -21689,8 +23329,7 @@
           "Standing",
           "Lobby",
           "Onlook"
-        ],
-        "text": "저기저기~~ 언제까지 포즈 취하고 있으면 돼?"
+        ]
       },
       {
         "id": "CH0072_ST_LOBBY_ONLOOK_02",
@@ -21698,8 +23337,7 @@
           "Standing",
           "Lobby",
           "Onlook"
-        ],
-        "text": "으응~ 기다리는건, 살짝 지루할지도..."
+        ]
       },
       {
         "id": "CH0072_DE_LOBBY_TOUCH_01",
@@ -21708,8 +23346,7 @@
           "Situation1",
           "Lobby",
           "Touch"
-        ],
-        "text": "오늘 촬영 잘 부탁해요, 나만의 촬영기사님~"
+        ]
       },
       {
         "id": "CH0072_DE_LOBBY_TOUCH_02",
@@ -21718,8 +23355,7 @@
           "Situation1",
           "Lobby",
           "Touch"
-        ],
-        "text": "어떤 포즈가 좋아? 요청 OK라구~"
+        ]
       },
       {
         "id": "CH0072_DE_LOBBY_TOUCH_03",
@@ -21728,8 +23364,7 @@
           "Situation1",
           "Lobby",
           "Touch"
-        ],
-        "text": "이번엔 특별히 너만을 위한 모델이 되어줄게."
+        ]
       },
       {
         "id": "CH0072_DE_LOBBY_TOUCH_04",
@@ -21738,8 +23373,7 @@
           "Situation1",
           "Lobby",
           "Touch"
-        ],
-        "text": "으응~ 이거, 옷이 스쳐서... 간지러워..."
+        ]
       },
       {
         "id": "CH0072_DE_LOBBY_TOUCH_05",
@@ -21748,8 +23382,7 @@
           "Situation2",
           "Lobby",
           "Touch"
-        ],
-        "text": "오늘 촬영 잘 부탁해요, 나만의 촬영기사님~"
+        ]
       },
       {
         "id": "CH0072_DE_LOBBY_TOUCH_06",
@@ -21758,8 +23391,7 @@
           "Situation2",
           "Lobby",
           "Touch"
-        ],
-        "text": "어떤 포즈가 좋아? 요청 OK라구~"
+        ]
       },
       {
         "id": "CH0072_DE_LOBBY_TOUCH_07",
@@ -21768,8 +23400,7 @@
           "Situation2",
           "Lobby",
           "Touch"
-        ],
-        "text": "이번엔 특별히 너만을 위한 모델이 되어줄게."
+        ]
       },
       {
         "id": "CH0072_DE_LOBBY_TOUCH_08",
@@ -21778,8 +23409,7 @@
           "Situation2",
           "Lobby",
           "Touch"
-        ],
-        "text": "으응~ 이거, 옷이 스쳐서... 간지러워..."
+        ]
       },
       {
         "id": "CH0072_AF_LOBBY_TOUCH_01",
@@ -21788,8 +23418,7 @@
           "Situation1",
           "Lobby",
           "Touch"
-        ],
-        "text": "이쪽으로 와, 금방 따뜻하게 해 줄 테니까."
+        ]
       },
       {
         "id": "CH0072_AF_LOBBY_TOUCH_02",
@@ -21798,8 +23427,7 @@
           "Situation1",
           "Lobby",
           "Touch"
-        ],
-        "text": "저기, 춥지? 조금 더... 가까이 붙을래?"
+        ]
       },
       {
         "id": "CH0072_AF_LOBBY_TOUCH_03",
@@ -21808,8 +23436,7 @@
           "Situation1",
           "Lobby",
           "Touch"
-        ],
-        "text": "나, 체온이 높은 편이거든... 후훗. 확인해 볼래?"
+        ]
       },
       {
         "id": "CH0072_AF_LOBBY_TOUCH_04",
@@ -21818,8 +23445,7 @@
           "Situation1",
           "Lobby",
           "Touch"
-        ],
-        "text": "오늘 일은... 친구들한테는 비밀이야~"
+        ]
       },
       {
         "id": "CH0072_AF_LOBBY_TOUCH_05",
@@ -21828,8 +23454,7 @@
           "Situation2",
           "Lobby",
           "Touch"
-        ],
-        "text": "이쪽으로 와, 금방 따뜻하게 해 줄 테니까."
+        ]
       },
       {
         "id": "CH0072_AF_LOBBY_TOUCH_06",
@@ -21838,8 +23463,7 @@
           "Situation2",
           "Lobby",
           "Touch"
-        ],
-        "text": "저기, 춥지? 조금 더... 가까이 붙을래?"
+        ]
       },
       {
         "id": "CH0072_AF_LOBBY_TOUCH_07",
@@ -21848,8 +23472,7 @@
           "Situation2",
           "Lobby",
           "Touch"
-        ],
-        "text": "나, 체온이 높은 편이거든... 후훗. 확인해 볼래?"
+        ]
       },
       {
         "id": "CH0072_AF_LOBBY_TOUCH_08",
@@ -21858,8 +23481,7 @@
           "Situation2",
           "Lobby",
           "Touch"
-        ],
-        "text": "오늘 일은... 친구들한테는 비밀이야~"
+        ]
       },
       {
         "id": "CH0072_ST_PARTNER_TOUCH_01",
@@ -21867,8 +23489,7 @@
           "Standing",
           "Partner",
           "Touch"
-        ],
-        "text": "기품있고, 우아하게 가자고~ 알겠지?"
+        ]
       },
       {
         "id": "CH0072_ST_PARTNER_TOUCH_02",
@@ -21876,8 +23497,7 @@
           "Standing",
           "Partner",
           "Touch"
-        ],
-        "text": "내 솜씨를 보여주겠어."
+        ]
       },
       {
         "id": "CH0072_ST_RELATION_RANKUP_TOUCH_01",
@@ -21885,8 +23505,7 @@
           "Standing",
           "Relation",
           "Rankup"
-        ],
-        "text": "두근두근 한걸~?"
+        ]
       },
       {
         "id": "CH0072_ST_RELATION_RANKUP_TOUCH_02",
@@ -21894,8 +23513,7 @@
           "Standing",
           "Relation",
           "Rankup"
-        ],
-        "text": "이 빅토리아님의 매력을 잔뜩 느껴보라구~"
+        ]
       }
     ],
     "CH0075": [
@@ -23003,7 +24621,7 @@
         "face": "question",
         "emo": "harmony",
         "wait": 5.0,
-        "textEn": "Oh?! Welcome! What brings you here today?\nLooking for items? Or... me?"
+        "textEn": "Oh?! Welcome! What brings you here today?\nLooking for items? Or.. me?"
       },
       {
         "id": "SC0101_ST_SHOP_ENTER_02",
