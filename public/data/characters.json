@@ -46936,15 +46936,6 @@
      "Logo_Faction_Kinogarten"
     ]
    },
-   "206": {
-    "name": "type_faction_name_atelierdelices",
-    "en": null,
-    "nameKey": "type_faction_name_atelierdelices",
-    "icon": "Logo_Faction_AtelierDelices",
-    "icons": [
-     "Logo_Faction_AtelierDelices"
-    ]
-   },
    "300": {
     "name": "제자백가",
     "en": "Hundred Schools of Thought",

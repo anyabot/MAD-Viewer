@@ -41,7 +41,7 @@ it('characters.json, icons.json and skin_list.json agree', () => {
   }
   assert.deepEqual(
     Object.values(types.attribute).map((r) => r.en),
-    ['All Attributes', 'Passion', 'Drive', 'Will', 'Reason']);
+    ['All Attributes', 'Passion', 'Urge', 'Will', 'Reason']);
 
   assert.ok(!filterRows(types, 'attribute').some(([value]) => value === '0'));
   assert.equal(filterRows(types, 'attribute').length,
@@ -85,7 +85,7 @@ it('characters.json, icons.json and skin_list.json agree', () => {
     }
   }
   assert.deepEqual(unreleased.filter((c) => has('char', c.iconPath)).map((c) => c.code),
-    ['CH0004', 'CH0008', 'CH0041', 'CH0059']);
+    ['CH0004', 'CH0008', 'CH0041', 'CH0059', 'CH0072']);
   for (const code of ['CH0033']) {
     assert.ok(skins.some((s) => s.character === code), `${code} has a shipped skin`);
   }
@@ -119,7 +119,7 @@ it('characters.json, icons.json and skin_list.json agree', () => {
   }
   assert.deepEqual(unresolved.sort(),
     ['pl_cutin_0001', 'pl_cutin_0002', 'pl_title_0001', 'st_np6028', 'st_sc0003_01', 'st_sc0213',
-      'st_sc0214', 'st_sc3012']);
+      'st_sc0214', 'st_sc3008', 'st_sc3012']);
 
   const noPortrait = Object.values(characters)
     .filter((c) => !c.unreleased && !c.storyOnly && !has('char', c.iconPath))
@@ -130,7 +130,7 @@ it('characters.json, icons.json and skin_list.json agree', () => {
   assert.equal(characters.NP0199.iconPath, 'Icon_Boss_Manageress');
 
   const storyOnly = Object.values(characters).filter((c) => c.storyOnly);
-  assert.equal(storyOnly.length, 21, `story-only rigs: ${storyOnly.length}`);
+  assert.equal(storyOnly.length, 24, `story-only rigs: ${storyOnly.length}`);
   for (const c of storyOnly) {
     assert.ok(c.name && c.actorId, `${c.code} has a script name and actor id`);
     assert.equal(c.characterType, undefined, `${c.code} has no master-data row`);

@@ -31,7 +31,7 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 export const RELEASES: Release[] = [
   {
     date: '2026-12-03',
-    title: { en: 'Gin (Model) and 1.13.5', ko: '진(모델)과 1.13.5' },
+    title: { en: 'Gin (Model), 1.13.5 and a new home page', ko: '진(모델), 1.13.5와 새 홈 화면' },
     entries: [
       {
         kind: 'unit',
@@ -48,12 +48,6 @@ export const RELEASES: Release[] = [
           ko: '1.13.5 데이터 반영, Under, Cover, Wear 이벤트와 스토리 포함',
         },
       },
-    ],
-  },
-  {
-    date: '2026-12-03',
-    title: { en: 'New home page and navigation', ko: '새 홈 화면과 메뉴' },
-    entries: [
       {
         kind: 'feature',
         text: {
