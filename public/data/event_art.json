@@ -4625,6 +4625,87 @@
     "Ev1011_hongjub_running1": "a16b667612cf",
     "Ev1011_hongjub_running2": "0c05ca5ff0dd"
    }
+  },
+  "1013": {
+   "rigs": [],
+   "units": [
+    {
+     "asset": "EV1013_CH0071",
+     "code": "CH0071",
+     "skel": "EV1013_CH0071.skel",
+     "atlas": "EV1013_CH0071.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "EV1013_lobby_ch0071_boring_1",
+      "EV1013_lobby_ch0071_boring_2",
+      "EV1013_lobby_ch0071_idle",
+      "EV1013_lobby_evrnt_01",
+      "EV1013_lobby_evrnt_02",
+      "EV1013_lobby_evrnt_03",
+      "EV1013_lobby_evrnt_04"
+     ],
+     "role": "unit",
+     "start": "EV1013_lobby_ch0071_boring_1"
+    },
+    {
+     "asset": "EV1013_CH0072",
+     "code": "CH0072",
+     "skel": "EV1013_CH0072.skel",
+     "atlas": "EV1013_CH0072.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "EV1013_lobby_ch0072_boring_1",
+      "EV1013_lobby_ch0072_boring_2",
+      "EV1013_lobby_ch0072_idle",
+      "EV1013_lobby_evrnt_01",
+      "EV1013_lobby_evrnt_02",
+      "EV1013_lobby_evrnt_03",
+      "EV1013_lobby_evrnt_04"
+     ],
+     "role": "unit",
+     "start": "EV1013_lobby_ch0072_boring_1"
+    },
+    {
+     "asset": "EV1013_NP0502",
+     "code": "NP0502",
+     "skel": "EV1013_NP0502.skel",
+     "atlas": "EV1013_NP0502.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "EV1013_lobby_event_diet_food_after",
+      "EV1013_lobby_event_diet_food_before",
+      "EV1013_lobby_event_photo_tool_after",
+      "EV1013_lobby_event_photo_tool_before",
+      "EV1013_lobby_event_snow_tool_before",
+      "EV1013_lobby_evrnt_01",
+      "EV1013_lobby_evrnt_02",
+      "EV1013_lobby_evrnt_03",
+      "EV1013_lobby_evrnt_04",
+      "EV1013_lobby_evrnt_04_after_idle",
+      "EV1013_lobby_evrnt_idle"
+     ],
+     "role": "unit",
+     "start": "EV1013_lobby_event_diet_food_after"
+    },
+    {
+     "asset": "EV1013_NP8200",
+     "code": "NP8200",
+     "skel": "EV1013_NP8200.skel",
+     "atlas": "EV1013_NP8200.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "EV1013_lobby_evrnt_01",
+      "EV1013_lobby_evrnt_02",
+      "EV1013_lobby_evrnt_03",
+      "EV1013_lobby_evrnt_04"
+     ],
+     "role": "unit",
+     "start": "EV1013_lobby_evrnt_01"
+    }
+   ],
+   "chibis": [],
+   "stickers": [],
+   "key": "event_1013"
   }
  },
  "hub": {

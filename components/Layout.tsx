@@ -8,6 +8,7 @@ import { LinkPreview } from '@/components/linkPreview';
 import { SpoilerToggle } from '@/components/spoilers';
 import { SyncButton, SyncConflict } from '@/components/syncButton';
 import { LANGS, useLangStore, useT, type UiKey } from '@/lib/i18n';
+import { quickSearchEntries, quickSearchSuggest } from '@/lib/quickSearch';
 
 type NavItem = { href: string; label: UiKey; match: (p: string) => boolean; icon?: NavIconName };
 
@@ -80,7 +81,8 @@ function LanguagePicker() {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { pathname, asPath, basePath } = useRouter();
+  const router = useRouter();
+  const { pathname, asPath, basePath } = router;
   const t = useT();
   const links = (items: NavItem[]) => items.map((item) => ({ href: item.href, label: t(item.label), active: item.match(pathname), icon: item.icon }));
   return (
@@ -98,6 +100,15 @@ export default function Layout({ children }: { children: ReactNode }) {
       actions={<><SyncButton /><SpoilerToggle /><GameTextPicker /><LanguagePicker /></>}
       menu={[{ items: links([HOME]) }, ...NAV_GROUPS.map((g) => ({ title: t(g.title), items: links(g.items) }))]}
       renderLink={nextLinks}
+      search={{
+        load: () => quickSearchEntries([HOME, ...NAV_GROUPS.flatMap((g) => g.items)].map((i) => [i.href, t(i.label)])),
+        suggest: quickSearchSuggest,
+        navigate: (href) => { void router.push(href); },
+        labels: {
+          button: t('quickSearch'), placeholder: t('quickSearchPlaceholder'), recent: t('quickSearchRecent'),
+          empty: t('quickSearchEmpty'), loading: t('loading'), results: t('quickSearchResults'),
+        },
+      }}
       sidebar={{ labels: { nav: t('navSections'), collapse: t('navCollapse'), expand: t('navExpand') } }}
       footer={{
         labels: {
