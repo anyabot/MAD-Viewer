@@ -28,9 +28,9 @@ test.describe('/characters', () => {
     await page.getByRole('button', { name: 'Passion', exact: true }).click();
     await expect.poll(async () => (await count(page)).shown).toBeLessThan(before.shown);
     await expect(page.locator(tile(SAMPLE.character.code))).toHaveCount(0);
-    await page.getByRole('button', { name: 'Drive', exact: true }).click();
+    await page.getByRole('button', { name: 'Urge', exact: true }).click();
     await expect(page.locator(tile(SAMPLE.character.code)).first()).toBeVisible();
-    await page.getByRole('button', { name: 'Drive', exact: true }).click();
+    await page.getByRole('button', { name: 'Urge', exact: true }).click();
     await expect.poll(async () => (await count(page)).shown).toBe(before.shown);
   });
 
