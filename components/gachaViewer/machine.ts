@@ -134,11 +134,11 @@ export function runState(state: GachaState, host: GachaHost): Promise<GachaState
 }
 
 export const STATE_LABEL: Record<GachaState, Localized> = {
-  intro: { en: 'Intro', ko: '인트로' },
-  idle: { en: 'Idle', ko: '대기' },
-  phase1: { en: 'Phase 1', ko: '1단계' },
-  phase2: { en: 'Phase 2', ko: '2단계' },
-  phase3: { en: 'Phase 3', ko: '3단계' },
-  end: { en: 'End', ko: '종료' },
-  done: { en: 'Done', ko: '완료' },
+  intro: { en: 'Intro', ko: '인트로', ja: 'イントロ' },
+  idle: { en: 'Idle', ko: '대기', ja: '待機' },
+  phase1: { en: 'Phase 1', ko: '1단계', ja: 'フェーズ1' },
+  phase2: { en: 'Phase 2', ko: '2단계', ja: 'フェーズ2' },
+  phase3: { en: 'Phase 3', ko: '3단계', ja: 'フェーズ3' },
+  end: { en: 'End', ko: '종료', ja: '終了' },
+  done: { en: 'Done', ko: '완료', ja: '完了' },
 };

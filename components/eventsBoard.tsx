@@ -15,7 +15,7 @@ import {
 import {
   PHASE_LABEL, bannerNames, eventPhase, formatMoment, remaining, zoneLabel, type EventPhase,
 } from '@/lib/events';
-import { gameText, useGameLang, type GameLang } from '@/lib/gameText';
+import { gameName, gameText, useGameLang, type GameLang } from '@/lib/gameText';
 import { pick, useLang, useT, type UiKey } from '@/lib/i18n';
 import { hasIcon } from '@/lib/icons';
 import { itemHref } from '@/lib/items';
@@ -251,7 +251,7 @@ export function PartnerChip({ code, chars, icons, gameLang, pickup = false, rate
 }) {
   const t = useT();
   const entry = chars?.characters[code];
-  const name = (gameLang === 'ko' ? entry?.name : entry?.nameEn || entry?.name) || code;
+  const name = gameName(entry?.name, entry?.nameEn, gameLang) || code;
   return (
     <HStack {...(link ? { as: NextLink, href: characterHref(code) } : {})} spacing={1.5}
       pl={1} pr={2} py={1} borderRadius="md" bg={pickup ? 'whiteAlpha.200' : 'whiteAlpha.100'}

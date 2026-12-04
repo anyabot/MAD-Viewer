@@ -67,12 +67,12 @@ export function LayerPanel(props: {
 export const STORE_META: Record<StoreKey, { short: string; label: Localized; image: string }> = {
   onestore: {
     short: 'ONE',
-    label: { en: 'ONE store — uncensored', ko: '원스토어 — 무수정' },
+    label: { en: 'ONE store — uncensored', ko: '원스토어 — 무수정', ja: 'ONE store — 無修正' },
     image: 'stores/onestore.png',
   },
   google: {
     short: 'GP',
-    label: { en: 'Google Play — censored', ko: '구글 플레이 — 수정판' },
+    label: { en: 'Google Play — censored', ko: '구글 플레이 — 수정판', ja: 'Google Play — 修正版' },
     image: 'stores/google.png',
   },
 };

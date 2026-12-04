@@ -28,16 +28,17 @@ setTextResolver(dataText);
 const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const KOREAN_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=optional';
+const JAPANESE_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=optional';
 
-// The stylesheet alone is 90 KiB, so only a visitor reading Korean pays for it.
-function useKoreanFont(wanted: boolean) {
+// The stylesheet alone is 90 KiB, so only a visitor reading that script pays for it.
+function useFont(href: string, wanted: boolean) {
   useEffect(() => {
-    if (!wanted || document.querySelector(`link[href="${KOREAN_FONT}"]`)) return;
+    if (!wanted || document.querySelector(`link[href="${href}"]`)) return;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = KOREAN_FONT;
+    link.href = href;
     document.head.appendChild(link);
-  }, [wanted]);
+  }, [href, wanted]);
 }
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -56,7 +57,8 @@ export default function App({ Component, pageProps }: AppProps) {
   useEffect(startSync, []);
   const lang = useLangStore((s) => s.lang);
   const gameLang = useGameLang();
-  useKoreanFont(lang === 'ko' || gameLang === 'ko');
+  useFont(KOREAN_FONT, lang === 'ko' || gameLang === 'ko');
+  useFont(JAPANESE_FONT, lang === 'ja' || gameLang === 'ja');
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   return (
     <>

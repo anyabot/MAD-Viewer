@@ -49,7 +49,7 @@ export async function quickSearchEntries(pages: [href: string, label: string][])
     if (hideSpoilers() && itemIsSpoiler(item, b.facts)) continue;
     const name = gameText(item.name, l);
     if (!name) continue;
-    const other = gameText(item.name, l === 'ko' ? 'en' : 'ko');
+    const other = gameText(item.name, l === 'en' ? 'ko' : 'en');
     const group = DROP_ICON_GROUPS.find((g) => resolveIcon(b.icons, g, [item.icon])) ?? 'item';
     out.push({
       name, alt: other && other !== name ? [other] : undefined, kind: t('quickSearchItem'), href: itemHref(ref),

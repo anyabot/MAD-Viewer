@@ -15,7 +15,7 @@ import {
   type CharacterData, type EventIndex, type GrowthData, type IconManifest, type StageData,
 } from '@/lib/data';
 import { useFarm } from '@/lib/farmStore';
-import { gameText, useGameLang, type GameLang } from '@/lib/gameText';
+import { gameName, gameText, useGameLang, type GameLang } from '@/lib/gameText';
 import { pick, useLang, useT, type UiKey } from '@/lib/i18n';
 import { hasIcon } from '@/lib/icons';
 import {
@@ -86,7 +86,7 @@ function ItemContent() {
 
   const name = gameText(entry.name, gameLang);
   const owner = entry.code ? chars?.characters[entry.code] : undefined;
-  const ownerName = owner ? (gameLang === 'ko' ? owner.name : owner.nameEn || owner.name) : '';
+  const ownerName = owner ? gameName(owner.name, owner.nameEn, gameLang) : '';
   const fill = (text: string) => text.replace('{0}', ownerName);
   const group = DROP_ICON_GROUPS.find((g) => hasIcon(icons, g, entry.icon)) ?? 'item';
   const spoilerUnit = (code: string) => hide && !!facts?.units.has(code);
@@ -100,7 +100,7 @@ function ItemContent() {
   const needBy = Object.entries(needs?.byUnit[ref] ?? {}).filter(([code]) => !spoilerUnit(code)).sort((a, b) => b[1] - a[1]);
   const charName = (code: string) => {
     const c = chars?.characters[code];
-    return (gameLang === 'ko' ? c?.name : c?.nameEn || c?.name) || code;
+    return gameName(c?.name, c?.nameEn, gameLang) || code;
   };
 
   return (
@@ -274,7 +274,7 @@ function RewardTile({ reward, index, icons, chars, gameLang }: {
       <HStack as={NextLink} href={characterHref(reward.code)} spacing={1.5} pl={1} pr={2} py={1}
         borderRadius="md" bg="whiteAlpha.100">
         <GameIcon manifest={icons} group="char" names={[c?.iconPath, `Icon_${reward.code}`]} size={7} borderRadius="full" />
-        <Text fontSize="xs">{(gameLang === 'ko' ? c?.name : c?.nameEn || c?.name) || reward.code}</Text>
+        <Text fontSize="xs">{gameName(c?.name, c?.nameEn, gameLang) || reward.code}</Text>
       </HStack>
     );
   }

@@ -295,7 +295,7 @@ export default function CharacterPage({ seo }: { seo: CharacterSeo | null }) {
   if (bond && bondChats?.length) {
     tabs.push({
       key: 'bond',
-      label: dataText(lang, '모찌톡', 'MochiTalk'),
+      label: lang === 'ja' ? 'もちトーク' : dataText(lang, '모찌톡', 'MochiTalk'),
       count: bondChats.length,
       panel: (
         <BondChats code={entry.code} chats={bondChats} refs={bond.refs} chars={chars} icons={icons}
@@ -499,7 +499,7 @@ function Infobox({ entry, data, icons, accent, skins }: {
     if (!row || value == null) continue;
     // The other language's name sits beside it, since the game names a type in
     // both and neither is a translation of the other.
-    const alt = lang === 'ko' ? row.en : row.name;
+    const alt = lang === 'en' ? row.name : row.en;
     const link = (
       <FilterLink onClick={() => focusType(table, value, !isPlayable(entry))}>
         <GameIcon manifest={icons} group="ui" names={typeIcons(row)} size={5}
@@ -623,7 +623,7 @@ function EquipmentSlots({ entry, data, icons }: {
             <VStack key={slot.type} spacing={0.5} flex="1" minW={0}>
               <GameIcon manifest={icons} group="equip" name={slot.icon} size={10} />
               <Text fontSize="xs" color="gray.300" noOfLines={1}>{label}</Text>
-              {slot.name && slot.name !== label && (
+              {lang !== 'ja' && slot.name && slot.name !== label && (
                 <Text fontSize="0.6rem" color="gray.600" noOfLines={1}>{slot.name}</Text>
               )}
             </VStack>
@@ -753,7 +753,7 @@ function GearSlot({ slot, icons, tier, level, onChange }: {
       <HStack spacing={2} align="center" mb={1}>
         <GameIcon manifest={icons} group="equip" name={slot.icon} size={7} />
         <Text fontSize="sm">{label}</Text>
-        {slot.name && slot.name !== label && (
+        {lang !== 'ja' && slot.name && slot.name !== label && (
           <Text fontSize="xs" color="gray.600">{slot.name}</Text>
         )}
       </HStack>

@@ -11,15 +11,16 @@ describe('changelog', () => {
     expect([...dates].sort().reverse()).toEqual(dates);
   });
 
-  it('writes every title and line in en and ko', () => {
+  it('writes every title and line in en, ko and ja', () => {
     const bad: string[] = [];
     for (const r of RELEASES) {
-      if (Object.keys(r.title).sort().join() !== 'en,ko' || !r.title.en.trim() || !r.title.ko.trim()) bad.push(`${r.date} title`);
+      if (Object.keys(r.title).sort().join() !== 'en,ja,ko' || !r.title.en.trim() || !r.title.ko.trim() || !r.title.ja.trim()) bad.push(`${r.date} title`);
       if (!r.entries.length) bad.push(`${r.date} has no entries`);
       for (const e of r.entries) {
-        if (Object.keys(e.text).sort().join() !== 'en,ko') bad.push(`${r.date}: ${e.text.en}`);
+        if (Object.keys(e.text).sort().join() !== 'en,ja,ko') bad.push(`${r.date}: ${e.text.en}`);
         for (const text of Object.values(e.text) as string[]) if (!text.trim() || text.trim() !== text) bad.push(`${r.date}: untrimmed "${text}"`);
         if (!/[가-힣]/.test(e.text.ko)) bad.push(`${r.date}: ko line is not Korean: ${e.text.ko}`);
+        if (!/[぀-ヿ一-鿿]/.test(e.text.ja)) bad.push(`${r.date}: ja line is not Japanese: ${e.text.ja}`);
         if (e.code && !/^CH\d{4}$/.test(e.code)) bad.push(`${r.date}: ${e.code}`);
       }
     }
@@ -30,7 +31,7 @@ describe('changelog', () => {
     const kinds = new Set(RELEASES.flatMap((r) => r.entries.map((e) => e.kind)));
     for (const kind of kinds) {
       expect(KIND_ORDER).toContain(kind);
-      expect(Object.keys(KIND_LABEL[kind]).sort()).toEqual(['en', 'ko']);
+      expect(Object.keys(KIND_LABEL[kind]).sort()).toEqual(['en', 'ja', 'ko']);
     }
     for (const kind of ['unit', 'scene', 'feature'] as const) expect(kinds.has(kind)).toBe(true);
   });

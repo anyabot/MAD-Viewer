@@ -14,6 +14,16 @@ test.describe('language', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
+  test('switching to Japanese relabels the site and persists', async ({ page }) => {
+    await openSettled(page, '/characters/');
+    await page.getByRole('button', { name: '日本語', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+    await expect(page.getByRole('link', { name: 'キャラクター', exact: true }).first()).toBeVisible();
+    expect(await stored(page, 'mad.lang')).toContain('ja');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  });
+
   test('game text language is separate from the site language', async ({ page }) => {
     await openSettled(page, `/character/${SAMPLE.character.code}/`);
     await expect(page.getByRole('heading', { name: SAMPLE.character.name, level: 1 })).toBeVisible();

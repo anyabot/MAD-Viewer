@@ -15,7 +15,7 @@ import {
 import { HubArtView, hubStem } from '@/components/hubArt';
 import { formatMoment } from '@/lib/events';
 import { gameText, useGameLang, type GameLang } from '@/lib/gameText';
-import { useLang, useT, type UiKey } from '@/lib/i18n';
+import { useLang, useT, type Lang, type UiKey } from '@/lib/i18n';
 import { useSpoilerFilter, withoutRewardSpoilers } from '@/lib/spoilers';
 
 type Ctx = RewardCtx;
@@ -49,7 +49,7 @@ function SeasonSelect({ options, value, onChange }: {
   );
 }
 
-function seasonLabel(w: RewardWindow | undefined, lang: 'en' | 'ko', serverTime: boolean): string {
+function seasonLabel(w: RewardWindow | undefined, lang: Lang, serverTime: boolean): string {
   return w ? formatMoment(w.start, lang, serverTime).replace(/,? \d{2}:\d{2}$/, '') : '';
 }
 
