@@ -192,7 +192,7 @@ function withSeasonModes(data: StageData, rewards: RewardIndex): StageData {
   const modes = [...data.modes];
   let at = modes.findIndex((m) => m.key === 'nemesis');
   if (at < 0) {
-    modes.push({ key: 'nemesis', label: { en: 'Nemesis', ko: '네메시스' }, tile: rewards.nemesis.tile });
+    modes.push({ key: 'nemesis', label: { en: 'Nemesis', ko: '네메시스', ja: 'ネメシス' }, tile: rewards.nemesis.tile });
     at = modes.length - 1;
   }
   if (!modes.some((m) => m.key === 'arena')) {

@@ -3,63 +3,64 @@ import type {
   DropEntry, StageData, StageDrop, StageEntry, StageGroup, StageSubMission, StageZone,
   WaveSlot,
 } from '@/lib/data';
-import type { Lang, Localized } from '@/lib/i18n';
+import type { DataLocalized, Lang, Localized } from '@/lib/i18n';
+import { gameLabel } from './characters.ts';
 
-function say(value: Localized | null | undefined, lang: Lang): string {
-  return value ? value[lang] : '';
+function say(value: DataLocalized | null | undefined, lang: Lang): string {
+  return value ? value[lang] || gameLabel(lang, value.ko, value.en) : '';
 }
 
 export const DIFFICULTY_ORDER = ['normal', 'hard', 'very_hard', 'challenge'];
 
 export const DIFFICULTY_LABEL: Record<string, Localized> = {
-  normal: { en: 'Normal', ko: '노말' },
-  hard: { en: 'Hard', ko: '하드' },
-  very_hard: { en: 'Very hard', ko: '베리 하드' },
-  challenge: { en: 'Challenge', ko: '챌린지' },
+  normal: { en: 'Normal', ko: '노말', ja: 'ノーマル' },
+  hard: { en: 'Hard', ko: '하드', ja: 'ハード' },
+  very_hard: { en: 'Very hard', ko: '베리 하드', ja: 'ベリーハード' },
+  challenge: { en: 'Challenge', ko: '챌린지', ja: 'チャレンジ' },
 };
 
 // `WAVE_ENCOUNTER_TYPE`: whether the enemies stand waiting or run in.
 export const ENCOUNTER_LABEL: Record<string, Localized> = {
-  place: { en: 'Waiting', ko: '배치' },
-  run: { en: 'Charges in', ko: '돌진' },
+  place: { en: 'Waiting', ko: '배치', ja: '待機' },
+  run: { en: 'Charges in', ko: '돌진', ja: '突入' },
 };
 
 export const EVENT_LABEL: Record<string, Localized> = {
-  dialogue: { en: 'Dialogue', ko: '대사' },
-  bgm: { en: 'BGM change', ko: 'BGM 변경' },
-  map_time: { en: 'Map time', ko: '맵 시간' },
-  force_outcome: { en: 'Forced outcome', ko: '결과 확정' },
-  battle_dialogue: { en: 'Battle dialogue', ko: '전투 대사' },
-  pause: { en: 'Pause', ko: '일시정지' },
-  tutorial: { en: 'Tutorial', ko: '튜토리얼' },
-  input_off: { en: 'Input locked', ko: '입력 잠금' },
-  input_on: { en: 'Input unlocked', ko: '입력 해제' },
-  burst_on: { en: 'Burst enabled', ko: '버스트 허용' },
-  burst_off: { en: 'Burst disabled', ko: '버스트 차단' },
-  burst_charge: { en: 'Burst charged', ko: '버스트 충전' },
+  dialogue: { en: 'Dialogue', ko: '대사', ja: 'セリフ' },
+  bgm: { en: 'BGM change', ko: 'BGM 변경', ja: 'BGM変更' },
+  map_time: { en: 'Map time', ko: '맵 시간', ja: 'マップの時間' },
+  force_outcome: { en: 'Forced outcome', ko: '결과 확정', ja: '結果確定' },
+  battle_dialogue: { en: 'Battle dialogue', ko: '전투 대사', ja: '戦闘中のセリフ' },
+  pause: { en: 'Pause', ko: '일시정지', ja: '一時停止' },
+  tutorial: { en: 'Tutorial', ko: '튜토리얼', ja: 'チュートリアル' },
+  input_off: { en: 'Input locked', ko: '입력 잠금', ja: '入力ロック' },
+  input_on: { en: 'Input unlocked', ko: '입력 해제', ja: '入力ロック解除' },
+  burst_on: { en: 'Burst enabled', ko: '버스트 허용', ja: 'バースト許可' },
+  burst_off: { en: 'Burst disabled', ko: '버스트 차단', ja: 'バースト禁止' },
+  burst_charge: { en: 'Burst charged', ko: '버스트 충전', ja: 'バーストチャージ' },
 };
 
 export const TRIGGER_LABEL: Record<string, Localized> = {
-  enemy_encounter: { en: 'On encounter', ko: '조우 시' },
-  battle_start: { en: 'On battle start', ko: '전투 시작 시' },
-  before_wave_move: { en: 'Before the next wave', ko: '다음 웨이브 전' },
-  boss_hp_rate: { en: 'At a boss HP threshold', ko: '보스 체력 비율' },
-  boss_hp_bar: { en: 'At a boss HP bar', ko: '보스 체력바' },
-  chain: { en: 'Chained', ko: '연쇄' },
-  skill_trigger: { en: 'On a skill trigger', ko: '스킬 트리거' },
+  enemy_encounter: { en: 'On encounter', ko: '조우 시', ja: '遭遇時' },
+  battle_start: { en: 'On battle start', ko: '전투 시작 시', ja: '戦闘開始時' },
+  before_wave_move: { en: 'Before the next wave', ko: '다음 웨이브 전', ja: '次のWAVEの前' },
+  boss_hp_rate: { en: 'At a boss HP threshold', ko: '보스 체력 비율', ja: 'ボスの体力の割合' },
+  boss_hp_bar: { en: 'At a boss HP bar', ko: '보스 체력바', ja: 'ボスの体力ゲージ' },
+  chain: { en: 'Chained', ko: '연쇄', ja: '連鎖' },
+  skill_trigger: { en: 'On a skill trigger', ko: '스킬 트리거', ja: 'スキルトリガー' },
 };
 
 export const CHANNEL_LABEL: Record<string, Localized> = {
-  first: { en: 'First clear', ko: '최초 클리어' },
-  star: { en: 'Missions', ko: '임무' },
-  repeat: { en: 'Every clear', ko: '반복 보상' },
+  first: { en: 'First clear', ko: '최초 클리어', ja: '初回クリア' },
+  star: { en: 'Missions', ko: '임무', ja: 'ミッション' },
+  repeat: { en: 'Every clear', ko: '반복 보상', ja: '毎回の報酬' },
 };
 
 // `DROP_TYPE`: `always` and a full `drop_per` both mean guaranteed, so only the surprising ones are named.
 export const DROP_LABEL: Record<string, Localized> = {
-  weight: { en: 'weighted', ko: '가중치' },
-  boss_hp: { en: 'by boss HP', ko: '보스 체력' },
-  prob: { en: 'chance', ko: '확률' },
+  weight: { en: 'weighted', ko: '가중치', ja: '重み付き' },
+  boss_hp: { en: 'by boss HP', ko: '보스 체력', ja: 'ボスの体力' },
+  prob: { en: 'chance', ko: '확률', ja: '確率' },
 };
 
 export const CHANNEL_ORDER = ['first', 'star', 'repeat'] as const;
@@ -89,8 +90,7 @@ export function dropName(
   data: StageData, drop: StageDrop, lang: Lang = 'en',
 ): string {
   const entry = dropEntry(data, drop);
-  const both = lang === 'en' ? [entry?.nameEn, entry?.name] : [entry?.name, entry?.nameEn];
-  return both.find(Boolean) || `${drop.type} ${drop.id}`;
+  return gameLabel(lang, entry?.name, entry?.nameEn) || `${drop.type} ${drop.id}`;
 }
 
 export function zoneOf(data: StageData, stage: StageEntry): StageZone | null {
@@ -199,12 +199,13 @@ export function groupLabel(data: StageData, group: StageGroup, lang: Lang): stri
   const own = say(group.name, lang) || group.name?.ko;
   if (own) return own;
   if (group.archiveDifficulty != null) {
+    if (lang === 'ja') return `難易度 ${group.archiveDifficulty} · 戦闘 ${group.archiveNode}`;
     return lang === 'ko'
       ? `난이도 ${group.archiveDifficulty} · 전투 ${group.archiveNode}`
       : `Difficulty ${group.archiveDifficulty} · Battle ${group.archiveNode}`;
   }
   if (group.chapter != null) {
-    return lang === 'ko' ? `${group.chapter}장` : `Chapter ${group.chapter}`;
+    return lang === 'ko' ? `${group.chapter}장` : lang === 'ja' ? `第${group.chapter}章` : `Chapter ${group.chapter}`;
   }
   if (group.order != null) return `${modeLabel(data, group.mode, lang)} ${group.order}`;
   return group.devName || modeLabel(data, group.mode, lang);
@@ -253,7 +254,7 @@ export function stageGroups(data: StageData, mode: string): StageGrouping[] {
 
 export type ModeSummary = {
   key: string;
-  label: Localized;
+  label: DataLocalized;
   groups: number;
   stages: number;
   /** The live group's art where a mode has one, else its first group's. */

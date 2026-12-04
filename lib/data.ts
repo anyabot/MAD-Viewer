@@ -1,7 +1,7 @@
 // Fetched at runtime: refreshing the data needs no rebuild.
 import { createJsonLoader, trimSlash } from '@altterisk/game-hub/data';
 import type { SkinKind, StoreKey } from '@/components/skinViewer/types';
-import type { Localized } from '@/lib/i18n';
+import type { DataLocalized, Localized } from '@/lib/i18n';
 import type { SceneTimelineData } from '@/components/skinViewer/scenes';
 import type { VoiceIndex } from '@/lib/voice';
 import type { SceneAudioIndex } from '@/lib/sceneAudio';
@@ -574,7 +574,7 @@ export type WaveEvent = {
   /** A named `WAVE_CUSTOM_ACTIVE_EVENT_TYPE`, or its raw constant. */
   kind: string;
   value?: string | null;
-  lines?: { order: number; icon: string | null; text: Localized | null }[] | null;
+  lines?: { order: number; icon: string | null; text: DataLocalized | null }[] | null;
 };
 
 export type StageWave = {
@@ -618,7 +618,7 @@ export type StageEntry = {
   /** The only difficulty signal a story stage carries. */
   nameKey?: string;
   /** The game's `{0}`-style template; the arguments are filled by `stageName`. */
-  nameTemplate?: Localized;
+  nameTemplate?: DataLocalized;
   /** Korean authoring name, the only name a narrative stage has. */
   devName?: string;
   /** The Nemesis boss this stage fields, where the family names one. */
@@ -644,7 +644,7 @@ export type StageZone = {
   order?: number;
   difficulty?: string;
   /** Absent for the story zones, whose `zone_name_id` has no `Lang_Data` row. */
-  name?: Localized;
+  name?: DataLocalized;
   /** Korean authoring name; the story zones' only name. */
   devName?: string;
   /** `zone` icon group. Only the story and event zones have one. */
@@ -655,7 +655,7 @@ export type StageZone = {
 export type StageGroup = {
   key: string;
   mode: string;
-  name?: Localized;
+  name?: DataLocalized;
   devName?: string;
   /** Sort key within the mode. */
   order?: number;
@@ -679,11 +679,11 @@ export type StageSubMission = {
   /** A party check's first value is a row of `checkTable`, not a count. */
   values: number[];
   checkTable?: keyof CharacterData['types'];
-  text: Localized | null;
+  text: DataLocalized | null;
 };
 
 export type StageData = {
-  modes: { key: string; label: Localized; tile?: string }[];
+  modes: { key: string; label: DataLocalized; tile?: string }[];
   /** Keyed by zone id. */
   zones: Record<string, StageZone>;
   /** Keyed by `StageEntry.group`. */
@@ -1518,11 +1518,11 @@ export function loadBondText(lang: GameLang, code: string): Promise<BondText> {
 }
 
 export const KIND_LABEL: Record<SkinKind, Localized> = {
-  standing: { en: 'Standing', ko: '스탠딩' },
-  affection: { en: 'Affection', ko: '어펙션' },
-  desire: { en: 'Desire', ko: '데자이어' },
-  pleasure: { en: 'Pleasure', ko: '플레저' },
-  drama: { en: 'Drama', ko: '드라마' },
+  standing: { en: 'Standing', ko: '스탠딩', ja: '立ち絵' },
+  affection: { en: 'Affection', ko: '어펙션', ja: 'アフェクション' },
+  desire: { en: 'Desire', ko: '데자이어', ja: 'デザイア' },
+  pleasure: { en: 'Pleasure', ko: '플레저', ja: 'プレジャー' },
+  drama: { en: 'Drama', ko: '드라마', ja: 'ドラマ' },
 };
 
 export const KIND_BADGE: Record<SkinKind, string> = {

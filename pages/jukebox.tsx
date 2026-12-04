@@ -8,20 +8,20 @@ import { Panel } from '@altterisk/game-hub';
 import { loadSceneAudio } from '@/lib/data';
 import { Jukebox } from '@/lib/jukebox';
 import type { BgmTrack } from '@/lib/sceneAudio';
-import { pick, useLang, useT, type Localized } from '@/lib/i18n';
+import { pick, useLang, useT, type Lang, type Localized } from '@/lib/i18n';
 
 const GROUP_LABEL: Record<string, Localized> = {
-  outgame: { en: 'Menus', ko: '메뉴' },
-  story: { en: 'Story', ko: '스토리' },
-  battle: { en: 'Battle', ko: '전투' },
-  event: { en: 'Event', ko: '이벤트' },
-  faction: { en: 'Faction', ko: '세력' },
-  character: { en: 'Character', ko: '캐릭터' },
-  romance: { en: 'Romance', ko: '로맨스' },
-  minigame: { en: 'Minigame', ko: '미니게임' },
+  outgame: { en: 'Menus', ko: '메뉴', ja: 'メニュー' },
+  story: { en: 'Story', ko: '스토리', ja: 'ストーリー' },
+  battle: { en: 'Battle', ko: '전투', ja: '戦闘' },
+  event: { en: 'Event', ko: '이벤트', ja: 'イベント' },
+  faction: { en: 'Faction', ko: '세력', ja: 'ファクション' },
+  character: { en: 'Character', ko: '캐릭터', ja: 'キャラクター' },
+  romance: { en: 'Romance', ko: '로맨스', ja: 'ロマンス' },
+  minigame: { en: 'Minigame', ko: '미니게임', ja: 'ミニゲーム' },
 };
 
-function groupLabel(group: string, lang: 'en' | 'ko'): string {
+function groupLabel(group: string, lang: Lang): string {
   return GROUP_LABEL[group] ? pick(GROUP_LABEL[group], lang) : group;
 }
 

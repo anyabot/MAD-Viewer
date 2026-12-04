@@ -55,15 +55,15 @@ export const CATEGORY_ORDER: ItemCategory[] = [
 ];
 
 export const CATEGORY_LABEL: Record<ItemCategory, Localized> = {
-  material: { en: 'Materials', ko: '재료' },
-  memory: { en: 'Memories', ko: '메모리' },
-  gift: { en: 'Gifts', ko: '선물' },
-  box: { en: 'Boxes', ko: '상자' },
-  ticket: { en: 'Tickets', ko: '티켓' },
-  equipment: { en: 'Equipment', ko: '장비' },
-  currency: { en: 'Currencies', ko: '재화' },
-  decoration: { en: 'Profile decorations', ko: '프로필 꾸미기' },
-  other: { en: 'Other', ko: '기타' },
+  material: { en: 'Materials', ko: '재료', ja: '素材' },
+  memory: { en: 'Memories', ko: '메모리', ja: 'メモリー' },
+  gift: { en: 'Gifts', ko: '선물', ja: 'プレゼント' },
+  box: { en: 'Boxes', ko: '상자', ja: 'ボックス' },
+  ticket: { en: 'Tickets', ko: '티켓', ja: 'チケット' },
+  equipment: { en: 'Equipment', ko: '장비', ja: '装備' },
+  currency: { en: 'Currencies', ko: '재화', ja: '通貨' },
+  decoration: { en: 'Profile decorations', ko: '프로필 꾸미기', ja: 'プロフィール装飾' },
+  other: { en: 'Other', ko: '기타', ja: 'その他' },
 };
 
 export type StageSourceRow = {

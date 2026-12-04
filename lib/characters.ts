@@ -20,11 +20,11 @@ export const TYPE_FIELD: Record<TypeTable, keyof CharacterEntry> = {
 };
 
 export const TYPE_LABEL: Record<TypeTable, Localized> = {
-  attribute: { en: 'Element', ko: '속성' },
-  role: { en: 'Role', ko: '역할' },
-  position: { en: 'Position', ko: '포지션' },
-  division: { en: 'Division', ko: '진영' },
-  faction: { en: 'Faction', ko: '소속' },
+  attribute: { en: 'Element', ko: '속성', ja: '属性' },
+  role: { en: 'Role', ko: '역할', ja: '役割' },
+  position: { en: 'Position', ko: '포지션', ja: 'ポジション' },
+  division: { en: 'Division', ko: '진영', ja: 'ディビジョン' },
+  faction: { en: 'Faction', ko: '소속', ja: 'ファクション' },
 };
 
 export function typeValue(entry: CharacterEntry, table: TypeTable): number | null {
@@ -66,10 +66,20 @@ export function typeIcons(t: TypeEntry | null): string[] {
   return t.icons?.length ? t.icons : (t.icon ? [t.icon] : []);
 }
 
+export function tr(lang: Lang, en: string, ko: string, ja: string): string {
+  return lang === 'ko' ? ko : lang === 'ja' ? ja : en;
+}
+
+// A game label carried as Korean and English; other locales go through the app's resolver.
+export function gameLabel(lang: Lang, ko?: string | null, en?: string | null): string {
+  if (resolveText) return resolveText(lang, ko, en);
+  return (lang === 'ko' ? ko || en : en || ko) || '';
+}
+
 // A row the generator's table does not cover yet still has to render.
 export function typeLabel(t: TypeEntry | null, lang: Lang = 'en'): string {
   if (!t) return '';
-  return lang === 'ko' ? (t.name || t.en || '') : (t.en || t.name);
+  return gameLabel(lang, t.name, t.en);
 }
 
 // One rendered description per skill level, so an index stays valid either way.
@@ -103,9 +113,9 @@ export function hasProfile(entry: CharacterEntry): boolean {
 
 // A playable character and a non-character asset both go unbadged.
 const ROSTER_NOTE: Record<string, Localized> = {
-  unreleased: { en: 'UNRELEASED', ko: '미출시' },
-  story: { en: 'STORY', ko: '스토리' },
-  npc: { en: 'NPC', ko: 'NPC' },
+  unreleased: { en: 'UNRELEASED', ko: '미출시', ja: '未実装' },
+  story: { en: 'STORY', ko: '스토리', ja: 'ストーリー' },
+  npc: { en: 'NPC', ko: 'NPC', ja: 'NPC' },
 };
 
 export function rosterNote(
@@ -136,6 +146,7 @@ export function characterName(entry: CharacterEntry | null, lang: Lang = 'en'): 
 
 export function characterSubName(entry: CharacterEntry | null, lang: Lang = 'en'): string {
   if (!entry || !entry.nameEn) return '';
+  if (lang === 'ja') return characterName(entry, lang) === entry.nameEn ? '' : entry.nameEn;
   if (resolveText) {
     const primary = resolveText(lang, entry.name, entry.nameEn);
     return primary === entry.name ? entry.nameEn : entry.name;
@@ -158,6 +169,7 @@ export function birthdayText(entry: CharacterEntry, lang: Lang = 'en'): string |
   const b = entry.birthday;
   if (!b || b.length < 2 || !b[0]) return null;
   if (lang === 'ko') return `${b[0]}월 ${b[1]}일`;
+  if (lang === 'ja') return `${b[0]}月${b[1]}日`;
   return `${MONTHS[b[0] - 1] ?? b[0]} ${b[1]}`;
 }
 
@@ -165,7 +177,7 @@ export function birthdayText(entry: CharacterEntry, lang: Lang = 'en'): string |
 export function lockedUntilText(iso: string, lang: Lang = 'en'): string {
   const at = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(at.getTime())) return iso;
-  return at.toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-GB', {
+  return at.toLocaleDateString(tr(lang, 'en-GB', 'ko-KR', 'ja-JP'), {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
   });
 }
@@ -196,8 +208,7 @@ export function equipLabel(
   slot: { type: number; name?: string | null; nameEn?: string | null },
   lang: Lang = 'en',
 ): string {
-  const both = lang === 'en' ? [slot.nameEn, slot.name] : [slot.name, slot.nameEn];
-  return both.find(Boolean) || String(slot.type);
+  return gameLabel(lang, slot.name, slot.nameEn) || String(slot.type);
 }
 
 export function equipmentSlotsOf(
@@ -364,8 +375,8 @@ export function computeStats(
     if (!own && !gear && !bond && !infused) continue;
     rows.push({
       stat,
-      label: (lang === 'ko' ? type.name : type.en) || labelOf(STAT_LABEL, stat, lang),
-      name: lang === 'ko' ? type.en : type.name,
+      label: gameLabel(lang, type.name, type.en) || labelOf(STAT_LABEL, stat, lang),
+      name: lang === 'en' ? type.name : type.en,
       display: type.display,
       base: own,
       equipment: gear,
@@ -380,24 +391,24 @@ export function computeStats(
 
 // `duration_categorize_type` on a buff's define row.
 export const BUFF_CATEGORY: Record<number, { label: Localized; scheme: string }> = {
-  1: { label: { en: 'Buff', ko: '버프' }, scheme: 'green' },
-  2: { label: { en: 'Debuff', ko: '디버프' }, scheme: 'red' },
-  3: { label: { en: 'CC', ko: '군중 제어' }, scheme: 'purple' },
+  1: { label: { en: 'Buff', ko: '버프', ja: 'バフ' }, scheme: 'green' },
+  2: { label: { en: 'Debuff', ko: '디버프', ja: 'デバフ' }, scheme: 'red' },
+  3: { label: { en: 'CC', ko: '군중 제어', ja: 'CC' }, scheme: 'purple' },
 };
 
 // `is_can_dispel` on the same define row.
 export const DISPEL_LABEL: Record<'yes' | 'no', Localized> = {
-  yes: { en: 'Removable', ko: '해제 가능' },
-  no: { en: 'Unremovable', ko: '해제 불가' },
+  yes: { en: 'Removable', ko: '해제 가능', ja: '解除可能' },
+  no: { en: 'Unremovable', ko: '해제 불가', ja: '解除不可' },
 };
 
 // `skill_categorize_type`, which is what the game groups slots by.
 export const SKILL_CATEGORY_LABEL: Record<number, Localized> = {
-  1: { en: 'Normal attack', ko: '일반 공격' },
-  2: { en: 'Skill', ko: '스킬' },
-  3: { en: 'Burst', ko: '버스트' },
-  4: { en: 'Passive', ko: '패시브' },
-  5: { en: 'Trigger', ko: '트리거' },
+  1: { en: 'Normal attack', ko: '일반 공격', ja: '通常攻撃' },
+  2: { en: 'Skill', ko: '스킬', ja: 'スキル' },
+  3: { en: 'Burst', ko: '버스트', ja: 'バースト' },
+  4: { en: 'Passive', ko: '패시브', ja: 'パッシブ' },
+  5: { en: 'Trigger', ko: '트리거', ja: 'トリガー' },
 };
 
 // A grade below the character's own rarity is still listed, which is what makes the passive's tiers visible.
@@ -424,71 +435,71 @@ export function skillGrades(entry: CharacterEntry, data: CharacterData): number[
 
 // `ONETIME_EFFECT_TYPE` and `DURATION_EFFECT_TYPE` share one table and do not collide.
 export const OP_LABEL: Record<string, Localized> = {
-  MARKER: { en: 'Internal state', ko: '내부 상태' },
-  EMPTY_EFFECT: { en: 'No effect', ko: '효과 없음' },
-  ADD_DAMAGE: { en: 'Damage', ko: '피해' },
-  ADD_HEAL: { en: 'Heal', ko: '회복' },
-  ADD_FORCE_CRITICAL_DAMAGE: { en: 'Set critical chance', ko: '치명타 확률 지정' },
-  ADD_FORCE_PENETRATION_DAMAGE: { en: 'Set penetration', ko: '관통 지정' },
-  REDUCE_BURST_COOLDOWN: { en: 'Burst cooldown down', ko: '버스트 재사용 대기 감소' },
-  UNSUMMON: { en: 'Unsummon', ko: '소환 해제' },
-  CLEAR_DURATION_DEFINE_ID: { en: 'Remove a named state', ko: '지정 상태 해제' },
-  CLEAR_DURATION_CATEGORIZE_TYPE: { en: 'Cleanse', ko: '상태 정화' },
-  CC_KNOCKBACK: { en: 'Knockback', ko: '넉백' },
-  CC_HIT_REACTION: { en: 'Hit reaction', ko: '피격 경직' },
-  SUMMON_HP: { en: 'Summon HP', ko: '소환수 체력' },
-  BUFF_TOTAL_DAMAGE_BARRIER: { en: 'Shield', ko: '보호막' },
-  BUFF_PHYSICS_ATTACK_UP: { en: 'Attack up', ko: '공격력 증가' },
-  BUFF_PHYSICS_DEFEND_UP: { en: 'Defence up', ko: '방어력 증가' },
-  BUFF_PHYSICS_CRITICAL_CHANCE_UP: { en: 'Crit rate up', ko: '치명 증가' },
-  BUFF_PHYSICS_CRITICAL_POWER_ADD_UP: { en: 'Crit damage up', ko: '치명 피해 증가' },
-  BUFF_EVASION_UP: { en: 'Evasion up', ko: '회피 증가' },
-  BUFF_ACCURACY_UP: { en: 'Accuracy up', ko: '명중 증가' },
-  BUFF_HEAL_UP: { en: 'Healing up', ko: '치유력 증가' },
-  BUFF_MAX_HP_UP: { en: 'Max HP up', ko: '최대 체력 증가' },
-  BUFF_WEIGHT_UP: { en: 'Weight up', ko: '무게 증가' },
-  BUFF_TOUGHNESS_UP: { en: 'Toughness up', ko: '강인함 증가' },
-  BUFF_PENETRATE_UP: { en: 'Penetration up', ko: '관통력 증가' },
-  BUFF_PENETRATE_DEFENSE_UP: { en: 'Penetration resist up', ko: '관통 저항 증가' },
-  BUFF_CRITICAL_CHANCE_RESIST: { en: 'Crit rate resist up', ko: '치명 저항 증가' },
-  BUFF_CRITICAL_POWER_ADD_RESIST: { en: 'Crit damage resist up', ko: '치명 피해 저항 증가' },
-  BUFF_HEAL_RECEIVE: { en: 'Healing received up', ko: '받는 치유량 증가' },
-  BUFF_ATTACK_SPEED_UP: { en: 'Attack speed up', ko: '공격 속도 증가' },
-  DAMAGE_REDUCE: { en: 'Damage taken down', ko: '받는 피해 감소' },
-  BUFF_SPIRITLINK: { en: 'Spirit link', ko: '영혼 연결' },
-  DEBUFF_PHYSICS_ATTACK_DOWN: { en: 'Attack down', ko: '공격력 감소' },
-  DEBUFF_PHYSICS_DEFEND_DOWN: { en: 'Defence down', ko: '방어력 감소' },
-  DEBUFF_PHYSICS_CRITICAL_CHANCE_DOWN: { en: 'Crit rate down', ko: '치명 감소' },
-  DEBUFF_PHYSICS_CRITICAL_POWER_ADD_DOWN: { en: 'Crit damage down', ko: '치명 피해 감소' },
-  DEBUFF_EVASION_DOWN: { en: 'Evasion down', ko: '회피 감소' },
-  DEBUFF_ACCURACY_DOWN: { en: 'Accuracy down', ko: '명중 감소' },
-  DEBUFF_HEAL_DOWN: { en: 'Healing down', ko: '치유력 감소' },
-  DEBUFF_TOUGHNESS_DOWN: { en: 'Toughness down', ko: '강인함 감소' },
-  DEBUFF_PENETRATE_DOWN: { en: 'Penetration down', ko: '관통력 감소' },
-  DEBUFF_PENETRATE_DEFENSE_DOWN: { en: 'Penetration resist down', ko: '관통 저항 감소' },
-  DEBUFF_CRITICAL_CHANCE_RESIST: { en: 'Crit rate resist down', ko: '치명 저항 감소' },
-  DEBUFF_CRITICAL_POWER_ADD_RESIST: { en: 'Crit damage resist down', ko: '치명 피해 저항 감소' },
-  DEBUFF_HEAL_RECEIVE: { en: 'Healing received down', ko: '받는 치유량 감소' },
-  DEBUFF_ATTACK_SPEED_DOWN: { en: 'Attack speed down', ko: '공격 속도 감소' },
-  CC_PROVOKE: { en: 'Provoke', ko: '도발' },
-  CC_CHARM: { en: 'Charm', ko: '매혹' },
-  CC_FEAR: { en: 'Fear', ko: '공포' },
-  CC_STUN: { en: 'Stun', ko: '기절' },
-  CC_SILENCE: { en: 'Silence', ko: '침묵' },
-  CC_BIND: { en: 'Bind', ko: '속박' },
-  CC_FREEZE: { en: 'Freeze', ko: '빙결' },
-  CC_GROGGY: { en: 'Groggy', ko: '그로기' },
-  IMMUNE_PHYSICAL_DAMAGE: { en: 'Damage immunity', ko: '피해 면역' },
-  IMMUNE_DURATION_DEFINE_ID: { en: 'Immune to a named state', ko: '지정 상태 면역' },
-  IMMUNE_DURATION_CATEGORIZE_TYPE: { en: 'Immune to a state category', ko: '상태 계열 면역' },
-  IMMUNE_ONETIME_DEFINE_ID: { en: 'Immune to a named instant', ko: '지정 즉시 효과 면역' },
+  MARKER: { en: 'Internal state', ko: '내부 상태', ja: '内部状態' },
+  EMPTY_EFFECT: { en: 'No effect', ko: '효과 없음', ja: '効果なし' },
+  ADD_DAMAGE: { en: 'Damage', ko: '피해', ja: 'ダメージ' },
+  ADD_HEAL: { en: 'Heal', ko: '회복', ja: '回復' },
+  ADD_FORCE_CRITICAL_DAMAGE: { en: 'Set critical chance', ko: '치명타 확률 지정', ja: '会心率を指定' },
+  ADD_FORCE_PENETRATION_DAMAGE: { en: 'Set penetration', ko: '관통 지정', ja: '貫通を指定' },
+  REDUCE_BURST_COOLDOWN: { en: 'Burst cooldown down', ko: '버스트 재사용 대기 감소', ja: 'バーストの再使用時間短縮' },
+  UNSUMMON: { en: 'Unsummon', ko: '소환 해제', ja: '召喚解除' },
+  CLEAR_DURATION_DEFINE_ID: { en: 'Remove a named state', ko: '지정 상태 해제', ja: '指定した状態を解除' },
+  CLEAR_DURATION_CATEGORIZE_TYPE: { en: 'Cleanse', ko: '상태 정화', ja: '浄化' },
+  CC_KNOCKBACK: { en: 'Knockback', ko: '넉백', ja: 'ノックバック' },
+  CC_HIT_REACTION: { en: 'Hit reaction', ko: '피격 경직', ja: '被弾硬直' },
+  SUMMON_HP: { en: 'Summon HP', ko: '소환수 체력', ja: '召喚体の体力' },
+  BUFF_TOTAL_DAMAGE_BARRIER: { en: 'Shield', ko: '보호막', ja: 'シールド' },
+  BUFF_PHYSICS_ATTACK_UP: { en: 'Attack up', ko: '공격력 증가', ja: '攻撃力増加' },
+  BUFF_PHYSICS_DEFEND_UP: { en: 'Defence up', ko: '방어력 증가', ja: '防御力増加' },
+  BUFF_PHYSICS_CRITICAL_CHANCE_UP: { en: 'Crit rate up', ko: '치명 증가', ja: '会心増加' },
+  BUFF_PHYSICS_CRITICAL_POWER_ADD_UP: { en: 'Crit damage up', ko: '치명 피해 증가', ja: '会心ダメージ増加' },
+  BUFF_EVASION_UP: { en: 'Evasion up', ko: '회피 증가', ja: '回避増加' },
+  BUFF_ACCURACY_UP: { en: 'Accuracy up', ko: '명중 증가', ja: '命中増加' },
+  BUFF_HEAL_UP: { en: 'Healing up', ko: '치유력 증가', ja: '回復力増加' },
+  BUFF_MAX_HP_UP: { en: 'Max HP up', ko: '최대 체력 증가', ja: '最大体力増加' },
+  BUFF_WEIGHT_UP: { en: 'Weight up', ko: '무게 증가', ja: '重さ増加' },
+  BUFF_TOUGHNESS_UP: { en: 'Toughness up', ko: '강인함 증가', ja: '強靭さ増加' },
+  BUFF_PENETRATE_UP: { en: 'Penetration up', ko: '관통력 증가', ja: '防御貫通増加' },
+  BUFF_PENETRATE_DEFENSE_UP: { en: 'Penetration resist up', ko: '관통 저항 증가', ja: '貫通防御増加' },
+  BUFF_CRITICAL_CHANCE_RESIST: { en: 'Crit rate resist up', ko: '치명 저항 증가', ja: '会心耐性増加' },
+  BUFF_CRITICAL_POWER_ADD_RESIST: { en: 'Crit damage resist up', ko: '치명 피해 저항 증가', ja: '会心ダメージ耐性増加' },
+  BUFF_HEAL_RECEIVE: { en: 'Healing received up', ko: '받는 치유량 증가', ja: '被回復量増加' },
+  BUFF_ATTACK_SPEED_UP: { en: 'Attack speed up', ko: '공격 속도 증가', ja: '攻撃速度増加' },
+  DAMAGE_REDUCE: { en: 'Damage taken down', ko: '받는 피해 감소', ja: '被ダメージ減少' },
+  BUFF_SPIRITLINK: { en: 'Spirit link', ko: '영혼 연결', ja: '魂の結束' },
+  DEBUFF_PHYSICS_ATTACK_DOWN: { en: 'Attack down', ko: '공격력 감소', ja: '攻撃力減少' },
+  DEBUFF_PHYSICS_DEFEND_DOWN: { en: 'Defence down', ko: '방어력 감소', ja: '防御力減少' },
+  DEBUFF_PHYSICS_CRITICAL_CHANCE_DOWN: { en: 'Crit rate down', ko: '치명 감소', ja: '会心減少' },
+  DEBUFF_PHYSICS_CRITICAL_POWER_ADD_DOWN: { en: 'Crit damage down', ko: '치명 피해 감소', ja: '会心ダメージ減少' },
+  DEBUFF_EVASION_DOWN: { en: 'Evasion down', ko: '회피 감소', ja: '回避減少' },
+  DEBUFF_ACCURACY_DOWN: { en: 'Accuracy down', ko: '명중 감소', ja: '命中減少' },
+  DEBUFF_HEAL_DOWN: { en: 'Healing down', ko: '치유력 감소', ja: '回復力減少' },
+  DEBUFF_TOUGHNESS_DOWN: { en: 'Toughness down', ko: '강인함 감소', ja: '強靭さ減少' },
+  DEBUFF_PENETRATE_DOWN: { en: 'Penetration down', ko: '관통력 감소', ja: '防御貫通減少' },
+  DEBUFF_PENETRATE_DEFENSE_DOWN: { en: 'Penetration resist down', ko: '관통 저항 감소', ja: '貫通防御減少' },
+  DEBUFF_CRITICAL_CHANCE_RESIST: { en: 'Crit rate resist down', ko: '치명 저항 감소', ja: '会心耐性減少' },
+  DEBUFF_CRITICAL_POWER_ADD_RESIST: { en: 'Crit damage resist down', ko: '치명 피해 저항 감소', ja: '会心ダメージ耐性減少' },
+  DEBUFF_HEAL_RECEIVE: { en: 'Healing received down', ko: '받는 치유량 감소', ja: '被回復量減少' },
+  DEBUFF_ATTACK_SPEED_DOWN: { en: 'Attack speed down', ko: '공격 속도 감소', ja: '攻撃速度減少' },
+  CC_PROVOKE: { en: 'Provoke', ko: '도발', ja: '挑発' },
+  CC_CHARM: { en: 'Charm', ko: '매혹', ja: '魅了' },
+  CC_FEAR: { en: 'Fear', ko: '공포', ja: '恐怖' },
+  CC_STUN: { en: 'Stun', ko: '기절', ja: 'スタン' },
+  CC_SILENCE: { en: 'Silence', ko: '침묵', ja: '沈黙' },
+  CC_BIND: { en: 'Bind', ko: '속박', ja: '拘束' },
+  CC_FREEZE: { en: 'Freeze', ko: '빙결', ja: '氷結' },
+  CC_GROGGY: { en: 'Groggy', ko: '그로기', ja: 'グロッキー' },
+  IMMUNE_PHYSICAL_DAMAGE: { en: 'Damage immunity', ko: '피해 면역', ja: 'ダメージ無効' },
+  IMMUNE_DURATION_DEFINE_ID: { en: 'Immune to a named state', ko: '지정 상태 면역', ja: '指定した状態を無効' },
+  IMMUNE_DURATION_CATEGORIZE_TYPE: { en: 'Immune to a state category', ko: '상태 계열 면역', ja: '状態の系統を無効' },
+  IMMUNE_ONETIME_DEFINE_ID: { en: 'Immune to a named instant', ko: '지정 즉시 효과 면역', ja: '指定した即時効果を無効' },
   IMMUNE_ONETIME_CATEGORIZE_TYPE: {
-    en: 'Immune to an instant category', ko: '즉시 효과 계열 면역',
+    en: 'Immune to an instant category', ko: '즉시 효과 계열 면역', ja: '即時効果の系統を無効',
   },
-  OVERTIME_DAMAGE: { en: 'Damage over time', ko: '지속 피해' },
-  OVERTIME_HEAL: { en: 'Heal over time', ko: '지속 회복' },
-  EXCLUDE_CASTING_TARGET: { en: 'Cannot be targeted by casts', ko: '시전 대상에서 제외' },
-  EXCLUDE_DETECTING_TARGET: { en: 'Cannot be hit', ko: '판정 대상에서 제외' },
+  OVERTIME_DAMAGE: { en: 'Damage over time', ko: '지속 피해', ja: '継続ダメージ' },
+  OVERTIME_HEAL: { en: 'Heal over time', ko: '지속 회복', ja: '継続回復' },
+  EXCLUDE_CASTING_TARGET: { en: 'Cannot be targeted by casts', ko: '시전 대상에서 제외', ja: '発動対象にならない' },
+  EXCLUDE_DETECTING_TARGET: { en: 'Cannot be hit', ko: '판정 대상에서 제외', ja: '判定対象にならない' },
 };
 
 // Falls back to the buff/debuff/CC category the state declares, so an unmapped op still gets a tone.
@@ -503,98 +514,98 @@ export const OP_SCHEME: Record<string, string> = {
 
 // `STAT_MULTIPLE_TYPE` on an op, and `STAT_TYPE` on a passive's stat grant.
 export const STAT_LABEL: Record<string, Localized> = {
-  ATTACK_RATE: { en: 'ATK', ko: '공격력' },
-  PHYSICAL_ATTACK_RATE: { en: 'ATK', ko: '공격력' },
-  MAGICAL_ATTACK_RATE: { en: 'magic ATK', ko: '마법 공격력' },
-  TOTAL_ATTACK_RATE: { en: 'total ATK', ko: '총 공격력' },
-  DEFENSE_RATE: { en: 'DEF', ko: '방어력' },
-  PHYSICAL_DEFENSE_RATE: { en: 'DEF', ko: '방어력' },
-  MAGICAL_DEFENSE_RATE: { en: 'magic DEF', ko: '마법 방어력' },
-  MAX_LIFE_RATE: { en: 'max HP', ko: '최대 체력' },
-  LIFE_RATE: { en: 'current HP', ko: '현재 체력' },
-  CRITICAL_CHANCE_RATE: { en: 'crit rate', ko: '치명' },
-  PHYSICAL_CRITICAL_CHANCE_RATE: { en: 'crit rate', ko: '치명' },
-  MAGICAL_CRITICAL_CHANCE_RATE: { en: 'magic crit rate', ko: '마법 치명' },
-  CRITICAL_POWER_ADD_RATE: { en: 'crit damage', ko: '치명 피해율' },
-  PHYSICAL_CRITICAL_POWER_ADD_RATE: { en: 'crit damage', ko: '치명 피해율' },
-  MAGICAL_CRITICAL_POWER_ADD_RATE: { en: 'magic crit damage', ko: '마법 치명 피해율' },
-  ACCURACY_RATE: { en: 'accuracy', ko: '명중' },
-  EVASION_RATE: { en: 'evasion', ko: '회피' },
-  HEAL_RATE: { en: 'healing', ko: '치유력' },
-  TOTAL_HEAL_RATE: { en: 'total healing', ko: '총 치유력' },
-  HEAL_RECEIVE_RATE: { en: 'healing received', ko: '받는 치유량' },
-  DAMAGE: { en: 'damage dealt', ko: '주는 피해' },
-  ELEMENT_RATE: { en: 'element', ko: '속성' },
-  ATTACK_SPEED_RATE: { en: 'attack speed', ko: '공격 속도' },
-  ANI_ATTACK_SPEED_RATE: { en: 'animation speed', ko: '동작 속도' },
-  COOL_TIME_RATE: { en: 'cooldown', ko: '재사용 대기시간' },
-  RESIST_RATE: { en: 'resistance', ko: '저항' },
-  PENETRATION_RATE: { en: 'penetration', ko: '관통력' },
-  PENETRATION_DEFEND_RATE: { en: 'penetration resist', ko: '관통 저항' },
-  CRITICAL_CHANCE_RESIST_RATE: { en: 'crit rate resist', ko: '치명 저항' },
-  CRITICAL_POWER_ADD_RESIST_RATE: { en: 'crit damage resist', ko: '치명 피해 저항' },
+  ATTACK_RATE: { en: 'ATK', ko: '공격력', ja: '攻撃力' },
+  PHYSICAL_ATTACK_RATE: { en: 'ATK', ko: '공격력', ja: '攻撃力' },
+  MAGICAL_ATTACK_RATE: { en: 'magic ATK', ko: '마법 공격력', ja: '魔法攻撃力' },
+  TOTAL_ATTACK_RATE: { en: 'total ATK', ko: '총 공격력', ja: '総攻撃力' },
+  DEFENSE_RATE: { en: 'DEF', ko: '방어력', ja: '防御力' },
+  PHYSICAL_DEFENSE_RATE: { en: 'DEF', ko: '방어력', ja: '防御力' },
+  MAGICAL_DEFENSE_RATE: { en: 'magic DEF', ko: '마법 방어력', ja: '魔法防御力' },
+  MAX_LIFE_RATE: { en: 'max HP', ko: '최대 체력', ja: '最大体力' },
+  LIFE_RATE: { en: 'current HP', ko: '현재 체력', ja: '現在の体力' },
+  CRITICAL_CHANCE_RATE: { en: 'crit rate', ko: '치명', ja: '会心' },
+  PHYSICAL_CRITICAL_CHANCE_RATE: { en: 'crit rate', ko: '치명', ja: '会心' },
+  MAGICAL_CRITICAL_CHANCE_RATE: { en: 'magic crit rate', ko: '마법 치명', ja: '魔法会心' },
+  CRITICAL_POWER_ADD_RATE: { en: 'crit damage', ko: '치명 피해율', ja: '会心ダメージ' },
+  PHYSICAL_CRITICAL_POWER_ADD_RATE: { en: 'crit damage', ko: '치명 피해율', ja: '会心ダメージ' },
+  MAGICAL_CRITICAL_POWER_ADD_RATE: { en: 'magic crit damage', ko: '마법 치명 피해율', ja: '魔法会心ダメージ' },
+  ACCURACY_RATE: { en: 'accuracy', ko: '명중', ja: '命中' },
+  EVASION_RATE: { en: 'evasion', ko: '회피', ja: '回避' },
+  HEAL_RATE: { en: 'healing', ko: '치유력', ja: '回復力' },
+  TOTAL_HEAL_RATE: { en: 'total healing', ko: '총 치유력', ja: '総回復力' },
+  HEAL_RECEIVE_RATE: { en: 'healing received', ko: '받는 치유량', ja: '被回復量' },
+  DAMAGE: { en: 'damage dealt', ko: '주는 피해', ja: '与ダメージ' },
+  ELEMENT_RATE: { en: 'element', ko: '속성', ja: '属性' },
+  ATTACK_SPEED_RATE: { en: 'attack speed', ko: '공격 속도', ja: '攻撃速度' },
+  ANI_ATTACK_SPEED_RATE: { en: 'animation speed', ko: '동작 속도', ja: '動作速度' },
+  COOL_TIME_RATE: { en: 'cooldown', ko: '재사용 대기시간', ja: '再使用時間' },
+  RESIST_RATE: { en: 'resistance', ko: '저항', ja: '耐性' },
+  PENETRATION_RATE: { en: 'penetration', ko: '관통력', ja: '防御貫通' },
+  PENETRATION_DEFEND_RATE: { en: 'penetration resist', ko: '관통 저항', ja: '貫通防御' },
+  CRITICAL_CHANCE_RESIST_RATE: { en: 'crit rate resist', ko: '치명 저항', ja: '会心耐性' },
+  CRITICAL_POWER_ADD_RESIST_RATE: { en: 'crit damage resist', ko: '치명 피해 저항', ja: '会心ダメージ耐性' },
   // STAT_TYPE
-  PHYSICS_ATTACK: { en: 'Attack', ko: '공격력' },
-  PHYSICS_DEFENSE: { en: 'Defence', ko: '방어력' },
-  MAX_LIFE: { en: 'Max HP', ko: '최대 체력' },
-  ACCURACY: { en: 'Accuracy', ko: '명중' },
-  EVASION: { en: 'Evasion', ko: '회피' },
-  PHYSICS_CRITICAL_CHANCE: { en: 'Crit rate', ko: '치명' },
-  PHYSICS_CRITICAL_DAMAGE: { en: 'Crit damage', ko: '치명 피해율' },
-  HEAL: { en: 'Healing', ko: '치유력' },
-  WEIGHT: { en: 'Weight', ko: '무게' },
-  RESIST_NORMAL_DEBUFF: { en: 'Debuff resist', ko: '해로운 효과 저항' },
-  CRITICAL_CHANCE_RESIST: { en: 'Crit rate resist', ko: '치명 저항' },
-  CRITICAL_POWER_ADD_RESIST: { en: 'Crit damage resist', ko: '치명 피해 저항률' },
-  HEAL_RECEIVE: { en: 'Healing received', ko: '받는 치유량' },
-  PENETRATION: { en: 'Penetration', ko: '관통력' },
-  PENETRATION_DEFEND: { en: 'Penetration resist', ko: '관통 저항' },
-  ATTACK_SPEED_NORMAL: { en: 'Attack speed', ko: '공격 속도' },
-  NORMAL_ATTACK_DAMAGE_RATE: { en: 'Basic Attack Damage', ko: '일반 공격 피해' },
-  SKILL_01_DAMAGE_RATE: { en: 'Skill 1 Damage', ko: '스킬 1 피해' },
-  SKILL_02_DAMAGE_RATE: { en: 'Skill 2 Damage', ko: '스킬 2 피해' },
-  SPECIAL_SKILL_DAMAGE_RATE: { en: 'Burst Damage', ko: '버스트 피해' },
+  PHYSICS_ATTACK: { en: 'Attack', ko: '공격력', ja: '攻撃力' },
+  PHYSICS_DEFENSE: { en: 'Defence', ko: '방어력', ja: '防御力' },
+  MAX_LIFE: { en: 'Max HP', ko: '최대 체력', ja: '最大体力' },
+  ACCURACY: { en: 'Accuracy', ko: '명중', ja: '命中' },
+  EVASION: { en: 'Evasion', ko: '회피', ja: '回避' },
+  PHYSICS_CRITICAL_CHANCE: { en: 'Crit rate', ko: '치명', ja: '会心' },
+  PHYSICS_CRITICAL_DAMAGE: { en: 'Crit damage', ko: '치명 피해율', ja: '会心ダメージ' },
+  HEAL: { en: 'Healing', ko: '치유력', ja: '回復力' },
+  WEIGHT: { en: 'Weight', ko: '무게', ja: '重さ' },
+  RESIST_NORMAL_DEBUFF: { en: 'Debuff resist', ko: '해로운 효과 저항', ja: '不利効果耐性' },
+  CRITICAL_CHANCE_RESIST: { en: 'Crit rate resist', ko: '치명 저항', ja: '会心耐性' },
+  CRITICAL_POWER_ADD_RESIST: { en: 'Crit damage resist', ko: '치명 피해 저항률', ja: '会心ダメージ耐性' },
+  HEAL_RECEIVE: { en: 'Healing received', ko: '받는 치유량', ja: '被回復量' },
+  PENETRATION: { en: 'Penetration', ko: '관통력', ja: '防御貫通' },
+  PENETRATION_DEFEND: { en: 'Penetration resist', ko: '관통 저항', ja: '貫通防御' },
+  ATTACK_SPEED_NORMAL: { en: 'Attack speed', ko: '공격 속도', ja: '攻撃速度' },
+  NORMAL_ATTACK_DAMAGE_RATE: { en: 'Basic Attack Damage', ko: '일반 공격 피해', ja: '通常攻撃ダメージ' },
+  SKILL_01_DAMAGE_RATE: { en: 'Skill 1 Damage', ko: '스킬 1 피해', ja: 'スキル1ダメージ' },
+  SKILL_02_DAMAGE_RATE: { en: 'Skill 2 Damage', ko: '스킬 2 피해', ja: 'スキル2ダメージ' },
+  SPECIAL_SKILL_DAMAGE_RATE: { en: 'Burst Damage', ko: '버스트 피해', ja: 'バーストダメージ' },
 };
 
 // `SKILL_TARGET_TYPE` on a cast or work, `CHECK_TARGET_TYPE` on a trigger; the two share every common name.
 export const TARGET_LABEL: Record<string, Localized> = {
-  SELF: { en: 'self', ko: '자신' },
-  ENEMY: { en: 'enemies', ko: '적' },
-  FRIENDLY: { en: 'allies', ko: '아군' },
-  FRIENDLY_NOT_SELF: { en: 'other allies', ko: '자신 외 아군' },
-  ALL_UNIT: { en: 'everyone', ko: '모든 유닛' },
-  CAST_TARGET: { en: 'the cast target', ko: '시전 대상' },
-  HOLDER: { en: 'the holder', ko: '보유자' },
-  TRIGGER_TARGET: { en: 'the trigger target', ko: '발동 대상' },
-  TRIGGER_INSTIGATOR: { en: 'the instigator', ko: '발동시킨 대상' },
-  SUMMON_MINE: { en: 'own summons', ko: '자신의 소환수' },
-  SUMMON_ENEMY: { en: 'enemy summons', ko: '적 소환수' },
-  SUMMON_FRIENDLY: { en: 'allied summons', ko: '아군 소환수' },
-  SUMMON_ALL: { en: 'all summons', ko: '모든 소환수' },
+  SELF: { en: 'self', ko: '자신', ja: '自身' },
+  ENEMY: { en: 'enemies', ko: '적', ja: '敵' },
+  FRIENDLY: { en: 'allies', ko: '아군', ja: '味方' },
+  FRIENDLY_NOT_SELF: { en: 'other allies', ko: '자신 외 아군', ja: '自身以外の味方' },
+  ALL_UNIT: { en: 'everyone', ko: '모든 유닛', ja: '全ユニット' },
+  CAST_TARGET: { en: 'the cast target', ko: '시전 대상', ja: '発動対象' },
+  HOLDER: { en: 'the holder', ko: '보유자', ja: '所持者' },
+  TRIGGER_TARGET: { en: 'the trigger target', ko: '발동 대상', ja: '発動の対象' },
+  TRIGGER_INSTIGATOR: { en: 'the instigator', ko: '발동시킨 대상', ja: '発動させた対象' },
+  SUMMON_MINE: { en: 'own summons', ko: '자신의 소환수', ja: '自身の召喚体' },
+  SUMMON_ENEMY: { en: 'enemy summons', ko: '적 소환수', ja: '敵の召喚体' },
+  SUMMON_FRIENDLY: { en: 'allied summons', ko: '아군 소환수', ja: '味方の召喚体' },
+  SUMMON_ALL: { en: 'all summons', ko: '모든 소환수', ja: 'すべての召喚体' },
 };
 
 // `STAT_MULTIPLE_TARGET_TYPE` / `APPLY_TARGET_TYPE`: whose stat, and who it lands on.
 export const SIDE_LABEL: Record<string, Localized> = {
-  CASTER: { en: 'caster', ko: '시전자' },
-  HOLDER: { en: 'target', ko: '대상' },
+  CASTER: { en: 'caster', ko: '시전자', ja: '発動者' },
+  HOLDER: { en: 'target', ko: '대상', ja: '対象' },
 };
 
 // `SKILL_TARGET_SORT_TYPE` — how a limited pick chooses between candidates.
 export const SORT_LABEL: Record<string, Localized> = {
-  DISTANCE_LOWEST: { en: 'nearest', ko: '가장 가까운' },
-  DISTANCE_HIGHEST: { en: 'furthest', ko: '가장 먼' },
-  HP_RATE_LOWEST: { en: 'lowest HP', ko: '체력이 가장 낮은' },
-  HP_RATE_HIGHEST: { en: 'highest HP', ko: '체력이 가장 높은' },
-  PHY_ATK_LOWEST: { en: 'lowest ATK', ko: '공격력이 가장 낮은' },
-  PHY_ATK_HIGHEST: { en: 'highest ATK', ko: '공격력이 가장 높은' },
-  MAG_ATK_LOWEST: { en: 'lowest magic ATK', ko: '마법 공격력이 가장 낮은' },
-  MAG_ATK_HIGHEST: { en: 'highest magic ATK', ko: '마법 공격력이 가장 높은' },
-  PHY_DEF_LOWEST: { en: 'lowest DEF', ko: '방어력이 가장 낮은' },
-  PHY_DEF_HIGHEST: { en: 'highest DEF', ko: '방어력이 가장 높은' },
-  MAG_DEF_LOWEST: { en: 'lowest magic DEF', ko: '마법 방어력이 가장 낮은' },
-  MAG_DEF_HIGHEST: { en: 'highest magic DEF', ko: '마법 방어력이 가장 높은' },
-  RANDOM: { en: 'at random', ko: '무작위' },
-  CRI_HIGHEST: { en: 'highest crit rate', ko: '치명이 가장 높은' },
+  DISTANCE_LOWEST: { en: 'nearest', ko: '가장 가까운', ja: '最も近い' },
+  DISTANCE_HIGHEST: { en: 'furthest', ko: '가장 먼', ja: '最も遠い' },
+  HP_RATE_LOWEST: { en: 'lowest HP', ko: '체력이 가장 낮은', ja: '体力が最も低い' },
+  HP_RATE_HIGHEST: { en: 'highest HP', ko: '체력이 가장 높은', ja: '体力が最も高い' },
+  PHY_ATK_LOWEST: { en: 'lowest ATK', ko: '공격력이 가장 낮은', ja: '攻撃力が最も低い' },
+  PHY_ATK_HIGHEST: { en: 'highest ATK', ko: '공격력이 가장 높은', ja: '攻撃力が最も高い' },
+  MAG_ATK_LOWEST: { en: 'lowest magic ATK', ko: '마법 공격력이 가장 낮은', ja: '魔法攻撃力が最も低い' },
+  MAG_ATK_HIGHEST: { en: 'highest magic ATK', ko: '마법 공격력이 가장 높은', ja: '魔法攻撃力が最も高い' },
+  PHY_DEF_LOWEST: { en: 'lowest DEF', ko: '방어력이 가장 낮은', ja: '防御力が最も低い' },
+  PHY_DEF_HIGHEST: { en: 'highest DEF', ko: '방어력이 가장 높은', ja: '防御力が最も高い' },
+  MAG_DEF_LOWEST: { en: 'lowest magic DEF', ko: '마법 방어력이 가장 낮은', ja: '魔法防御力が最も低い' },
+  MAG_DEF_HIGHEST: { en: 'highest magic DEF', ko: '마법 방어력이 가장 높은', ja: '魔法防御力が最も高い' },
+  RANDOM: { en: 'at random', ko: '무작위', ja: 'ランダム' },
+  CRI_HIGHEST: { en: 'highest crit rate', ko: '치명이 가장 높은', ja: '会心が最も高い' },
 };
 
 // `SKILL_RANGE_TYPE` on a hitbox, `SKILL_CAST_TARGET_SELECT_RANGE` on the cast.
@@ -608,116 +619,116 @@ export function variantCondition(
   variant: SkillVariant, lang: Lang = 'en', stateName?: ((id: string) => string) & { cap?: (define: string) => number | undefined },
 ): string {
   const w = variant.when;
-  const state = (lang === 'ko' ? w.name : w.nameEn ?? w.name)
+  const state = (w.name ? gameLabel(lang, w.name, w.nameEn) : null)
     ?? (stateName && w.define ? stateName(w.define) : null)
-    ?? (lang === 'ko' ? '내부 상태' : 'internal state');
+    ?? tr(lang, 'internal state', '내부 상태', '内部状態');
   // one stack against 1 is simply holding it or not
   const one = Number(w.value) === 1;
-  if (one && w.op === 'COMPARISON_LESS_THAN') return lang === 'ko' ? `${state} 미보유 시` : `while it lacks ${state}`;
+  if (one && w.op === 'COMPARISON_LESS_THAN') return tr(lang, `while it lacks ${state}`, `${state} 미보유 시`, `${state}を持っていないとき`);
   if (one && (w.op === 'COMPARISON_GREATER_OR_EQUAL' || (w.op === 'COMPARISON_EQUAL_TO' && stateName?.cap?.(w.define ?? '') === 1))) {
-    return lang === 'ko' ? `${state} 보유 시` : `while it has ${state}`;
+    return tr(lang, `while it has ${state}`, `${state} 보유 시`, `${state}を持っているとき`);
   }
   const test = `${COMPARE[w.op ?? ''] ?? '='} ${w.value}`;
-  return lang === 'ko' ? `${state} ${test}일 때` : `while ${state} ${test}`;
+  return tr(lang, `while ${state} ${test}`, `${state} ${test}일 때`, `${state} ${test}のとき`);
 }
 
 export const ATTACH_LABEL: Record<string, Localized> = {
-  ATTACH_TARGET: { en: 'follows target', ko: '대상 추적' },
-  ATTACH_DISPATCHER: { en: 'follows projectile', ko: '투사체 추적' },
+  ATTACH_TARGET: { en: 'follows target', ko: '대상 추적', ja: '対象を追跡' },
+  ATTACH_DISPATCHER: { en: 'follows projectile', ko: '투사체 추적', ja: '投射体を追跡' },
 };
 
 // A cast range of 99 is the whole field on that side.
 function castReach(cast: NonNullable<SkillHit['cast']>, lang: Lang): string | null {
-  if (cast.rangeValue >= 99) return lang === 'ko' ? '거리 무관' : 'at any range';
+  if (cast.rangeValue >= 99) return tr(lang, 'at any range', '거리 무관', '距離を問わず');
   if (cast.rangeValue <= 0) return null;
-  return lang === 'ko' ? `사거리 ${cast.rangeValue} 이내` : `within range ${cast.rangeValue}`;
+  return tr(lang, `within range ${cast.rangeValue}`, `사거리 ${cast.rangeValue} 이내`, `射程${cast.rangeValue}以内`);
 }
 
 export const SHAPE_LABEL: Record<string, Localized> = {
-  X_AXIS: { en: 'Line', ko: '직선' },
-  CIRCLE: { en: 'Circle', ko: '원형' },
-  GLOBAL: { en: 'Whole field', ko: '전체 필드' },
-  FRONT: { en: 'front', ko: '전방' },
-  CENTER: { en: 'centre', ko: '중앙' },
-  ALL: { en: 'anywhere', ko: '전 범위' },
+  X_AXIS: { en: 'Line', ko: '직선', ja: '直線' },
+  CIRCLE: { en: 'Circle', ko: '원형', ja: '円形' },
+  GLOBAL: { en: 'Whole field', ko: '전체 필드', ja: 'フィールド全体' },
+  FRONT: { en: 'front', ko: '전방', ja: '前方' },
+  CENTER: { en: 'centre', ko: '중앙', ja: '中央' },
+  ALL: { en: 'anywhere', ko: '전 범위', ja: '全範囲' },
 };
 
 // `SKILL_EVENT_TYPE` minus `SPAWN_DISPATCHER`: the non-hitbox things a cast does.
 export const MOVE_LABEL: Record<string, Localized> = {
-  SPAWN_SUMMON: { en: 'summons', ko: '소환' },
-  SPAWN_SUMMON_REPLACE: { en: 'replaces its summon', ko: '소환수 교체' },
-  MOVE_TO_TARGET: { en: 'dashes to the target', ko: '대상에게 돌진' },
-  MOVE_TO_DIRECTION: { en: 'moves in a direction', ko: '지정 방향으로 이동' },
-  MOVE_TO_SAVE_POSITION: { en: 'returns to its position', ko: '원위치로 복귀' },
-  LOOK_TARGET: { en: 'turns to the target', ko: '대상을 바라봄' },
+  SPAWN_SUMMON: { en: 'summons', ko: '소환', ja: '召喚' },
+  SPAWN_SUMMON_REPLACE: { en: 'replaces its summon', ko: '소환수 교체', ja: '召喚体を入れ替え' },
+  MOVE_TO_TARGET: { en: 'dashes to the target', ko: '대상에게 돌진', ja: '対象に突進' },
+  MOVE_TO_DIRECTION: { en: 'moves in a direction', ko: '지정 방향으로 이동', ja: '指定方向に移動' },
+  MOVE_TO_SAVE_POSITION: { en: 'returns to its position', ko: '원위치로 복귀', ja: '元の位置に戻る' },
+  LOOK_TARGET: { en: 'turns to the target', ko: '대상을 바라봄', ja: '対象の方を向く' },
 };
 
 // `PASSIVE_TRIGGER_TYPE` — the battle event that fires a passive.
 export const TRIGGER_LABEL: Record<string, Localized> = {
-  TRIGGER_TYPE_BATTLE_START: { en: 'Battle start', ko: '전투 시작 시' },
-  TRIGGER_TYPE_WAVE_START: { en: 'Wave start', ko: '웨이브 시작 시' },
-  TRIGGER_TYPE_ACTOR_DEAD: { en: 'On death', ko: '사망 시' },
-  TRIGGER_TYPE_KILL: { en: 'On kill', ko: '적 처치 시' },
-  TRIGGER_TYPE_HIT: { en: 'When hit', ko: '피격 시' },
-  TRIGGER_TYPE_HIT_CRI: { en: 'When crit', ko: '치명타 피격 시' },
-  TRIGGER_TYPE_ATTACK: { en: 'On attack', ko: '공격 시' },
-  TRIGGER_TYPE_ATTACK_CRI: { en: 'On critical hit', ko: '치명타 공격 시' },
-  TRIGGER_TYPE_HEAL: { en: 'On heal', ko: '치유 시' },
-  TRIGGER_TYPE_USE_SKILL: { en: 'On skill use', ko: '스킬 사용 시' },
+  TRIGGER_TYPE_BATTLE_START: { en: 'Battle start', ko: '전투 시작 시', ja: '戦闘開始時' },
+  TRIGGER_TYPE_WAVE_START: { en: 'Wave start', ko: '웨이브 시작 시', ja: 'WAVE開始時' },
+  TRIGGER_TYPE_ACTOR_DEAD: { en: 'On death', ko: '사망 시', ja: '死亡時' },
+  TRIGGER_TYPE_KILL: { en: 'On kill', ko: '적 처치 시', ja: '撃破時' },
+  TRIGGER_TYPE_HIT: { en: 'When hit', ko: '피격 시', ja: '被弾時' },
+  TRIGGER_TYPE_HIT_CRI: { en: 'When crit', ko: '치명타 피격 시', ja: '会心被弾時' },
+  TRIGGER_TYPE_ATTACK: { en: 'On attack', ko: '공격 시', ja: '攻撃時' },
+  TRIGGER_TYPE_ATTACK_CRI: { en: 'On critical hit', ko: '치명타 공격 시', ja: '会心攻撃時' },
+  TRIGGER_TYPE_HEAL: { en: 'On heal', ko: '치유 시', ja: '回復時' },
+  TRIGGER_TYPE_USE_SKILL: { en: 'On skill use', ko: '스킬 사용 시', ja: 'スキル使用時' },
   TRIGGER_TYPE_DURATION_CATEGORIZE_APPLY: {
-    en: 'When a state category is applied', ko: '상태 계열 적용 시',
+    en: 'When a state category is applied', ko: '상태 계열 적용 시', ja: '状態の系統が付与されたとき',
   },
   TRIGGER_TYPE_DURATION_CATEGORIZE_DISPEL: {
-    en: 'When a state category is dispelled', ko: '상태 계열 해제 시',
+    en: 'When a state category is dispelled', ko: '상태 계열 해제 시', ja: '状態の系統が解除されたとき',
   },
   TRIGGER_TYPE_DURATION_CATEGORIZE_EXPIRED: {
-    en: 'When a state category expires', ko: '상태 계열 만료 시',
+    en: 'When a state category expires', ko: '상태 계열 만료 시', ja: '状態の系統が終了したとき',
   },
-  TRIGGER_TYPE_DURATION_DEFINE_APPLY: { en: 'When a state is applied', ko: '상태 적용 시' },
-  TRIGGER_TYPE_DURATION_DEFINE_DISPEL: { en: 'When a state is dispelled', ko: '상태 해제 시' },
-  TRIGGER_TYPE_DURATION_DEFINE_EXPIRED: { en: 'When a state expires', ko: '상태 만료 시' },
+  TRIGGER_TYPE_DURATION_DEFINE_APPLY: { en: 'When a state is applied', ko: '상태 적용 시', ja: '状態が付与されたとき' },
+  TRIGGER_TYPE_DURATION_DEFINE_DISPEL: { en: 'When a state is dispelled', ko: '상태 해제 시', ja: '状態が解除されたとき' },
+  TRIGGER_TYPE_DURATION_DEFINE_EXPIRED: { en: 'When a state expires', ko: '상태 만료 시', ja: '状態が終了したとき' },
   TRIGGER_TYPE_ONETIME_CATEGORY_APPLY: {
-    en: 'When an instant category lands', ko: '즉시 효과 계열 적중 시',
+    en: 'When an instant category lands', ko: '즉시 효과 계열 적중 시', ja: '即時効果の系統が命中したとき',
   },
-  TRIGGER_TYPE_ONETIME_DEFINE_APPLY: { en: 'When an instant lands', ko: '즉시 효과 적중 시' },
-  TRIGGER_TYPE_SUMMON: { en: 'On summon', ko: '소환 시' },
-  TRIGGER_TYPE_SUMMON_DEAD: { en: 'When a summon dies', ko: '소환수 사망 시' },
-  TRIGGER_TYPE_SUMMON_AFTER: { en: 'After summoning', ko: '소환 직후' },
-  TRIGGER_TYPE_UNSUMMON: { en: 'On unsummon', ko: '소환 해제 시' },
-  TRIGGER_TYPE_REPEAT_COOLTIME: { en: 'On a timer', ko: '일정 시간마다' },
+  TRIGGER_TYPE_ONETIME_DEFINE_APPLY: { en: 'When an instant lands', ko: '즉시 효과 적중 시', ja: '即時効果が命中したとき' },
+  TRIGGER_TYPE_SUMMON: { en: 'On summon', ko: '소환 시', ja: '召喚時' },
+  TRIGGER_TYPE_SUMMON_DEAD: { en: 'When a summon dies', ko: '소환수 사망 시', ja: '召喚体の死亡時' },
+  TRIGGER_TYPE_SUMMON_AFTER: { en: 'After summoning', ko: '소환 직후', ja: '召喚直後' },
+  TRIGGER_TYPE_UNSUMMON: { en: 'On unsummon', ko: '소환 해제 시', ja: '召喚解除時' },
+  TRIGGER_TYPE_REPEAT_COOLTIME: { en: 'On a timer', ko: '일정 시간마다', ja: '一定時間ごと' },
 };
 
 // `PASSIVE_SETUP_CONDITION` — the party-composition gate on a stat grant.
 export const SETUP_CONDITION_LABEL: Record<string, Localized> = {
   CHARACTER_ID_INCLUDED_PARTY: {
-    en: 'with a named partner in the party', ko: '파티에 지정 캐릭터가 있을 때',
+    en: 'with a named partner in the party', ko: '파티에 지정 캐릭터가 있을 때', ja: 'パーティに指定のパートナーがいるとき',
   },
   CHARACTER_ID_EXCLUDED_PARTY: {
-    en: 'without a named partner in the party', ko: '파티에 지정 캐릭터가 없을 때',
+    en: 'without a named partner in the party', ko: '파티에 지정 캐릭터가 없을 때', ja: 'パーティに指定のパートナーがいないとき',
   },
   ATTRIBUTE_COUNT_MORE_PARTY: {
-    en: 'with enough of one element in the party', ko: '파티의 같은 속성이 일정 수 이상일 때',
+    en: 'with enough of one element in the party', ko: '파티의 같은 속성이 일정 수 이상일 때', ja: 'パーティに同じ属性が一定数以上いるとき',
   },
   ATTRIBUTE_COUNT_LESS_PARTY: {
-    en: 'with few enough of one element in the party', ko: '파티의 같은 속성이 일정 수 이하일 때',
+    en: 'with few enough of one element in the party', ko: '파티의 같은 속성이 일정 수 이하일 때', ja: 'パーティに同じ属性が一定数以下のとき',
   },
   DIVISION_COUNT_MORE_PARTY: {
-    en: 'with enough of one division in the party', ko: '파티의 같은 진영이 일정 수 이상일 때',
+    en: 'with enough of one division in the party', ko: '파티의 같은 진영이 일정 수 이상일 때', ja: 'パーティに同じディビジョンが一定数以上いるとき',
   },
   DIVISION_COUNT_LESS_PARTY: {
-    en: 'with few enough of one division in the party', ko: '파티의 같은 진영이 일정 수 이하일 때',
+    en: 'with few enough of one division in the party', ko: '파티의 같은 진영이 일정 수 이하일 때', ja: 'パーティに同じディビジョンが一定数以下のとき',
   },
   ROLE_COUNT_MORE_PARTY: {
-    en: 'with enough of one role in the party', ko: '파티의 같은 역할이 일정 수 이상일 때',
+    en: 'with enough of one role in the party', ko: '파티의 같은 역할이 일정 수 이상일 때', ja: 'パーティに同じ役割が一定数以上いるとき',
   },
   ROLE_COUNT_LESS_PARTY: {
-    en: 'with few enough of one role in the party', ko: '파티의 같은 역할이 일정 수 이하일 때',
+    en: 'with few enough of one role in the party', ko: '파티의 같은 역할이 일정 수 이하일 때', ja: 'パーティに同じ役割が一定数以下のとき',
   },
   FACTION_COUNT_MORE_PARTY: {
-    en: 'with enough of one faction in the party', ko: '파티의 같은 소속이 일정 수 이상일 때',
+    en: 'with enough of one faction in the party', ko: '파티의 같은 소속이 일정 수 이상일 때', ja: 'パーティに同じファクションが一定数以上いるとき',
   },
   FACTION_COUNT_LESS_PARTY: {
-    en: 'with few enough of one faction in the party', ko: '파티의 같은 소속이 일정 수 이하일 때',
+    en: 'with few enough of one faction in the party', ko: '파티의 같은 소속이 일정 수 이하일 때', ja: 'パーティに同じファクションが一定数以下のとき',
   },
 };
 
@@ -727,20 +738,20 @@ export function patternConditionText(
 ): string {
   const v = values[0] ?? '';
   const pct = `${Math.round(Number(v) * 100)}%`;
-  const ko = lang === 'ko';
+  const L = (en: string, ko: string, ja: string) => tr(lang, en, ko, ja);
   const state = stateName ? stateName(v) : v;
   const n = values[1] ?? '';
   switch (condition) {
     case 0: return '';
-    case 1: return ko ? '보스 페이즈 전환 시' : 'on a boss phase shift';
-    case 10: return ko ? `HP ${pct} 이상` : `HP ${pct} or more`;
-    case 11: return ko ? `HP ${pct} 이하` : `HP ${pct} or less`;
-    case 12: return ko ? `HP ${pct} 초과` : `HP above ${pct}`;
-    case 13: return ko ? `HP ${pct} 미만` : `HP below ${pct}`;
-    case 20: return ko ? `${state} ${n}중첩 이상` : `${state} at ${n}+ stacks`;
-    case 21: return ko ? `${state} ${n}중첩 이하` : `${state} at ${n} stacks or fewer`;
-    case 22: return ko ? `${state} 보유 시` : `while holding ${state}`;
-    case 23: return ko ? `${state} 없을 때` : `while lacking ${state}`;
+    case 1: return L('on a boss phase shift', '보스 페이즈 전환 시', 'ボスのフェーズ移行時');
+    case 10: return L(`HP ${pct} or more`, `HP ${pct} 이상`, `HP ${pct}以上`);
+    case 11: return L(`HP ${pct} or less`, `HP ${pct} 이하`, `HP ${pct}以下`);
+    case 12: return L(`HP above ${pct}`, `HP ${pct} 초과`, `HP ${pct}超`);
+    case 13: return L(`HP below ${pct}`, `HP ${pct} 미만`, `HP ${pct}未満`);
+    case 20: return L(`${state} at ${n}+ stacks`, `${state} ${n}중첩 이상`, `${state} ${n}スタック以上`);
+    case 21: return L(`${state} at ${n} stacks or fewer`, `${state} ${n}중첩 이하`, `${state} ${n}スタック以下`);
+    case 22: return L(`while holding ${state}`, `${state} 보유 시`, `${state}を持っているとき`);
+    case 23: return L(`while lacking ${state}`, `${state} 없을 때`, `${state}がないとき`);
     default: return `${condition} ${values.join(', ')}`;
   }
 }
@@ -780,33 +791,34 @@ export function labelOf(
 }
 
 export function secondsText(value: number, lang: Lang = 'en'): string {
-  return lang === 'ko' ? `${value}초` : `${value}s`;
+  return tr(lang, `${value}s`, `${value}초`, `${value}秒`);
 }
 
 export function everySecondsText(value: number, lang: Lang = 'en'): string {
-  return lang === 'ko' ? `${value}초마다` : `every ${value}s`;
+  return tr(lang, `every ${value}s`, `${value}초마다`, `${value}秒ごと`);
 }
 
 // `ticks` is detections per spawn, `count` how many times the skill spawns it.
 export function hitSummary(hit: SkillHit, lang: Lang = 'en'): string {
   const parts: string[] = [];
   const lands = hit.count * Math.max(1, hit.ticks);
-  if (lands > 1) parts.push(lang === 'ko' ? `${lands}회 타격` : `${lands} hits`);
+  if (lands > 1) parts.push(tr(lang, `${lands} hits`, `${lands}회 타격`, `${lands}ヒット`));
   if (hit.shape === 'GLOBAL') parts.push(labelOf(SHAPE_LABEL, 'GLOBAL', lang).toLowerCase());
   else if (hit.shape) {
     const shape = labelOf(SHAPE_LABEL, hit.shape, lang);
     // an X_AXIS value is the box's full width, centred on its anchor
-    if (hit.shape === 'X_AXIS') parts.push(lang === 'ko' ? `${shape} 폭 ${hit.range}` : `${hit.range} wide`);
-    else parts.push(`${lang === 'ko' ? shape : shape.toLowerCase()} ${hit.range}`);
+    if (hit.shape === 'X_AXIS') parts.push(tr(lang, `${hit.range} wide`, `${shape} 폭 ${hit.range}`, `${shape} 幅${hit.range}`));
+    else parts.push(`${lang === 'en' ? shape.toLowerCase() : shape} ${hit.range}`);
   }
   if (hit.offset && hit.offsetValue) {
-    parts.push(lang === 'ko'
-      ? `${hit.offset === 'FORWARD' ? '앞으로' : '뒤로'} ${hit.offsetValue}`
-      : `${hit.offsetValue} ${hit.offset === 'FORWARD' ? 'forward' : 'back'}`);
+    parts.push(tr(lang,
+      `${hit.offsetValue} ${hit.offset === 'FORWARD' ? 'forward' : 'back'}`,
+      `${hit.offset === 'FORWARD' ? '앞으로' : '뒤로'} ${hit.offsetValue}`,
+      `${hit.offset === 'FORWARD' ? '前方へ' : '後方へ'}${hit.offsetValue}`));
   }
-  if (hit.offsetZ) parts.push(lang === 'ko' ? `깊이 ${hit.offsetZ}` : `depth ${hit.offsetZ}`);
-  if (hit.fieldCenter) parts.push(lang === 'ko' ? '필드 중앙' : 'field centre');
-  if (hit.lifetime) parts.push(lang === 'ko' ? `${hit.lifetime}초 유지` : `lasts ${hit.lifetime}s`);
+  if (hit.offsetZ) parts.push(tr(lang, `depth ${hit.offsetZ}`, `깊이 ${hit.offsetZ}`, `奥行き${hit.offsetZ}`));
+  if (hit.fieldCenter) parts.push(tr(lang, 'field centre', '필드 중앙', 'フィールド中央'));
+  if (hit.lifetime) parts.push(tr(lang, `lasts ${hit.lifetime}s`, `${hit.lifetime}초 유지`, `${hit.lifetime}秒持続`));
   if (hit.attach) parts.push(labelOf(ATTACH_LABEL, hit.attach, lang));
   // ticks 0 repeats until the hitbox's lifetime runs out
   if ((hit.ticks > 1 || hit.ticks === 0) && hit.cycle) parts.push(everySecondsText(hit.cycle, lang));
@@ -833,22 +845,23 @@ export function moveSummary(move: SkillMoveTarget, lang: Lang = 'en'): string {
   const n = Math.abs(move.offset ?? 0);
   let text: string;
   if (move.type === 'MOVE_TO_TARGET' && target) {
-    text = lang === 'ko' ? `${target}에게 이동` : `dashes to ${target}`;
+    text = tr(lang, `dashes to ${target}`, `${target}에게 이동`, `${target}へ移動`);
     if (move.offset) {
-      text += lang === 'ko'
-        ? (move.offset > 0 ? ` · 대상 뒤 ${n}` : ` · 대상 앞 ${n}`)
-        : (move.offset > 0 ? `, ends ${n} behind it` : `, stops ${n} short`);
+      text += move.offset > 0
+        ? tr(lang, `, ends ${n} behind it`, ` · 대상 뒤 ${n}`, ` · 対象の後ろ${n}`)
+        : tr(lang, `, stops ${n} short`, ` · 대상 앞 ${n}`, ` · 対象の手前${n}`);
     }
     return text;
   }
   text = labelOf(MOVE_LABEL, move.type, lang);
   if (move.type === 'MOVE_TO_DIRECTION' && move.offset) {
-    text = lang === 'ko'
-      ? `${move.offset > 0 ? '앞으로' : '뒤로'} ${n} 이동`
-      : `moves ${n} ${move.offset > 0 ? 'forward' : 'back'}`;
+    text = tr(lang,
+      `moves ${n} ${move.offset > 0 ? 'forward' : 'back'}`,
+      `${move.offset > 0 ? '앞으로' : '뒤로'} ${n} 이동`,
+      `${move.offset > 0 ? '前方へ' : '後方へ'}${n}移動`);
   }
-  if (move.type === 'LOOK_TARGET' && target) return lang === 'ko' ? `${target}을(를) 바라봄` : `turns to face ${target}`;
-  return target ? `${text}${lang === 'ko' ? ` · 대상: ${target}` : ` · on ${target}`}` : text;
+  if (move.type === 'LOOK_TARGET' && target) return tr(lang, `turns to face ${target}`, `${target}을(를) 바라봄`, `${target}の方を向く`);
+  return target ? `${text}${tr(lang, ` · on ${target}`, ` · 대상: ${target}`, ` · 対象: ${target}`)}` : text;
 }
 
 export function castSummary(
@@ -856,6 +869,7 @@ export function castSummary(
 ): string {
   if (!cast.team) return '';
   if (lang === 'ko') return castSummaryKo(cast);
+  if (lang === 'ja') return castSummaryJa(cast);
   if (cast.team === 'SELF') return 'self';
   const one = TARGET_ONE[cast.team] ?? labelOf(TARGET_LABEL, cast.team);
   const many = labelOf(TARGET_LABEL, cast.team);
@@ -894,15 +908,28 @@ function castSummaryKo(cast: NonNullable<SkillHit['cast']>): string {
   return cast.count > 1 ? `${where}${how}${who} ${cast.count}명` : `${where}${how}${who}`;
 }
 
+function castSummaryJa(cast: NonNullable<SkillHit['cast']>): string {
+  if (cast.team === 'SELF') return '自身';
+  const who = labelOf(TARGET_LABEL, cast.team, 'ja');
+  const reach = castReach(cast, 'ja');
+  const where = cast.range && cast.range !== 'ALL'
+    ? `${labelOf(SHAPE_LABEL, cast.range, 'ja')}${reach ? `（${reach}）` : ''}の`
+    : '';
+  if (cast.pick === 'ALL') return `${where}すべての${who}`;
+  const how = cast.sort ? labelOf(SORT_LABEL, cast.sort, 'ja') : '';
+  if (cast.pick === 'NTH_TARGET_SELECT') return cast.count ? `${where}${how}${who}のうち${cast.count + 1}番目` : `${where}${how}${who}`;
+  return cast.count > 1 ? `${where}${how}${who}${cast.count}体` : `${where}${how}${who}`;
+}
+
 // `DURATION_CATEGORIZE_TYPE` and `ONETIME_CATEGORIZE_TYPE`, as a clear or immunity names them.
 export const CATEGORY_LABEL: Record<string, Localized> = {
-  CATEGORIZE_BUFF: { en: 'buffs', ko: '버프' },
-  CATEGORIZE_DEBUFF: { en: 'debuffs', ko: '디버프' },
-  CATEGORIZE_CC: { en: 'crowd control', ko: '군중 제어' },
-  DAMAGE: { en: 'damage', ko: '피해' },
-  HEAL: { en: 'healing', ko: '치유' },
-  MOVE_CONTROL: { en: 'displacement', ko: '이동 효과' },
-  DISPELL: { en: 'dispels', ko: '해제 효과' },
+  CATEGORIZE_BUFF: { en: 'buffs', ko: '버프', ja: 'バフ' },
+  CATEGORIZE_DEBUFF: { en: 'debuffs', ko: '디버프', ja: 'デバフ' },
+  CATEGORIZE_CC: { en: 'crowd control', ko: '군중 제어', ja: 'CC' },
+  DAMAGE: { en: 'damage', ko: '피해', ja: 'ダメージ' },
+  HEAL: { en: 'healing', ko: '치유', ja: '回復' },
+  MOVE_CONTROL: { en: 'displacement', ko: '이동 효과', ja: '移動効果' },
+  DISPELL: { en: 'dispels', ko: '해제 효과', ja: '解除効果' },
 };
 
 // The extra step lands every `period` levels, as the game's own descriptions grow it.
@@ -952,14 +979,14 @@ function runs(values: number[]): string {
 export function weightText(op: SkillOp, landings: number, lang: Lang = 'en'): string | null {
   const parts: string[] = [];
   if (Array.isArray(op.weight)) {
-    parts.push(lang === 'ko' ? `타격별 ${runs(op.weight)}` : `per hit ${runs(op.weight)}`);
+    parts.push(tr(lang, `per hit ${runs(op.weight)}`, `타격별 ${runs(op.weight)}`, `ヒットごと ${runs(op.weight)}`));
   } else if (op.weight != null) {
-    parts.push(lang === 'ko' ? `타격마다 ${op.weight}%` : `${op.weight}% per hit`);
+    parts.push(tr(lang, `${op.weight}% per hit`, `타격마다 ${op.weight}%`, `ヒットごとに${op.weight}%`));
   } else if (landings > 1) {
-    parts.push(lang === 'ko' ? '타격마다' : 'each hit');
+    parts.push(tr(lang, 'each hit', '타격마다', 'ヒットごと'));
   }
   if (op.tickWeights?.length) {
-    parts.push(lang === 'ko' ? `틱별 ${runs(op.tickWeights)}` : `per tick ${runs(op.tickWeights)}`);
+    parts.push(tr(lang, `per tick ${runs(op.tickWeights)}`, `틱별 ${runs(op.tickWeights)}`, `ティックごと ${runs(op.tickWeights)}`));
   }
   return parts.length ? parts.join(' · ') : null;
 }
@@ -967,7 +994,7 @@ export function weightText(op: SkillOp, landings: number, lang: Lang = 'en'): st
 export function chanceText(op: SkillOp, lang: Lang = 'en'): string | null {
   if (op.chance == null) return null;
   const pct = sixSigFigs(op.chance * 100);
-  return lang === 'ko' ? `${pct}% 확률` : `${pct}% chance`;
+  return tr(lang, `${pct}% chance`, `${pct}% 확률`, `${pct}%の確率`);
 }
 
 export function opSeconds(
@@ -993,23 +1020,22 @@ export function scaleSummary(op: SkillOp | SkillStat, lang: Lang = 'en'): string
   const side = 'scaleOf' in op && op.scaleOf
     ? labelOf(SIDE_LABEL, op.scaleOf, lang) : '';
   if (!side) return stat;
-  return lang === 'ko' ? `${side}의 ${stat}` : `${stat} of the ${side}`;
+  return tr(lang, `${stat} of the ${side}`, `${side}의 ${stat}`, `${side}の${stat}`);
 }
 
 // A marker has no name the game shows, so it is named rather than printed as a table id.
-export const INTERNAL_STATE: Localized = { en: 'an internal state', ko: '내부 상태' };
+export const INTERNAL_STATE: Localized = { en: 'an internal state', ko: '내부 상태', ja: '内部状態' };
 
 export function detailSummary(detail: SkillDetail, lang: Lang = 'en', stateName?: (id: string) => string): string[] {
   if (detail.kind.endsWith('Category')) {
     return detail.values.map((v) => labelOf(CATEGORY_LABEL, v.name ?? v.id, lang));
   }
-  if (stateName) return detail.values.map((v) => (v.name ? (lang === 'en' ? (v.nameEn || v.name) : v.name) : stateName(v.id)));
+  if (stateName) return detail.values.map((v) => (v.name ? gameLabel(lang, v.name, v.nameEn) : stateName(v.id)));
   const named = detail.values.filter((v) => v.name)
-    .map((v) => (lang === 'en' ? (v.nameEn || v.name) : v.name) as string);
+    .map((v) => gameLabel(lang, v.name, v.nameEn));
   const internal = detail.values.length - named.length;
   if (!internal) return named;
-  const more = lang === 'ko'
-    ? `내부 상태 ${internal}종` : `${internal} internal states`;
+  const more = tr(lang, `${internal} internal states`, `내부 상태 ${internal}종`, `内部状態${internal}種`);
   return [...named, internal > 1 ? more : INTERNAL_STATE[lang]];
 }
 
@@ -1021,7 +1047,7 @@ export function gateSummary(
   const id = first?.id ?? '';
   // The kit's own name for the state, else the gate's name in the site language with its colour tags stripped.
   const own = first?.name
-    ? colorRuns((resolveText ? resolveText(lang, first.name, first.nameEn) : lang === 'ko' ? first.name : first.nameEn || first.name) ?? '')
+    ? colorRuns(gameLabel(lang, first.name, first.nameEn))
       .map((r) => (r.break ? ' ' : r.text)).join('').trim()
     : '';
   const state = (stateName && id ? stateName(id) : '') || own || INTERNAL_STATE[lang];
@@ -1057,6 +1083,33 @@ export function gateSummary(
       case 'CONDITION_CHECK_CHARACTER_ID': return `${named()}만`;
       case 'CONDITION_CHECK_CHARACTER_FACTION': return `${typed('faction')}만`;
       case 'CONDITION_CHECK_CHARACTER_DIVISION': return `${typed('division')}만`;
+      default: return gate.condition ? prettyConst(gate.condition) : '';
+    }
+  }
+
+  if (lang === 'ja') {
+    switch (gate.condition) {
+      case 'HP_GREATER_OR_EQUAL': return `体力${pct}以上のとき`;
+      case 'HP_LESS_OR_EQUAL': return `体力${pct}以下のとき`;
+      case 'HP_GREATER_THAN': return `体力${pct}超のとき`;
+      case 'HP_LESS_THAN': return `体力${pct}未満のとき`;
+      case 'HAS_DURATIONS':
+      case 'HAS_ANY_DURATIONS': return `${state}を持っているとき`;
+      case 'LACKS_DURATIONS':
+      case 'LACKS_ANY_DURATIONS': return `${state}を持っていないとき`;
+      case 'HAS_DURATION_STACK_SAME': return `${state}がちょうど${n}スタックのとき`;
+      case 'HAS_DURATION_STACK_NOT_SAME': return `${state}が${n}スタックでないとき`;
+      case 'HAS_DURATION_STACK_MORE': return n === '1' ? `${state}を持っているとき` : `${state}が${n}スタック以上のとき`;
+      case 'HITS_EXACTLY': return `対象${id}体に命中したとき`;
+      case 'HITS_AT_LEAST': return `対象${id}体以上に命中したとき`;
+      case 'HAS_DURATION_TYPE': return `${category}を持っているとき`;
+      case 'LACKS_DURATION_TYPE': return `${category}を持っていないとき`;
+      case 'SAME_ATTRIBUTE_TYPE': return '同じ属性のとき';
+      case 'NOT_SAME_ATTRIBUTE_TYPE': return '異なる属性のとき';
+      case 'SAME_POSITION_TYPE': return '同じポジションのとき';
+      case 'CONDITION_CHECK_CHARACTER_ID': return `${named()}のみ`;
+      case 'CONDITION_CHECK_CHARACTER_FACTION': return `${typed('faction')}のみ`;
+      case 'CONDITION_CHECK_CHARACTER_DIVISION': return `${typed('division')}のみ`;
       default: return gate.condition ? prettyConst(gate.condition) : '';
     }
   }

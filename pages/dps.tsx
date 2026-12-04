@@ -14,24 +14,24 @@ import {
   loadCharacters, loadIcons, loadSkillTiming, type CharacterData, type IconManifest, type SkillTiming,
 } from '@/lib/data';
 import { FORMULA_GAME_VERSION } from '@/lib/formula';
-import { dataText, useLang, useT } from '@/lib/i18n';
+import { dataText, useLang, useT, type Lang } from '@/lib/i18n';
 import { characterHref } from '@/lib/routes';
 
 const COLORS = ['#ff7a5a', '#ffd25a', '#78beff', '#78ffaa', '#c58bff', '#ff8ad8'];
 const DEFAULT_UNITS = ['CH0058', 'CH0007', 'CH0068', 'CH0021'];
 const DEFENSE_MAX = 3000;
-const ROTATIONS: { value: Rotation; en: string; ko: string }[] = [
-  { value: 'full', en: 'Opening, loop and burst on cooldown', ko: '오프닝, 루프, 쿨마다 버스트' },
-  { value: 'noBurst', en: 'Opening then loop, no burst', ko: '오프닝 후 루프, 버스트 없음' },
-  { value: 'opening', en: 'Opening only', ko: '오프닝만' },
-  { value: 'loop', en: 'Loop only', ko: '루프만' },
-  { value: 'burst', en: 'Burst only', ko: '버스트만' },
+const ROTATIONS: { value: Rotation; en: string; ko: string; ja: string }[] = [
+  { value: 'full', en: 'Opening, loop and burst on cooldown', ko: '오프닝, 루프, 쿨마다 버스트', ja: '開始、ループ、再使用ごとにバースト' },
+  { value: 'noBurst', en: 'Opening then loop, no burst', ko: '오프닝 후 루프, 버스트 없음', ja: '開始後にループ、バーストなし' },
+  { value: 'opening', en: 'Opening only', ko: '오프닝만', ja: '開始のみ' },
+  { value: 'loop', en: 'Loop only', ko: '루프만', ja: 'ループのみ' },
+  { value: 'burst', en: 'Burst only', ko: '버스트만', ja: 'バーストのみ' },
 ];
-const PRESETS: { en: string; ko: string; target: Partial<Target> }[] = [
-  { en: 'No defense', ko: '방어 없음', target: { defense: 0, evasion: 0 } },
-  { en: 'Light', ko: '낮음', target: { defense: 300, evasion: 50 } },
-  { en: 'Heavy', ko: '높음', target: { defense: 1200, evasion: 150 } },
-  { en: 'Evasive', ko: '회피형', target: { defense: 300, evasion: 400 } },
+const PRESETS: { en: string; ko: string; ja: string; target: Partial<Target> }[] = [
+  { en: 'No defense', ko: '방어 없음', ja: '防御なし', target: { defense: 0, evasion: 0 } },
+  { en: 'Light', ko: '낮음', ja: '低い', target: { defense: 300, evasion: 50 } },
+  { en: 'Heavy', ko: '높음', ja: '高い', target: { defense: 1200, evasion: 150 } },
+  { en: 'Evasive', ko: '회피형', ja: '回避型', target: { defense: 300, evasion: 400 } },
 ];
 
 function gearTiers(data: CharacterData): { tier: number; maxLevel: number }[] {
@@ -66,7 +66,7 @@ function Dial({ label, value, min, max, step = 1, onChange }: {
 
 function DefenseCurve({ units, chars, target, build, timing, appear, rotation, lang, patterns, stacks }: {
   units: string[]; chars: CharacterData; target: Target; build: Build;
-  timing: Record<string, SkillTiming>; appear: Record<string, number>; rotation: Rotation; lang: 'en' | 'ko'; patterns: Record<string, number>;
+  timing: Record<string, SkillTiming>; appear: Record<string, number>; rotation: Rotation; lang: Lang; patterns: Record<string, number>;
   stacks: Record<string, Record<string, number>>;
 }) {
   const steps = 16;
@@ -100,7 +100,7 @@ function DefenseCurve({ units, chars, target, build, timing, appear, rotation, l
         ))}
       </Box>
       <Text fontSize="xs" color="gray.500" mt={1}>
-        {lang === 'ko' ? '대상 방어력(가로) 대비 DPS. 점선: 현재 값.' : 'DPS against target defense (x axis). Dashed: current value.'}
+        {lang === 'ko' ? '대상 방어력(가로) 대비 DPS. 점선: 현재 값.' : lang === 'ja' ? '対象の防御力（横軸）に対するDPS。点線: 現在の値。' : 'DPS against target defense (x axis). Dashed: current value.'}
       </Text>
     </Box>
   );
@@ -115,7 +115,7 @@ function DpsContent() {
   const spoilerUnit = useSpoilerUnit();
   const t = useT();
   const lang = useLang();
-  const L = (en: string, ko: string) => (lang === 'ko' ? ko : en);
+  const L = (en: string, ko: string, ja: string) => (lang === 'ko' ? ko : lang === 'ja' ? ja : en);
   const [chars, setChars] = useState<CharacterData | null>(null);
   const [icons, setIcons] = useState<IconManifest | null>(null);
   const [timing, setTiming] = useState<Record<string, SkillTiming> | null>(null);
@@ -172,14 +172,15 @@ function DpsContent() {
   const color = (code: string) => COLORS[units.indexOf(code) % COLORS.length];
   const statName = (k: string) => dataText(lang, chars.statTypes[k]?.name, chars.statTypes[k]?.en) || k;
   const amount = (k: string, v: number) => (chars.statTypes[k]?.display === 2 ? `${(v * 100).toFixed(0)}%` : v.toFixed(0));
+  const said = (x: { label: string; labelEn: string }) => (lang === 'ko' ? x.label : lang === 'ja' ? dataText(lang, x.label, x.labelEn) : x.labelEn);
   const breakdown = (y: UnitYield) => [
     `${y.star}★`,
-    ...y.triggers.map((g) => `${lang === 'ko' ? g.label : g.labelEn} ${g.perMinute.toFixed(1)}${L('/min', '회/분')}`),
-    ...y.sources.map((g) => `${lang === 'ko' ? g.label : g.labelEn} ${fmt(g.dps)} DPS`),
-    ...y.passive.map((g) => `${L('Passive', '패시브')} ${statName(g.stat)} +${amount(g.stat, g.amount)}`),
-    ...y.buffs.filter((g) => g.amount > 1e-9).map((g) => `${g.label} ${statName(g.stat)} +${amount(g.stat, g.amount)} ${L('avg', '평균')}`),
-    ...y.debuffs.filter((g) => g.amount > 1e-9).map((g) => `${g.label} ${L('target', '대상')} ${statName(g.stat)} −${amount(g.stat, g.amount)} ${L('avg', '평균')}`),
-    ...y.conditions.filter((c) => c.label).map((c) => `${lang === 'ko' ? c.label : c.labelEn} ${(c.chance * 100).toFixed(0)}% ${L('uptime', '유지')}`),
+    ...y.triggers.map((g) => `${said(g)} ${g.perMinute.toFixed(1)}${L('/min', '회/분', '回/分')}`),
+    ...y.sources.map((g) => `${said(g)} ${fmt(g.dps)} DPS`),
+    ...y.passive.map((g) => `${L('Passive', '패시브', 'パッシブ')} ${statName(g.stat)} +${amount(g.stat, g.amount)}`),
+    ...y.buffs.filter((g) => g.amount > 1e-9).map((g) => `${g.label} ${statName(g.stat)} +${amount(g.stat, g.amount)} ${L('avg', '평균', '平均')}`),
+    ...y.debuffs.filter((g) => g.amount > 1e-9).map((g) => `${g.label} ${L('target', '대상', '対象')} ${statName(g.stat)} −${amount(g.stat, g.amount)} ${L('avg', '평균', '平均')}`),
+    ...y.conditions.filter((c) => c.label).map((c) => `${said(c)} ${(c.chance * 100).toFixed(0)}% ${L('uptime', '유지', '維持')}`),
   ];
   const name = (code: string) => dataText(lang, chars.characters[code]?.name, chars.characters[code]?.nameEn);
   const iconUrl = (code: string) => {
@@ -190,10 +191,10 @@ function DpsContent() {
   return (
     <VStack align="stretch" spacing={4}>
       <PageHeader title={t('navDps')}
-        subtitle={`${L('Expected damage and healing per second on one target', '대상 1명 기준 초당 기대 피해·치유')} · ${L('game version', '게임 버전')} ${FORMULA_GAME_VERSION}`} />
+        subtitle={`${L('Expected damage and healing per second on one target', '대상 1명 기준 초당 기대 피해·치유', '単体対象の秒間期待ダメージ・回復')} · ${L('game version', '게임 버전', 'ゲームバージョン')} ${FORMULA_GAME_VERSION}`} />
 
       <SimpleGrid columns={{ base: 1, lg: 3 }} spacing={4}>
-        <Panel title={L('Units', '유닛')}>
+        <Panel title={L('Units', '유닛', 'ユニット')}>
           <VStack align="stretch" spacing={2}>
             {units.map((code, i) => (
               <VStack key={i} align="stretch" spacing={1}>
@@ -210,7 +211,7 @@ function DpsContent() {
                     const rest = Object.fromEntries(Object.entries(patterns).filter(([c]) => c !== code));
                     setPatterns(e.target.value === '' ? rest : { ...rest, [code]: Number(e.target.value) });
                   }}>
-                  <option value="">{L('Auto (game rule)', '자동 (게임 규칙)')}</option>
+                  <option value="">{L('Auto (game rule)', '자동 (게임 규칙)', '自動（ゲームのルール）')}</option>
                   {loopPatterns(chars.characters[code]).map((p, k) => (
                     <option key={k} value={k}>{dataText(lang, p.name, p.nameEn) || `${k + 1}`}</option>
                   ))}
@@ -218,7 +219,7 @@ function DpsContent() {
               )}
               {stackInputs(code, chars, build).map((s) => (
                 <Box key={s.key} ml={5}>
-                  <Dial label={`${lang === 'ko' ? s.label : s.labelEn} (${L('times triggered', '발동 횟수')})`}
+                  <Dial label={`${said(s)} (${L('times triggered', '발동 횟수', '発動回数')})`}
                     value={stacks[code]?.[s.key] ?? 0} min={0} max={s.max}
                     onChange={(v) => setStacks({ ...stacks, [code]: { ...stacks[code], [s.key]: v } })} />
                 </Box>
@@ -227,31 +228,31 @@ function DpsContent() {
             ))}
             {units.length < 6 && (
               <Button size="xs" variant="outline" onClick={() => setUnits([...units, roster.find((r) => !units.includes(r.code))?.code ?? roster[0].code])}>
-                {L('Add unit', '유닛 추가')}
+                {L('Add unit', '유닛 추가', 'ユニットを追加')}
               </Button>
             )}
           </VStack>
         </Panel>
 
-        <Panel title={L('Build', '육성')}>
+        <Panel title={L('Build', '육성', '育成')}>
           <VStack align="stretch" spacing={2}>
-            <Dial label={L('Level', '레벨')} value={build.level} min={1} max={chars.statCaps.level}
+            <Dial label={L('Level', '레벨', 'レベル')} value={build.level} min={1} max={chars.statCaps.level}
               onChange={(v) => setBuild({ ...build, level: v })} />
-            <Dial label={L('Skill level', '스킬 레벨')} value={build.skillLevel} min={1} max={levels.skill}
+            <Dial label={L('Skill level', '스킬 레벨', 'スキルレベル')} value={build.skillLevel} min={1} max={levels.skill}
               onChange={(v) => setBuild({ ...build, skillLevel: v })} />
-            <Dial label={L('Burst level', '버스트 레벨')} value={build.burstLevel} min={1} max={levels.burst}
+            <Dial label={L('Burst level', '버스트 레벨', 'バーストレベル')} value={build.burstLevel} min={1} max={levels.burst}
               onChange={(v) => setBuild({ ...build, burstLevel: v })} />
             {gearCap > 0 && (
-              <Dial label={L('Equipment level', '장비 레벨')} value={Math.min(build.gearLevel, gearCap)} min={1} max={gearCap}
+              <Dial label={L('Equipment level', '장비 레벨', '装備レベル')} value={Math.min(build.gearLevel, gearCap)} min={1} max={gearCap}
                 onChange={(v) => setBuild({ ...build, gearLevel: v })} />
             )}
-            <Select size="xs" aria-label={L('Rotation', '사이클')} value={rotation}
+            <Select size="xs" aria-label={L('Rotation', '사이클', 'ローテーション')} value={rotation}
               onChange={(e) => setRotation(e.target.value as Rotation)}>
-              {ROTATIONS.map((r) => <option key={r.value} value={r.value}>{L(r.en, r.ko)}</option>)}
+              {ROTATIONS.map((r) => <option key={r.value} value={r.value}>{L(r.en, r.ko, r.ja)}</option>)}
             </Select>
             <Wrap spacing={3}>
               <WrapItem>
-                <Select size="xs" w="7rem" aria-label={L('Equipment tier', '장비 등급')} value={build.gearTier}
+                <Select size="xs" w="7rem" aria-label={L('Equipment tier', '장비 등급', '装備ティア')} value={build.gearTier}
                   onChange={(e) => setBuild({ ...build, gearTier: Number(e.target.value) })}>
                   <option value={0}>{t('gearEmpty')}</option>
                   {gearTiers(chars).map((row) => (
@@ -266,54 +267,54 @@ function DpsContent() {
                   ))}
                 </Select>
               </WrapItem>
-              <WrapItem><Checkbox size="sm" isChecked={build.infusion} onChange={(e) => setBuild({ ...build, infusion: e.target.checked })}>{L('Infusion', '인퓨전')}</Checkbox></WrapItem>
-              <WrapItem><Checkbox size="sm" isChecked={build.love} onChange={(e) => setBuild({ ...build, love: e.target.checked })}>{L('Max affection', '최대 호감도')}</Checkbox></WrapItem>
+              <WrapItem><Checkbox size="sm" isChecked={build.infusion} onChange={(e) => setBuild({ ...build, infusion: e.target.checked })}>{L('Infusion', '인퓨전', '晟力注入')}</Checkbox></WrapItem>
+              <WrapItem><Checkbox size="sm" isChecked={build.love} onChange={(e) => setBuild({ ...build, love: e.target.checked })}>{L('Max affection', '최대 호감도', '最大好感度')}</Checkbox></WrapItem>
             </Wrap>
           </VStack>
         </Panel>
 
-        <Panel title={L('Target', '대상')}>
+        <Panel title={L('Target', '대상', '対象')}>
           <VStack align="stretch" spacing={2}>
             <Wrap spacing={1}>
               {PRESETS.map((p) => (
                 <WrapItem key={p.en}>
-                  <Button size="xs" variant="outline" onClick={() => setTarget({ ...target, ...p.target })}>{L(p.en, p.ko)}</Button>
+                  <Button size="xs" variant="outline" onClick={() => setTarget({ ...target, ...p.target })}>{L(p.en, p.ko, p.ja)}</Button>
                 </WrapItem>
               ))}
             </Wrap>
-            <Dial label={L('Defense', '방어력')} value={target.defense} min={0} max={DEFENSE_MAX} step={10}
+            <Dial label={L('Defense', '방어력', '防御力')} value={target.defense} min={0} max={DEFENSE_MAX} step={10}
               onChange={(v) => setTarget({ ...target, defense: v })} />
-            <Dial label={L('Evasion', '회피')} value={target.evasion} min={0} max={1000} step={5}
+            <Dial label={L('Evasion', '회피', '回避')} value={target.evasion} min={0} max={1000} step={5}
               onChange={(v) => setTarget({ ...target, evasion: v })} />
-            <Dial label={L('Crit resist', '치명 저항')} value={target.critResist} min={0} max={1000} step={10}
+            <Dial label={L('Crit resist', '치명 저항', '会心耐性')} value={target.critResist} min={0} max={1000} step={10}
               onChange={(v) => setTarget({ ...target, critResist: v })} />
-            <Dial label={L('Level above yours', '레벨 차이')} value={target.levelGap} min={0} max={10}
+            <Dial label={L('Level above yours', '레벨 차이', '自分とのレベル差')} value={target.levelGap} min={0} max={10}
               onChange={(v) => setTarget({ ...target, levelGap: v })} />
-            <Dial label={L('Fight length (s)', '전투 시간 (초)')} value={target.seconds} min={30} max={600} step={10}
+            <Dial label={L('Fight length (s)', '전투 시간 (초)', '戦闘時間（秒）')} value={target.seconds} min={30} max={600} step={10}
               onChange={(v) => setTarget({ ...target, seconds: v })} />
-            <Dial label={L('Target HP %', '대상 HP %')} value={Math.round(target.hpRate * 100)} min={1} max={100}
+            <Dial label={L('Target HP %', '대상 HP %', '対象のHP %')} value={Math.round(target.hpRate * 100)} min={1} max={100}
               onChange={(v) => setTarget({ ...target, hpRate: v / 100 })} />
             <Checkbox size="sm" isChecked={target.advantage} onChange={(e) => setTarget({ ...target, advantage: e.target.checked })}>
-              {L('Attribute advantage (+30%)', '속성 우위 (+30%)')}
+              {L('Attribute advantage (+30%)', '속성 우위 (+30%)', '属性有利（+30%）')}
             </Checkbox>
             <Checkbox size="sm" isChecked={target.marked} onChange={(e) => setTarget({ ...target, marked: e.target.checked })}>
-              {L('Conditional effects met (target/caster has the required state)', '조건부 효과 충족 (필요 상태 보유)')}
+              {L('Conditional effects met (target/caster has the required state)', '조건부 효과 충족 (필요 상태 보유)', '条件付き効果を満たす（対象/発動者が必要な状態を持つ）')}
             </Checkbox>
           </VStack>
         </Panel>
       </SimpleGrid>
 
-      <Panel title={L('Ranking', '순위')}>
+      <Panel title={L('Ranking', '순위', '順位')}>
         <Box overflowX="auto">
           <Table size="sm" minW="40rem">
             <Thead>
               <Tr>
-                <Th>{L('Unit', '유닛')}</Th>
+                <Th>{L('Unit', '유닛', 'ユニット')}</Th>
                 <Th isNumeric>DPS</Th>
                 <Th />
                 <Th isNumeric>HPS</Th>
-                <Th isNumeric>{L('Loop', '루프')}</Th>
-                <Th isNumeric>{L('Burst', '버스트')}</Th>
+                <Th isNumeric>{L('Loop', '루프', 'ループ')}</Th>
+                <Th isNumeric>{L('Burst', '버스트', 'バースト')}</Th>
               </Tr>
             </Thead>
             <Tbody>
@@ -324,7 +325,7 @@ function DpsContent() {
                       {iconUrl(y.code) && <Box as="img" src={iconUrl(y.code)!} w={7} h={7} borderRadius="full" alt="" />}
                       <Text as={NextLink} href={characterHref(y.code)} fontSize="sm" color={color(y.code)}>{name(y.code)}</Text>
                       {(y.skipped > 0 || y.missingTiming) && (
-                        <Text fontSize="xs" color="gray.500" title={L('Some effects or timings are not counted', '일부 효과 또는 시간 미반영')}>*</Text>
+                        <Text fontSize="xs" color="gray.500" title={L('Some effects or timings are not counted', '일부 효과 또는 시간 미반영', '一部の効果やタイミングは計算に含まれない')}>*</Text>
                       )}
                     </HStack>
                   </Td>
@@ -352,14 +353,15 @@ function DpsContent() {
         </Box>
       </Panel>
 
-      <Panel title={L('Against defense', '방어력별')}>
+      <Panel title={L('Against defense', '방어력별', '防御力別')}>
         <DefenseCurve units={units} chars={chars} target={target} build={build} timing={timing} appear={appear} rotation={rotation} lang={lang}
           patterns={patterns} stacks={stacks} />
       </Panel>
 
       <Text fontSize="xs" color="gray.500">
         {L('Averages over the fight, cast by cast on one target (opening only and burst only average over their own cast time): opening, then the loop the game picks before every cast (or the one you choose), burst whenever its cooldown is up (first one after one cooldown), misses and crits as probabilities, damage-over-time included. Passive stats, passive triggers fired by its own skills, hits, crits and expiring states (stacks, follow-up skills, extra damage, burst cooldown cuts), skill variants, summons acting on their own loop, and the unit’s own buffs and debuffs follow the timeline; the line under each unit lists them, with passive and summon damage per second. Passives fired by kills, dispels or deaths take the count you set under the unit. Not modelled: allies’ buffs, party-composition passives, ultimate charge, extra targets hit by area skills; * marks a unit with effects or timings left out.',
-          '대상 1명 기준, 전투 시간 동안 시전마다 계산한 평균(오프닝만·버스트만은 해당 시전 시간 기준): 시작 패턴 후 매 시전 전 게임이 고르는 로테이션(또는 선택한 패턴), 쿨마다 버스트(첫 사용은 쿨 1회 후), 빗나감·치명은 확률로 반영, 지속 피해 포함. 패시브 스탯, 자기 스킬·타격·치명·상태 만료로 발동하는 패시브(중첩, 추가 스킬, 추가 피해, 버스트 쿨 감소), 스킬 변형, 자체 루프로 행동하는 소환수, 자기 버프·디버프를 시간순으로 반영하며 각 유닛 아래 줄에 패시브·소환수 초당 피해와 함께 표시. 처치·해제·사망으로 발동하는 패시브는 유닛 아래에서 정한 횟수 적용. 미반영: 아군 버프, 파티 구성 패시브, 버스트 충전, 범위 스킬의 추가 대상. *는 일부 효과·시간 미반영.')}
+          '대상 1명 기준, 전투 시간 동안 시전마다 계산한 평균(오프닝만·버스트만은 해당 시전 시간 기준): 시작 패턴 후 매 시전 전 게임이 고르는 로테이션(또는 선택한 패턴), 쿨마다 버스트(첫 사용은 쿨 1회 후), 빗나감·치명은 확률로 반영, 지속 피해 포함. 패시브 스탯, 자기 스킬·타격·치명·상태 만료로 발동하는 패시브(중첩, 추가 스킬, 추가 피해, 버스트 쿨 감소), 스킬 변형, 자체 루프로 행동하는 소환수, 자기 버프·디버프를 시간순으로 반영하며 각 유닛 아래 줄에 패시브·소환수 초당 피해와 함께 표시. 처치·해제·사망으로 발동하는 패시브는 유닛 아래에서 정한 횟수 적용. 미반영: 아군 버프, 파티 구성 패시브, 버스트 충전, 범위 스킬의 추가 대상. *는 일부 효과·시간 미반영.',
+          '単体対象に対し、戦闘時間を通して発動ごとに計算した平均（開始のみ・バーストのみはその発動時間で平均）: 開始パターンの後、毎回の発動前にゲームが選ぶループ（または選んだループ）、再使用時間が明けるたびにバースト（初回は再使用時間1回分の後）、ミスと会心は確率として反映、継続ダメージを含む。パッシブステータス、自身のスキル・ヒット・会心・状態の終了で発動するパッシブ（スタック、追加スキル、追加ダメージ、バーストの再使用時間短縮）、スキルの変化、独自のループで行動する召喚体、ユニット自身のバフ・デバフを時系列で反映し、各ユニットの下の行にパッシブと召喚体の秒間ダメージと共に表示。撃破・解除・死亡で発動するパッシブは、ユニットの下で設定した回数を使用。未反映: 味方のバフ、パーティ編成によるパッシブ、バーストのチャージ、範囲スキルで巻き込む追加の対象。*は効果やタイミングの一部が含まれないユニット。')}
       </Text>
     </VStack>
   );

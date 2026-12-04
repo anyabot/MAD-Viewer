@@ -215,7 +215,7 @@ function Behaviour({ behaviour, level, period, data, icons, states }: {
     ...(moves ?? []).filter((m) => !(moveTargets ?? []).some((x) => x.type === m))
       .map((m) => labelOf(MOVE_LABEL, m, lang)),
   ];
-  const on = (cast: string) => (lang === 'ko' ? ` · 대상: ${cast}` : ` · on ${cast}`);
+  const on = (cast: string) => (lang === 'ko' ? ` · 대상: ${cast}` : lang === 'ja' ? ` · 対象: ${cast}` : ` · on ${cast}`);
 
   return (
     <VStack align="stretch" spacing={1.5} mt={2} pt={2}
@@ -423,6 +423,7 @@ export function SkillRow({ skill, data, icons, label, owner, states, facts }: {
               {clearer && (
                 <Text as="span" color="gray.500">
                   {lang === 'ko' ? ` · 사용 시 ${dataText(lang, clearer.name ?? '', clearer.nameEn)}(으)로 해제`
+                    : lang === 'ja' ? ` · 使用時に${dataText(lang, clearer.name ?? '', clearer.nameEn)}で解除`
                     : ` · cleared on use by ${dataText(lang, clearer.name ?? '', clearer.nameEn)}`}
                 </Text>
               )}

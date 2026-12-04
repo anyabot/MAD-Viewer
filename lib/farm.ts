@@ -3,8 +3,8 @@ import type {
   CharacterData, CharacterEntry, GrowthData, InfusionPath, LevelFee, MaterialCost, SkillEntry,
   StageData, StageEntry,
 } from '@/lib/data';
-import type { Localized } from '@/lib/i18n';
-import { INFUSION_PATHS, infusionNodes, infusionReach } from './characters.ts';
+import type { Lang, Localized } from '@/lib/i18n';
+import { INFUSION_PATHS, gameLabel, infusionNodes, infusionReach } from './characters.ts';
 import { baseStar, memoryRef, starCap, stepCost } from './rank.ts';
 
 /** `SKILL_CATEGORIZE_TYPE` rows a player can level; the rest open with the star. */
@@ -16,19 +16,19 @@ export type PoolKey = 'unitExp' | 'equipExp';
 export const POOLS: PoolKey[] = ['unitExp', 'equipExp'];
 
 export const POOL_LABEL: Record<PoolKey, Localized> = {
-  unitExp: { en: 'Unit EXP', ko: '유닛 경험치' },
-  equipExp: { en: 'Equipment EXP', ko: '장비 경험치' },
+  unitExp: { en: 'Unit EXP', ko: '유닛 경험치', ja: 'ユニット経験値' },
+  equipExp: { en: 'Equipment EXP', ko: '장비 경험치', ja: '装備経験値' },
 };
 
 export const MATERIAL_KIND_LABEL: Record<string, Localized> = {
-  goods: { en: 'Credits', ko: '재화' },
-  skill: { en: 'Skill', ko: '스킬' },
-  unitExp: { en: 'Unit EXP', ko: '유닛 경험치' },
-  equipExp: { en: 'Equipment EXP', ko: '장비 경험치' },
-  equipPiece: { en: 'Equipment voucher', ko: '장비 바우처' },
-  equipment: { en: 'Equipment', ko: '장비' },
-  piece: { en: 'Memories', ko: '메모리' },
-  infusion: { en: 'Infusion', ko: '성력 주입' },
+  goods: { en: 'Credits', ko: '재화', ja: 'クレジット' },
+  skill: { en: 'Skill', ko: '스킬', ja: 'スキル' },
+  unitExp: { en: 'Unit EXP', ko: '유닛 경험치', ja: 'ユニット経験値' },
+  equipExp: { en: 'Equipment EXP', ko: '장비 경험치', ja: '装備経験値' },
+  equipPiece: { en: 'Equipment voucher', ko: '장비 바우처', ja: '装備引換券' },
+  equipment: { en: 'Equipment', ko: '장비', ja: '装備' },
+  piece: { en: 'Memories', ko: '메모리', ja: 'メモリー' },
+  infusion: { en: 'Infusion', ko: '성력 주입', ja: '晟力注入' },
 };
 
 /** A material's art straddles the item and equipment atlases. */
@@ -1131,7 +1131,7 @@ export function farmStages(growth: GrowthData, data: StageData): StageEntry[] {
 
 /** A pool borrows its stored balance's art, which is what the game counts against. */
 export function needLabel(
-  growth: GrowthData, need: Need, lang: 'en' | 'ko',
+  growth: GrowthData, need: Need, lang: Lang,
 ): { name: string; icon: string | null; grade: number | null } {
   if (need.kind !== 'material') {
     const balance = need.kind === 'unitExp' ? growth.unit.pool : growth.equipment.pool;
@@ -1142,10 +1142,8 @@ export function needLabel(
     };
   }
   const material = growth.materials[need.key];
-  const both = lang === 'en'
-    ? [material?.nameEn, material?.name] : [material?.name, material?.nameEn];
   return {
-    name: both.find(Boolean) || need.key,
+    name: gameLabel(lang, material?.name, material?.nameEn) || need.key,
     icon: material?.icon ?? null,
     grade: material?.grade ?? null,
   };

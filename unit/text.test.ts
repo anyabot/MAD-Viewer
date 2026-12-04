@@ -6,20 +6,22 @@ import { characterHref, eventHref } from '@/lib/routes';
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 describe('UI strings', () => {
-  it('every key is written in en and ko', () => {
-    const bad = Object.entries(UI).filter(([, v]) => !v.en?.trim() || !v.ko?.trim()).map(([k]) => k);
+  it('every key is written in en, ko and ja', () => {
+    const bad = Object.entries(UI).filter(([, v]) => !v.en?.trim() || !v.ko?.trim() || !v.ja?.trim()).map(([k]) => k);
     expect(bad).toEqual([]);
   });
 
-  it('en and ko take the same placeholders', () => {
-    const bad = Object.entries(UI).filter(([, v]) => placeholders(v.en).join() !== placeholders(v.ko).join()).map(([k]) => k);
+  it('en, ko and ja take the same placeholders', () => {
+    const bad = Object.entries(UI).filter(([, v]) => placeholders(v.en).join() !== placeholders(v.ko).join()
+      || placeholders(v.en).join() !== placeholders(v.ja).join()).map(([k]) => k);
     expect(bad).toEqual([]);
   });
 
   it('fill replaces known names and keeps unknown ones', () => {
     expect(fill('{a} of {b} {c}', { a: 1, b: 'x' })).toBe('1 of x {c}');
     expect(text('en', 'language')).toBe('Language');
-    expect(pick({ en: 'A', ko: '가' }, 'ko')).toBe('가');
+    expect(pick({ en: 'A', ko: '가', ja: 'あ' }, 'ko')).toBe('가');
+    expect(pick({ en: 'A', ko: '가', ja: 'あ' }, 'ja')).toBe('あ');
     expect(pick(null, 'en')).toBe('');
   });
 });

@@ -21,7 +21,7 @@ export default function AoeStage({ chars, icons, unit, skill: initialSkill }: {
 }) {
   const spoilerUnit = useSpoilerUnit();
   const lang = useLang();
-  const L = (en: string, ko: string) => (lang === 'ko' ? ko : en);
+  const L = (en: string, ko: string, ja: string) => (lang === 'ko' ? ko : lang === 'ja' ? ja : en);
   const roster = useMemo(() => Object.entries(chars.characters)
     .filter(([code, e]) => e.characterType === 1 && e.positionType && !e.unreleased && !spoilerUnit(code) && areaSkills(chars, code).length)
     .map(([code, e]) => ({ code, name: dataText(lang, e.name, e.nameEn) }))
@@ -48,10 +48,10 @@ export default function AoeStage({ chars, icons, unit, skill: initialSkill }: {
   const areaHits = new Set((behaviour?.hits ?? []).map((h, i) => (isAreaHit(h) ? i : -1)).filter((i) => i >= 0));
 
   const anchorText: Record<Anchor, string> = {
-    unit: L('around the unit', '유닛 기준'),
-    enemy: L('around the targeted enemy', '대상 적 기준'),
-    ally: L('around the targeted ally', '대상 아군 기준'),
-    field: L('whole field', '전장 전체'),
+    unit: L('around the unit', '유닛 기준', 'ユニットの周囲'),
+    enemy: L('around the targeted enemy', '대상 적 기준', '対象の敵の周囲'),
+    ally: L('around the targeted ally', '대상 아군 기준', '対象の味方の周囲'),
+    field: L('whole field', '전장 전체', '戦場全体'),
   };
 
   const x0 = -18;
@@ -141,7 +141,8 @@ export default function AoeStage({ chars, icons, unit, skill: initialSkill }: {
           ) : null))}
           <Text color="gray.500">
             {L('Grey: a standard 2/2/1 wave; red: hit. The unit walks from its start slot (dashed) until the nearest enemy is within its approach distance, and casts from there. 0 is the centre between the fronts at wave start; distances count to unit edges.',
-              '회색: 일반 2/2/1 웨이브, 빨강: 피격. 유닛은 시작 위치(점선)에서 가장 가까운 적이 접근 거리 안에 들어올 때까지 걸어가 그 자리에서 시전. 0은 웨이브 시작 시 양 최전방의 중심, 거리는 유닛 가장자리 기준.')}
+              '회색: 일반 2/2/1 웨이브, 빨강: 피격. 유닛은 시작 위치(점선)에서 가장 가까운 적이 접근 거리 안에 들어올 때까지 걸어가 그 자리에서 시전. 0은 웨이브 시작 시 양 최전방의 중심, 거리는 유닛 가장자리 기준.',
+              '灰色: 標準的な2/2/1のWAVE、赤: 被弾。ユニットは開始位置（点線）から最も近い敵が接近距離に入るまで歩き、その位置で発動する。0はWAVE開始時の両最前列の中心で、距離はユニットの縁まで。')}
           </Text>
         </VStack>
       )}

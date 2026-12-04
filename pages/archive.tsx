@@ -15,7 +15,7 @@ import {
   type ArchiveIndex, type CharacterData, type IconManifest, type StageData,
 } from '@/lib/data';
 import { formatMoment, remaining, zoneLabel } from '@/lib/events';
-import { gameText, useGameLang } from '@/lib/gameText';
+import { gameName, gameText, useGameLang } from '@/lib/gameText';
 import { useLang, useT } from '@/lib/i18n';
 import { isFuture, useHideSpoilers } from '@/lib/spoilers';
 import { useSpoilerGate } from '@/components/spoilers';
@@ -233,8 +233,7 @@ function ArchiveContent() {
                           {a.rarity === 'rare' && <Badge colorScheme="accent" fontSize="0.55rem">{t('gradeRare')}</Badge>}
                           {a.joinCode && (
                             <Badge as={NextLink} href={characterHref(a.joinCode)} textTransform="none" fontSize="0.6rem">
-                              {(gameLang === 'ko' ? chars?.characters[a.joinCode]?.name
-                                : chars?.characters[a.joinCode]?.nameEn) || a.joinCode}
+                              {gameName(chars?.characters[a.joinCode]?.name, chars?.characters[a.joinCode]?.nameEn, gameLang) || a.joinCode}
                             </Badge>
                           )}
                         </HStack>

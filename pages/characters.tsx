@@ -180,7 +180,7 @@ function CharactersContent({ links }: { links: StaticLink[] }) {
         )} />
       {compiled && <QueryStatus query={compiled}
         labels={{ searchingFor: t('querySearchingFor'), ignored: t('queryIgnored') }} />}
-      <QuerySyntax rows={QUERY_ROWS.map(([code, en, ko]) => ({ code, text: lang === 'ko' ? ko : en }))}
+      <QuerySyntax rows={QUERY_ROWS.map(([code, en, ko, ja]) => ({ code, text: lang === 'ko' ? ko : lang === 'ja' ? ja : en }))}
         examples={QUERY_EXAMPLES} onPick={(q) => set({ query: q })}
         labels={{ summary: t('querySyntax'), examples: t('queryExamples') }} />
       <FilterPanel open={filtersOpen} onToggle={() => setFiltersOpen(!filtersOpen)}

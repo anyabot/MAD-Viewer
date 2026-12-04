@@ -20,7 +20,7 @@ two store builds for the skins whose art differs between them.
 - **Planner** — growth plans and the stages to farm for them.
 
 Game text (names, skills, items, story, subtitles) can be shown in any of the
-game's seven languages, separately from the site's own English/Korean labels.
+game's seven languages, separately from the site's own English/Korean/Japanese labels.
 
 ## Stack
 
