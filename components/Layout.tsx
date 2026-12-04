@@ -9,6 +9,7 @@ import { SpoilerToggle } from '@/components/spoilers';
 import { SyncButton, SyncConflict } from '@/components/syncButton';
 import { LANGS, rememberLang, useRouteLang, useT, type Lang, type UiKey } from '@/lib/i18n';
 import { hrefFor, localizePath, stripLang } from '@/lib/langPath';
+import { ensureTextTable } from '@/lib/gameLangStore';
 import { quickSearchEntries, quickSearchSuggest } from '@/lib/quickSearch';
 
 type NavItem = { href: string; label: UiKey; match: (p: string) => boolean; icon?: NavIconName };
@@ -58,9 +59,19 @@ function LanguagePicker() {
   const t = useT();
   const lang = useRouteLang();
   const router = useRouter();
-  const setLang = (next: Lang) => {
+  // Hover starts the loads the click waits for.
+  const warm = (next: Lang) => {
+    if (next === lang) return;
+    void router.prefetch(localizePath(router.asPath, next));
+    void ensureTextTable(next);
+  };
+  // Waiting for both keeps the switch to one render instead of chrome first and game text later.
+  const setLang = async (next: Lang) => {
     rememberLang(next);
-    if (next !== lang) void router.push(localizePath(router.asPath, next), undefined, { scroll: false });
+    if (next === lang) return;
+    const target = localizePath(router.asPath, next);
+    await Promise.all([ensureTextTable(next), router.prefetch(target)]);
+    void router.push(target, undefined, { scroll: false });
   };
   return (
     <HStack spacing={0.5} role="group" aria-label={t('language')}
@@ -71,7 +82,8 @@ function LanguagePicker() {
         return (
           <Box key={option.value} as="button" px={2.5} py={1.5} borderRadius="md"
             minW="2.5rem" fontSize="xs"
-            aria-pressed={active} onClick={() => setLang(option.value)}
+            aria-pressed={active} onClick={() => { void setLang(option.value); }}
+            onPointerEnter={() => warm(option.value)} onFocus={() => warm(option.value)}
             bg={active ? 'whiteAlpha.200' : 'transparent'}
             color={active ? 'accent.300' : 'gray.400'}
             fontWeight={active ? 'bold' : 'normal'}
