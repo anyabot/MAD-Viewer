@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import type { AppProps } from 'next/app';
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import { Toaster } from '@altterisk/game-hub/ui';
 import '@altterisk/game-hub/ui-reset.css';
 import '@altterisk/game-hub/ui.css';
@@ -10,7 +11,9 @@ import '@altterisk/game-hub/components.css';
 import '@/styles/site.css';
 import Layout from '@/components/Layout';
 import { Seo } from '@/components/seo';
-import { dataText, restoreLang, useLangStore } from '@/lib/i18n';
+import { LangProvider, dataText, useLangStore } from '@/lib/i18n';
+import { langOfPath } from '@/lib/langPath';
+import { ensureTextTable } from '@/lib/gameLangStore';
 import { setTextResolver } from '@/lib/characters';
 import { restoreGameLang, useGameLang } from '@/lib/gameText';
 import { restoreFarm } from '@/lib/farmStore';
@@ -43,7 +46,6 @@ function useFont(href: string, wanted: boolean) {
 
 export default function App({ Component, pageProps }: AppProps) {
   const [restored, setRestored] = useState(false);
-  useEffect(restoreLang, []);
   useEffect(restoreGameLang, []);
   useEffect(restoreFarm, []);
   useEffect(restoreCollection, []);
@@ -55,13 +57,17 @@ export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => setRestored(true), []);
   useClientLayoutEffect(() => { if (restored) document.documentElement.removeAttribute('data-restoring'); }, [restored]);
   useEffect(startSync, []);
-  const lang = useLangStore((s) => s.lang);
+  const lang = langOfPath(useRouter().pathname);
   const gameLang = useGameLang();
   useFont(KOREAN_FONT, lang === 'ko' || gameLang === 'ko');
   useFont(JAPANESE_FONT, lang === 'ja' || gameLang === 'ja');
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => {
+    useLangStore.setState({ lang });
+    void ensureTextTable(lang);
+    document.documentElement.lang = lang;
+  }, [lang]);
   return (
-    <>
+    <LangProvider value={lang}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -71,6 +77,6 @@ export default function App({ Component, pageProps }: AppProps) {
         <Component {...pageProps} />
       </Layout>
       <Toaster />
-    </>
+    </LangProvider>
   );
 }

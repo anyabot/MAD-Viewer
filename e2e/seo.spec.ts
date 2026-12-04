@@ -32,6 +32,24 @@ test.describe('SEO', () => {
     });
   }
 
+  for (const lang of ['ko', 'ja']) {
+    for (const route of ['/', '/characters/', `/character/${SAMPLE.character.code}/`, `/event/${SAMPLE.event.id}/`]) {
+      test(`/${lang}${route} is prerendered in its language with alternates`, async ({ request }) => {
+        const html = await (await request.get(`/${lang}${route}`)).text();
+        expect(html).toContain(`<html lang="${lang}"`);
+        expect(html).toContain(`<link rel="canonical" href="${SITE}/${lang}${route}"`);
+        for (const [hl, path] of [['en', route], ['ko', `/ko${route}`], ['ja', `/ja${route}`], ['x-default', route]]) {
+          expect(html).toContain(`<link rel="alternate" hrefLang="${hl}" href="${SITE}${path}"`);
+        }
+      });
+    }
+  }
+
+  test('a Korean character page names the character in Korean', async ({ request }) => {
+    const html = await (await request.get(`/ko/character/${SAMPLE.character.code}/`)).text();
+    expect(html).toMatch(new RegExp(`<title[^>]*>${SAMPLE.character.ko} — `));
+  });
+
   for (const route of ['/stage/', '/item/', '/events/', '/character/']) {
     test(`${route} stays out of the index`, async ({ request }) => {
       const html = await (await request.get(route)).text();
@@ -58,6 +76,8 @@ test.describe('SEO', () => {
     expect(xml).not.toContain(`<loc>${SITE}/stage/</loc>`);
     expect(xml).not.toContain(`<loc>${SITE}/item/</loc>`);
     expect(xml).not.toContain('/404/');
+    expect(xml).toContain(`<loc>${SITE}/ko/characters/</loc>`);
+    expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="ja" href="${SITE}/ja/characters/"/>`);
   });
 
   test('robots.txt points at the sitemap', async ({ request }) => {

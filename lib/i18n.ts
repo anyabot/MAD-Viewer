@@ -1,11 +1,11 @@
-// UI language. The game's own master data ships Korean for names, types and
-// stats, so a label is localised by reading the other column where one exists
-// and from a table here where the game has none.
+// A game label reads the data's other column; only labels the game lacks are translated here.
+import { createContext, useContext } from 'react';
 import { createPersisted } from '@altterisk/game-hub/persist';
 import { create } from 'zustand';
-import { ensureTextTable, useGameLangStore, useTextTables, type GameLang } from '@/lib/gameLangStore';
+import { useGameLangStore, useTextTables, type GameLang } from '@/lib/gameLangStore';
+import { saveLangCookie, type Lang } from '@/lib/langPath';
 
-export type Lang = 'en' | 'ko' | 'ja';
+export type { Lang } from '@/lib/langPath';
 
 export type Localized = { en: string; ko: string; ja: string };
 
@@ -22,35 +22,32 @@ const storedLang = createPersisted<Lang>({
   key: 'mad.lang', version: 1, empty: () => 'en', sanitize: (raw) => (raw === 'ko' || raw === 'ja' ? raw : 'en'),
 });
 
-type LangStore = { lang: Lang; setLang: (lang: Lang) => void };
+// The URL decides the language; the store mirrors it for code outside React.
+export const useLangStore = create<{ lang: Lang }>(() => ({ lang: 'en' }));
 
-// Starts at the default so the statically exported HTML and the first client
-// render agree; `restoreLang` applies the stored choice after mount.
-export const useLangStore = create<LangStore>((set) => ({
-  lang: 'en',
-  setLang: (lang) => {
-    storedLang.save(lang);
-    set({ lang });
-    void ensureTextTable(lang);
-  },
-}));
+const LangContext = createContext<Lang>('en');
+
+export const LangProvider = LangContext.Provider;
+
+export function useRouteLang(): Lang {
+  return useContext(LangContext);
+}
 
 // Every reader re-renders on a game-text change too, because `dataText` reads that setting.
 export function useLang(): Lang {
   useGameLangStore((s) => s.choice);
   useTextTables((s) => s.version);
-  return useLangStore((s) => s.lang);
+  return useContext(LangContext);
+}
+
+export function rememberLang(lang: Lang): void {
+  storedLang.save(lang);
+  saveLangCookie(lang);
 }
 
 function gameLangOf(lang: Lang): GameLang {
   const choice = useGameLangStore.getState().choice;
   return choice === 'auto' ? lang : choice;
-}
-
-export function restoreLang(): void {
-  const lang = storedLang.load();
-  useLangStore.setState({ lang });
-  void ensureTextTable(lang);
 }
 
 export function pick(value: DataLocalized | null | undefined, lang: Lang): string {

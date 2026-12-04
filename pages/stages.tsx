@@ -31,6 +31,7 @@ import {
   stageGroups, stageName, type ModeSummary, type StageGrouping,
 } from '@/lib/stages';
 import { dataText, pick, useLang, useT, type Lang, type UiKey } from '@/lib/i18n';
+import { hrefFor } from '@/lib/langPath';
 import {
   groupIsSpoiler, isFuture, useHideSpoilers, useSpoilerFilter, withoutRewardSpoilers, withoutStageSpoilers,
 } from '@/lib/spoilers';
@@ -43,21 +44,13 @@ import {
 import { Seo } from '@/components/seo';
 import { PageTitle } from '@/components/pageTitle';
 import { StaticLinks, type StaticLink } from '@/components/staticLinks';
-import { readData } from '@/lib/staticData';
-import { eventHref } from '@/lib/routes';
-import type { EventIndex } from '@/lib/data';
-import type { GetStaticProps } from 'next';
+import { stagesProps } from '@/lib/pageProps';
 
 const iconGroup = (
   icons: IconManifest | null, groups: readonly string[], name?: string | null,
 ) => (groups.find((g) => hasIcon(icons, g as never, name)) ?? groups[0]) as never;
 
-export const getStaticProps: GetStaticProps<{ links: StaticLink[] }> = () => {
-  const links = readData<EventIndex>('events.json').events
-    .filter((e) => !isFuture(e.start))
-    .map((e) => ({ href: eventHref(e.id), name: gameText(e.name, 'en') }));
-  return { props: { links } };
-};
+export const getStaticProps = stagesProps('en');
 
 export default function StagesPage({ links }: { links: StaticLink[] }) {
   const t = useT();
@@ -105,7 +98,7 @@ function StagesContent({ links }: { links: StaticLink[] }) {
   const urlQuery = list.text('q');
   useEffect(() => {
     if (router.isReady && groupKey?.startsWith('arena:')) {
-      router.replace(`/stages?mode=arena&season=${encodeURIComponent(groupKey.slice('arena:'.length))}`);
+      router.replace(hrefFor(router, `/stages?mode=arena&season=${encodeURIComponent(groupKey.slice('arena:'.length))}`));
     }
   }, [router, groupKey]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -708,7 +701,7 @@ function ModeTabs({ data, mode, lang }: { data: StageData; mode: string; lang: L
     <FilterRow label={t('stageMode')}>
       {data.modes.filter((m) => m.key !== 'archive').map((m) => (
         <FilterChip key={m.key} active={m.key === mode || (m.key === 'ascent' && mode === 'archive')}
-          onClick={() => router.push(`/stages?mode=${m.key}`)}>
+          onClick={() => router.push(hrefFor(router, `/stages?mode=${m.key}`))}>
           {pick(m.label, lang)}
         </FilterChip>
       ))}

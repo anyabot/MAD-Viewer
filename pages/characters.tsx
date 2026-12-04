@@ -14,21 +14,20 @@ import CharacterStatsTab from '@/components/characterStatsTab';
 import { GameIcon, StarRating } from '@/components/gameIcon';
 import {
   KIND_ICON, KIND_ORDER, TYPE_LABEL, characterName, characterSubName, filterRows,
-  hasProfile, isPlayable, rosterNote, skinsByCharacter, typeIcons, typeLabel, typeOf, typeTint,
+  isPlayable, rosterNote, skinsByCharacter, typeIcons, typeLabel, typeOf, typeTint,
   typeValue, type TypeTable,
 } from '@/lib/characters';
 import { characterIcon } from '@/lib/icons';
 import { QUERY_EXAMPLES, QUERY_ROWS, characterQuerySpec, revealsNpcs, revealsUnreleased } from '@/lib/characterQuery';
-import { spoilerFacts, useSpoilerFilter } from '@/lib/spoilers';
-import { readData } from '@/lib/staticData';
+import { useSpoilerFilter } from '@/lib/spoilers';
+import { charactersProps } from '@/lib/pageProps';
 import { StaticLinks, type StaticLink } from '@/components/staticLinks';
-import type { GetStaticProps } from 'next';
 import { useFilters } from '@/lib/filterStore';
 import { useCollection } from '@/lib/collectionStore';
 import { dataText, useLang, useT, type Lang } from '@/lib/i18n';
 import {
   KIND_LABEL, loadCharacters, loadIcons, loadSkinList,
-  type CharacterData, type CharacterEntry, type EventIndex, type IconManifest, type SkinListEntry,
+  type CharacterData, type CharacterEntry, type IconManifest, type SkinListEntry,
 } from '@/lib/data';
 import { Seo } from '@/components/seo';
 import { PageTitle } from '@/components/pageTitle';
@@ -39,14 +38,7 @@ const CHIP_TABLES: TypeTable[] = ['attribute', 'role', 'position', 'division'];
 
 const STARS = [1, 2, 3];
 
-export const getStaticProps: GetStaticProps<{ links: StaticLink[] }> = () => {
-  const chars = readData<CharacterData>('characters.json');
-  const hidden = spoilerFacts(chars, readData<EventIndex>('events.json')).units;
-  const links = Object.values(chars.characters)
-    .filter((c) => !hidden.has(c.code) && hasProfile(c))
-    .map((c) => ({ href: characterHref(c.code), name: characterName(c, 'en') }));
-  return { props: { links } };
-};
+export const getStaticProps = charactersProps('en');
 
 export default function CharactersPage({ links }: { links: StaticLink[] }) {
   const t = useT();

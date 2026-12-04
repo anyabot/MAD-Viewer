@@ -3,7 +3,8 @@ import { useRouter } from 'next/router';
 import { getGame } from '@altterisk/game-hub';
 import { clip, createSiteMeta, plainText as flatText, type SiteMeta } from '@altterisk/game-hub/meta';
 import { tagElements } from '@altterisk/game-hub/meta/next';
-import { LANGS, text, useLang, type Lang } from '@/lib/i18n';
+import { LANGS, text, useLang, useRouteLang, type Lang } from '@/lib/i18n';
+import { localizePath, stripLang } from '@/lib/langPath';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? getGame('mad').url).replace(/\/$/, '');
@@ -39,14 +40,29 @@ export type SeoProps = {
 export function Seo({ title, description, image, noindex, jsonLd }: SeoProps) {
   const site = SITES[useLang()];
   const { asPath } = useRouter();
+  const path = canonicalPath(asPath);
+  const hidden = noindex || NOINDEX;
   const tags = site.headTags({
-    title, description, image: image && withoutBase(image), noindex: noindex || NOINDEX, jsonLd,
-  }, site.canonicalUrl(canonicalPath(asPath)));
-  return <Head>{tagElements(tags)}</Head>;
+    title, description, image: image && withoutBase(image), noindex: hidden, jsonLd,
+  }, site.canonicalUrl(path));
+  const bare = stripLang(path);
+  const alternates: [string, string][] = hidden ? [] : [
+    ...LANGS.map(({ value }): [string, string] => [value, localizePath(bare, value)]),
+    ['x-default', bare],
+  ];
+  return (
+    <Head>
+      {tagElements(tags)}
+      {alternates.map(([hl, href]) => (
+        <link key={`alternate-${hl}`} rel="alternate" hrefLang={hl} href={site.canonicalUrl(href)} />
+      ))}
+    </Head>
+  );
 }
 
-export function breadcrumbs(items: { name: string; path: string }[]): object {
-  return SITES.en.breadcrumbLd(items);
+export function useBreadcrumbs(): (items: { name: string; path: string }[]) => object {
+  const lang = useRouteLang();
+  return (items) => SITES[lang].breadcrumbLd(items.map((i) => ({ ...i, path: localizePath(i.path, lang) })));
 }
 
 export function plainText(value: string | null | undefined, max = 160): string {

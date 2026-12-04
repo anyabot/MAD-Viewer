@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import type { GetStaticPaths, GetStaticProps } from 'next';
-import { Seo, breadcrumbs, plainText } from '@/components/seo';
-import { characterHref, eventHref } from '@/lib/routes';
-import { readData } from '@/lib/staticData';
+import { Seo, plainText, useBreadcrumbs } from '@/components/seo';
+import { eventHref } from '@/lib/routes';
+import { eventPaths, eventProps, type EventSeo } from '@/lib/pageProps';
 import { resolveIcon } from '@/lib/icons';
 import NextLink from '@/components/appLink';
 import { useRouter } from 'next/router';
@@ -21,56 +20,21 @@ import {
   loadCharacters, loadEventArt, loadEvents, loadIcons, loadStoryIndex,
   type CharacterData, type EventArtIndex, type EventIndex, type IconManifest, type StoryIndex,
 } from '@/lib/data';
-import { bannerNames, remaining, sceneCount } from '@/lib/events';
+import { remaining, sceneCount } from '@/lib/events';
 import { gameText, useGameLang } from '@/lib/gameText';
 import { useLang, useT } from '@/lib/i18n';
-import { isFuture, spoilerFacts, useHideSpoilers } from '@/lib/spoilers';
-import { characterName, hasProfile } from '@/lib/characters';
-import { StaticLinks, type StaticLink } from '@/components/staticLinks';
+import { isFuture, useHideSpoilers } from '@/lib/spoilers';
+import { StaticLinks } from '@/components/staticLinks';
 import { useSpoilerGate } from '@/components/spoilers';
 
-type EventSeo = {
-  name: string; desc: string; image: string | null; period: string;
-  featured: StaticLink[]; cast: StaticLink[];
-};
-
-export const getStaticPaths: GetStaticPaths = () => ({
-  paths: readData<EventIndex>('events.json').events.map((e) => ({ params: { id: String(e.id) } })),
-  fallback: false,
-});
-
-// An event not yet started at build time ships no text, so the prerendered page cannot leak it.
-export const getStaticProps: GetStaticProps<{ seo: EventSeo | null }, { id: string }> = ({ params }) => {
-  const event = readData<EventIndex>('events.json').events.find((e) => String(e.id) === params!.id);
-  if (!event || isFuture(event.start)) return { props: { seo: null } };
-  const icons = readData<IconManifest>('icons.json');
-  const chars = readData<CharacterData>('characters.json');
-  const hidden = spoilerFacts(chars, readData<EventIndex>('events.json')).units;
-  const units = (codes: string[]) => codes.flatMap((code) => {
-    const entry = chars.characters[code];
-    return entry && !hidden.has(code) && hasProfile(entry)
-      ? [{ href: characterHref(code), name: characterName(entry, 'en') }] : [];
-  });
-  const featured = [...new Set([...(event.pickups ?? []), ...(event.bonus ?? []).map((b) => b.code)])];
-  return {
-    props: {
-      seo: {
-        name: gameText(event.name, 'en'),
-        desc: plainText(gameText(event.desc, 'en'), 300),
-        image: resolveIcon(icons, 'banner', bannerNames(event, 'en'))
-          ?? resolveIcon(icons, 'item', [event.goodsIcon]),
-        period: [event.start, event.end].filter(Boolean).map((d) => d!.slice(0, 10)).join(' – '),
-        featured: units(featured),
-        cast: units((event.cast ?? []).filter((c) => !featured.includes(c))),
-      },
-    },
-  };
-};
+export const getStaticPaths = eventPaths;
+export const getStaticProps = eventProps('en');
 
 export default function EventPage({ seo }: { seo: EventSeo | null }) {
   const t = useT();
   const lang = useLang();
   const gameLang = useGameLang();
+  const breadcrumbs = useBreadcrumbs();
   const router = useRouter();
   const id = typeof router.query.id === 'string' ? Number(router.query.id) : null;
   const [data, setData] = useState<EventIndex | null>(null);

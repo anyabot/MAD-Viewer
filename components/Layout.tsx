@@ -7,7 +7,8 @@ import { GameTextPicker } from '@/components/gameTextPicker';
 import { LinkPreview } from '@/components/linkPreview';
 import { SpoilerToggle } from '@/components/spoilers';
 import { SyncButton, SyncConflict } from '@/components/syncButton';
-import { LANGS, useLangStore, useT, type UiKey } from '@/lib/i18n';
+import { LANGS, rememberLang, useRouteLang, useT, type Lang, type UiKey } from '@/lib/i18n';
+import { hrefFor, localizePath, stripLang } from '@/lib/langPath';
 import { quickSearchEntries, quickSearchSuggest } from '@/lib/quickSearch';
 
 type NavItem = { href: string; label: UiKey; match: (p: string) => boolean; icon?: NavIconName };
@@ -55,8 +56,12 @@ const nextLinks = routerLinks(NextLink);
 
 function LanguagePicker() {
   const t = useT();
-  const lang = useLangStore((s) => s.lang);
-  const setLang = useLangStore((s) => s.setLang);
+  const lang = useRouteLang();
+  const router = useRouter();
+  const setLang = (next: Lang) => {
+    rememberLang(next);
+    if (next !== lang) void router.push(localizePath(router.asPath, next), undefined, { scroll: false });
+  };
   return (
     <HStack spacing={0.5} role="group" aria-label={t('language')}
       p={0.5} borderWidth="1px" borderColor="whiteAlpha.200" borderRadius="lg"
@@ -84,7 +89,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { pathname, asPath, basePath } = router;
   const t = useT();
-  const links = (items: NavItem[]) => items.map((item) => ({ href: item.href, label: t(item.label), active: item.match(pathname), icon: item.icon }));
+  const route = stripLang(pathname);
+  const links = (items: NavItem[]) => items.map((item) => ({ href: item.href, label: t(item.label), active: item.match(route), icon: item.icon }));
   return (
     <SiteShell
       game="mad"
@@ -103,7 +109,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       search={{
         load: () => quickSearchEntries([HOME, ...NAV_GROUPS.flatMap((g) => g.items)].map((i) => [i.href, t(i.label)])),
         suggest: quickSearchSuggest,
-        navigate: (href) => { void router.push(href); },
+        navigate: (href) => { void router.push(hrefFor(router, href)); },
         labels: {
           button: t('quickSearch'), placeholder: t('quickSearchPlaceholder'), recent: t('quickSearchRecent'),
           empty: t('quickSearchEmpty'), loading: t('loading'), results: t('quickSearchResults'),

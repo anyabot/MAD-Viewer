@@ -1,6 +1,4 @@
-// Hand-written, not derived: this is the human account of what changed, in both
-// UI languages. Add a release at the top; `date` is its identity and what the
-// once-per-update popup remembers.
+// Newest release first; `date` is its identity and what the update popup remembers.
 import type { Localized } from '@/lib/i18n';
 
 export type ChangeKind = 'unit' | 'scene' | 'feature' | 'fix';
@@ -39,6 +37,14 @@ export const RELEASES: Release[] = [
           en: 'The site is available in Japanese: pick 日本語 in the top bar. Names, skills and other game text use the game\'s own Japanese.',
           ko: '사이트를 일본어로 이용 가능: 상단 바에서 日本語 선택. 이름, 스킬 등 게임 텍스트는 게임의 일본어 텍스트 사용',
           ja: 'サイトが日本語に対応しました。上部バーで「日本語」を選んでください。名前やスキルなどのゲームテキストはゲーム本来の日本語を使います。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Each language has its own address (/ko/, /ja/), so searches find pages in your language. The first visit opens in your browser\'s language, and the language you pick is remembered.',
+          ko: '언어마다 별도 주소(/ko/, /ja/) 제공, 검색 결과에서 해당 언어 페이지 노출. 첫 방문 시 브라우저 언어로 열리고, 선택한 언어 기억',
+          ja: '言語ごとに専用のアドレス(/ko/、/ja/)を用意し、検索でその言語のページが見つかるようになりました。初回はブラウザの言語で開き、選んだ言語は記憶されます。',
         },
       },
     ],
