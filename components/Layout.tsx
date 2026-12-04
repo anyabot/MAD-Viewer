@@ -7,7 +7,9 @@ import { GameTextPicker } from '@/components/gameTextPicker';
 import { LinkPreview } from '@/components/linkPreview';
 import { SpoilerToggle } from '@/components/spoilers';
 import { SyncButton, SyncConflict } from '@/components/syncButton';
-import { LANGS, useLangStore, useT, type UiKey } from '@/lib/i18n';
+import { LANGS, rememberLang, useRouteLang, useT, type Lang, type UiKey } from '@/lib/i18n';
+import { hrefFor, localizePath, stripLang } from '@/lib/langPath';
+import { ensureTextTable } from '@/lib/gameLangStore';
 import { quickSearchEntries, quickSearchSuggest } from '@/lib/quickSearch';
 
 type NavItem = { href: string; label: UiKey; match: (p: string) => boolean; icon?: NavIconName };
@@ -55,8 +57,22 @@ const nextLinks = routerLinks(NextLink);
 
 function LanguagePicker() {
   const t = useT();
-  const lang = useLangStore((s) => s.lang);
-  const setLang = useLangStore((s) => s.setLang);
+  const lang = useRouteLang();
+  const router = useRouter();
+  // Hover starts the loads the click waits for.
+  const warm = (next: Lang) => {
+    if (next === lang) return;
+    void router.prefetch(localizePath(router.asPath, next));
+    void ensureTextTable(next);
+  };
+  // Waiting for both keeps the switch to one render instead of chrome first and game text later.
+  const setLang = async (next: Lang) => {
+    rememberLang(next);
+    if (next === lang) return;
+    const target = localizePath(router.asPath, next);
+    await Promise.all([ensureTextTable(next), router.prefetch(target)]);
+    void router.push(target, undefined, { scroll: false });
+  };
   return (
     <HStack spacing={0.5} role="group" aria-label={t('language')}
       p={0.5} borderWidth="1px" borderColor="whiteAlpha.200" borderRadius="lg"
@@ -66,7 +82,8 @@ function LanguagePicker() {
         return (
           <Box key={option.value} as="button" px={2.5} py={1.5} borderRadius="md"
             minW="2.5rem" fontSize="xs"
-            aria-pressed={active} onClick={() => setLang(option.value)}
+            aria-pressed={active} onClick={() => { void setLang(option.value); }}
+            onPointerEnter={() => warm(option.value)} onFocus={() => warm(option.value)}
             bg={active ? 'whiteAlpha.200' : 'transparent'}
             color={active ? 'accent.300' : 'gray.400'}
             fontWeight={active ? 'bold' : 'normal'}
@@ -84,7 +101,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { pathname, asPath, basePath } = router;
   const t = useT();
-  const links = (items: NavItem[]) => items.map((item) => ({ href: item.href, label: t(item.label), active: item.match(pathname), icon: item.icon }));
+  const route = stripLang(pathname);
+  const links = (items: NavItem[]) => items.map((item) => ({ href: item.href, label: t(item.label), active: item.match(route), icon: item.icon }));
   return (
     <SiteShell
       game="mad"
@@ -103,7 +121,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       search={{
         load: () => quickSearchEntries([HOME, ...NAV_GROUPS.flatMap((g) => g.items)].map((i) => [i.href, t(i.label)])),
         suggest: quickSearchSuggest,
-        navigate: (href) => { void router.push(href); },
+        navigate: (href) => { void router.push(hrefFor(router, href)); },
         labels: {
           button: t('quickSearch'), placeholder: t('quickSearchPlaceholder'), recent: t('quickSearchRecent'),
           empty: t('quickSearchEmpty'), loading: t('loading'), results: t('quickSearchResults'),

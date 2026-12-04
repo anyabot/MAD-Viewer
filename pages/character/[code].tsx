@@ -1,11 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { GetStaticPaths, GetStaticProps } from 'next';
 import { useRouter } from 'next/router';
-import { Seo, breadcrumbs, plainText } from '@/components/seo';
+import { Seo, plainText, useBreadcrumbs } from '@/components/seo';
 import { characterHref } from '@/lib/routes';
-import { readData } from '@/lib/staticData';
-import { spoilerFacts } from '@/lib/spoilers';
-import type { EventIndex, SkinList } from '@/lib/data';
+import { characterPaths, characterProps, type CharacterSeo } from '@/lib/pageProps';
 import { useSpoilerGate } from '@/components/spoilers';
 import { useHideSpoilers, useSpoilerFacts } from '@/lib/spoilers';
 import { createPersisted } from '@altterisk/game-hub/persist';
@@ -42,12 +39,12 @@ import {
   giftsOf, isPlayable, labelOf, lockedUntilText,
   lineMembers,
   membersOfType,
-  hasProfile, rosterNote, skillDescs, skillGrades, skinIconNames,
+  rosterNote, skillGrades, skinIconNames,
   skinsByCharacter,
   statGrades, statText, typeIcons, typeLabel, typeOf, typeTint, typeValue,
   type EquipInput, type TypeTable,
 } from '@/lib/characters';
-import { dataText, text, useLang, useT, type Lang, type UiKey } from '@/lib/i18n';
+import { dataText, useLang, useT, type Lang, type UiKey } from '@/lib/i18n';
 import {
   KIND_COLOR, KIND_LABEL, loadBondIndex, loadCharacters, loadGrowth, loadIcons, loadSdIndex, loadSkinList,
   type BondIndex, type CharacterData, type CharacterEntry, type IconManifest,
@@ -56,71 +53,13 @@ import {
 
 const INFO_TABLES: TypeTable[] = ['attribute', 'role', 'position', 'division', 'faction'];
 
-type CharacterSeo = {
-  name: string; desc: string; image: string | null; index: boolean;
-  facts: [string, string][]; skills: { name: string; desc: string }[];
-};
-
-function staticFacts(entry: CharacterEntry, data: CharacterData): [string, string][] {
-  const rows: [string, string][] = [];
-  if (entry.defaultStar) rows.push([text('en', 'rarity'), '★'.repeat(entry.defaultStar)]);
-  for (const table of INFO_TABLES) {
-    const label = typeLabel(typeOf(entry, data.types, table), 'en');
-    if (label) rows.push([TYPE_LABEL[table].en, label]);
-  }
-  const facts: [UiKey, string | null | undefined][] = [
-    ['rowArtist', entry.artistEn || entry.artist],
-    ['rowBirthday', birthdayText(entry, 'en')],
-    ['rowCv', entry.cvEn || entry.cv],
-    ['rowHobby', entry.hobbyEn || entry.hobby],
-    ['rowSpecialty', entry.specialtyEn || entry.specialty],
-    ['rowLikes', entry.likesEn || entry.likes],
-  ];
-  for (const [key, value] of facts) if (value) rows.push([text('en', key), value]);
-  return rows;
-}
-
-function staticSkills(entry: CharacterEntry, data: CharacterData): { name: string; desc: string }[] {
-  const set = data.skillSets[String(entry.skillSetGroup ?? '')];
-  const grades = skillGrades(entry, data);
-  const ids = set && grades.length ? set[String(grades[grades.length - 1])] ?? [] : [];
-  return ids.flatMap((id) => {
-    const skill = data.skills[String(id)];
-    const desc = skill ? plainText(skillDescs(skill, 'en').at(-1), 400) : '';
-    return skill && desc ? [{ name: skill.nameEn || skill.name || '', desc }] : [];
-  });
-}
-
-export const getStaticPaths: GetStaticPaths = () => ({
-  paths: Object.keys(readData<CharacterData>('characters.json').characters).map((code) => ({ params: { code } })),
-  fallback: false,
-});
-
-// A spoiler at build time ships no text, so the prerendered page cannot leak it.
-export const getStaticProps: GetStaticProps<{ seo: CharacterSeo | null }, { code: string }> = ({ params }) => {
-  const chars = readData<CharacterData>('characters.json');
-  const entry = chars.characters[params!.code];
-  if (!entry || spoilerFacts(chars, readData<EventIndex>('events.json')).units.has(entry.code)) {
-    return { props: { seo: null } };
-  }
-  const skins = skinsByCharacter(readData<SkinList>('skin_list.json').skins).get(entry.code) ?? [];
-  return {
-    props: {
-      seo: {
-        name: characterName(entry, 'en'),
-        desc: plainText(entry.descEn || entry.desc, 300),
-        image: characterIcon(readData<IconManifest>('icons.json'), entry, skins),
-        index: hasProfile(entry),
-        facts: staticFacts(entry, chars),
-        skills: staticSkills(entry, chars),
-      },
-    },
-  };
-};
+export const getStaticPaths = characterPaths;
+export const getStaticProps = characterProps('en');
 
 export default function CharacterPage({ seo }: { seo: CharacterSeo | null }) {
   const t = useT();
   const lang = useLang();
+  const breadcrumbs = useBreadcrumbs();
   const router = useRouter();
   const code = typeof router.query.code === 'string' ? router.query.code : null;
   const sharedSkin = typeof router.query.skin === 'string' ? router.query.skin : null;

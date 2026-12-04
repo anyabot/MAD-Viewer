@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { SITE_URL, Seo } from '@/components/seo';
-import type { GetStaticProps } from 'next';
 import Head from 'next/head';
 import NextLink from '@/components/appLink';
 import { useRouter } from 'next/router';
@@ -14,10 +13,10 @@ import { bounded } from '@/components/seasonRewards';
 import { GameIcon } from '@/components/gameIcon';
 import {
   dataUrl, loadArchive, loadCharacters, loadEvents, loadIcons, loadRewards, loadStages,
-  type ArchiveIndex, type CharacterData, type EventIndex, type GameEvent, type IconManifest, type RewardIndex,
+  type ArchiveIndex, type CharacterData, type EventIndex, type IconManifest, type RewardIndex,
   type StageData,
 } from '@/lib/data';
-import { bannerNames, eventPhase, formatMoment, remaining, zoneLabel } from '@/lib/events';
+import { eventPhase, formatMoment, remaining, zoneLabel } from '@/lib/events';
 import { gameText, useGameLang } from '@/lib/gameText';
 import { characterName } from '@/lib/characters';
 import type { IconGroup } from '@/lib/icons';
@@ -25,7 +24,8 @@ import { useLang, useT, type UiKey } from '@/lib/i18n';
 import { isFuture, useHideSpoilers } from '@/lib/spoilers';
 import { groupIsLive, groupLabel, groupWindow } from '@/lib/stages';
 import { characterHref } from '@/lib/routes';
-import { readData } from '@/lib/staticData';
+import { hrefFor } from '@/lib/langPath';
+import { homeProps, type HomeLead } from '@/lib/pageProps';
 import { HOME_HERO, HOME_TILE_ART } from '@/lib/homeArt';
 import { nextLink } from '@/lib/hubLink';
 
@@ -51,42 +51,7 @@ const SECTIONS: { href: string; label: UiKey; desc: UiKey; quick?: boolean }[] =
   { href: '/changelog', label: 'navChangelog', desc: 'homeChangelog' },
 ];
 
-type HomeLead = { builtAt: number; event: GameEvent; banners: EventIndex['banners']; chars: CharacterData; icons: IconManifest };
-
-// The first event and banner are the page's largest paints, so the HTML carries them instead of waiting on the fetches.
-export const getStaticProps: GetStaticProps<{ lead: HomeLead | null }> = () => {
-  const builtAt = Date.now();
-  const index = readData<EventIndex>('events.json');
-  const event = index.events
-    .filter((e) => eventPhase(e, builtAt) === 'running')
-    .sort((a, b) => Date.parse(a.end) - Date.parse(b.end))[0];
-  if (!event) return { props: { lead: null } };
-  const { characters } = readData<CharacterData>('characters.json');
-  const { groups } = readData<IconManifest>('icons.json');
-  const banners = (index.banners ?? []).filter((b) => Date.parse(b.start) <= builtAt && builtAt <= Date.parse(b.end));
-  const codes = [...(event.pickups ?? []), ...(event.bonus ?? []).map((b) => b.code), ...banners.flatMap((b) => b.codes)];
-  const people = codes.map((c) => characters[c]).filter(Boolean);
-  const { id, kind, name, desc, start, end, banner, goodsIcon, pickups, bonus } = event;
-  return {
-    props: JSON.parse(JSON.stringify({
-      lead: {
-        builtAt,
-        event: { id, kind, name, desc, start, end, banner, goodsIcon, pickups, bonus },
-        banners,
-        chars: {
-          characters: Object.fromEntries(people.map(({ code, name: ko, nameEn, iconPath }) => [code, { code, name: ko, nameEn, iconPath }])),
-        },
-        icons: {
-          groups: {
-            banner: groups.banner?.filter((n) => bannerNames(event, 'en').includes(n)) ?? [],
-            item: groups.item?.filter((n) => n === goodsIcon) ?? [],
-            char: groups.char?.filter((n) => people.some((p) => p.iconPath === n) || codes.some((c) => n === `Icon_${c}`)) ?? [],
-          },
-        },
-      },
-    })),
-  };
-};
+export const getStaticProps = homeProps;
 
 export default function Home({ lead }: { lead: HomeLead | null }) {
   const t = useT();
@@ -108,7 +73,7 @@ export default function Home({ lead }: { lead: HomeLead | null }) {
   useEffect(() => {
     if (!router.isReady) return;
     const query = new URLSearchParams(window.location.search);
-    if (VIEWER_KEYS.some((k) => query.has(k))) void router.replace(`/viewer${window.location.search}`);
+    if (VIEWER_KEYS.some((k) => query.has(k))) void router.replace(hrefFor(router, `/viewer${window.location.search}`));
   }, [router]);
 
   useEffect(() => {

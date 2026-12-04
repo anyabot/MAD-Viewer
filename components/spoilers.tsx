@@ -4,6 +4,7 @@ import {
   Box, Button, useToast, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay,
 } from '@altterisk/game-hub/ui';
 import { useT } from '@/lib/i18n';
+import { hrefFor } from '@/lib/langPath';
 import { useSpoilers } from '@/lib/spoilers';
 
 export function SpoilerToggle() {
@@ -46,7 +47,7 @@ export function useSpoilerGate(spoiler: boolean | null, back: string): boolean {
   useEffect(() => {
     if (!blocked) return;
     toast({ id: 'spoiler-gate', status: 'warning', title: t('spoilersBlocked'), duration: 6000, isClosable: true });
-    void router.replace(back);
+    void router.replace(hrefFor(router, back));
   }, [blocked, back]); // eslint-disable-line react-hooks/exhaustive-deps
   return blocked;
 }

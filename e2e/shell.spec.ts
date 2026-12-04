@@ -5,18 +5,31 @@ test.describe('language', () => {
   test('switching to Korean relabels the site and persists', { tag: '@smoke' }, async ({ page }) => {
     await openSettled(page, '/characters/');
     await page.getByRole('button', { name: '한국어', exact: true }).click();
+    await expect(page).toHaveURL(/\/ko\/characters\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
     await expect(page.getByRole('link', { name: '캐릭터', exact: true }).first()).toBeVisible();
     expect(await stored(page, 'mad.lang')).toContain('ko');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
     await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await expect(page).toHaveURL(/\/characters\/$/);
+    await expect(page).not.toHaveURL(/\/ko\//);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+
+  test('a saved choice moves an unprefixed URL to its language', async ({ page }) => {
+    await openSettled(page, '/characters/');
+    await page.getByRole('button', { name: '日本語', exact: true }).click();
+    await expect(page).toHaveURL(/\/ja\/characters\/$/);
+    await page.goto('/farm/');
+    await expect(page).toHaveURL(/\/ja\/farm\/$/);
+    await expect(page.locator('a[href="/ja/stages/"]').first()).toBeAttached();
   });
 
   test('switching to Japanese relabels the site and persists', async ({ page }) => {
     await openSettled(page, '/characters/');
     await page.getByRole('button', { name: '日本語', exact: true }).click();
+    await expect(page).toHaveURL(/\/ja\/characters\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
     await expect(page.getByRole('link', { name: 'キャラクター', exact: true }).first()).toBeVisible();
     expect(await stored(page, 'mad.lang')).toContain('ja');
