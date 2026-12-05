@@ -53642,6 +53642,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 22.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -54261,6 +54264,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 35.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -54887,6 +54893,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 35.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -55497,6 +55506,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 35.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -56107,6 +56119,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 35.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -57690,6 +57705,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -57954,6 +57972,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 22.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -58983,6 +59004,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -59107,6 +59131,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 120.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -59259,6 +59286,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -59382,6 +59412,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.5
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -59477,6 +59510,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -59522,6 +59558,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 18.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -60615,6 +60654,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -61216,6 +61258,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.6
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -62181,6 +62226,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -63796,6 +63844,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -63892,6 +63943,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -64225,6 +64279,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 65.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -65572,6 +65629,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -65834,6 +65894,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 11.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -65990,6 +66053,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "FRIENDLY",
        "range": "ALL",
@@ -66460,6 +66526,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -67361,6 +67430,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -67625,6 +67697,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -67890,6 +67965,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -68307,6 +68385,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -69021,6 +69102,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 100.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -70215,6 +70299,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.3
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -71818,6 +71905,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -71858,6 +71948,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -71916,6 +72009,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -75726,6 +75822,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -77365,6 +77464,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -78042,6 +78144,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.2
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -78204,6 +78309,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -78862,6 +78970,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -79227,6 +79338,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -79293,6 +79407,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 1.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -79374,6 +79491,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 70.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "ALL",
@@ -79825,6 +79945,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -80071,6 +80194,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -80755,6 +80881,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -80828,6 +80957,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -80909,6 +81041,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 120.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -81021,6 +81156,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.2
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -82583,6 +82721,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -82706,6 +82847,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -83363,6 +83507,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -87354,6 +87501,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -88088,6 +88238,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.7
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -88657,6 +88810,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 13.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -88753,6 +88909,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "FRIENDLY",
        "range": "ALL",
@@ -88992,6 +89151,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 9.0
+      },
       "cast": {
        "team": "FRIENDLY",
        "range": "ALL",
@@ -90560,6 +90722,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 50.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -90776,6 +90941,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 60.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -91902,6 +92070,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 35.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -93066,6 +93237,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -93110,6 +93284,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -93154,6 +93331,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -97659,6 +97839,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 35.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -100124,6 +100307,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 18.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -100340,6 +100526,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 27.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -100400,6 +100589,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 27.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -101811,6 +102003,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -102837,6 +103032,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 14.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -103054,6 +103252,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "FRIENDLY",
        "range": "FRONT",
@@ -103140,6 +103341,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 20.0
+       },
        "cast": {
         "team": "FRIENDLY",
         "range": "FRONT",
@@ -103518,6 +103722,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 22.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -103630,6 +103837,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 25.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -103940,6 +104150,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 26.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -104206,6 +104419,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.5
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -104717,6 +104933,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.8
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -105062,6 +105281,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -105309,6 +105531,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 40.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -105719,6 +105944,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 55.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -107149,6 +107377,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -107414,6 +107645,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "ALL",
@@ -107998,6 +108232,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "ALL",
@@ -111372,6 +111609,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -114934,6 +115174,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -116470,6 +116713,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -119629,6 +119875,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -121540,6 +121789,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -121607,6 +121859,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -121674,6 +121929,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -122630,6 +122888,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -122715,6 +122976,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -122888,6 +123152,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 140.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -122973,6 +123240,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 160.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -123146,6 +123416,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -123444,6 +123717,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -124434,6 +124710,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -124502,6 +124781,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -124569,6 +124851,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -125726,6 +126011,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -125836,6 +126124,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 50.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -125876,6 +126167,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 50.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -126032,6 +126326,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -126118,6 +126415,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 60.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -126291,6 +126591,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -126569,6 +126872,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 50.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -127581,6 +127887,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -127697,6 +128006,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -127799,6 +128111,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -127894,6 +128209,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 20.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -129229,6 +129547,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -129314,6 +129635,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -129584,6 +129908,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -129713,6 +130040,9 @@
         }
        ],
        "arrive": true,
+       "flight": {
+        "speed": 20.0
+       },
        "cast": {
         "team": "ENEMY",
         "range": "FRONT",
@@ -130314,6 +130644,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 12.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -130793,6 +131126,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 10.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -131233,6 +131569,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -132137,6 +132476,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -132204,6 +132546,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -133170,6 +133515,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 40.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -133257,6 +133605,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 60.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -133430,6 +133781,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -133704,6 +134058,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -134106,6 +134463,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.7
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -134431,6 +134791,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.7
+      },
       "cast": {
        "team": "FRIENDLY",
        "range": "FRONT",
@@ -134498,6 +134861,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 10.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -134688,6 +135054,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 10.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -134776,6 +135145,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -135365,6 +135737,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 17.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -135432,6 +135807,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 100.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -135499,6 +135877,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 16.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -135566,6 +135947,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 17.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -135653,6 +136037,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "SELF",
        "range": null,
@@ -136439,6 +136826,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -136639,6 +137029,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -136933,6 +137326,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -137018,6 +137414,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 17.0
+      },
       "cast": {
        "team": "FRIENDLY_NOT_SELF",
        "range": "FRONT",
@@ -137103,6 +137502,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -137862,6 +138264,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 17.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -138509,6 +138914,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -138838,6 +139246,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -138973,6 +139384,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 35.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -139599,6 +140013,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 17.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -139673,6 +140090,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 40.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -140368,6 +140788,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 18.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -140503,6 +140926,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 40.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -140570,6 +140996,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -140680,6 +141109,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -140747,6 +141179,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 40.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -140964,6 +141399,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 22.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -142038,6 +142476,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -142756,6 +143197,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 10.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -142993,6 +143437,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -143210,6 +143657,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 25.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -144385,6 +144835,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -144725,6 +145178,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -144851,6 +145307,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 60.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -145212,6 +145671,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "seconds": 0.28
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -146903,6 +147365,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 35.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -150611,6 +151076,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 8.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -150746,6 +151214,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 13.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "ALL",
@@ -150968,6 +151439,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 10.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -151406,6 +151880,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -151497,6 +151974,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -151588,6 +152068,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -156834,6 +157317,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 100.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -156971,6 +157457,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -157104,6 +157593,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 22.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -157237,6 +157729,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 18.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -158293,6 +158788,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 15.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -158722,6 +159220,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 80.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -159283,6 +159784,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 100.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -160608,6 +161112,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 100.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -160694,6 +161201,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -160762,6 +161272,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 100.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -160848,6 +161361,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -160916,6 +161432,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 100.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -161002,6 +161521,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 30.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
