@@ -133,6 +133,7 @@ export const UI = {
   navFormula: { en: 'Battle formulas', ko: '전투 공식', ja: '戦闘の計算式' },
   navField: { en: 'Battle field', ko: '전장 배치', ja: '戦場配置' },
   navDps: { en: 'DPS comparison', ko: 'DPS 비교', ja: 'DPS比較' },
+  navTimeline: { en: 'Skill timeline', ko: '스킬 타임라인', ja: 'スキルタイムライン' },
   aoeLink: { en: 'AoE', ko: '범위', ja: '範囲' },
   aoeLinkHint: { en: 'Show the area on the battle field', ko: '전장에서 이 스킬의 범위 보기', ja: '戦場でこのスキルの範囲を見る' },
   navDatabase: { en: 'Database', ko: '데이터베이스', ja: 'データベース' },
@@ -1098,6 +1099,11 @@ export const UI = {
     en: 'Compare expected DPS and HPS of Make Drama units on one target.',
     ko: '메이크 드라마 유닛의 단일 대상 기대 DPS·HPS 비교.',
     ja: 'メイクドラマのユニットの単体対象での期待DPS・HPSを比較。',
+  },
+  seoDescTimeline: {
+    en: 'When each Make Drama unit in a team casts its skills and when each one goes off or lands.',
+    ko: '메이크 드라마 팀의 각 유닛이 스킬을 시전하는 시점과 효과가 발동·적중하는 시점.',
+    ja: 'メイクドラマのチームで各ユニットがスキルを使う時点と、効果が発動・着弾する時点。',
   },
   seoDescArtists: {
     en: 'Every credited Make Drama illustrator, their links and the characters they drew.',

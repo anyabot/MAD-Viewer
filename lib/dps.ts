@@ -341,6 +341,8 @@ type Summoned = {
 
 export type Rotation = 'full' | 'noBurst' | 'opening' | 'loop' | 'burst';
 
+export type TraceCast = { id: string; start: number; summon?: string };
+
 // A fractional stack count is a mix of the whole counts around it, so a check on it is a probability.
 function chanceOf(n: number, op: string | null, v: number): number {
   const lo = Math.floor(n + 1e-9);
@@ -358,6 +360,7 @@ function attackerMatches(check: string | null | undefined, attacker: Side): bool
 export function unitYield(
   code: string, data: CharacterData, build: Build, target: Target, timing: Record<string, SkillTiming>,
   pattern?: number, rotation: Rotation = 'full', stacks: Record<string, number> = {}, appear: Record<string, number> = {},
+  trace?: TraceCast[],
 ): UnitYield | null {
   const entry = data.characters[code];
   if (!entry) return null;
@@ -796,6 +799,7 @@ export function unitYield(
       return;
     }
     if (fromLoop) s.k += 1;
+    trace?.push({ id, start: t0, summon: s.unit.code });
     s.ready[id] = t0 + (timing[id]?.cooldown ?? 0);
     s.next = t0 + Math.max(0.1, timing[id]?.seconds ?? 1);
     const at = t0 + (timing[id]?.hits?.[0] ?? 0);
@@ -818,6 +822,7 @@ export function unitYield(
 
   const cast = (id: string, t0: number) => {
     const skill = data.skills[id];
+    trace?.push({ id, start: t0 });
     for (const a of armed.get('TRIGGER_TYPE_USE_SKILL') ?? []) {
       if ((a.trig.value ?? []).includes(String(skill.skillType))) fire(a, t0, { target: 'self', instigator: 'self' });
     }

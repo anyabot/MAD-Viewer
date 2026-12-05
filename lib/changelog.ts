@@ -29,7 +29,7 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 export const RELEASES: Release[] = [
   {
     date: '2026-12-05',
-    title: { en: 'Japanese', ko: '일본어', ja: '日本語' },
+    title: { en: 'Japanese and a skill timeline', ko: '일본어와 스킬 타임라인', ja: '日本語とスキルタイムライン' },
     entries: [
       {
         kind: 'feature',
@@ -45,6 +45,14 @@ export const RELEASES: Release[] = [
           en: 'Each language has its own address (/ko/, /ja/), so searches find pages in your language. The first visit opens in your browser\'s language, and the language you pick is remembered.',
           ko: '언어마다 별도 주소(/ko/, /ja/) 제공, 검색 결과에서 해당 언어 페이지 노출. 첫 방문 시 브라우저 언어로 열리고, 선택한 언어 기억',
           ja: '言語ごとに専用のアドレス(/ko/、/ja/)を用意し、検索でその言語のページが見つかるようになりました。初回はブラウザの言語で開き、選んだ言語は記憶されます。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Skill timeline: pick your team and see when each unit starts every skill, when it goes off, and when its projectiles land.',
+          ko: '스킬 타임라인: 팀을 고르면 각 유닛의 스킬 시작, 효과 발동, 투사체 적중 시점 표시',
+          ja: 'スキルタイムライン: チームを選ぶと、各ユニットのスキル開始、効果の発動、弾の着弾の時点を表示します。',
         },
       },
     ],

@@ -24,6 +24,22 @@ test.describe('/dps', () => {
   });
 });
 
+test.describe('/timeline', () => {
+  test('an added unit adds its casts to the order list', { tag: '@smoke' }, async ({ page }) => {
+    await page.goto('/timeline/');
+    const list = page.locator('section').filter({ has: page.getByRole('heading', { name: 'In order', exact: true }) });
+    const rows = list.locator('tbody tr');
+    await expect(rows.first()).toBeVisible();
+    await expect(list).toContainText('goes off');
+    const removes = page.getByRole('button', { name: 'Remove', exact: true });
+    const units = await removes.count();
+    const before = await rows.count();
+    await page.getByRole('button', { name: 'Add unit' }).click();
+    await expect(removes).toHaveCount(units + 1);
+    await expect.poll(() => rows.count()).toBeGreaterThan(before);
+  });
+});
+
 test.describe('/gacha', () => {
   test('old banners expand', async ({ page }) => {
     await page.goto('/gacha/');

@@ -403,6 +403,7 @@ export type SkillHit = {
   attach?: 'ATTACH_TARGET' | 'ATTACH_DISPATCHER';
   // opened when the dispatcher's effect reaches its cast target, not at cast
   arrive?: boolean;
+  flight?: Flight;
   // the dispatcher spawns a visible effect
   effect?: boolean;
   /** What the hitbox anchors on, not who it affects; authored per event. */
@@ -1172,9 +1173,13 @@ export function loadRewards(): Promise<RewardIndex> {
   return fetchJson<RewardIndex>('rewards.json');
 }
 
+// A projectile lands `seconds` after launch, or after distance / `speed`.
+export type Flight = { speed?: number; seconds?: number };
+
 export type SkillTiming = {
   clip?: string; seconds?: number; cooldown?: number;
   hits?: number[]; pause?: { from?: number; to?: number };
+  effects?: { at: number; flight?: Flight }[];
 };
 
 // `appear`: a summon's `00_summon` clip, played before it first acts
