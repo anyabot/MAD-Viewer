@@ -25,8 +25,8 @@ body {
 .mad-rule-last:last-child { border-bottom-width: 0; }
 .mad-rule-first:first-child { border-top-width: 0; padding-top: 0; }
 
-@media (min-width: 768px) and (max-width: 1439px) {
-  .hub-bar__inner { flex-wrap: wrap; row-gap: 0; }
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .hub-bar__inner { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
   .hub-bar__nav {
     order: 3;
     flex: 0 0 calc(100% + 2 * var(--hub-gutter));
@@ -41,5 +41,6 @@ body {
 .mad-prerender-summary { opacity: 0; animation: mad-prerender-show 0.2s linear 2s forwards; }
 @keyframes mad-prerender-show { to { opacity: 1; } }
 
+.hub-hero.mad-home-hero { margin-bottom: 0; }
 .mad-header-art { display: block; width: 96px; height: 96px; object-fit: cover; object-position: top; border-radius: var(--hub-radius-lg); background: var(--hub-surface-raised); }
 .mad-intro-video { display: block; width: 100%; max-width: 960px; aspect-ratio: 13 / 6; border-radius: var(--hub-radius-md); background: var(--hub-bg); }
