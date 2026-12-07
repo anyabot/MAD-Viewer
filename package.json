@@ -30,7 +30,7 @@
     ]
   },
   "dependencies": {
-    "@altterisk/game-hub": "github:Altterisk/game-hub#cb927d87e715a2381534c28f2bffb867ea823b20",
+    "@altterisk/game-hub": "github:Altterisk/game-hub#150ade741e9257957d422c7d08bc05688d597332",
     "@esotericsoftware/spine-pixi-v8": "4.2.72",
     "brotli-dec-wasm": "^2.3.2",
     "gifenc": "^1.0.3",

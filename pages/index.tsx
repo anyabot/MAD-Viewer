@@ -108,7 +108,7 @@ export default function Home({ lead }: { lead: HomeLead | null }) {
         <link rel="preload" href={dataUrl('events.json')} as="fetch" crossOrigin="anonymous" />
         <link rel="preload" href={dataUrl('icons.json')} as="fetch" crossOrigin="anonymous" />
       </Head>
-      <HomeHero scene={{ src: HOME_HERO, pos: 'center 15%' }} eyebrow="MAke Drama: MAD" title="MAD Viewer"
+      <HomeHero className="mad-home-hero" scene={{ src: HOME_HERO, pos: 'center 15%' }} eyebrow="MAke Drama: MAD" title="MAD Viewer"
         sub={t('homeTagline')} linksLabel={t('homeBrowse')} renderLink={nextLink}
         links={SECTIONS.filter((s) => s.quick).map((s) => ({ href: s.href, label: t(s.label) }))} />
 
