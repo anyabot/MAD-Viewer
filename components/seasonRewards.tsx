@@ -25,7 +25,7 @@ export type Phase = 'running' | 'upcoming' | 'ended';
 // A row the common version has and this season does not.
 type Removable<T> = T & { removed?: boolean };
 
-export const ARENA_LABEL: Localized = { en: 'Arena', ko: '아레나', ja: 'アリーナ' };
+export const ARENA_LABEL: Localized = { en: 'Arena', ko: '아레나', ja: 'アリーナ', zh: '竞技场' };
 
 // A permanent entry's window ends in 2100.
 export function bounded(w: RewardWindow | undefined): w is RewardWindow {
@@ -39,7 +39,7 @@ export function phase(w: RewardWindow | undefined, now: number): Phase | null {
 }
 
 export function arenaSeasonName(season: ArenaSeason): GameLocalized {
-  return { en: `${ARENA_LABEL.en} · Season ${season.order}`, ko: `${ARENA_LABEL.ko} · 시즌 ${season.order}`, ja: `${ARENA_LABEL.ja} · シーズン ${season.order}` };
+  return { en: `${ARENA_LABEL.en} · Season ${season.order}`, ko: `${ARENA_LABEL.ko} · 시즌 ${season.order}`, ja: `${ARENA_LABEL.ja} · シーズン ${season.order}`, 'zh-Hans': `${ARENA_LABEL.zh} · 赛季 ${season.order}` };
 }
 
 // A season as a stage group, so the stage crumbs, cards and windows treat it like any other.
@@ -50,7 +50,7 @@ export function seasonGroup(
   return {
     key: `${mode}:${id}`,
     mode,
-    name: name ? { en: name.en ?? name.ko ?? '', ko: name.ko ?? name.en ?? '', ja: name.ja ?? name.en ?? name.ko ?? '' } : undefined,
+    name: name ? { en: name.en ?? name.ko ?? '', ko: name.ko ?? name.en ?? '', ja: name.ja ?? name.en ?? name.ko ?? '', zh: name['zh-Hans'] ?? name.en ?? name.ko ?? '' } : undefined,
     order,
     banner,
     from: open?.start.slice(0, 10),

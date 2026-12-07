@@ -13,54 +13,54 @@ function say(value: DataLocalized | null | undefined, lang: Lang): string {
 export const DIFFICULTY_ORDER = ['normal', 'hard', 'very_hard', 'challenge'];
 
 export const DIFFICULTY_LABEL: Record<string, Localized> = {
-  normal: { en: 'Normal', ko: '노말', ja: 'ノーマル' },
-  hard: { en: 'Hard', ko: '하드', ja: 'ハード' },
-  very_hard: { en: 'Very hard', ko: '베리 하드', ja: 'ベリーハード' },
-  challenge: { en: 'Challenge', ko: '챌린지', ja: 'チャレンジ' },
+  normal: { en: 'Normal', ko: '노말', ja: 'ノーマル', zh: '普通' },
+  hard: { en: 'Hard', ko: '하드', ja: 'ハード', zh: '困难' },
+  very_hard: { en: 'Very hard', ko: '베리 하드', ja: 'ベリーハード', zh: '极难' },
+  challenge: { en: 'Challenge', ko: '챌린지', ja: 'チャレンジ', zh: '挑战' },
 };
 
 // `WAVE_ENCOUNTER_TYPE`: whether the enemies stand waiting or run in.
 export const ENCOUNTER_LABEL: Record<string, Localized> = {
-  place: { en: 'Waiting', ko: '배치', ja: '待機' },
-  run: { en: 'Charges in', ko: '돌진', ja: '突入' },
+  place: { en: 'Waiting', ko: '배치', ja: '待機', zh: '待机' },
+  run: { en: 'Charges in', ko: '돌진', ja: '突入', zh: '突入' },
 };
 
 export const EVENT_LABEL: Record<string, Localized> = {
-  dialogue: { en: 'Dialogue', ko: '대사', ja: 'セリフ' },
-  bgm: { en: 'BGM change', ko: 'BGM 변경', ja: 'BGM変更' },
-  map_time: { en: 'Map time', ko: '맵 시간', ja: 'マップの時間' },
-  force_outcome: { en: 'Forced outcome', ko: '결과 확정', ja: '結果確定' },
-  battle_dialogue: { en: 'Battle dialogue', ko: '전투 대사', ja: '戦闘中のセリフ' },
-  pause: { en: 'Pause', ko: '일시정지', ja: '一時停止' },
-  tutorial: { en: 'Tutorial', ko: '튜토리얼', ja: 'チュートリアル' },
-  input_off: { en: 'Input locked', ko: '입력 잠금', ja: '入力ロック' },
-  input_on: { en: 'Input unlocked', ko: '입력 해제', ja: '入力ロック解除' },
-  burst_on: { en: 'Burst enabled', ko: '버스트 허용', ja: 'バースト許可' },
-  burst_off: { en: 'Burst disabled', ko: '버스트 차단', ja: 'バースト禁止' },
-  burst_charge: { en: 'Burst charged', ko: '버스트 충전', ja: 'バーストチャージ' },
+  dialogue: { en: 'Dialogue', ko: '대사', ja: 'セリフ', zh: '对白' },
+  bgm: { en: 'BGM change', ko: 'BGM 변경', ja: 'BGM変更', zh: 'BGM变更' },
+  map_time: { en: 'Map time', ko: '맵 시간', ja: 'マップの時間', zh: '地图时间' },
+  force_outcome: { en: 'Forced outcome', ko: '결과 확정', ja: '結果確定', zh: '结果锁定' },
+  battle_dialogue: { en: 'Battle dialogue', ko: '전투 대사', ja: '戦闘中のセリフ', zh: '战斗对白' },
+  pause: { en: 'Pause', ko: '일시정지', ja: '一時停止', zh: '暂停' },
+  tutorial: { en: 'Tutorial', ko: '튜토리얼', ja: 'チュートリアル', zh: '教程' },
+  input_off: { en: 'Input locked', ko: '입력 잠금', ja: '入力ロック', zh: '输入锁定' },
+  input_on: { en: 'Input unlocked', ko: '입력 해제', ja: '入力ロック解除', zh: '输入解锁' },
+  burst_on: { en: 'Burst enabled', ko: '버스트 허용', ja: 'バースト許可', zh: '允许爆发' },
+  burst_off: { en: 'Burst disabled', ko: '버스트 차단', ja: 'バースト禁止', zh: '禁止爆发' },
+  burst_charge: { en: 'Burst charged', ko: '버스트 충전', ja: 'バーストチャージ', zh: '爆发充能' },
 };
 
 export const TRIGGER_LABEL: Record<string, Localized> = {
-  enemy_encounter: { en: 'On encounter', ko: '조우 시', ja: '遭遇時' },
-  battle_start: { en: 'On battle start', ko: '전투 시작 시', ja: '戦闘開始時' },
-  before_wave_move: { en: 'Before the next wave', ko: '다음 웨이브 전', ja: '次のWAVEの前' },
-  boss_hp_rate: { en: 'At a boss HP threshold', ko: '보스 체력 비율', ja: 'ボスの体力の割合' },
-  boss_hp_bar: { en: 'At a boss HP bar', ko: '보스 체력바', ja: 'ボスの体力ゲージ' },
-  chain: { en: 'Chained', ko: '연쇄', ja: '連鎖' },
-  skill_trigger: { en: 'On a skill trigger', ko: '스킬 트리거', ja: 'スキルトリガー' },
+  enemy_encounter: { en: 'On encounter', ko: '조우 시', ja: '遭遇時', zh: '遭遇时' },
+  battle_start: { en: 'On battle start', ko: '전투 시작 시', ja: '戦闘開始時', zh: '战斗开始时' },
+  before_wave_move: { en: 'Before the next wave', ko: '다음 웨이브 전', ja: '次のWAVEの前', zh: '下一波之前' },
+  boss_hp_rate: { en: 'At a boss HP threshold', ko: '보스 체력 비율', ja: 'ボスの体力の割合', zh: '首领生命值比例' },
+  boss_hp_bar: { en: 'At a boss HP bar', ko: '보스 체력바', ja: 'ボスの体力ゲージ', zh: '首领血条' },
+  chain: { en: 'Chained', ko: '연쇄', ja: '連鎖', zh: '连锁' },
+  skill_trigger: { en: 'On a skill trigger', ko: '스킬 트리거', ja: 'スキルトリガー', zh: '技能触发时' },
 };
 
 export const CHANNEL_LABEL: Record<string, Localized> = {
-  first: { en: 'First clear', ko: '최초 클리어', ja: '初回クリア' },
-  star: { en: 'Missions', ko: '임무', ja: 'ミッション' },
-  repeat: { en: 'Every clear', ko: '반복 보상', ja: '毎回の報酬' },
+  first: { en: 'First clear', ko: '최초 클리어', ja: '初回クリア', zh: '首次通关' },
+  star: { en: 'Missions', ko: '임무', ja: 'ミッション', zh: '任务' },
+  repeat: { en: 'Every clear', ko: '반복 보상', ja: '毎回の報酬', zh: '每次通关' },
 };
 
 // `DROP_TYPE`: `always` and a full `drop_per` both mean guaranteed, so only the surprising ones are named.
 export const DROP_LABEL: Record<string, Localized> = {
-  weight: { en: 'weighted', ko: '가중치', ja: '重み付き' },
-  boss_hp: { en: 'by boss HP', ko: '보스 체력', ja: 'ボスの体力' },
-  prob: { en: 'chance', ko: '확률', ja: '確率' },
+  weight: { en: 'weighted', ko: '가중치', ja: '重み付き', zh: '加权' },
+  boss_hp: { en: 'by boss HP', ko: '보스 체력', ja: 'ボスの体力', zh: '按首领生命值' },
+  prob: { en: 'chance', ko: '확률', ja: '確率', zh: '概率' },
 };
 
 export const CHANNEL_ORDER = ['first', 'star', 'repeat'] as const;
@@ -200,12 +200,13 @@ export function groupLabel(data: StageData, group: StageGroup, lang: Lang): stri
   if (own) return own;
   if (group.archiveDifficulty != null) {
     if (lang === 'ja') return `難易度 ${group.archiveDifficulty} · 戦闘 ${group.archiveNode}`;
+    if (lang === 'zh') return `难度 ${group.archiveDifficulty} · 战斗 ${group.archiveNode}`;
     return lang === 'ko'
       ? `난이도 ${group.archiveDifficulty} · 전투 ${group.archiveNode}`
       : `Difficulty ${group.archiveDifficulty} · Battle ${group.archiveNode}`;
   }
   if (group.chapter != null) {
-    return lang === 'ko' ? `${group.chapter}장` : lang === 'ja' ? `第${group.chapter}章` : `Chapter ${group.chapter}`;
+    return lang === 'ko' ? `${group.chapter}장` : lang === 'ja' ? `第${group.chapter}章` : lang === 'zh' ? `第${group.chapter}章` : `Chapter ${group.chapter}`;
   }
   if (group.order != null) return `${modeLabel(data, group.mode, lang)} ${group.order}`;
   return group.devName || modeLabel(data, group.mode, lang);

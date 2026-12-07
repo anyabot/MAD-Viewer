@@ -14,10 +14,10 @@ export function sceneCount(
 export const SERVER_ZONE = 'Asia/Seoul';
 
 export const PHASE_LABEL: Record<EventPhase, Localized> = {
-  upcoming: { en: 'Upcoming', ko: '예정', ja: '予定' },
-  running: { en: 'Running', ko: '진행 중', ja: '開催中' },
-  exchange: { en: 'Exchange only', ko: '교환만 가능', ja: '交換のみ' },
-  ended: { en: 'Ended', ko: '종료', ja: '終了' },
+  upcoming: { en: 'Upcoming', ko: '예정', ja: '予定', zh: '即将开始' },
+  running: { en: 'Running', ko: '진행 중', ja: '開催中', zh: '进行中' },
+  exchange: { en: 'Exchange only', ko: '교환만 가능', ja: '交換のみ', zh: '仅兑换' },
+  ended: { en: 'Ended', ko: '종료', ja: '終了', zh: '已结束' },
 };
 
 export function eventPhase(event: GameEvent, now: number): EventPhase {
@@ -29,7 +29,7 @@ export function remaining(ms: number, lang: Lang): string {
 }
 
 export function formatMoment(iso: string, lang: Lang, serverTime: boolean): string {
-  return new Intl.DateTimeFormat(lang === 'ko' ? 'ko-KR' : lang === 'ja' ? 'ja-JP' : 'en-US', {
+  return new Intl.DateTimeFormat(lang === 'ko' ? 'ko-KR' : lang === 'ja' ? 'ja-JP' : lang === 'zh' ? 'zh-CN' : 'en-US', {
     month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit',
     hourCycle: 'h23', timeZone: serverTime ? SERVER_ZONE : undefined,
   }).format(new Date(iso));

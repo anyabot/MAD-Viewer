@@ -13,7 +13,7 @@ import Layout from '@/components/Layout';
 import { Seo } from '@/components/seo';
 import { LangProvider, dataText, useLangStore } from '@/lib/i18n';
 import { langOfPath } from '@/lib/langPath';
-import { ensureTextTable } from '@/lib/gameLangStore';
+import { ensureTextTable, uiGameLang } from '@/lib/gameLangStore';
 import { setTextResolver } from '@/lib/characters';
 import { restoreGameLang, useGameLang } from '@/lib/gameText';
 import { restoreFarm } from '@/lib/farmStore';
@@ -32,6 +32,7 @@ const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLay
 
 const KOREAN_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=optional';
 const JAPANESE_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=optional';
+const CHINESE_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=optional';
 
 // The stylesheet alone is 90 KiB, so only a visitor reading that script pays for it.
 function useFont(href: string, wanted: boolean) {
@@ -61,10 +62,11 @@ export default function App({ Component, pageProps }: AppProps) {
   const gameLang = useGameLang();
   useFont(KOREAN_FONT, lang === 'ko' || gameLang === 'ko');
   useFont(JAPANESE_FONT, lang === 'ja' || gameLang === 'ja');
+  useFont(CHINESE_FONT, lang === 'zh' || gameLang === 'zh-Hans');
   useEffect(() => {
     useLangStore.setState({ lang });
-    void ensureTextTable(lang);
-    document.documentElement.lang = lang;
+    void ensureTextTable(uiGameLang(lang));
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
   }, [lang]);
   return (
     <LangProvider value={lang}>

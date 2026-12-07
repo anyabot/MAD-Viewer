@@ -2,7 +2,7 @@
   "version": 1,
   "include": ["/*"],
   "exclude": [
-    "/ko/*", "/ja/*", "/_next/*",
+    "/ko/*", "/ja/*", "/zh/*", "/_next/*",
     "/art/*", "/audio/*", "/data/*", "/data-full/*", "/emoticons/*", "/fonts/*", "/guide/*",
     "/icon-thumbs/*", "/icons/*", "/nemesis/*", "/sd/*", "/skins/*", "/skin_test/*", "/stores/*", "/voice/*",
     "/icon.png", "/llms.txt", "/robots.txt", "/sitemap.xml", "/404.html"

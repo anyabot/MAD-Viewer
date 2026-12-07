@@ -32,13 +32,13 @@ test.describe('SEO', () => {
     });
   }
 
-  for (const lang of ['ko', 'ja']) {
+  for (const [lang, htmlLang] of [['ko', 'ko'], ['ja', 'ja'], ['zh', 'zh-Hans']]) {
     for (const route of ['/', '/characters/', `/character/${SAMPLE.character.code}/`, `/event/${SAMPLE.event.id}/`]) {
       test(`/${lang}${route} is prerendered in its language with alternates`, async ({ request }) => {
         const html = await (await request.get(`/${lang}${route}`)).text();
-        expect(html).toContain(`<html lang="${lang}"`);
+        expect(html).toContain(`<html lang="${htmlLang}"`);
         expect(html).toContain(`<link rel="canonical" href="${SITE}/${lang}${route}"`);
-        for (const [hl, path] of [['en', route], ['ko', `/ko${route}`], ['ja', `/ja${route}`], ['x-default', route]]) {
+        for (const [hl, path] of [['en', route], ['ko', `/ko${route}`], ['ja', `/ja${route}`], ['zh-Hans', `/zh${route}`], ['x-default', route]]) {
           expect(html).toContain(`<link rel="alternate" hrefLang="${hl}" href="${SITE}${path}"`);
         }
       });
@@ -78,6 +78,7 @@ test.describe('SEO', () => {
     expect(xml).not.toContain('/404/');
     expect(xml).toContain(`<loc>${SITE}/ko/characters/</loc>`);
     expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="ja" href="${SITE}/ja/characters/"/>`);
+    expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh/characters/"/>`);
   });
 
   test('robots.txt points at the sitemap', async ({ request }) => {

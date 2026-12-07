@@ -13,16 +13,16 @@ export const EFFECT_COLOR: Record<string, number> = {
 export const DRAG_COLOR = 0xffe600;
 
 export const EFFECT_LABEL: Record<string, Localized> = {
-  reaction: { en: 'reaction clip', ko: '리액션 클립', ja: 'リアクションクリップ' },
-  region: { en: 'region clip', ko: '영역 클립', ja: '範囲クリップ' },
-  physics: { en: 'jiggle only — no animation', ko: '흔들림만 — 애니메이션 없음', ja: '揺れのみ — アニメーションなし' },
-  generic: { en: 'generic touch', ko: '일반 터치', ja: '通常タッチ' },
+  reaction: { en: 'reaction clip', ko: '리액션 클립', ja: 'リアクションクリップ', zh: '反应片段' },
+  region: { en: 'region clip', ko: '영역 클립', ja: '範囲クリップ', zh: '区域片段' },
+  physics: { en: 'jiggle only — no animation', ko: '흔들림만 — 애니메이션 없음', ja: '揺れのみ — アニメーションなし', zh: '仅晃动 — 无动画' },
+  generic: { en: 'generic touch', ko: '일반 터치', ja: '通常タッチ', zh: '通用触摸' },
   // Home-screen outcomes.
-  touch: { en: 'variation touch clip', ko: '변형 터치 클립', ja: 'バリエーションのタッチクリップ' },
-  jiggle: { en: 'jiggle only', ko: '흔들림만', ja: '揺れのみ' },
+  touch: { en: 'variation touch clip', ko: '변형 터치 클립', ja: 'バリエーションのタッチクリップ', zh: '变体触摸片段' },
+  jiggle: { en: 'jiggle only', ko: '흔들림만', ja: '揺れのみ', zh: '仅晃动' },
   // Scenario-driven outcomes.
-  state: { en: 'state change only — no clip', ko: '상태 변경만 — 클립 없음', ja: '状態変更のみ — クリップなし' },
-  inert: { en: 'nothing armed here yet', ko: '아직 활성화된 것 없음', ja: 'まだ何も有効になっていない' },
+  state: { en: 'state change only — no clip', ko: '상태 변경만 — 클립 없음', ja: '状態変更のみ — クリップなし', zh: '仅状态变化 — 无片段' },
+  inert: { en: 'nothing armed here yet', ko: '아직 활성화된 것 없음', ja: 'まだ何も有効になっていない', zh: '此处尚未启用任何内容' },
 };
 
 // The Free play lanes only: driven playback puts a clip on the track its own

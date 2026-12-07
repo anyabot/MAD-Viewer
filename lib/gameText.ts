@@ -1,13 +1,13 @@
 // In-game text follows its own setting; the site's own labels stay on the UI language.
 import { useLang, type Lang } from '@/lib/i18n';
-import { useGameLangStore, useTextTables, type GameLang, type GameLangChoice } from '@/lib/gameLangStore';
+import { uiGameLang, useGameLangStore, useTextTables, type GameLang, type GameLangChoice } from '@/lib/gameLangStore';
 
 export { GAME_LANGS, restoreGameLang, useGameLangStore } from '@/lib/gameLangStore';
 export type { GameLang, GameLangChoice } from '@/lib/gameLangStore';
 export type GameLocalized = Partial<Record<GameLang, string>>;
 
 export function resolveGameLang(choice: GameLangChoice, ui: Lang): GameLang {
-  return choice === 'auto' ? ui : choice;
+  return choice === 'auto' ? uiGameLang(ui) : choice;
 }
 
 export function useGameLang(): GameLang {

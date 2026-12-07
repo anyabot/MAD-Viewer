@@ -49,11 +49,11 @@ function plain(text: string): string {
 export function skillLabel(s: SkillEntry, skills: SkillEntry[], lang: Lang): string {
   const raw = plain(dataText(lang, s.name, s.nameEn));
   // a trigger skill with only the generic slot name is called what it is
-  const name = s.categorize === 5 && /^(Skill|스킬)$/.test(raw) ? (lang === 'ko' ? '발동 스킬' : lang === 'ja' ? '発動スキル' : 'Trigger Skill') : raw;
+  const name = s.categorize === 5 && /^(Skill|스킬)$/.test(raw) ? (lang === 'ko' ? '발동 스킬' : lang === 'ja' ? '発動スキル' : lang === 'zh' ? '触发技能' : 'Trigger Skill') : raw;
   const twins = s.name ? skills.filter((x) => x.name === s.name && x.skillType !== s.skillType) : [];
   if (!twins.length) return name;
   if (twins.every((x) => x.categorize !== s.categorize)) return `${name} (${pick(SKILL_CATEGORY_LABEL[s.categorize], lang)})`;
-  return lang === 'ko' ? `스킬 ${s.skillType}` : lang === 'ja' ? `スキル${s.skillType}` : `Skill ${s.skillType}`;
+  return lang === 'ko' ? `스킬 ${s.skillType}` : lang === 'ja' ? `スキル${s.skillType}` : lang === 'zh' ? `技能${s.skillType}` : `Skill ${s.skillType}`;
 }
 
 function behavioursOf(skill: SkillEntry): SkillBehaviour[] {
@@ -160,8 +160,8 @@ export function kitStates(skills: SkillEntry[], lang: Lang, data?: CharacterData
       const reader = readerName(watchers(id), lang);
       if (reader) readers.set(id, reader);
       named.set(id, reader
-        ? (lang === 'ko' ? `${reader} 발동 표식` : lang === 'ja' ? `${reader}の発動マーク` : `${/^[aeiou]/i.test(reader) ? 'an' : 'a'} ${reader} trigger mark`)
-        : (lang === 'ko' ? '스킬 사용 표식' : lang === 'ja' ? 'スキル使用マーク' : 'a skill-use mark'));
+        ? (lang === 'ko' ? `${reader} 발동 표식` : lang === 'ja' ? `${reader}の発動マーク` : lang === 'zh' ? `${reader}的触发标记` : `${/^[aeiou]/i.test(reader) ? 'an' : 'a'} ${reader} trigger mark`)
+        : (lang === 'ko' ? '스킬 사용 표식' : lang === 'ja' ? 'スキル使用マーク' : lang === 'zh' ? '技能使用标记' : 'a skill-use mark'));
     }
   }
   // any other unnamed mark is named after the skills that set it, a passive's grades counting once
@@ -176,7 +176,7 @@ export function kitStates(skills: SkillEntry[], lang: Lang, data?: CharacterData
     const word = idWord(id);
     const telling = word && !/^(\d+|(ch|np)\d+|(skill|ulti|passive|attack|trigger)\s?\d*)$/.test(word);
     named.set(id, `${lang === 'ko' ? `${names.join('/')} 표식` : lang === 'ja' ? `${names.join('/')}のマーク`
-      : names.length === 1 ? `${names[0]}'s mark` : `the ${names.join(' / ')} mark`}${telling ? ` (${word})` : ''}`);
+      : lang === 'zh' ? `${names.join('/')}的标记` : names.length === 1 ? `${names[0]}'s mark` : `the ${names.join(' / ')} mark`}${telling ? ` (${word})` : ''}`);
   }
   // marks that end up sharing a name are told apart by the words of their own id
   const byName = new Map<string, string[]>();
@@ -201,14 +201,14 @@ export function kitStates(skills: SkillEntry[], lang: Lang, data?: CharacterData
       if (!from) named.set(id, id.replace(/^define_/, '').replace(/_/g, ' '));
       continue;
     }
-    const what = from && from.op.op !== 'MARKER' ? labelOf(OP_LABEL, from.op.op, lang) : (lang === 'ko' ? '표식' : lang === 'ja' ? 'マーク' : 'mark');
-    named.set(id, lang === 'ko' ? `${owner}의 ${what}` : lang === 'ja' ? `${owner}の${what}` : `${owner}'s ${what}`);
+    const what = from && from.op.op !== 'MARKER' ? labelOf(OP_LABEL, from.op.op, lang) : (lang === 'ko' ? '표식' : lang === 'ja' ? 'マーク' : lang === 'zh' ? '标记' : 'mark');
+    named.set(id, lang === 'ko' ? `${owner}의 ${what}` : lang === 'ja' ? `${owner}の${what}` : lang === 'zh' ? `${owner}的${what}` : `${owner}'s ${what}`);
   }
   const letters = new Map<string, string>();
   for (const id of order) {
-    if (!named.has(id)) letters.set(id, `${lang === 'ko' ? '표식' : lang === 'ja' ? 'マーク' : 'Mark'} ${LETTERS[letters.size] ?? letters.size + 1}`);
+    if (!named.has(id)) letters.set(id, `${lang === 'ko' ? '표식' : lang === 'ja' ? 'マーク' : lang === 'zh' ? '标记' : 'Mark'} ${LETTERS[letters.size] ?? letters.size + 1}`);
   }
-  const namer: StateNamer = (id) => named.get(id) ?? letters.get(id) ?? (lang === 'ko' ? '내부 상태' : lang === 'ja' ? '内部状態' : 'an internal state');
+  const namer: StateNamer = (id) => named.get(id) ?? letters.get(id) ?? (lang === 'ko' ? '내부 상태' : lang === 'ja' ? '内部状態' : lang === 'zh' ? '内部状态' : 'an internal state');
   namer.stacks = stacks;
   namer.rows = (define) => rowsOf.get(define)?.size ?? 0;
   namer.cap = (define) => caps.get(define);
@@ -216,7 +216,7 @@ export function kitStates(skills: SkillEntry[], lang: Lang, data?: CharacterData
   namer.reader = (id) => readers.get(id);
   namer.skill = (type) => {
     const s = skills.find((x) => x.skillType === type);
-    return s ? label(s) : (lang === 'ko' ? `스킬 ${type}` : lang === 'ja' ? `スキル${type}` : `Skill ${type}`);
+    return s ? label(s) : (lang === 'ko' ? `스킬 ${type}` : lang === 'ja' ? `スキル${type}` : lang === 'zh' ? `技能${type}` : `Skill ${type}`);
   };
   const trigger = skills.find((x) => x.categorize === 5);
   namer.trigger = trigger ? label(trigger) : undefined;
@@ -229,19 +229,20 @@ export function stackRule(op: SkillOp, level: number, period: number, lang: Lang
   if (op.kind !== 'duration' || !op.stacking) return '';
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   const s = op.seconds ? growValue(op.seconds, level, period) : 0;
   const timed = s > 0 && s < 9999;
   if (op.stacking === 'TIME_REPLACE') {
-    return timed ? (ko ? '중첩 불가 · 더 긴 지속시간 유지' : ja ? 'スタック不可 · 長い方の持続時間を維持' : "Doesn't stack · the longer duration is kept") : '';
+    return timed ? (ko ? '중첩 불가 · 더 긴 지속시간 유지' : ja ? 'スタック不可 · 長い方の持続時間を維持' : zh ? '不可叠加 · 保留较长的持续时间' : "Doesn't stack · the longer duration is kept") : '';
   }
-  if (op.stacking !== 'STACK') return ko ? '적용마다 별도 지속' : ja ? '付与ごとに個別に持続' : 'Each application lasts on its own';
+  if (op.stacking !== 'STACK') return ko ? '적용마다 별도 지속' : ja ? '付与ごとに個別に持続' : zh ? '每次施加分别计时' : 'Each application lasts on its own';
   const cap = op.rowMaxStack ?? op.maxStack ?? 0;
-  const stack = cap === 1 ? (ko ? '중첩 불가' : ja ? 'スタック不可' : "Doesn't stack")
-    : cap > 1 ? (ko ? `최대 ${cap}중첩` : ja ? `最大${cap}スタック` : `Stacks to ${cap}`) : (ko ? '무제한 중첩' : ja ? '無制限にスタック' : 'Stacks without limit');
+  const stack = cap === 1 ? (ko ? '중첩 불가' : ja ? 'スタック不可' : zh ? '不可叠加' : "Doesn't stack")
+    : cap > 1 ? (ko ? `최대 ${cap}중첩` : ja ? `最大${cap}スタック` : zh ? `最多叠加${cap}层` : `Stacks to ${cap}`) : (ko ? '무제한 중첩' : ja ? '無制限にスタック' : zh ? '无限叠加' : 'Stacks without limit');
   const parts = [stack];
-  if (timed) parts.push(ko ? '다시 걸리면 지속시간 초기화' : ja ? '再付与で持続時間をリセット' : cap === 1 ? 'reapplying restarts the timer' : 'reapplying restarts the timer for every stack');
+  if (timed) parts.push(ko ? '다시 걸리면 지속시간 초기화' : ja ? '再付与で持続時間をリセット' : zh ? '再次施加时重置持续时间' : cap === 1 ? 'reapplying restarts the timer' : 'reapplying restarts the timer for every stack');
   if (op.define && (states?.rows?.(op.define) ?? 0) > 1) {
-    parts.push(ko ? (cap === 1 ? '스킬마다 따로 지속' : '스킬마다 따로 중첩·지속') : ja ? (cap === 1 ? 'スキルごとに個別に持続' : 'スキルごとに個別にスタック・持続') : cap === 1 ? 'each skill times its own' : 'each skill stacks and times its own');
+    parts.push(ko ? (cap === 1 ? '스킬마다 따로 지속' : '스킬마다 따로 중첩·지속') : ja ? (cap === 1 ? 'スキルごとに個別に持続' : 'スキルごとに個別にスタック・持続') : zh ? (cap === 1 ? '每个技能分别计时' : '每个技能分别叠加和计时') : cap === 1 ? 'each skill times its own' : 'each skill stacks and times its own');
   }
   if (!timed) return cap > 1 ? stack : '';
   return parts.join(' · ');
@@ -252,34 +253,35 @@ export function workCheck(when: NonNullable<SkillOp['when']>, lang: Lang, states
   if (!when.op) return '';
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   const state = when.state ? states(when.state) : '';
   const v = when.value ?? '';
   if (when.check === 'CHECK_HP' && when.state) {
     const pct = `${when.state}%`;
-    const side = { COMPARISON_LESS_OR_EQUAL: ['이하', 'or below', '以下'], COMPARISON_LESS_THAN: ['미만', 'below', '未満'], COMPARISON_GREATER_OR_EQUAL: ['이상', 'or above', '以上'], COMPARISON_GREATER_THAN: ['초과', 'above', '超'] }[when.op ?? ''];
-    if (side) return ko ? `체력 ${pct} ${side[0]}일 때` : ja ? `体力${pct}${side[2]}のとき` : side[1].startsWith('or') ? `only at ${pct} HP ${side[1]}` : `only ${side[1]} ${pct} HP`;
+    const side = { COMPARISON_LESS_OR_EQUAL: ['이하', 'or below', '以下', '{p}及以下'], COMPARISON_LESS_THAN: ['미만', 'below', '未満', '低于{p}'], COMPARISON_GREATER_OR_EQUAL: ['이상', 'or above', '以上', '{p}及以上'], COMPARISON_GREATER_THAN: ['초과', 'above', '超', '高于{p}'] }[when.op ?? ''];
+    if (side) return ko ? `체력 ${pct} ${side[0]}일 때` : ja ? `体力${pct}${side[2]}のとき` : zh ? `生命值${side[3].replace('{p}', pct)}时` : side[1].startsWith('or') ? `only at ${pct} HP ${side[1]}` : `only ${side[1]} ${pct} HP`;
   }
   if (when.check === 'CHECK_DURATION_CATEGORIZE' && when.state && (when.op === 'COMPARISON_GREATER_OR_EQUAL' && when.value === '1')) {
     const what = list(when.state.split('|').map((c) => labelOf(CATEGORY_LABEL, DURATION_CATEGORY_CONST[c] ?? c, lang)), lang, true);
     const target = when.on === 'TRIGGER_TARGET';
-    return ko ? `${target ? '대상이 ' : ''}${what} 보유 시` : ja ? `${target ? '対象が' : ''}${what}を持っているとき` : `only while ${target ? 'the target has' : 'it has'} ${what.toLowerCase()}`;
+    return ko ? `${target ? '대상이 ' : ''}${what} 보유 시` : ja ? `${target ? '対象が' : ''}${what}を持っているとき` : zh ? `${target ? '目标' : ''}拥有${what}时` : `only while ${target ? 'the target has' : 'it has'} ${what.toLowerCase()}`;
   }
   if (when.check !== 'CHECK_DURATION_DEFINE' || !state) return when.check ?? '';
   if (when.on === 'TRIGGER_TARGET' && v === '1' && ['COMPARISON_EQUAL_TO', 'COMPARISON_GREATER_OR_EQUAL', 'COMPARISON_LESS_THAN'].includes(when.op ?? '')) {
     const has = when.op !== 'COMPARISON_LESS_THAN';
-    return ko ? `대상이 ${state} ${has ? '보유' : '미보유'} 시` : ja ? `対象が${state}を${has ? '持っている' : '持っていない'}とき` : `only while the target ${has ? 'has' : 'lacks'} ${state}`;
+    return ko ? `대상이 ${state} ${has ? '보유' : '미보유'} 시` : ja ? `対象が${state}を${has ? '持っている' : '持っていない'}とき` : zh ? `目标${has ? '拥有' : '没有'}${state}时` : `only while the target ${has ? 'has' : 'lacks'} ${state}`;
   }
   switch (when.op) {
     case 'COMPARISON_EQUAL_TO':
-      if (v === '1') return ko ? `${state} 보유 시` : ja ? `${state}を持っているとき` : `only with ${state}`;
-      return ko ? `${state} ${v}중첩일 때` : ja ? `${state}が${v}スタックのとき` : `if ${state} is at ${v} stacks`;
-    case 'COMPARISON_LESS_THAN': return v === '1' ? (ko ? `${state} 없을 때` : ja ? `${state}がないとき` : `only without ${state}`) : (ko ? `${state} ${v}중첩 미만일 때` : ja ? `${state}が${v}スタック未満のとき` : `if ${state} is below ${v} stacks`);
-    case 'COMPARISON_GREATER_THAN': return ko ? `${state} ${v}중첩 초과일 때` : ja ? `${state}が${v}スタック超のとき` : `if ${state} is above ${v} stacks`;
+      if (v === '1') return ko ? `${state} 보유 시` : ja ? `${state}を持っているとき` : zh ? `拥有${state}时` : `only with ${state}`;
+      return ko ? `${state} ${v}중첩일 때` : ja ? `${state}が${v}スタックのとき` : zh ? `${state}为${v}层时` : `if ${state} is at ${v} stacks`;
+    case 'COMPARISON_LESS_THAN': return v === '1' ? (ko ? `${state} 없을 때` : ja ? `${state}がないとき` : zh ? `没有${state}时` : `only without ${state}`) : (ko ? `${state} ${v}중첩 미만일 때` : ja ? `${state}が${v}スタック未満のとき` : zh ? `${state}少于${v}层时` : `if ${state} is below ${v} stacks`);
+    case 'COMPARISON_GREATER_THAN': return ko ? `${state} ${v}중첩 초과일 때` : ja ? `${state}が${v}スタック超のとき` : zh ? `${state}多于${v}层时` : `if ${state} is above ${v} stacks`;
     case 'COMPARISON_GREATER_OR_EQUAL':
       // one stack or more is simply holding it
-      if (v === '1') return ko ? `${state} 보유 시` : ja ? `${state}を持っているとき` : `only while it has ${state}`;
-      return ko ? `${state} ${v}중첩 이상일 때` : ja ? `${state}が${v}スタック以上のとき` : `if ${state} is at ${v}+ stacks`;
-    case 'COMPARISON_LESS_OR_EQUAL': return ko ? `${state} ${v}중첩 이하일 때` : ja ? `${state}が${v}スタック以下のとき` : `if ${state} is at ${v} stacks or fewer`;
+      if (v === '1') return ko ? `${state} 보유 시` : ja ? `${state}を持っているとき` : zh ? `拥有${state}时` : `only while it has ${state}`;
+      return ko ? `${state} ${v}중첩 이상일 때` : ja ? `${state}が${v}スタック以上のとき` : zh ? `${state}达到${v}层及以上时` : `if ${state} is at ${v}+ stacks`;
+    case 'COMPARISON_LESS_OR_EQUAL': return ko ? `${state} ${v}중첩 이하일 때` : ja ? `${state}が${v}スタック以下のとき` : zh ? `${state}为${v}层及以下时` : `if ${state} is at ${v} stacks or fewer`;
     default: return `${state} ${when.op ?? ''} ${v}`;
   }
 }
@@ -288,8 +290,8 @@ function seconds(op: SkillOp, level: number, period: number, lang: Lang): string
   if (!op.seconds) return '';
   const s = growValue(op.seconds, level, period);
   if (!s) return '';
-  if (s >= 9999) return lang === 'ko' ? '전투 내내' : lang === 'ja' ? '戦闘中ずっと' : 'for the whole battle';
-  return lang === 'ko' ? `${s}초간` : lang === 'ja' ? `${s}秒間` : `for ${s}s`;
+  if (s >= 9999) return lang === 'ko' ? '전투 내내' : lang === 'ja' ? '戦闘中ずっと' : lang === 'zh' ? '整场战斗中' : 'for the whole battle';
+  return lang === 'ko' ? `${s}초간` : lang === 'ja' ? `${s}秒間` : lang === 'zh' ? `持续${s}秒` : `for ${s}s`;
 }
 
 const DAMAGE_OPS = new Set(['ADD_DAMAGE', 'ADD_FORCE_CRITICAL_DAMAGE', 'ADD_FORCE_PENETRATION_DAMAGE', 'OVERTIME_DAMAGE']);
@@ -307,6 +309,7 @@ function scaled(op: SkillOp, level: number, period: number, lang: Lang): string 
   const caster = own && !(op.applyTo === 'CASTER' || op.team === 'SELF') && !DAMAGE_OPS.has(op.op ?? '');
   if (lang === 'ko') return `${caster ? '시전자' : own ? '자신' : holder ? '보유자' : '대상'}의 ${stat} ${amount}`;
   if (lang === 'ja') return `${caster ? '発動者' : own ? '自身' : holder ? '所持者' : '対象'}の${stat} ${amount}`;
+  if (lang === 'zh') return `${caster ? '施放者' : own ? '自身' : holder ? '持有者' : '目标'}${stat}的${amount}`;
   return `${amount} of ${caster ? "the caster's" : own ? 'its' : holder ? "the holder's" : "the target's"} ${stat}`;
 }
 
@@ -319,11 +322,12 @@ function list(names: string[], lang: Lang, or = false): string {
   const unique = [...new Set(names)];
   if (lang === 'ko' || unique.length < 2) return unique.join(', ');
   if (lang === 'ja') return or ? `${unique.slice(0, -1).join('、')}または${unique[unique.length - 1]}` : unique.join('、');
+  if (lang === 'zh') return or ? `${unique.slice(0, -1).join('、')}或${unique[unique.length - 1]}` : unique.join('、');
   return `${unique.slice(0, -1).join(', ')} ${or ? 'or' : 'and'} ${unique[unique.length - 1]}`;
 }
 
 function who(op: SkillOp, inHit: boolean, lang: Lang, castName?: string): string {
-  if (op.applyTo === 'CASTER' || op.team === 'SELF') return lang === 'ko' ? '자신' : lang === 'ja' ? '自身' : 'itself';
+  if (op.applyTo === 'CASTER' || op.team === 'SELF') return lang === 'ko' ? '자신' : lang === 'ja' ? '自身' : lang === 'zh' ? '自身' : 'itself';
   if (op.team === 'CAST_TARGET' && castName) return castName;
   const team = op.team ?? '';
   if (lang === 'ko') {
@@ -337,6 +341,12 @@ function who(op: SkillOp, inHit: boolean, lang: Lang, castName?: string): string
     if (op.pick === 'ALL') return inHit ? `範囲内のすべての${base}` : `すべての${base}`;
     const sort = op.sort ? labelOf(SORT_LABEL, op.sort, 'ja') : '';
     return op.count > 1 ? `${sort}${base}${op.count}体` : `${sort}${base}`;
+  }
+  if (lang === 'zh') {
+    const base = labelOf(TARGET_LABEL, team, 'zh');
+    if (op.pick === 'ALL') return inHit ? `范围内所有${base}` : `所有${base}`;
+    const sort = op.sort ? labelOf(SORT_LABEL, op.sort, 'zh') : '';
+    return op.count > 1 ? `${sort}${op.count}名${base}` : `${sort}${base}`;
   }
   const many = labelOf(TARGET_LABEL, team, 'en');
   if (!ONE[team]) return many;
@@ -377,7 +387,8 @@ function perHit(op: SkillOp, level: number, period: number, spread: Spread | und
   if (!spread || (spread.landings * spread.groups < 2 && !tick) || !op.value) return '';
   const ko = lang === 'ko';
   const ja = lang === 'ja';
-  if (op.weight == null && !tick) return ko ? ' (타격마다)' : ja ? ' (ヒットごと)' : ' per hit';
+  const zh = lang === 'zh';
+  if (op.weight == null && !tick) return ko ? ' (타격마다)' : ja ? ' (ヒットごと)' : zh ? ' (每段)' : ' per hit';
   const coef = growValue(op.value, level, period, 0);
   const fmt = (v: number) => (op.scale?.endsWith('_RATE') ? `${Number((v * 100).toPrecision(6))}%` : `${Number(v.toPrecision(6))}`);
   // as dps.ts: a tick past the tick-weight list deals nothing, and a zero-weight tick is no landing
@@ -392,21 +403,21 @@ function perHit(op: SkillOp, level: number, period: number, spread: Spread | und
     let j = i;
     while (j < weights.length && weights[j] === weights[i]) j += 1;
     const each = fmt((coef * weights[i]) / 100);
-    runs.push(weights.length === 1 || j - i === weights.length ? each : ko ? `${each} ${j - i}회` : ja ? `${each} ${j - i}回` : `${each} on ${j - i === 1 ? '1 hit' : `${j - i} hits`}`);
+    runs.push(weights.length === 1 || j - i === weights.length ? each : ko ? `${each} ${j - i}회` : ja ? `${each} ${j - i}回` : zh ? `${each} ${j - i}次` : `${each} on ${j - i === 1 ? '1 hit' : `${j - i} hits`}`);
     i = j;
   }
-  const split = runs.length === 1 ? (ko ? `타격당 ${runs[0]}` : ja ? `ヒットあたり${runs[0]}` : `${runs[0]} per hit`) : (ko ? `타격별 ${runs.join(', ')}` : ja ? `ヒットごと ${runs.join(', ')}` : `${runs.join(', ')}`);
-  if (whole) return ko ? ` (총합, ${split})` : ja ? ` (合計、${split})` : ` in total (${split})`;
+  const split = runs.length === 1 ? (ko ? `타격당 ${runs[0]}` : ja ? `ヒットあたり${runs[0]}` : zh ? `每段${runs[0]}` : `${runs[0]} per hit`) : (ko ? `타격별 ${runs.join(', ')}` : ja ? `ヒットごと ${runs.join(', ')}` : zh ? `各段 ${runs.join(', ')}` : `${runs.join(', ')}`);
+  if (whole) return ko ? ` (총합, ${split})` : ja ? ` (合計、${split})` : zh ? ` (合计，${split})` : ` in total (${split})`;
   const sum = weights.reduce((a, b) => a + b, 0);
   if (tick && spread.groups === 1) {
-    if (spread.landings === 1) return ko ? ` (${sum}%만: ${runs[0]})` : ja ? ` (${sum}%のみ: ${runs[0]})` : ` (only ${sum}% of it: ${runs[0]})`;
-    const some = weights.length < spread.landings ? (ko ? ` ${spread.landings}회 중 ${weights.length}회만` : ja ? ` ${spread.landings}回中${weights.length}回のみ` : ` on only ${weights.length} of the ${spread.landings} hits`) : '';
+    if (spread.landings === 1) return ko ? ` (${sum}%만: ${runs[0]})` : ja ? ` (${sum}%のみ: ${runs[0]})` : zh ? ` (仅${sum}%: ${runs[0]})` : ` (only ${sum}% of it: ${runs[0]})`;
+    const some = weights.length < spread.landings ? (ko ? ` ${spread.landings}회 중 ${weights.length}회만` : ja ? ` ${spread.landings}回中${weights.length}回のみ` : zh ? ` ${spread.landings}段中仅${weights.length}段` : ` on only ${weights.length} of the ${spread.landings} hits`) : '';
     const total = fmt((coef * sum) / 100);
-    return ko ? `${some} (${split}, 총 ${total})` : ja ? `${some} (${split}、合計${total})` : `${some} (${split}, ${total} in total)`;
+    return ko ? `${some} (${split}, 총 ${total})` : ja ? `${some} (${split}、合計${total})` : zh ? `${some} (${split}，合计${total})` : `${some} (${split}, ${total} in total)`;
   }
   // the rest of the split lands elsewhere, so this hit's share is spelled out
   const shares = [...new Set(weights)].map((w) => `${w}%`).join('/');
-  return ko ? ` (타격당 ${shares}: ${runs.join(', ')})` : ja ? ` (ヒットあたり${shares}: ${runs.join(', ')})` : ` (${shares} of it per hit: ${runs.join(', ')})`;
+  return ko ? ` (타격당 ${shares}: ${runs.join(', ')})` : ja ? ` (ヒットあたり${shares}: ${runs.join(', ')})` : zh ? ` (每段${shares}: ${runs.join(', ')})` : ` (${shares} of it per hit: ${runs.join(', ')})`;
 }
 
 export function opClause(
@@ -415,6 +426,7 @@ export function opClause(
 ): string {
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   // a cast target that is the unit itself reads, and scales, as itself
   if (op.team === 'CAST_TARGET' && (castName === 'itself' || castName === '자신' || castName === '自身')) op = { ...op, team: 'SELF' };
   const per = perHit(op, level, period, spread, lang);
@@ -426,10 +438,10 @@ export function opClause(
   let text: string;
   switch (op.op) {
     case 'ADD_DAMAGE':
-      text = ko ? `${target}에게 ${amount} 피해${per}` : ja ? `${target}に${amount}のダメージ${per}` : `deals ${amount} as damage to ${target}${per}`;
+      text = ko ? `${target}에게 ${amount} 피해${per}` : ja ? `${target}に${amount}のダメージ${per}` : zh ? `对${target}造成${amount}的伤害${per}` : `deals ${amount} as damage to ${target}${per}`;
       break;
     case 'ADD_HEAL':
-      text = ko ? `${target}을(를) ${amount} 회복${per}` : ja ? `${target}を${amount}回復${per}` : `heals ${target} for ${amount}${per}`;
+      text = ko ? `${target}을(를) ${amount} 회복${per}` : ja ? `${target}を${amount}回復${per}` : zh ? `为${target}恢复${amount}${per}` : `heals ${target} for ${amount}${per}`;
       break;
     case 'ADD_FORCE_CRITICAL_DAMAGE':
     case 'ADD_FORCE_PENETRATION_DAMAGE': {
@@ -440,46 +452,46 @@ export function opClause(
       const pct = `${Number((rate * 100).toPrecision(6))}%`;
       const crit = op.op === 'ADD_FORCE_CRITICAL_DAMAGE';
       const extra = crit
-        ? (rate >= 1 ? (ko ? '치명타 확정' : ja ? '会心確定' : 'a guaranteed critical') : (ko ? `치명타 확률 ${pct}` : ja ? `会心率${pct}` : `a ${pct} critical chance`))
-        : (ko ? `관통 ${pct}` : ja ? `貫通${pct}` : `${pct} penetration`);
-      text = ko ? `${target}에게 ${first} 피해${per} (${extra})` : ja ? `${target}に${first}のダメージ${per} (${extra})` : `deals ${first} as damage to ${target}${per} with ${extra}`;
+        ? (rate >= 1 ? (ko ? '치명타 확정' : ja ? '会心確定' : zh ? '必定暴击' : 'a guaranteed critical') : (ko ? `치명타 확률 ${pct}` : ja ? `会心率${pct}` : zh ? `暴击率${pct}` : `a ${pct} critical chance`))
+        : (ko ? `관통 ${pct}` : ja ? `貫通${pct}` : zh ? `穿透${pct}` : `${pct} penetration`);
+      text = ko ? `${target}에게 ${first} 피해${per} (${extra})` : ja ? `${target}に${first}のダメージ${per} (${extra})` : zh ? `对${target}造成${first}的伤害${per} (${extra})` : `deals ${first} as damage to ${target}${per} with ${extra}`;
       break;
     }
     case 'OVERTIME_DAMAGE':
     case 'OVERTIME_HEAL': {
-      const every = op.interval ? (ko ? ` ${op.interval}초마다` : ja ? `${op.interval}秒ごとに` : ` every ${op.interval}s`) : '';
-      const what = op.op === 'OVERTIME_DAMAGE' ? (ko ? '피해' : ja ? 'ダメージ' : 'damage') : (ko ? '회복' : ja ? '回復' : 'healing');
+      const every = op.interval ? (ko ? ` ${op.interval}초마다` : ja ? `${op.interval}秒ごとに` : zh ? `每${op.interval}秒` : ` every ${op.interval}s`) : '';
+      const what = op.op === 'OVERTIME_DAMAGE' ? (ko ? '피해' : ja ? 'ダメージ' : zh ? '伤害' : 'damage') : (ko ? '회복' : ja ? '回復' : zh ? '治疗' : 'healing');
       // an all-zero coefficient is left out of the data
       const size = amount || scaled({ ...op, value: { base: [1e-9], up: [0], extra: [0] } }, level, period, lang).replace(/[\d.e-]+%/, '0%');
-      text = ko ? `${target}에게${every} ${size} ${what}, ${time}` : ja ? `${target}に${every}${size}の${what}、${time}` : `${what} of ${size}${every} to ${target} ${time}`;
+      text = ko ? `${target}에게${every} ${size} ${what}, ${time}` : ja ? `${target}に${every}${size}の${what}、${time}` : zh ? `对${target}${every}产生${size}的${what}，${time}` : `${what} of ${size}${every} to ${target} ${time}`;
       break;
     }
     case 'MARKER': {
-      const state = op.define ? states(op.define) : (ko ? '내부 상태' : ja ? '内部状態' : 'an internal state');
+      const state = op.define ? states(op.define) : (ko ? '내부 상태' : ja ? '内部状態' : zh ? '内部状态' : 'an internal state');
       const self = op.applyTo === 'CASTER' || op.team === 'SELF';
       // a short self mark only a passive reads is that passive being set off
       const reader = op.define && self ? states.reader?.(op.define) : undefined;
       if (reader) {
-        text = ko ? `${reader} 발동` : ja ? `${reader}を発動` : `sets off ${reader}`;
+        text = ko ? `${reader} 발동` : ja ? `${reader}を発動` : zh ? `触发${reader}` : `sets off ${reader}`;
         break;
       }
       if (op.define && self && states.stacks?.has(op.define)) {
-        const timed = time && !time.includes('battle') && !time.includes('전투') && !time.includes('戦闘') ? ` ${time}` : '';
-        text = ko ? `${state} 1중첩 획득${timed}` : ja ? `${state}を1スタック獲得${timed}` : `gains a stack of ${state}${timed}`;
+        const timed = time && !time.includes('battle') && !time.includes('전투') && !time.includes('戦闘') && !time.includes('战斗') ? ` ${time}` : '';
+        text = ko ? `${state} 1중첩 획득${timed}` : ja ? `${state}を1スタック獲得${timed}` : zh ? `获得1层${state}${timed}` : `gains a stack of ${state}${timed}`;
         break;
       }
-      text = ko ? `${target}에게 ${state} 부여${time ? ` (${time})` : ''}` : ja ? `${target}に${state}を付与${time ? ` (${time})` : ''}` : `marks ${target} with ${state}${time ? ` ${time}` : ''}`;
+      text = ko ? `${target}에게 ${state} 부여${time ? ` (${time})` : ''}` : ja ? `${target}に${state}を付与${time ? ` (${time})` : ''}` : zh ? `对${target}施加${state}${time ? ` (${time})` : ''}` : `marks ${target} with ${state}${time ? ` ${time}` : ''}`;
       break;
     }
     case 'IMMUNE_DURATION_CATEGORIZE_TYPE':
     case 'IMMUNE_ONETIME_CATEGORIZE_TYPE':
     case 'IMMUNE_DURATION_DEFINE_ID':
     case 'IMMUNE_ONETIME_DEFINE_ID':
-      text = ko ? `${target} ${detailNames(op, lang, states)} 면역 ${time}` : ja ? `${target}に${detailNames(op, lang, states)}無効 ${time}` : `makes ${target} immune to ${detailNames(op, lang, states)} ${time}`;
+      text = ko ? `${target} ${detailNames(op, lang, states)} 면역 ${time}` : ja ? `${target}に${detailNames(op, lang, states)}無効 ${time}` : zh ? `使${target}免疫${detailNames(op, lang, states)} ${time}` : `makes ${target} immune to ${detailNames(op, lang, states)} ${time}`;
       break;
     case 'CLEAR_DURATION_DEFINE_ID':
     case 'CLEAR_DURATION_CATEGORIZE_TYPE':
-      text = ko ? `${target}의 ${detailNames(op, lang, states)} 해제` : ja ? `${target}の${detailNames(op, lang, states)}を解除` : `removes ${detailNames(op, lang, states)} from ${target}`;
+      text = ko ? `${target}의 ${detailNames(op, lang, states)} 해제` : ja ? `${target}の${detailNames(op, lang, states)}を解除` : zh ? `解除${target}的${detailNames(op, lang, states)}` : `removes ${detailNames(op, lang, states)} from ${target}`;
       break;
     case 'BUFF_SPIRITLINK':
       // decoded from HeroBase_V2::ApplyFinalLifeDamageWithSpiritLink / IsKeepingAlive (1.11.6 libil2cpp)
@@ -488,32 +500,32 @@ export function opClause(
         ? `자신과 ${target}을(를) ${time} 연결: 둘 중 한쪽이 남은 체력보다 큰 피해를 받으면 넘치는 피해는 연결된 다른 쪽이 받음. 체력이 0이 되어도 연결된 다른 쪽이 살아 있는 동안은 쓰러지지 않으며, 둘 다 0이 되면 함께 쓰러짐`
         : ja
           ? `自身と${target}を${time}結束: どちらかが残り体力を超えるダメージを受けると、超過分は結ばれたもう一方が受ける。体力が0になっても結ばれたもう一方が生きている間は倒れず、両方が0になると共に倒れる`
-          : `links itself with ${target} ${time}: when either one takes more damage than its remaining HP, the excess goes to the other; a linked unit at 0 HP stays in the fight while its partner is alive, and both fall once both reach 0 HP`;
+          : zh ? `将自身与${target}链接，${time}: 任一方受到超过剩余生命值的伤害时，超出部分由另一方承受。生命值降至0时，只要另一方仍存活便不会倒下，双方均降至0时一同倒下` : `links itself with ${target} ${time}: when either one takes more damage than its remaining HP, the excess goes to the other; a linked unit at 0 HP stays in the fight while its partner is alive, and both fall once both reach 0 HP`;
       break;
     case 'USE_TRIGGER_SKILL':
-      text = ko ? `${states.trigger ?? '발동 스킬'} 시전` : ja ? `${states.trigger ?? '発動スキル'}を発動` : `casts ${states.trigger ?? 'its trigger skill'}`;
+      text = ko ? `${states.trigger ?? '발동 스킬'} 시전` : ja ? `${states.trigger ?? '発動スキル'}を発動` : zh ? `施放${states.trigger ?? '触发技能'}` : `casts ${states.trigger ?? 'its trigger skill'}`;
       break;
     case 'CC_KNOCKBACK':
-      text = ko ? `${target} 넉백` : ja ? `${target}をノックバック` : `knocks ${target} back`;
+      text = ko ? `${target} 넉백` : ja ? `${target}をノックバック` : zh ? `击退${target}` : `knocks ${target} back`;
       break;
     default: {
       const label = op.name ? plain(dataText(lang, op.name, op.nameEn)) : labelOf(OP_LABEL, op.op, lang);
       const size = amount ? (ko ? ` (${amount})` : ` (${amount})`) : '';
       const stack = (op.maxStack ?? 0) > 1 && (op.maxStack ?? 0) < 99
-        ? (ko ? `, 최대 ${op.maxStack}중첩` : ja ? `、最大${op.maxStack}スタック` : `, up to ${op.maxStack} stacks`) : '';
+        ? (ko ? `, 최대 ${op.maxStack}중첩` : ja ? `、最大${op.maxStack}スタック` : zh ? `，最多${op.maxStack}层` : `, up to ${op.maxStack} stacks`) : '';
       text = op.kind === 'duration'
-        ? (ko ? `${target}에게 ${label}${size} ${time}${stack}` : ja ? `${target}に${label}${size} ${time}${stack}` : `gives ${target} ${label}${size} ${time}${stack}`)
-        : (ko ? `${target}에게 ${label}${size}` : ja ? `${target}に${label}${size}` : `${label.toLowerCase()} on ${target}${size}`);
+        ? (ko ? `${target}에게 ${label}${size} ${time}${stack}` : ja ? `${target}に${label}${size} ${time}${stack}` : zh ? `为${target}施加${label}${size} ${time}${stack}` : `gives ${target} ${label}${size} ${time}${stack}`)
+        : (ko ? `${target}에게 ${label}${size}` : ja ? `${target}に${label}${size}` : zh ? `对${target}施加${label}${size}` : `${label.toLowerCase()} on ${target}${size}`);
     }
   }
   const lock = op.kind === 'duration' && op.dispellable === false && (op.categorize ?? 0) > 0
-    ? (ko ? ' (해제 불가)' : ja ? ' (解除不可)' : ' (cannot be removed)') : '';
+    ? (ko ? ' (해제 불가)' : ja ? ' (解除不可)' : zh ? ' (不可解除)' : ' (cannot be removed)') : '';
   const check = op.when && !sameCheck(op) ? workCheck(op.when, lang, states) : '';
-  const gated = !gate ? '' : ko ? ` — ${gate.endsWith('만') ? gate : `${gate}만`}` : ja ? ` — ${gate.endsWith('のみ') ? gate : `${gate}のみ`}` : ` — ${gate.startsWith('only ') ? gate : `only ${gate}`}`;
+  const gated = !gate ? '' : ko ? ` — ${gate.endsWith('만') ? gate : `${gate}만`}` : ja ? ` — ${gate.endsWith('のみ') ? gate : `${gate}のみ`}` : zh ? ` — ${gate.startsWith('仅') ? gate : `仅在${gate}`}` : ` — ${gate.startsWith('only ') ? gate : `only ${gate}`}`;
   const only = [gated, check ? ` — ${check}` : ''].join('');
-  const chance = odds ? (ko ? `${odds}로 ` : ja ? `${odds}で` : `${odds}: `) : '';
+  const chance = odds ? (ko ? `${odds}로 ` : ja ? `${odds}で` : zh ? `以${odds}` : `${odds}: `) : '';
   const again = op.repeat
-    ? (ko ? `이번 시전에 이미 ${op.repeat}회 맞은 대상이면 ` : ja ? `この発動ですでに${op.repeat}回命中した対象なら` : `if this cast already hit it ${op.repeat === 1 ? 'once' : op.repeat === 2 ? 'twice' : `${op.repeat} times`}, `)
+    ? (ko ? `이번 시전에 이미 ${op.repeat}회 맞은 대상이면 ` : ja ? `この発動ですでに${op.repeat}回命中した対象なら` : zh ? `若本次施放已命中该目标${op.repeat}次，` : `if this cast already hit it ${op.repeat === 1 ? 'once' : op.repeat === 2 ? 'twice' : `${op.repeat} times`}, `)
     : '';
   return `${again}${chance}${text.replace(/\s+/g, ' ').trim()}${lock}${only}`;
 }
@@ -572,6 +584,7 @@ function opsText(
 ): string {
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   const used = new Set<number>();
   const out: string[] = [];
   // an empty instant no trigger relays on does nothing
@@ -599,9 +612,9 @@ function opsText(
     const when = !ko && held.gate!.on === 'CASTER' ? summary.replace(/^with /, 'while it has ').replace(/^without /, 'while it lacks ') : summary;
     if (alt.startsWith(base) && alt.length > base.length) {
       const extra = alt.slice(base.length).trim().replace(/^\(|\)$/g, '').replace(/^with /, '');
-      out.push(ko || ja ? `${base} (${when} ${extra})` : `${base} (${extra} ${when})`);
+      out.push(ko || ja || zh ? `${base} (${when} ${extra})` : `${base} (${extra} ${when})`);
     } else {
-      out.push(ko ? `${when} ${alt}, 아니면 ${base}` : ja ? `${when}${alt}、そうでなければ${base}` : `${when}, ${alt}; otherwise ${base}`);
+      out.push(ko ? `${when} ${alt}, 아니면 ${base}` : ja ? `${when}${alt}、そうでなければ${base}` : zh ? `${when}${alt}，否则${base}` : `${when}, ${alt}; otherwise ${base}`);
     }
   }
   // the same effect applied several times over reads once, with its count
@@ -609,14 +622,14 @@ function opsText(
   for (let i = 0; i < out.length;) {
     let j = i;
     while (j < out.length && out[j] === out[i]) j += 1;
-    runs.push(j - i > 1 ? `${out[i]} (${ko ? `${j - i}회` : ja ? `${j - i}回` : `${j - i} times`})` : out[i]);
+    runs.push(j - i > 1 ? `${out[i]} (${ko ? `${j - i}회` : ja ? `${j - i}回` : zh ? `${j - i}次` : `${j - i} times`})` : out[i]);
     i = j;
   }
   // a condition every clause ends with is said once
   const tail = runs.length > 1 ? / — [^—;]+$/.exec(runs[0])?.[0] : undefined;
   if (tail && runs.every((r) => r.endsWith(tail) && !r.slice(0, -tail.length).includes(tail))) {
     const cond = tail.slice(3);
-    const all = ko ? ` — 모두 ${cond}` : ja ? ` — すべて${cond}` : ` — ${runs.length === 2 ? 'both' : 'all'} ${cond}`;
+    const all = ko ? ` — 모두 ${cond}` : ja ? ` — すべて${cond}` : zh ? ` — 均${cond}` : ` — ${runs.length === 2 ? 'both' : 'all'} ${cond}`;
     return `${runs.map((r) => r.slice(0, -tail.length)).join('; ')}${all}`;
   }
   return runs.join('; ');
@@ -626,14 +639,15 @@ function opsText(
 function areaPhrase(hits: SkillHit[], lang: Lang): string {
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   const hit = hits[0];
-  if (hit.shape === 'GLOBAL') return ko ? '필드 전체' : ja ? 'フィールド全体' : 'across the whole field';
+  if (hit.shape === 'GLOBAL') return ko ? '필드 전체' : ja ? 'フィールド全体' : zh ? '整个战场' : 'across the whole field';
   let shape = '';
-  if (hit.shape === 'CIRCLE') shape = ko ? `반경 ${hit.range} 원` : ja ? `半径${hit.range}の円` : `in a ${hit.range}-radius circle`;
-  else if (hit.shape === 'X_AXIS') shape = ko ? `폭 ${hit.range} 띠` : ja ? `幅${hit.range}の帯` : `in a ${hit.range}-wide band`;
+  if (hit.shape === 'CIRCLE') shape = ko ? `반경 ${hit.range} 원` : ja ? `半径${hit.range}の円` : zh ? `半径${hit.range}的圆形` : `in a ${hit.range}-radius circle`;
+  else if (hit.shape === 'X_AXIS') shape = ko ? `폭 ${hit.range} 띠` : ja ? `幅${hit.range}の帯` : zh ? `宽${hit.range}的带状` : `in a ${hit.range}-wide band`;
   const anchor = hit.cast?.team && hit.cast.team !== 'SELF' ? castSummary(hit.cast, lang) : '';
   const self = !anchor;
-  const at = anchor || (ko ? '자신' : ja ? '自身' : 'itself');
+  const at = anchor || (ko ? '자신' : ja ? '自身' : zh ? '自身' : 'itself');
   const xs = [...new Set(hits.map((h) => (h.offset === 'BACKWARD' ? -1 : 1) * (h.offset ? h.offsetValue ?? 0 : 0)))];
   const zs = [...new Set(hits.map((h) => h.offsetZ ?? 0))];
   const signed = (v: number) => (v > 0 ? `+${v}` : `${v}`);
@@ -643,25 +657,25 @@ function areaPhrase(hits: SkillHit[], lang: Lang): string {
     const z = h.offsetZ ?? 0;
     return [`${x}:${z}`, { x, z }] as const;
   })).values()];
-  const line = hit.fieldCenter ? (ko ? ', 필드 중앙선' : ja ? '、フィールド中央線' : ", on the field's centre line") : '';
+  const line = hit.fieldCenter ? (ko ? ', 필드 중앙선' : ja ? '、フィールド中央線' : zh ? '，战场中线' : ", on the field's centre line") : '';
   if (xs.length > 1 && zs.length > 1) {
     const each = pairs.map(({ x, z }) => [
-      x ? (ko ? `${x > 0 ? '앞' : '뒤'} ${Math.abs(x)}` : ja ? `${x > 0 ? '前方' : '後方'}${Math.abs(x)}` : `${Math.abs(x)} ${x > 0 ? 'ahead' : 'behind'}`) : '',
-      z ? (ko ? `깊이 ${signed(z)}` : ja ? `奥行き${signed(z)}` : `depth ${signed(z)}`) : '',
-    ].filter(Boolean).join(' / ') || (ko ? '중심' : ja ? '中心' : 'the centre'));
-    return ko ? `${at} 기준 ${list(each, lang)}${line} ${shape}` : ja ? `${at}基準 ${list(each, lang)}${line} ${shape}` : `${shape} at ${list(each, lang)} from ${at}${line}`;
+      x ? (ko ? `${x > 0 ? '앞' : '뒤'} ${Math.abs(x)}` : ja ? `${x > 0 ? '前方' : '後方'}${Math.abs(x)}` : zh ? `${x > 0 ? '前方' : '后方'}${Math.abs(x)}` : `${Math.abs(x)} ${x > 0 ? 'ahead' : 'behind'}`) : '',
+      z ? (ko ? `깊이 ${signed(z)}` : ja ? `奥行き${signed(z)}` : zh ? `纵深${signed(z)}` : `depth ${signed(z)}`) : '',
+    ].filter(Boolean).join(' / ') || (ko ? '중심' : ja ? '中心' : zh ? '中心' : 'the centre'));
+    return ko ? `${at} 기준 ${list(each, lang)}${line} ${shape}` : ja ? `${at}基準 ${list(each, lang)}${line} ${shape}` : zh ? `以${at}为基准 ${list(each, lang)}${line} ${shape}` : `${shape} at ${list(each, lang)} from ${at}${line}`;
   }
   if (xs.every((x) => x === 0)) {
-    where = ko ? `${at} 중심` : ja ? `${at}中心` : (self ? 'around itself' : `on ${at}`);
+    where = ko ? `${at} 중심` : ja ? `${at}中心` : zh ? `以${at}为中心` : (self ? 'around itself' : `on ${at}`);
   } else if (xs.every((x) => x >= 0)) {
-    where = ko ? `${at} 앞 ${list(xs.map(String), lang)}` : ja ? `${at}の前方${list(xs.map(String), lang)}` : `centred ${list(xs.map(String), lang)} ahead of ${at}`;
+    where = ko ? `${at} 앞 ${list(xs.map(String), lang)}` : ja ? `${at}の前方${list(xs.map(String), lang)}` : zh ? `${at}前方${list(xs.map(String), lang)}` : `centred ${list(xs.map(String), lang)} ahead of ${at}`;
   } else if (xs.every((x) => x <= 0)) {
-    where = ko ? `${at} 뒤 ${list(xs.map((x) => String(-x)), lang)}` : ja ? `${at}の後方${list(xs.map((x) => String(-x)), lang)}` : `centred ${list(xs.map((x) => String(-x)), lang)} behind ${at}`;
+    where = ko ? `${at} 뒤 ${list(xs.map((x) => String(-x)), lang)}` : ja ? `${at}の後方${list(xs.map((x) => String(-x)), lang)}` : zh ? `${at}后方${list(xs.map((x) => String(-x)), lang)}` : `centred ${list(xs.map((x) => String(-x)), lang)} behind ${at}`;
   } else {
-    where = ko ? `${at} 기준 ${list(xs.map(signed), lang)}` : ja ? `${at}基準 ${list(xs.map(signed), lang)}` : `centred ${list(xs.map(signed), lang)} along ${self ? 'its' : 'the'} facing from ${at}`;
+    where = ko ? `${at} 기준 ${list(xs.map(signed), lang)}` : ja ? `${at}基準 ${list(xs.map(signed), lang)}` : zh ? `以${at}为基准 ${list(xs.map(signed), lang)}` : `centred ${list(xs.map(signed), lang)} along ${self ? 'its' : 'the'} facing from ${at}`;
   }
-  const depth = zs.some((z) => z !== 0) ? (ko ? `, 깊이 ${list(zs.map(signed), lang)}` : ja ? `、奥行き${list(zs.map(signed), lang)}` : `, depth ${list(zs.map(signed), lang)}`) : '';
-  return ko ? `${where}${line}${depth} ${shape}` : ja ? `${where}${line}${depth}${shape ? `の${shape}` : ''}` : `${shape} ${where}${line}${depth}`;
+  const depth = zs.some((z) => z !== 0) ? (ko ? `, 깊이 ${list(zs.map(signed), lang)}` : ja ? `、奥行き${list(zs.map(signed), lang)}` : zh ? `，纵深${list(zs.map(signed), lang)}` : `, depth ${list(zs.map(signed), lang)}`) : '';
+  return ko ? `${where}${line}${depth} ${shape}` : ja ? `${where}${line}${depth}${shape ? `の${shape}` : ''}` : zh ? `${where}${line}${depth}${shape ? `的${shape}` : ''}` : `${shape} ${where}${line}${depth}`;
 }
 
 // Hits differing only in where they sit are one sentence with a count.
@@ -686,50 +700,51 @@ function hitSentences(
   }
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   return groups.filter((hits) => hits[0].ops.some((op) => op.op !== 'EMPTY_EFFECT')).map((hits) => {
     const hit = hits[0];
     const landings = hits.length * hit.count * Math.max(1, hit.ticks);
-    const times = landings > 1 ? (ko ? `, ${landings}회 타격` : ja ? `、${landings}ヒット` : `, ${landings} hits`) : '';
+    const times = landings > 1 ? (ko ? `, ${landings}회 타격` : ja ? `、${landings}ヒット` : zh ? `，${landings}段命中` : `, ${landings} hits`) : '';
     const repeat = hit.ticks === 0 && hit.cycle && hit.lifetime && !hit.ops.every((op) => op.once)
-      ? (ko ? ` (${hit.lifetime}초간 ${hit.cycle}초마다)` : ja ? ` (${hit.lifetime}秒間${hit.cycle}秒ごと)` : ` (every ${hit.cycle}s for ${hit.lifetime}s)`)
-      : hit.lifetime ? (ko ? ` (${hit.lifetime}초 유지)` : ja ? ` (${hit.lifetime}秒持続)` : ` (lasts ${hit.lifetime}s)`) : '';
+      ? (ko ? ` (${hit.lifetime}초간 ${hit.cycle}초마다)` : ja ? ` (${hit.lifetime}秒間${hit.cycle}秒ごと)` : zh ? ` (${hit.lifetime}秒内每${hit.cycle}秒)` : ` (every ${hit.cycle}s for ${hit.lifetime}s)`)
+      : hit.lifetime ? (ko ? ` (${hit.lifetime}초 유지)` : ja ? ` (${hit.lifetime}秒持続)` : zh ? ` (持续${hit.lifetime}秒)` : ` (lasts ${hit.lifetime}s)`) : '';
     // a hitbox cast on itself whose every op lands on its cast target is just an effect on itself
     if (hit.cast?.team === 'SELF' && hits.length === 1 && !hit.lifetime && hit.ops.length && hit.ops.every((op) => op.team === 'CAST_TARGET' || op.team === 'SELF' || op.applyTo === 'CASTER')) {
-      const own = opsText(hit.ops, (op) => opClause(op, level, period, data, lang, states, true, ko ? '자신' : ja ? '自身' : 'itself'), data, lang, states);
-      const text = landings > 1 ? (ko ? `${landings}회: ${own}` : ja ? `${landings}回: ${own}` : `${landings} times: ${own}`) : own;
+      const own = opsText(hit.ops, (op) => opClause(op, level, period, data, lang, states, true, ko ? '자신' : ja ? '自身' : zh ? '自身' : 'itself'), data, lang, states);
+      const text = landings > 1 ? (ko ? `${landings}회: ${own}` : ja ? `${landings}回: ${own}` : zh ? `${landings}次: ${own}` : `${landings} times: ${own}`) : own;
       return `${text[0].toUpperCase()}${text.slice(1)}.`;
     }
     const target = hit.cast?.team && hit.cast.team !== 'SELF' ? castSummary(hit.cast, lang) : '';
     const single = target && singleTarget(hit);
-    const castName = single ? (ko ? '그 대상' : ja ? 'その対象' : 'it') : hit.cast?.team === 'SELF' ? (ko ? '자신' : ja ? '自身' : 'itself') : undefined;
+    const castName = single ? (ko ? '그 대상' : ja ? 'その対象' : zh ? '该目标' : 'it') : hit.cast?.team === 'SELF' ? (ko ? '자신' : ja ? '自身' : zh ? '自身' : 'itself') : undefined;
     const spread = { landings: hit.count * Math.max(1, hit.ticks), groups: hits.length, ticks: Math.max(1, hit.ticks) };
     const ops = opsText(hit.ops, (op) => opClause(op, level, period, data, lang, states, true, castName, spread), data, lang, states);
-    const fired = hit.arrive && target ? (ko ? `${target}에게 발사, 도착 시 ` : ja ? `${target}に発射し、到着時に` : `Fires at ${target}; on arrival, `) : '';
+    const fired = hit.arrive && target ? (ko ? `${target}에게 발사, 도착 시 ` : ja ? `${target}に発射し、到着時に` : zh ? `向${target}发射，抵达时` : `Fires at ${target}; on arrival, `) : '';
     const moving = !hit.arrive && hit.attach === 'ATTACH_DISPATCHER'
-      ? (ko ? ` (스킬 이펙트를 따라 이동${target ? `, 목표: ${target}` : ''})` : ja ? ` (スキルエフェクトに沿って移動${target ? `、目標: ${target}` : ''})` : ` that moves with the skill's effect${target ? `, aimed at ${target}` : ''}`)
-      : hit.attach === 'ATTACH_TARGET' ? (ko ? ' (대상을 따라 이동)' : ja ? ' (対象を追従)' : ' that follows its target') : '';
+      ? (ko ? ` (스킬 이펙트를 따라 이동${target ? `, 목표: ${target}` : ''})` : ja ? ` (スキルエフェクトに沿って移動${target ? `、目標: ${target}` : ''})` : zh ? ` (随技能特效移动${target ? `，目标: ${target}` : ''})` : ` that moves with the skill's effect${target ? `, aimed at ${target}` : ''}`)
+      : hit.attach === 'ATTACH_TARGET' ? (ko ? ' (대상을 따라 이동)' : ja ? ' (対象を追従)' : zh ? ' (追踪目标)' : ' that follows its target') : '';
     if (single) {
       const offset = hits.some((h) => h.offsetValue || h.offsetZ || h.fieldCenter);
       // a single-target hit aimed at several units lands on each of them separately
       const many = !!hit.cast && (hit.cast.pick === 'ALL' || (hit.cast.pick !== 'NTH_TARGET_SELECT' && hit.cast.count > 1));
-      const count = landings > 1 ? (ko ? ` ${landings}회` : ja ? ` ${landings}回` : ` ${landings} times`) : '';
+      const count = landings > 1 ? (ko ? ` ${landings}회` : ja ? ` ${landings}回` : zh ? ` ${landings}次` : ` ${landings} times`) : '';
       const inside = offset
-        ? (ko ? ` (${areaPhrase(hits, lang)} 안에 있을 때)` : ja ? ` (${areaPhrase(hits, lang)}の中にいるとき)` : ` (only while it is inside ${areaPhrase(hits, lang).replace(/^in /, '')})`) : '';
+        ? (ko ? ` (${areaPhrase(hits, lang)} 안에 있을 때)` : ja ? ` (${areaPhrase(hits, lang)}の中にいるとき)` : zh ? ` (位于${areaPhrase(hits, lang)}内时)` : ` (only while it is inside ${areaPhrase(hits, lang).replace(/^in /, '')})`) : '';
       const lead = ko
         ? `${fired}${fired ? '' : `${target} `}${many ? '각각 ' : ''}단일 대상${count} 타격`
         : ja
           ? `${fired}${fired ? '' : `${target}に`}${many ? 'それぞれ' : ''}単体攻撃${count}`
-          : fired
+          : zh ? `${fired}${fired ? '' : `对${target}`}${many ? '分别' : ''}进行单体攻击${count}` : fired
           ? `${fired}hits ${many ? 'each' : 'it'}${count}`
           : `Hits ${many ? (hit.cast!.pick === 'ALL' ? `${target}, one at a time` : `each of ${target}`) : target}${count ? `,${count}` : ''}`;
       return `${lead}${inside}${repeat}: ${ops}.`;
     }
-    const shape = hit.shape === 'CIRCLE' ? (ko ? `반경 ${hit.range} 원` : ja ? `半径${hit.range}の円` : `a ${hit.range}-radius circle`)
-      : hit.shape === 'X_AXIS' ? (ko ? `폭 ${hit.range} 띠` : ja ? `幅${hit.range}の帯` : `a ${hit.range}-wide band`) : '';
+    const shape = hit.shape === 'CIRCLE' ? (ko ? `반경 ${hit.range} 원` : ja ? `半径${hit.range}の円` : zh ? `半径${hit.range}的圆形` : `a ${hit.range}-radius circle`)
+      : hit.shape === 'X_AXIS' ? (ko ? `폭 ${hit.range} 띠` : ja ? `幅${hit.range}の帯` : zh ? `宽${hit.range}的带状` : `a ${hit.range}-wide band`) : '';
     // a hitbox riding the effect is wherever the effect is, so it is described by what it moves with
     const placed = areaPhrase(hits, lang);
     // a projectile's hitbox on the unit it was fired at names that unit once
-    const there = fired && target ? (ko ? placed.replace(`${target} 중심`, '그 대상 중심') : ja ? placed.replace(`${target}中心`, 'その対象中心') : placed.replace(` on ${target}`, ' on it')) : placed;
+    const there = fired && target ? (ko ? placed.replace(`${target} 중심`, '그 대상 중심') : ja ? placed.replace(`${target}中心`, 'その対象中心') : zh ? placed.replace(`以${target}为中心`, '以该目标为中心') : placed.replace(` on ${target}`, ' on it')) : placed;
     const area = hit.attach === 'ATTACH_DISPATCHER' && shape && !hit.arrive
       ? (ko ? `${shape}${moving}` : `${shape}${moving}`)
       : `${there}${moving}`;
@@ -755,8 +770,8 @@ export function triggerSubject(t: SkillTrigger, lang: Lang, states: StateNamer):
 
 const CATEGORY_ONE: Record<string, string> = { 1: 'a buff', 2: 'a debuff', 3: 'crowd control' };
 const HOLDER_ONE: Record<string, Localized> = {
-  SELF: { en: 'itself', ko: '자신', ja: '自身' }, FRIENDLY: { en: 'an ally', ko: '아군', ja: '味方' }, FRIENDLY_NOT_SELF: { en: 'another ally', ko: '다른 아군', ja: '他の味方' },
-  ENEMY: { en: 'an enemy', ko: '적', ja: '敵' },
+  SELF: { en: 'itself', ko: '자신', ja: '自身', zh: '自身' }, FRIENDLY: { en: 'an ally', ko: '아군', ja: '味方', zh: '友方' }, FRIENDLY_NOT_SELF: { en: 'another ally', ko: '다른 아군', ja: '他の味方', zh: '其他友方' },
+  ENEMY: { en: 'an enemy', ko: '적', ja: '敵', zh: '敌人' },
 };
 
 // a trigger on its own state whose every work waits for one stack count; `each` when it can fire again at or past that count
@@ -781,6 +796,7 @@ export function reachedCount(t: SkillTrigger, states?: StateNamer): { n: string;
 function whenText(t: SkillTrigger, lang: Lang, states: StateNamer): string {
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   const state = t.value?.[0]?.startsWith('define_') ? states(t.value[0]) : '';
   const on = t.check ? labelOf(TARGET_LABEL, t.check, lang) : '';
   const on0 = t.on ?? '';
@@ -794,6 +810,10 @@ function whenText(t: SkillTrigger, lang: Lang, states: StateNamer): string {
       const what = [...new Set(t.value.map((v) => labelOf(CATEGORY_LABEL, DURATION_CATEGORY_CONST[v] ?? v, lang)))].join('または');
       return `${holder ? `${t.holds ? `${states(t.holds)}を持つ` : ''}${holder.ja}の` : ''}${what}が${on0.endsWith('_APPLY') ? '付与されたとき' : on0.endsWith('_DISPEL') ? '解除されたとき' : '終了したとき'}`;
     }
+    if (zh) {
+      const what = [...new Set(t.value.map((v) => labelOf(CATEGORY_LABEL, DURATION_CATEGORY_CONST[v] ?? v, lang)))].join('或');
+      return `${holder ? `${t.holds ? `拥有${states(t.holds)}的` : ''}${holder.zh}的` : ''}${what}${on0.endsWith('_APPLY') ? '被施加时' : on0.endsWith('_DISPEL') ? '被解除时' : '结束时'}`;
+    }
     const what = list(t.value.map((v) => CATEGORY_ONE[v] ?? v), lang, true);
     const where = holder ? `${holder.en}${t.holds ? ` with ${states(t.holds)}` : ''}` : '';
     if (on0.endsWith('_APPLY')) return `When ${what} is applied${where ? ` to ${where}` : ''}`;
@@ -803,40 +823,40 @@ function whenText(t: SkillTrigger, lang: Lang, states: StateNamer): string {
   const reached = reachedCount(t, states);
   if (reached && state) {
     const holder = t.check && t.check !== 'SELF' ? HOLDER_ONE[t.check] : undefined;
-    const on = holder ? (ko ? `${holder.ko}의 ` : ja ? `${holder.ja}の` : ` on ${holder.en}`) : '';
-    if (reached.each) return ko ? `${on}${state}이(가) ${reached.n}중첩에 도달할 때와 이후 부여될 때마다` : ja ? `${on}${state}が${reached.n}スタックに達したときと、その後付与されるたび` : `When ${state}${on} reaches ${reached.n} stacks and on every application after`;
-    return ko ? `${on}${state}이(가) ${reached.n}중첩에 도달할 때` : ja ? `${on}${state}が${reached.n}スタックに達したとき` : `When ${state}${on} reaches ${reached.n} stacks`;
+    const on = holder ? (ko ? `${holder.ko}의 ` : ja ? `${holder.ja}の` : zh ? `${holder.zh}的` : ` on ${holder.en}`) : '';
+    if (reached.each) return ko ? `${on}${state}이(가) ${reached.n}중첩에 도달할 때와 이후 부여될 때마다` : ja ? `${on}${state}が${reached.n}スタックに達したときと、その後付与されるたび` : zh ? `${on}${state}达到${reached.n}层时及之后每次施加时` : `When ${state}${on} reaches ${reached.n} stacks and on every application after`;
+    return ko ? `${on}${state}이(가) ${reached.n}중첩에 도달할 때` : ja ? `${on}${state}が${reached.n}スタックに達したとき` : zh ? `${on}${state}达到${reached.n}层时` : `When ${state}${on} reaches ${reached.n} stacks`;
   }
   // an event on another unit names that unit
   const other = t.check && t.check !== 'SELF' ? HOLDER_ONE[t.check] : undefined;
-  const event: Record<string, [string, string, string]> = {
-    TRIGGER_TYPE_ATTACK: ['attacks', '공격할 때', '攻撃したとき'], TRIGGER_TYPE_HIT: ['is hit', '피격될 때', '被弾したとき'],
-    TRIGGER_TYPE_ATTACK_CRI: ['lands a critical hit', '치명타를 가할 때', '会心攻撃をしたとき'], TRIGGER_TYPE_HIT_CRI: ['takes a critical hit', '치명타를 받을 때', '会心攻撃を受けたとき'],
-    TRIGGER_TYPE_ACTOR_DEAD: ['dies', '쓰러질 때', '倒れたとき'],
+  const event: Record<string, [string, string, string, string]> = {
+    TRIGGER_TYPE_ATTACK: ['attacks', '공격할 때', '攻撃したとき', '攻击时'], TRIGGER_TYPE_HIT: ['is hit', '피격될 때', '被弾したとき', '受击时'],
+    TRIGGER_TYPE_ATTACK_CRI: ['lands a critical hit', '치명타를 가할 때', '会心攻撃をしたとき', '造成暴击时'], TRIGGER_TYPE_HIT_CRI: ['takes a critical hit', '치명타를 받을 때', '会心攻撃を受けたとき', '受到暴击时'],
+    TRIGGER_TYPE_ACTOR_DEAD: ['dies', '쓰러질 때', '倒れたとき', '倒下时'],
   };
-  if (other && event[on0]) return ko ? `${other.ko}이(가) ${event[on0][1]}` : ja ? `${other.ja}が${event[on0][2]}` : `When ${other.en} ${event[on0][0]}`;
+  if (other && event[on0]) return ko ? `${other.ko}이(가) ${event[on0][1]}` : ja ? `${other.ja}が${event[on0][2]}` : zh ? `${other.zh}${event[on0][3]}` : `When ${other.en} ${event[on0][0]}`;
   if (ATTACK_EVENTS.has(on0) && t.value?.length && states.skill) {
     const names = list(t.value.map((v) => states.skill!(Number(v))), lang, true);
-    return ko ? `${names}(으)로 ${event[on0][1]}` : ja ? `${names}で${event[on0][2]}` : `When it ${event[on0][0]} with ${names}`;
+    return ko ? `${names}(으)로 ${event[on0][1]}` : ja ? `${names}で${event[on0][2]}` : zh ? `用${names}${event[on0][3]}` : `When it ${event[on0][0]} with ${names}`;
   }
   switch (t.on) {
     case 'TRIGGER_TYPE_DURATION_DEFINE_APPLY': {
       const from = t.value?.[0] ? states.signal?.(t.value[0]) : undefined;
-      if (from?.length) return ko ? `${list(from, lang)} 사용 시` : ja ? `${list(from, lang)}使用時` : `After using ${list(from, lang, true)}`;
-      if (state) return ko ? `${on ? `${on}에게 ` : ''}${state}이(가) 부여될 때` : ja ? `${on ? `${on}に` : ''}${state}が付与されたとき` : `When ${state} is applied${on ? ` to ${on}` : ''}`;
+      if (from?.length) return ko ? `${list(from, lang)} 사용 시` : ja ? `${list(from, lang)}使用時` : zh ? `使用${list(from, lang)}时` : `After using ${list(from, lang, true)}`;
+      if (state) return ko ? `${on ? `${on}에게 ` : ''}${state}이(가) 부여될 때` : ja ? `${on ? `${on}に` : ''}${state}が付与されたとき` : zh ? `${on ? `${on}` : ''}被施加${state}时` : `When ${state} is applied${on ? ` to ${on}` : ''}`;
       break;
     }
     case 'TRIGGER_TYPE_DURATION_DEFINE_EXPIRED':
-      if (state) return ko ? `${on ? `${on}의 ` : ''}${state}이(가) 끝날 때` : ja ? `${on ? `${on}の` : ''}${state}が終了したとき` : `When ${state}${on ? ` on ${on}` : ''} runs out`;
+      if (state) return ko ? `${on ? `${on}의 ` : ''}${state}이(가) 끝날 때` : ja ? `${on ? `${on}の` : ''}${state}が終了したとき` : zh ? `${on ? `${on}的` : ''}${state}结束时` : `When ${state}${on ? ` on ${on}` : ''} runs out`;
       break;
     case 'TRIGGER_TYPE_USE_SKILL':
       if (t.value?.length && states.skill) {
         const names = list(t.value.map((v) => states.skill!(Number(v))), lang, true);
-        return ko ? `${names} 사용 시` : ja ? `${names}使用時` : `After using ${names}`;
+        return ko ? `${names} 사용 시` : ja ? `${names}使用時` : zh ? `使用${names}时` : `After using ${names}`;
       }
       break;
     case 'TRIGGER_TYPE_DURATION_DEFINE_DISPEL':
-      if (state) return ko ? `${on ? `${on}의 ` : ''}${state}이(가) 해제될 때` : ja ? `${on ? `${on}の` : ''}${state}が解除されたとき` : `When ${state}${on ? ` on ${on}` : ''} is removed`;
+      if (state) return ko ? `${on ? `${on}의 ` : ''}${state}이(가) 해제될 때` : ja ? `${on ? `${on}の` : ''}${state}が解除されたとき` : zh ? `${on ? `${on}的` : ''}${state}被解除时` : `When ${state}${on ? ` on ${on}` : ''} is removed`;
       break;
     default:
   }
@@ -917,16 +937,17 @@ function tidy(t: SkillTrigger): SkillTrigger {
 function workTarget(t: SkillTrigger, via: string | null | undefined, lang: Lang): string | undefined {
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   const on = t.on ?? '';
-  if (via === 'HOLDER') return ko ? '자신' : ja ? '自身' : 'itself';
+  if (via === 'HOLDER') return ko ? '자신' : ja ? '自身' : zh ? '自身' : 'itself';
   if (via === 'TRIGGER_TARGET') {
     const one = t.check && t.check !== 'SELF' ? HOLDER_ONE[t.check] : undefined;
-    return one ? (ko ? `그 ${one.ko}` : ja ? `その${one.ja}` : `that ${t.check === 'ENEMY' ? 'enemy' : 'ally'}`) : undefined;
+    return one ? (ko ? `그 ${one.ko}` : ja ? `その${one.ja}` : zh ? `该${one.zh}` : `that ${t.check === 'ENEMY' ? 'enemy' : 'ally'}`) : undefined;
   }
   if (via === 'TRIGGER_INSTIGATOR') {
-    if (on.startsWith('TRIGGER_TYPE_ATTACK')) return ko ? '공격받은 적' : ja ? '攻撃を受けた敵' : 'the enemy hit';
-    if (on.startsWith('TRIGGER_TYPE_HIT')) return ko ? '공격한 적' : ja ? '攻撃してきた敵' : 'the attacker';
-    if (on === 'TRIGGER_TYPE_SUMMON_AFTER') return ko ? '그 소환물' : ja ? 'その召喚体' : 'the summon';
+    if (on.startsWith('TRIGGER_TYPE_ATTACK')) return ko ? '공격받은 적' : ja ? '攻撃を受けた敵' : zh ? '被攻击的敌人' : 'the enemy hit';
+    if (on.startsWith('TRIGGER_TYPE_HIT')) return ko ? '공격한 적' : ja ? '攻撃してきた敵' : zh ? '发动攻击的敌人' : 'the attacker';
+    if (on === 'TRIGGER_TYPE_SUMMON_AFTER') return ko ? '그 소환물' : ja ? 'その召喚体' : zh ? '该召唤物' : 'the summon';
   }
   return undefined;
 }
@@ -936,30 +957,31 @@ function triggerSentences(
 ): string[] {
   const ko = lang === 'ko';
   const ja = lang === 'ja';
+  const zh = lang === 'zh';
   return foldRelays(b.triggers ?? []).map((t) => {
     const limits = [
-      t.limit === 1 ? (ko ? '전투당 1회' : ja ? '戦闘ごとに1回' : 'once per battle')
-        : t.limit > 1 ? (ko ? `전투당 ${t.limit}회` : ja ? `戦闘ごとに${t.limit}回` : `up to ${t.limit} times per battle`) : '',
-      t.cooldown > 0 && t.limit !== 1 ? (ko ? `재사용 ${t.cooldown}초` : ja ? `再使用${t.cooldown}秒` : `${t.cooldown}s cooldown`) : '',
+      t.limit === 1 ? (ko ? '전투당 1회' : ja ? '戦闘ごとに1回' : zh ? '每场战斗1次' : 'once per battle')
+        : t.limit > 1 ? (ko ? `전투당 ${t.limit}회` : ja ? `戦闘ごとに${t.limit}回` : zh ? `每场战斗${t.limit}次` : `up to ${t.limit} times per battle`) : '',
+      t.cooldown > 0 && t.limit !== 1 ? (ko ? `재사용 ${t.cooldown}초` : ja ? `再使用${t.cooldown}秒` : zh ? `冷却${t.cooldown}秒` : `${t.cooldown}s cooldown`) : '',
     ].filter(Boolean);
     const head = `${whenText(t, lang, states)}${limits.length ? ` (${limits.join(', ')})` : ''}`;
     const subject = (op: SkillOp) => workTarget(t, op.via, lang);
-    const step = (op: SkillOp, text: string) => `${op.then ? (ko ? '이어서 ' : ja ? '続けて' : 'then ') : ''}${text}${op.perBattle
-      ? (ko ? ` (전투당 ${op.perBattle}회)` : ja ? ` (戦闘ごとに${op.perBattle}回)` : op.perBattle === 1 ? ' (once per battle)' : ` (up to ${op.perBattle} times per battle)`) : ''}`;
+    const step = (op: SkillOp, text: string) => `${op.then ? (ko ? '이어서 ' : ja ? '続けて' : zh ? '然后' : 'then ') : ''}${text}${op.perBattle
+      ? (ko ? ` (전투당 ${op.perBattle}회)` : ja ? ` (戦闘ごとに${op.perBattle}回)` : zh ? ` (每场战斗${op.perBattle}次)` : op.perBattle === 1 ? ' (once per battle)' : ` (up to ${op.perBattle} times per battle)`) : ''}`;
     if (reachedCount(t, states)) t = { ...t, ops: t.ops.map((op) => ({ ...op, when: undefined, gate: op.when ? op.gate : undefined })) };
     // the same cast behind several conditions reads as one cast with alternatives
     const casts = t.ops.length > 1 && t.ops.every((op) => op.op === 'USE_TRIGGER_SKILL' && op.when);
     const ops = casts
       ? `${opClause({ ...t.ops[0], when: undefined }, level, period, data, lang, states)} — ${t.ops
         .map((op) => workCheck(op.when!, lang, states).replace(/^only with /, 'while it has ').replace(/^only without /, 'while it lacks '))
-        .join(ko ? ' 또는 ' : ja ? ' または ' : ', or ')}`
+        .join(ko ? ' 또는 ' : ja ? ' または ' : zh ? ' 或 ' : ', or ')}`
       : t.ops.some((op) => op.op !== 'EMPTY_EFFECT')
         ? opsText(t.ops, (op) => step(op, opClause(op, level, period, data, lang, states, false, subject(op))), data, lang, states)
-        : (ko ? '효과 없음' : ja ? '効果なし' : 'nothing');
+        : (ko ? '효과 없음' : ja ? '効果なし' : zh ? '无效果' : 'nothing');
     // "the target" of a work check is the unit the event happened to, named as the trigger names it
     const unit = workTarget(t, 'TRIGGER_TARGET', lang);
     const named = unit
-      ? (ko ? ops.replace(/대상이 /g, `${unit}이(가) `) : ja ? ops.replace(/対象が/g, `${unit}が`) : ops.replace(/only while the target (has|lacks) /g, `only while ${unit} $1 `))
+      ? (ko ? ops.replace(/대상이 /g, `${unit}이(가) `) : ja ? ops.replace(/対象が/g, `${unit}が`) : zh ? ops.replace(/目标(?=拥有|没有)/g, unit) : ops.replace(/only while the target (has|lacks) /g, `only while ${unit} $1 `))
       : ops;
     return `${head}: ${named}.`;
   });

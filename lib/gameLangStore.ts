@@ -2,9 +2,14 @@
 import { createJsonLoader, trimSlash } from '@altterisk/game-hub/data';
 import { createPersisted } from '@altterisk/game-hub/persist';
 import { create } from 'zustand';
+import type { Lang } from '@/lib/langPath';
 
 export type GameLang = 'ko' | 'en' | 'ja' | 'zh-Hans' | 'zh-Hant' | 'th' | 'es';
 export type GameLangChoice = GameLang | 'auto';
+
+export function uiGameLang(lang: Lang): GameLang {
+  return lang === 'zh' ? 'zh-Hans' : lang;
+}
 
 export const GAME_LANGS: { value: GameLang; label: string }[] = [
   { value: 'ko', label: '한국어' },

@@ -13,8 +13,8 @@ const INTER_FACES = [
 // A saved game-text or spoiler choice applies after hydration; hide the content until then instead of re-wrapping it.
 const RESTORE_GATE = `(function(){try{var r=function(k){var v=localStorage.getItem(k);if(v==null)return null;try{v=JSON.parse(v)}catch(e){return v}return v&&typeof v==='object'&&'data' in v?v.data:v};var g=r('mad.gameLang'),s=r('mad.spoilers');if((g&&g!=='auto'&&g!=='en')||s===true){var h=document.documentElement;h.setAttribute('data-restoring','');addEventListener('load',function(){setTimeout(function(){h.removeAttribute('data-restoring')},3000)})}}catch(e){}})()`;
 
-// An unprefixed URL is English; a saved choice, else the browser's languages, moves it to /ko/ or /ja/ before it paints.
-const LANG_REDIRECT = `(function(){try{var b=${JSON.stringify(BASE)},p=location.pathname;if(b&&p.indexOf(b)===0)p=p.slice(b.length)||'/';if(/^[/](ko|ja)([/]|$)/.test(p)||/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))return;var m=document.cookie.match(/(?:^|; )${LANG_COOKIE}=(en|ko|ja)(?:;|$)/),l=m&&m[1];if(!l){var v=localStorage.getItem('mad.lang');try{v=JSON.parse(v)}catch(e){}if(v&&typeof v==='object'&&'data' in v)v=v.data;if(v==='en'||v==='ko'||v==='ja'){l=v;document.cookie='${LANG_COOKIE}='+l+'; Path=/; Max-Age=31536000; SameSite=Lax'}}if(!l){var a=navigator.languages||[navigator.language];for(var i=0;i<a.length;i++){var c=String(a[i]||'').slice(0,2).toLowerCase();if(c==='en'||c==='ko'||c==='ja'){l=c;break}}}if(l==='ko'||l==='ja')location.replace(b+'/'+l+p+location.search+location.hash)}catch(e){}})()`;
+// An unprefixed URL is English; a saved choice, else the browser's languages, moves it to /ko/, /ja/ or /zh/ before it paints.
+const LANG_REDIRECT = `(function(){try{var b=${JSON.stringify(BASE)},p=location.pathname;if(b&&p.indexOf(b)===0)p=p.slice(b.length)||'/';if(/^[/](ko|ja|zh)([/]|$)/.test(p)||/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))return;var m=document.cookie.match(/(?:^|; )${LANG_COOKIE}=(en|ko|ja|zh)(?:;|$)/),l=m&&m[1];if(!l){var v=localStorage.getItem('mad.lang');try{v=JSON.parse(v)}catch(e){}if(v&&typeof v==='object'&&'data' in v)v=v.data;if(v==='en'||v==='ko'||v==='ja'||v==='zh'){l=v;document.cookie='${LANG_COOKIE}='+l+'; Path=/; Max-Age=31536000; SameSite=Lax'}}if(!l){var a=navigator.languages||[navigator.language];for(var i=0;i<a.length;i++){var t=String(a[i]||''),c=/^zh-(hant|tw|hk|mo)([-_]|$)/i.test(t)?'':t.slice(0,2).toLowerCase();if(c==='en'||c==='ko'||c==='ja'||c==='zh'){l=c;break}}}if(l==='ko'||l==='ja'||l==='zh')location.replace(b+'/'+l+p+location.search+location.hash)}catch(e){}})()`;
 
 export default class MadDocument extends Document<{ lang: Lang }> {
   static async getInitialProps(ctx: DocumentContext): Promise<DocumentInitialProps & { lang: Lang }> {
@@ -23,7 +23,7 @@ export default class MadDocument extends Document<{ lang: Lang }> {
 
   render() {
     return (
-      <Html lang={this.props.lang} data-game="mad">
+      <Html lang={this.props.lang === 'zh' ? 'zh-Hans' : this.props.lang} data-game="mad">
         <Head>
           <meta name="color-scheme" content="dark" />
           <link rel="icon" type="image/png" href={`${BASE}/icon.png`} />

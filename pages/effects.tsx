@@ -301,7 +301,7 @@ function groupSummary(group: MatchedGroup, lang: Lang): string {
   const { hit, trigger } = group;
   if (hit) {
     const cast = hit.cast ? castSummary(hit.cast, lang) : '';
-    const on = lang === 'ko' ? `대상: ${cast}` : lang === 'ja' ? `対象: ${cast}` : `on ${cast}`;
+    const on = lang === 'ko' ? `대상: ${cast}` : lang === 'ja' ? `対象: ${cast}` : lang === 'zh' ? `目标: ${cast}` : `on ${cast}`;
     return [hitSummary(hit, lang), cast && on].filter(Boolean).join(' · ');
   }
   if (!trigger) return '';
@@ -334,7 +334,7 @@ function OpChip({ op, ctx, data, icons, lang }: {
     <HStack spacing={1.5} align="center">
       {op.icon && <GameIcon manifest={icons} group="buff" name={op.icon} size={4} />}
       <Badge fontSize="0.55rem" colorScheme={scheme}>{opLabel(op, ctx, lang)}</Badge>
-      {op.name && <GameText text={lang === 'ja' ? dataText(lang, op.name, op.nameEn) : op.name} bold />}
+      {op.name && <GameText text={lang === 'ja' ? dataText(lang, op.name, op.nameEn) : lang === 'zh' ? dataText(lang, op.name, op.nameEn) : op.name} bold />}
       <StateBadges categorize={op.categorize} dispellable={op.dispellable} />
       {scale && <Text fontSize="0.65rem" color="gray.400">{scale}</Text>}
       {op.gate && (

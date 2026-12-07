@@ -55,15 +55,15 @@ export const CATEGORY_ORDER: ItemCategory[] = [
 ];
 
 export const CATEGORY_LABEL: Record<ItemCategory, Localized> = {
-  material: { en: 'Materials', ko: '재료', ja: '素材' },
-  memory: { en: 'Memories', ko: '메모리', ja: 'メモリー' },
-  gift: { en: 'Gifts', ko: '선물', ja: 'プレゼント' },
-  box: { en: 'Boxes', ko: '상자', ja: 'ボックス' },
-  ticket: { en: 'Tickets', ko: '티켓', ja: 'チケット' },
-  equipment: { en: 'Equipment', ko: '장비', ja: '装備' },
-  currency: { en: 'Currencies', ko: '재화', ja: '通貨' },
-  decoration: { en: 'Profile decorations', ko: '프로필 꾸미기', ja: 'プロフィール装飾' },
-  other: { en: 'Other', ko: '기타', ja: 'その他' },
+  material: { en: 'Materials', ko: '재료', ja: '素材', zh: '材料' },
+  memory: { en: 'Memories', ko: '메모리', ja: 'メモリー', zh: '记忆' },
+  gift: { en: 'Gifts', ko: '선물', ja: 'プレゼント', zh: '礼物' },
+  box: { en: 'Boxes', ko: '상자', ja: 'ボックス', zh: '箱子' },
+  ticket: { en: 'Tickets', ko: '티켓', ja: 'チケット', zh: '票券' },
+  equipment: { en: 'Equipment', ko: '장비', ja: '装備', zh: '装备' },
+  currency: { en: 'Currencies', ko: '재화', ja: '通貨', zh: '货币' },
+  decoration: { en: 'Profile decorations', ko: '프로필 꾸미기', ja: 'プロフィール装飾', zh: '个人资料装饰' },
+  other: { en: 'Other', ko: '기타', ja: 'その他', zh: '其他' },
 };
 
 export type StageSourceRow = {

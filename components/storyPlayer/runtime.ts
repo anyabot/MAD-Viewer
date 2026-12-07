@@ -527,7 +527,7 @@ export class StoryRuntime {
     const label = this.labels.get(id);
     if (label) return label;
     const origin = this.clones.get(id) ?? id;
-    if (origin === 'player') return this.lang === 'ko' ? '나' : this.lang === 'ja' ? gameText(this.index.names.player, this.lang) || '私' : gameText(this.index.names.player, this.lang) || 'Me';
+    if (origin === 'player') return this.lang === 'ko' ? '나' : this.lang === 'ja' ? gameText(this.index.names.player, this.lang) || '私' : this.lang === 'zh-Hans' ? gameText(this.index.names.player, this.lang) || '我' : gameText(this.index.names.player, this.lang) || 'Me';
     // Naninovel prints the actor id when it has no display name, as for `???`.
     return gameText(this.index.names[origin], this.lang) || gameText(this.index.names[id], this.lang) || (/^\?+$/.test(id) ? id : '');
   }

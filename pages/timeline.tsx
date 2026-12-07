@@ -25,10 +25,10 @@ const LAND_COLOR = '#ff7a5a';
 const DEFAULT_UNITS = ['CH0003', 'CH0075', 'CH0015'];
 const LINES: Line[] = [1, 2, 3];
 
-type Say = (en: string, ko: string, ja: string) => string;
+type Say = (en: string, ko: string, ja: string, zh: string) => string;
 
 function sayer(lang: Lang): Say {
-  return (en, ko, ja) => (lang === 'ko' ? ko : lang === 'ja' ? ja : en);
+  return (en, ko, ja, zh) => (lang === 'ko' ? ko : lang === 'ja' ? ja : lang === 'zh' ? zh : en);
 }
 
 function secondsText(t: number): string {
@@ -91,20 +91,20 @@ function TimelineContent() {
   return (
     <VStack align="stretch" spacing={4}>
       <PageHeader title={t('navTimeline')}
-        subtitle={L('When each skill starts and when it goes off', '스킬 시작과 효과 발동 시점', 'スキルの開始と効果の発動時点')} />
+        subtitle={L('When each skill starts and when it goes off', '스킬 시작과 효과 발동 시점', 'スキルの開始と効果の発動時点', '每个技能何时开始、何时生效')} />
 
       <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={4}>
-        <Panel title={L('Your team', '내 팀', '自分のチーム')}>
+        <Panel title={L('Your team', '내 팀', '自分のチーム', '你的队伍')}>
           <VStack align="stretch" spacing={2}>
             {units.map((u, i) => (
               <HStack key={i} spacing={2}>
-                <Select size="sm" aria-label={`${L('Unit', '유닛', 'ユニット')} ${i + 1}`} value={u.code}
+                <Select size="sm" aria-label={`${L('Unit', '유닛', 'ユニット', '单位')} ${i + 1}`} value={u.code}
                   onChange={(e) => setUnits(units.map((x, j) => (j === i ? { code: e.target.value, star: chars.statCaps.star } : x)))}>
                   {roster.filter((r) => r.code === u.code || !units.some((x) => x.code === r.code))
                     .map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
                 </Select>
                 <Text fontSize="xs" color="gray.400" whiteSpace="nowrap">{u.star}★</Text>
-                <Button size="xs" variant="ghost" aria-label={L('Remove', '제거', '削除')}
+                <Button size="xs" variant="ghost" aria-label={L('Remove', '제거', '削除', '移除')}
                   onClick={() => setUnits(units.filter((_, j) => j !== i))}>×</Button>
               </HStack>
             ))}
@@ -114,14 +114,14 @@ function TimelineContent() {
                   <Button size="xs" variant="outline" onClick={() => {
                     const next = roster.find((r) => !units.some((x) => x.code === r.code));
                     if (next) setUnits([...units, { code: next.code, star: chars.statCaps.star }]);
-                  }}>{L('Add unit', '유닛 추가', 'ユニットを追加')}</Button>
+                  }}>{L('Add unit', '유닛 추가', 'ユニットを追加', '添加单位')}</Button>
                 </WrapItem>
               )}
               {teams.length > 0 && (
                 <WrapItem>
-                  <Select size="xs" w="auto" aria-label={L('Load a saved team', '저장한 팀 불러오기', '保存したチームを読み込む')} value=""
+                  <Select size="xs" w="auto" aria-label={L('Load a saved team', '저장한 팀 불러오기', '保存したチームを読み込む', '载入已保存的队伍')} value=""
                     onChange={(e) => loadTeam(e.target.value)}>
-                    <option value="">{L('Load a saved team', '저장한 팀 불러오기', '保存したチームを読み込む')}</option>
+                    <option value="">{L('Load a saved team', '저장한 팀 불러오기', '保存したチームを読み込む', '载入已保存的队伍')}</option>
                     {teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}
                   </Select>
                 </WrapItem>
@@ -130,13 +130,13 @@ function TimelineContent() {
           </VStack>
         </Panel>
 
-        <Panel title={L('Battle', '전투', 'バトル')}>
+        <Panel title={L('Battle', '전투', 'バトル', '战斗')}>
           <VStack align="stretch" spacing={2}>
             <Wrap spacing={3} align="center">
               <WrapItem>
                 <HStack spacing={2}>
-                  <Text fontSize="sm">{L('Length', '길이', '長さ')}</Text>
-                  <Select size="xs" w="auto" aria-label={L('Length', '길이', '長さ')} value={seconds}
+                  <Text fontSize="sm">{L('Length', '길이', '長さ', '时长')}</Text>
+                  <Select size="xs" w="auto" aria-label={L('Length', '길이', '長さ', '时长')} value={seconds}
                     onChange={(e) => setSeconds(Number(e.target.value))}>
                     {SECONDS.map((s) => <option key={s} value={s}>{s}s</option>)}
                   </Select>
@@ -144,18 +144,18 @@ function TimelineContent() {
               </WrapItem>
               <WrapItem>
                 <Checkbox size="sm" isChecked={burst} onChange={(e) => setBurst(e.target.checked)}>
-                  {L('Burst when ready', '쿨마다 버스트', '準備でき次第バースト')}
+                  {L('Burst when ready', '쿨마다 버스트', '準備でき次第バースト', '就绪即爆发')}
                 </Checkbox>
               </WrapItem>
             </Wrap>
             <Wrap spacing={3} align="center">
-              <WrapItem><Text fontSize="sm">{L('Enemies', '적', '敵')}</Text></WrapItem>
+              <WrapItem><Text fontSize="sm">{L('Enemies', '적', '敵', '敌人')}</Text></WrapItem>
               {LINES.map((line) => (
                 <WrapItem key={line}>
                   <HStack spacing={1}>
-                    <Text fontSize="xs" color="gray.400">{[L('Front', '전열', '前衛'), L('Center', '중열', '中衛'), L('Back', '후열', '後衛')][line - 1]}</Text>
+                    <Text fontSize="xs" color="gray.400">{[L('Front', '전열', '前衛', '前排'), L('Center', '중열', '中衛', '中排'), L('Back', '후열', '後衛', '后排')][line - 1]}</Text>
                     <Select size="xs" w="auto" value={enemies[line]}
-                      aria-label={`${L('Enemies', '적', '敵')} ${[L('Front', '전열', '前衛'), L('Center', '중열', '中衛'), L('Back', '후열', '後衛')][line - 1]}`}
+                      aria-label={`${L('Enemies', '적', '敵', '敌人')} ${[L('Front', '전열', '前衛', '前排'), L('Center', '중열', '中衛', '中排'), L('Back', '후열', '後衛', '后排')][line - 1]}`}
                       onChange={(e) => setEnemies({ ...enemies, [line]: Number(e.target.value) })}>
                       {[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
                     </Select>
@@ -164,14 +164,14 @@ function TimelineContent() {
               ))}
             </Wrap>
             <Text fontSize="xs" color="gray.500">
-              {L('Enemy positions set how long a projectile flies.', '적 위치는 투사체 비행 시간에 쓰입니다.', '敵の位置は弾の飛行時間に使います。')}
+              {L('Enemy positions set how long a projectile flies.', '적 위치는 투사체 비행 시간에 쓰입니다.', '敵の位置は弾の飛行時間に使います。', '敌人位置决定弹道的飞行时间。')}
             </Text>
           </VStack>
         </Panel>
       </SimpleGrid>
 
       {lanes.length > 0 && (
-        <Panel title={L('Timeline', '타임라인', 'タイムライン')}>
+        <Panel title={L('Timeline', '타임라인', 'タイムライン', '时间轴')}>
           <Legend L={L} />
           <Box overflowX="auto" mt={2}>
             <Chart lanes={lanes} seconds={seconds} name={name} skillName={skillName} L={L} />
@@ -180,7 +180,7 @@ function TimelineContent() {
       )}
 
       {events.length > 0 && (
-        <Panel title={L('In order', '순서', '順番')}>
+        <Panel title={L('In order', '순서', '順番', '顺序')}>
           <Box overflowX="auto" maxH="28rem" overflowY="auto">
             <EventTable events={events} name={name} skillName={skillName} L={L} />
           </Box>
@@ -192,10 +192,10 @@ function TimelineContent() {
 
 function Legend({ L }: { L: Say }) {
   const items: [string, string][] = [
-    [KIND_COLOR[1], L('Normal attack', '일반 공격', '通常攻撃')],
-    [KIND_COLOR[2], L('Skill', '스킬', 'スキル')],
-    [KIND_COLOR[3], L('Burst', '버스트', 'バースト')],
-    [KIND_COLOR[5], L('Trigger skill', '발동 스킬', '発動スキル')],
+    [KIND_COLOR[1], L('Normal attack', '일반 공격', '通常攻撃', '普通攻击')],
+    [KIND_COLOR[2], L('Skill', '스킬', 'スキル', '技能')],
+    [KIND_COLOR[3], L('Burst', '버스트', 'バースト', '爆发')],
+    [KIND_COLOR[5], L('Trigger skill', '발동 스킬', '発動スキル', '触发技能')],
   ];
   return (
     <Wrap spacing={3} fontSize="xs" color="gray.300">
@@ -205,10 +205,10 @@ function Legend({ L }: { L: Say }) {
         </WrapItem>
       ))}
       <WrapItem>
-        <HStack spacing={1}><Box w="2px" h="0.9rem" bg="white" /><Text>{L('Goes off', '발동', '発動')}</Text></HStack>
+        <HStack spacing={1}><Box w="2px" h="0.9rem" bg="white" /><Text>{L('Goes off', '발동', '発動', '生效')}</Text></HStack>
       </WrapItem>
       <WrapItem>
-        <HStack spacing={1}><Box w="0.6rem" h="0.6rem" style={{ background: LAND_COLOR, transform: 'rotate(45deg)' }} /><Text>{L('Projectile lands', '투사체 적중', '弾の着弾')}</Text></HStack>
+        <HStack spacing={1}><Box w="0.6rem" h="0.6rem" style={{ background: LAND_COLOR, transform: 'rotate(45deg)' }} /><Text>{L('Projectile lands', '투사체 적중', '弾の着弾', '弹道命中')}</Text></HStack>
       </WrapItem>
     </Wrap>
   );
@@ -217,11 +217,11 @@ function Legend({ L }: { L: Say }) {
 function castTitle(c: TimelineCast, skillName: (id: string) => string, L: Say): string {
   const parts = [`${skillName(c.id)} ${secondsText(c.start)}–${secondsText(c.end)}`];
   for (const e of c.effects) {
-    parts.push(`${L('goes off', '발동', '発動')} ${secondsText(e.at)}`);
+    parts.push(`${L('goes off', '발동', '発動', '生效')} ${secondsText(e.at)}`);
     if (e.landing) {
       parts.push('at' in e.landing
-        ? `${L('lands', '적중', '着弾')} ${secondsText(e.landing.at)}`
-        : `${L('lands', '적중', '着弾')} ${secondsText(e.landing.from)}–${secondsText(e.landing.to)}`);
+        ? `${L('lands', '적중', '着弾', '命中')} ${secondsText(e.landing.at)}`
+        : `${L('lands', '적중', '着弾', '命中')} ${secondsText(e.landing.from)}–${secondsText(e.landing.to)}`);
     }
   }
   return parts.join('\n');
@@ -235,7 +235,7 @@ function Chart({ lanes, seconds, name, skillName, L }: {
   const x = (s: number) => GUTTER + s * PX;
   const ticks = Array.from({ length: seconds + 1 }, (_, i) => i);
   return (
-    <svg width={width} height={height} role="img" aria-label={L('Skill timeline', '스킬 타임라인', 'スキルタイムライン')}
+    <svg width={width} height={height} role="img" aria-label={L('Skill timeline', '스킬 타임라인', 'スキルタイムライン', '技能时间轴')}
       style={{ display: 'block', minWidth: width }}>
       {ticks.map((s) => (
         <g key={s}>
@@ -295,20 +295,20 @@ function EventTable({ events, name, skillName, L }: {
   events: TimelineEvent[]; name: (code: string) => string; skillName: (id: string) => string; L: Say;
 }) {
   const what = (e: TimelineEvent) => {
-    if (e.kind === 'start') return L('starts', '시작', '開始');
-    if (e.kind === 'effect') return L('goes off', '발동', '発動');
+    if (e.kind === 'start') return L('starts', '시작', '開始', '开始');
+    if (e.kind === 'effect') return L('goes off', '발동', '発動', '生效');
     return e.until != null
-      ? `${L('lands', '적중', '着弾')} (${L('until', '최대', '最大')} ${secondsText(e.until)})`
-      : L('lands', '적중', '着弾');
+      ? `${L('lands', '적중', '着弾', '命中')} (${L('until', '최대', '最大', '直到')} ${secondsText(e.until)})`
+      : L('lands', '적중', '着弾', '命中');
   };
   return (
     <Table size="sm" minW="28rem">
       <Thead>
         <Tr>
-          <Th>{L('Time', '시간', '時間')}</Th>
-          <Th>{L('Unit', '유닛', 'ユニット')}</Th>
-          <Th>{L('Skill', '스킬', 'スキル')}</Th>
-          <Th>{L('Event', '이벤트', 'イベント')}</Th>
+          <Th>{L('Time', '시간', '時間', '时间')}</Th>
+          <Th>{L('Unit', '유닛', 'ユニット', '单位')}</Th>
+          <Th>{L('Skill', '스킬', 'スキル', '技能')}</Th>
+          <Th>{L('Event', '이벤트', 'イベント', '事件')}</Th>
         </Tr>
       </Thead>
       <Tbody>

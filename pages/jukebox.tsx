@@ -11,14 +11,14 @@ import type { BgmTrack } from '@/lib/sceneAudio';
 import { pick, useLang, useT, type Lang, type Localized } from '@/lib/i18n';
 
 const GROUP_LABEL: Record<string, Localized> = {
-  outgame: { en: 'Menus', ko: '메뉴', ja: 'メニュー' },
-  story: { en: 'Story', ko: '스토리', ja: 'ストーリー' },
-  battle: { en: 'Battle', ko: '전투', ja: '戦闘' },
-  event: { en: 'Event', ko: '이벤트', ja: 'イベント' },
-  faction: { en: 'Faction', ko: '세력', ja: 'ファクション' },
-  character: { en: 'Character', ko: '캐릭터', ja: 'キャラクター' },
-  romance: { en: 'Romance', ko: '로맨스', ja: 'ロマンス' },
-  minigame: { en: 'Minigame', ko: '미니게임', ja: 'ミニゲーム' },
+  outgame: { en: 'Menus', ko: '메뉴', ja: 'メニュー', zh: '菜单' },
+  story: { en: 'Story', ko: '스토리', ja: 'ストーリー', zh: '剧情' },
+  battle: { en: 'Battle', ko: '전투', ja: '戦闘', zh: '战斗' },
+  event: { en: 'Event', ko: '이벤트', ja: 'イベント', zh: '活动' },
+  faction: { en: 'Faction', ko: '세력', ja: 'ファクション', zh: '阵营' },
+  character: { en: 'Character', ko: '캐릭터', ja: 'キャラクター', zh: '角色' },
+  romance: { en: 'Romance', ko: '로맨스', ja: 'ロマンス', zh: '恋爱' },
+  minigame: { en: 'Minigame', ko: '미니게임', ja: 'ミニゲーム', zh: '小游戏' },
 };
 
 function groupLabel(group: string, lang: Lang): string {
