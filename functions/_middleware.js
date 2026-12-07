@@ -1,14 +1,16 @@
-const LANGS = ['en', 'ko', 'ja'];
-const COUNTRY_LANG = { KR: 'ko', JP: 'ja' };
-const PREFIXED = /^\/(ko|ja)(\/|$)/;
+const LANGS = ['en', 'ko', 'ja', 'zh'];
+const COUNTRY_LANG = { KR: 'ko', JP: 'ja', CN: 'zh', SG: 'zh' };
+const PREFIXED = /^\/(ko|ja|zh)(\/|$)/;
+const TRADITIONAL = /^zh-(hant|tw|hk|mo)\b/i;
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram/i;
-const COOKIE = /(?:^|;\s*)mad_lang=(en|ko|ja)(?:;|$)/;
+const COOKIE = /(?:^|;\s*)mad_lang=(en|ko|ja|zh)(?:;|$)/;
 
 function acceptedLang(header) {
   const ranked = (header || '').split(',').map((part, i) => {
     const [tag, ...params] = part.trim().split(';');
     const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
-    return { lang: tag.trim().slice(0, 2).toLowerCase(), q: q ? Number(q.slice(2)) || 0 : 1, i };
+    const code = tag.trim();
+    return { lang: TRADITIONAL.test(code) ? '' : code.slice(0, 2).toLowerCase(), q: q ? Number(q.slice(2)) || 0 : 1, i };
   }).filter((r) => r.q > 0).sort((a, b) => b.q - a.q || a.i - b.i);
   return ranked.find((r) => LANGS.includes(r.lang))?.lang ?? null;
 }

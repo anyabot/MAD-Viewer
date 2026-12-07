@@ -6,6 +6,7 @@ import {
   loadCharacters, loadEvents, loadIcons, loadItems, loadSkinList,
   type CharacterData, type CharacterEntry, type IconManifest, type SkinListEntry,
 } from '@/lib/data';
+import { uiGameLang } from '@/lib/gameLangStore';
 import { gameText } from '@/lib/gameText';
 import { text, useLangStore, type UiKey } from '@/lib/i18n';
 import { resolveIcon } from '@/lib/icons';
@@ -47,7 +48,7 @@ export async function quickSearchEntries(pages: [href: string, label: string][])
   }
   for (const [ref, item] of Object.entries(items.items)) {
     if (hideSpoilers() && itemIsSpoiler(item, b.facts)) continue;
-    const name = gameText(item.name, l);
+    const name = gameText(item.name, uiGameLang(l));
     if (!name) continue;
     const other = gameText(item.name, l === 'en' ? 'ko' : 'en');
     const group = DROP_ICON_GROUPS.find((g) => resolveIcon(b.icons, g, [item.icon])) ?? 'item';

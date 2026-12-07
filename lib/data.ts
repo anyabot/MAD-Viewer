@@ -1523,11 +1523,11 @@ export function loadBondText(lang: GameLang, code: string): Promise<BondText> {
 }
 
 export const KIND_LABEL: Record<SkinKind, Localized> = {
-  standing: { en: 'Standing', ko: '스탠딩', ja: '立ち絵' },
-  affection: { en: 'Affection', ko: '어펙션', ja: 'アフェクション' },
-  desire: { en: 'Desire', ko: '데자이어', ja: 'デザイア' },
-  pleasure: { en: 'Pleasure', ko: '플레저', ja: 'プレジャー' },
-  drama: { en: 'Drama', ko: '드라마', ja: 'ドラマ' },
+  standing: { en: 'Standing', ko: '스탠딩', ja: '立ち絵', zh: '立绘' },
+  affection: { en: 'Affection', ko: '어펙션', ja: 'アフェクション', zh: '好感' },
+  desire: { en: 'Desire', ko: '데자이어', ja: 'デザイア', zh: '欲望' },
+  pleasure: { en: 'Pleasure', ko: '플레저', ja: 'プレジャー', zh: '愉悦' },
+  drama: { en: 'Drama', ko: '드라마', ja: 'ドラマ', zh: '剧情' },
 };
 
 export const KIND_BADGE: Record<SkinKind, string> = {

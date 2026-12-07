@@ -16,19 +16,19 @@ export type PoolKey = 'unitExp' | 'equipExp';
 export const POOLS: PoolKey[] = ['unitExp', 'equipExp'];
 
 export const POOL_LABEL: Record<PoolKey, Localized> = {
-  unitExp: { en: 'Unit EXP', ko: '유닛 경험치', ja: 'ユニット経験値' },
-  equipExp: { en: 'Equipment EXP', ko: '장비 경험치', ja: '装備経験値' },
+  unitExp: { en: 'Unit EXP', ko: '유닛 경험치', ja: 'ユニット経験値', zh: '单位经验' },
+  equipExp: { en: 'Equipment EXP', ko: '장비 경험치', ja: '装備経験値', zh: '装备经验' },
 };
 
 export const MATERIAL_KIND_LABEL: Record<string, Localized> = {
-  goods: { en: 'Credits', ko: '재화', ja: 'クレジット' },
-  skill: { en: 'Skill', ko: '스킬', ja: 'スキル' },
-  unitExp: { en: 'Unit EXP', ko: '유닛 경험치', ja: 'ユニット経験値' },
-  equipExp: { en: 'Equipment EXP', ko: '장비 경험치', ja: '装備経験値' },
-  equipPiece: { en: 'Equipment voucher', ko: '장비 바우처', ja: '装備引換券' },
-  equipment: { en: 'Equipment', ko: '장비', ja: '装備' },
-  piece: { en: 'Memories', ko: '메모리', ja: 'メモリー' },
-  infusion: { en: 'Infusion', ko: '성력 주입', ja: '晟力注入' },
+  goods: { en: 'Credits', ko: '재화', ja: 'クレジット', zh: '信用点' },
+  skill: { en: 'Skill', ko: '스킬', ja: 'スキル', zh: '技能' },
+  unitExp: { en: 'Unit EXP', ko: '유닛 경험치', ja: 'ユニット経験値', zh: '单位经验' },
+  equipExp: { en: 'Equipment EXP', ko: '장비 경험치', ja: '装備経験値', zh: '装备经验' },
+  equipPiece: { en: 'Equipment voucher', ko: '장비 바우처', ja: '装備引換券', zh: '装备兑换券' },
+  equipment: { en: 'Equipment', ko: '장비', ja: '装備', zh: '装备' },
+  piece: { en: 'Memories', ko: '메모리', ja: 'メモリー', zh: '记忆' },
+  infusion: { en: 'Infusion', ko: '성력 주입', ja: '晟力注入', zh: '晟气注入' },
 };
 
 /** A material's art straddles the item and equipment atlases. */

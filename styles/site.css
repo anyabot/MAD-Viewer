@@ -44,3 +44,4 @@ body {
 .hub-hero.mad-home-hero { margin-bottom: 0; }
 .mad-header-art { display: block; width: 96px; height: 96px; object-fit: cover; object-position: top; border-radius: var(--hub-radius-lg); background: var(--hub-surface-raised); }
 .mad-intro-video { display: block; width: 100%; max-width: 960px; aspect-ratio: 13 / 6; border-radius: var(--hub-radius-md); background: var(--hub-bg); }
+.mad-flag { display: block; flex: 0 0 auto; border-radius: 2px; box-shadow: 0 0 0 1px var(--hub-border-strong); }

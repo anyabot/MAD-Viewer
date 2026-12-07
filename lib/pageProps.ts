@@ -9,7 +9,7 @@ import type {
   CharacterData, CharacterEntry, EventIndex, GameEvent, IconManifest, SkinList,
 } from '@/lib/data';
 import { bannerNames, eventPhase } from '@/lib/events';
-import { useTextTables } from '@/lib/gameLangStore';
+import { uiGameLang, useTextTables } from '@/lib/gameLangStore';
 import { gameText } from '@/lib/gameText';
 import { dataText, text, type Lang, type UiKey } from '@/lib/i18n';
 import { characterIcon, resolveIcon } from '@/lib/icons';
@@ -33,11 +33,12 @@ export type HomeLead = { builtAt: number; event: GameEvent; banners: EventIndex[
 
 const INFO_TABLES: TypeTable[] = ['attribute', 'role', 'position', 'division', 'faction'];
 
-// Japanese labels resolve through the text table, which the client loads at runtime.
+// Japanese and Chinese labels resolve through the text table, which the client loads at runtime.
 function inLang<T>(lang: Lang, run: () => T): T {
-  if (lang !== 'ja') return run();
+  if (lang !== 'ja' && lang !== 'zh') return run();
+  const game = uiGameLang(lang);
   const before = useTextTables.getState();
-  useTextTables.setState({ tables: { ...before.tables, ja: readData<Record<string, string>>('text/ja.json') } });
+  useTextTables.setState({ tables: { ...before.tables, [game]: readData<Record<string, string>>(`text/${game}.json`) } });
   try {
     return run();
   } finally {
@@ -71,7 +72,7 @@ function staticSkills(entry: CharacterEntry, data: CharacterData, lang: Lang): {
   return ids.flatMap((id) => {
     const skill = data.skills[String(id)];
     if (!skill) return [];
-    const text = lang === 'ja'
+    const text = lang === 'ja' || lang === 'zh'
       ? dataText(lang, skillDescs(skill, 'ko').at(-1), skillDescs(skill, 'en').at(-1))
       : skillDescs(skill, lang).at(-1);
     const desc = plainText(text, 400);
@@ -136,8 +137,8 @@ export const eventProps = (lang: Lang): GetStaticProps<{ seo: EventSeo | null },
   return inLang(lang, () => ({
     props: {
       seo: {
-        name: gameText(event.name, lang),
-        desc: plainText(gameText(event.desc, lang), 300),
+        name: gameText(event.name, uiGameLang(lang)),
+        desc: plainText(gameText(event.desc, uiGameLang(lang)), 300),
         image: resolveIcon(icons, 'banner', bannerNames(event, 'en'))
           ?? resolveIcon(icons, 'item', [event.goodsIcon]),
         period: [event.start, event.end].filter(Boolean).map((d) => d!.slice(0, 10)).join(' – '),
@@ -151,7 +152,7 @@ export const eventProps = (lang: Lang): GetStaticProps<{ seo: EventSeo | null },
 export const stagesProps = (lang: Lang): GetStaticProps<{ links: StaticLink[] }> => () => {
   const links = readData<EventIndex>('events.json').events
     .filter((e) => !isFuture(e.start))
-    .map((e) => ({ href: eventHref(e.id), name: gameText(e.name, lang) }));
+    .map((e) => ({ href: eventHref(e.id), name: gameText(e.name, uiGameLang(lang)) }));
   return { props: { links } };
 };
 

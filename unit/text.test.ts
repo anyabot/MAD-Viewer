@@ -6,14 +6,15 @@ import { characterHref, eventHref } from '@/lib/routes';
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 describe('UI strings', () => {
-  it('every key is written in en, ko and ja', () => {
-    const bad = Object.entries(UI).filter(([, v]) => !v.en?.trim() || !v.ko?.trim() || !v.ja?.trim()).map(([k]) => k);
+  it('every key is written in en, ko, ja and zh', () => {
+    const bad = Object.entries(UI).filter(([, v]) => !v.en?.trim() || !v.ko?.trim() || !v.ja?.trim() || !v.zh?.trim()).map(([k]) => k);
     expect(bad).toEqual([]);
   });
 
-  it('en, ko and ja take the same placeholders', () => {
+  it('en, ko, ja and zh take the same placeholders', () => {
     const bad = Object.entries(UI).filter(([, v]) => placeholders(v.en).join() !== placeholders(v.ko).join()
-      || placeholders(v.en).join() !== placeholders(v.ja).join()).map(([k]) => k);
+      || placeholders(v.en).join() !== placeholders(v.ja).join()
+      || placeholders(v.en).join() !== placeholders(v.zh).join()).map(([k]) => k);
     expect(bad).toEqual([]);
   });
 
@@ -22,6 +23,7 @@ describe('UI strings', () => {
     expect(text('en', 'language')).toBe('Language');
     expect(pick({ en: 'A', ko: '가', ja: 'あ' }, 'ko')).toBe('가');
     expect(pick({ en: 'A', ko: '가', ja: 'あ' }, 'ja')).toBe('あ');
+    expect(pick({ en: 'A', ko: '가', ja: 'あ', zh: '甲' }, 'zh')).toBe('甲');
     expect(pick(null, 'en')).toBe('');
   });
 });
@@ -37,6 +39,7 @@ describe('game text', () => {
   it('auto follows the UI language', () => {
     expect(resolveGameLang('auto', 'ko')).toBe('ko');
     expect(resolveGameLang('ja', 'en')).toBe('ja');
+    expect(resolveGameLang('auto', 'zh')).toBe('zh-Hans');
   });
 });
 

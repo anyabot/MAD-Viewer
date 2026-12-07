@@ -1,15 +1,15 @@
-import { Box, HStack } from '@altterisk/game-hub/ui';
 import { NavMenu, SiteShell, homeLink, routerLinks, type NavIconName } from '@altterisk/game-hub';
 import NextLink from '@/components/appLink';
 import { useRouter } from 'next/router';
 import type { ReactNode } from 'react';
 import { GameTextPicker } from '@/components/gameTextPicker';
+import { LangMenu } from '@/components/langMenu';
 import { LinkPreview } from '@/components/linkPreview';
 import { SpoilerToggle } from '@/components/spoilers';
 import { SyncButton, SyncConflict } from '@/components/syncButton';
 import { LANGS, rememberLang, useRouteLang, useT, type Lang, type UiKey } from '@/lib/i18n';
 import { hrefFor, localizePath, stripLang } from '@/lib/langPath';
-import { ensureTextTable } from '@/lib/gameLangStore';
+import { ensureTextTable, uiGameLang } from '@/lib/gameLangStore';
 import { quickSearchEntries, quickSearchSuggest } from '@/lib/quickSearch';
 
 type NavItem = { href: string; label: UiKey; match: (p: string) => boolean; icon?: NavIconName };
@@ -64,37 +64,19 @@ function LanguagePicker() {
   const warm = (next: Lang) => {
     if (next === lang) return;
     void router.prefetch(localizePath(router.asPath, next));
-    void ensureTextTable(next);
+    void ensureTextTable(uiGameLang(next));
   };
   // Waiting for both keeps the switch to one render instead of chrome first and game text later.
   const setLang = async (next: Lang) => {
     rememberLang(next);
     if (next === lang) return;
     const target = localizePath(router.asPath, next);
-    await Promise.all([ensureTextTable(next), router.prefetch(target)]);
+    await Promise.all([ensureTextTable(uiGameLang(next)), router.prefetch(target)]);
     void router.push(target, undefined, { scroll: false });
   };
   return (
-    <HStack spacing={0.5} role="group" aria-label={t('language')}
-      p={0.5} borderWidth="1px" borderColor="whiteAlpha.200" borderRadius="lg"
-      bg="blackAlpha.300">
-      {LANGS.map((option) => {
-        const active = option.value === lang;
-        return (
-          <Box key={option.value} as="button" px={2.5} py={1.5} borderRadius="md"
-            minW="2.5rem" fontSize="xs"
-            aria-pressed={active} onClick={() => { void setLang(option.value); }}
-            onPointerEnter={() => warm(option.value)} onFocus={() => warm(option.value)}
-            bg={active ? 'whiteAlpha.200' : 'transparent'}
-            color={active ? 'accent.300' : 'gray.400'}
-            fontWeight={active ? 'bold' : 'normal'}
-            _hover={{ bg: 'whiteAlpha.100', color: 'gray.100' }}
-            transition="background 0.15s, color 0.15s">
-            {option.label}
-          </Box>
-        );
-      })}
-    </HStack>
+    <LangMenu<Lang> label={t('language')} value={lang} onChange={(next) => { void setLang(next); }} onWarm={warm}
+      options={LANGS.map((l) => ({ value: l.value, label: l.label, flag: uiGameLang(l.value) }))} />
   );
 }
 

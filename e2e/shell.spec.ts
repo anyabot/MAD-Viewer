@@ -1,17 +1,22 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { SAMPLE, openSettled, stored } from './fixtures';
+
+async function pickLanguage(page: Page, name: string) {
+  await page.getByRole('button', { name: /^(Language|언어|言語|语言):/ }).click();
+  await page.getByRole('menuitem', { name, exact: true }).click();
+}
 
 test.describe('language', () => {
   test('switching to Korean relabels the site and persists', { tag: '@smoke' }, async ({ page }) => {
     await openSettled(page, '/characters/');
-    await page.getByRole('button', { name: '한국어', exact: true }).click();
+    await pickLanguage(page, '한국어');
     await expect(page).toHaveURL(/\/ko\/characters\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
     await expect(page.getByRole('link', { name: '캐릭터', exact: true }).first()).toBeVisible();
     expect(await stored(page, 'mad.lang')).toContain('ko');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
-    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await pickLanguage(page, 'English');
     await expect(page).toHaveURL(/\/characters\/$/);
     await expect(page).not.toHaveURL(/\/ko\//);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -19,7 +24,7 @@ test.describe('language', () => {
 
   test('a saved choice moves an unprefixed URL to its language', async ({ page }) => {
     await openSettled(page, '/characters/');
-    await page.getByRole('button', { name: '日本語', exact: true }).click();
+    await pickLanguage(page, '日本語');
     await expect(page).toHaveURL(/\/ja\/characters\/$/);
     await page.goto('/farm/');
     await expect(page).toHaveURL(/\/ja\/farm\/$/);
@@ -28,7 +33,7 @@ test.describe('language', () => {
 
   test('switching to Japanese relabels the site and persists', async ({ page }) => {
     await openSettled(page, '/characters/');
-    await page.getByRole('button', { name: '日本語', exact: true }).click();
+    await pickLanguage(page, '日本語');
     await expect(page).toHaveURL(/\/ja\/characters\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
     await expect(page.getByRole('link', { name: 'キャラクター', exact: true }).first()).toBeVisible();
@@ -37,10 +42,22 @@ test.describe('language', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   });
 
+  test('switching to Simplified Chinese relabels the site and persists', async ({ page }) => {
+    await openSettled(page, '/characters/');
+    await pickLanguage(page, '简体中文');
+    await expect(page).toHaveURL(/\/zh\/characters\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+    await expect(page.getByRole('link', { name: '角色', exact: true }).first()).toBeVisible();
+    expect(await stored(page, 'mad.lang')).toContain('zh');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+  });
+
   test('game text language is separate from the site language', async ({ page }) => {
     await openSettled(page, `/character/${SAMPLE.character.code}/`);
     await expect(page.getByRole('heading', { name: SAMPLE.character.name, level: 1 })).toBeVisible();
-    await page.getByLabel('Game text').selectOption({ label: '한국어' });
+    await page.getByRole('button', { name: /^Game text:/ }).click();
+    await page.getByRole('menuitem', { name: '한국어', exact: true }).click();
     await expect(page.getByRole('heading', { name: SAMPLE.character.ko, level: 1 })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });

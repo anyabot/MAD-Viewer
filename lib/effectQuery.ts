@@ -98,7 +98,7 @@ function effectIndex(data: CharacterData, lang: Lang): EffectIndex {
           const value = `state:${state}`;
           values.push(value);
           option(value, section, () => ({
-            value, label: lang === 'ko' ? plain(op.name) || state : lang === 'ja' ? plain(dataText(lang, op.name, op.nameEn)) || state : state,
+            value, label: lang === 'ko' ? plain(op.name) || state : lang === 'ja' ? plain(dataText(lang, op.name, op.nameEn)) || state : lang === 'zh' ? plain(dataText(lang, op.name, op.nameEn)) || state : state,
             names: [state, plain(op.name)].filter(Boolean),
           }));
         }
@@ -140,22 +140,22 @@ export function effectField(data: CharacterData, lang: Lang, name: string, scope
     const fits = (r: Row) => (!scope.section || r.section === scope.section) && (scope.slot == null || r.slot === scope.slot);
     return {
       test: (c) => (index.rows.get(c.code) ?? []).some((r) => fits(r) && r.values.some((v) => wanted.has(v))) !== neg,
-      label: `${name} ${neg ? `${msg.not} ` : ''}${any ? (lang === 'ko' ? '(전체)' : lang === 'ja' ? '(すべて)' : '(any)') : queryOptionLabels([...new Map(picked.map((o) => [o.label, o])).values()])}`,
+      label: `${name} ${neg ? `${msg.not} ` : ''}${any ? (lang === 'ko' ? '(전체)' : lang === 'ja' ? '(すべて)' : lang === 'zh' ? '(全部)' : '(any)') : queryOptionLabels([...new Map(picked.map((o) => [o.label, o])).values()])}`,
     };
   };
 }
 
 export function effectFields(data: CharacterData, lang: Lang): Record<string, QueryFieldHandler<CharacterEntry>> {
-  const L = (en: string, ko: string, ja: string) => (lang === 'ko' ? ko : lang === 'ja' ? ja : en);
+  const L = (en: string, ko: string, ja: string, zh: string) => (lang === 'ko' ? ko : lang === 'ja' ? ja : lang === 'zh' ? zh : en);
   return {
-    fx: effectField(data, lang, L('effect', '효과', '効果'), {}),
-    buff: effectField(data, lang, L('buff', '버프', 'バフ'), { section: 'Buff' }),
-    debuff: effectField(data, lang, L('debuff', '디버프', 'デバフ'), { section: 'Debuff' }),
-    cc: effectField(data, lang, L('CC', '군중 제어', 'CC'), { section: 'Control' }),
-    basic: effectField(data, lang, `${pickLabel(1, lang)} ${L('effect', '효과', '効果')}`, { slot: 1 }),
-    skill: effectField(data, lang, `${pickLabel(2, lang)} ${L('effect', '효과', '効果')}`, { slot: 2 }),
-    burst: effectField(data, lang, `${pickLabel(3, lang)} ${L('effect', '효과', '効果')}`, { slot: 3 }),
-    passive: effectField(data, lang, `${pickLabel(4, lang)} ${L('effect', '효과', '効果')}`, { slot: 4 }),
+    fx: effectField(data, lang, L('effect', '효과', '効果', '效果'), {}),
+    buff: effectField(data, lang, L('buff', '버프', 'バフ', '增益'), { section: 'Buff' }),
+    debuff: effectField(data, lang, L('debuff', '디버프', 'デバフ', '减益'), { section: 'Debuff' }),
+    cc: effectField(data, lang, L('CC', '군중 제어', 'CC', '控制'), { section: 'Control' }),
+    basic: effectField(data, lang, `${pickLabel(1, lang)} ${L('effect', '효과', '効果', '效果')}`, { slot: 1 }),
+    skill: effectField(data, lang, `${pickLabel(2, lang)} ${L('effect', '효과', '効果', '效果')}`, { slot: 2 }),
+    burst: effectField(data, lang, `${pickLabel(3, lang)} ${L('effect', '효과', '効果', '效果')}`, { slot: 3 }),
+    passive: effectField(data, lang, `${pickLabel(4, lang)} ${L('effect', '효과', '効果', '效果')}`, { slot: 4 }),
   };
 }
 

@@ -11,15 +11,15 @@ export type EffectGroup =
   'effect' | 'grant' | 'lands' | 'slot' | 'area' | 'pick' | 'shape' | 'scale' | 'trigger';
 
 export const GROUP_LABEL: Record<EffectGroup, Localized> = {
-  effect: { en: 'Effect', ko: '효과', ja: '効果' },
-  grant: { en: 'Passive grant', ko: '패시브 능력치', ja: 'パッシブ能力値' },
-  lands: { en: 'Affects', ko: '적용 대상', ja: '適用対象' },
-  slot: { en: 'Skill type', ko: '스킬 종류', ja: 'スキルの種類' },
-  area: { en: 'Cast area', ko: '시전 범위', ja: '発動範囲' },
-  pick: { en: 'Cast picks', ko: '대상 선정', ja: '対象の選び方' },
-  shape: { en: 'Hitbox', ko: '판정 범위', ja: '判定範囲' },
-  scale: { en: 'Scales off', ko: '계수 스탯', ja: '係数のステータス' },
-  trigger: { en: 'Passive trigger', ko: '패시브 발동', ja: 'パッシブ発動' },
+  effect: { en: 'Effect', ko: '효과', ja: '効果', zh: '效果' },
+  grant: { en: 'Passive grant', ko: '패시브 능력치', ja: 'パッシブ能力値', zh: '被动属性' },
+  lands: { en: 'Affects', ko: '적용 대상', ja: '適用対象', zh: '作用对象' },
+  slot: { en: 'Skill type', ko: '스킬 종류', ja: 'スキルの種類', zh: '技能类型' },
+  area: { en: 'Cast area', ko: '시전 범위', ja: '発動範囲', zh: '施放范围' },
+  pick: { en: 'Cast picks', ko: '대상 선정', ja: '対象の選び方', zh: '目标选择' },
+  shape: { en: 'Hitbox', ko: '판정 범위', ja: '判定範囲', zh: '判定范围' },
+  scale: { en: 'Scales off', ko: '계수 스탯', ja: '係数のステータス', zh: '系数属性' },
+  trigger: { en: 'Passive trigger', ko: '패시브 발동', ja: 'パッシブ発動', zh: '被动触发' },
 };
 
 /** The groups behind the effect rows, in the order they are drawn. */
@@ -51,12 +51,12 @@ const INTERNAL_OPS = new Set(['MARKER', 'EMPTY_EFFECT']);
 
 // A clear reads as what it addresses ("Remove 보호막"); the Korean puts the verb last, which `effectLabel` composes.
 const DETAIL_VERB: Record<string, Localized> = {
-  CLEAR_DURATION_DEFINE_ID: { en: 'Remove', ko: '해제', ja: '解除' },
-  CLEAR_DURATION_CATEGORIZE_TYPE: { en: 'Cleanse', ko: '정화', ja: '浄化' },
-  IMMUNE_DURATION_DEFINE_ID: { en: 'Immune to', ko: '면역', ja: '無効' },
-  IMMUNE_DURATION_CATEGORIZE_TYPE: { en: 'Immune to', ko: '면역', ja: '無効' },
-  IMMUNE_ONETIME_DEFINE_ID: { en: 'Immune to', ko: '면역', ja: '無効' },
-  IMMUNE_ONETIME_CATEGORIZE_TYPE: { en: 'Immune to', ko: '면역', ja: '無効' },
+  CLEAR_DURATION_DEFINE_ID: { en: 'Remove', ko: '해제', ja: '解除', zh: '移除' },
+  CLEAR_DURATION_CATEGORIZE_TYPE: { en: 'Cleanse', ko: '정화', ja: '浄化', zh: '净化' },
+  IMMUNE_DURATION_DEFINE_ID: { en: 'Immune to', ko: '면역', ja: '無効', zh: '免疫' },
+  IMMUNE_DURATION_CATEGORIZE_TYPE: { en: 'Immune to', ko: '면역', ja: '無効', zh: '免疫' },
+  IMMUNE_ONETIME_DEFINE_ID: { en: 'Immune to', ko: '면역', ja: '無効', zh: '免疫' },
+  IMMUNE_ONETIME_CATEGORIZE_TYPE: { en: 'Immune to', ko: '면역', ja: '無効', zh: '免疫' },
 };
 
 const SECTION_PREFIX: [string, string][] = [
@@ -74,13 +74,13 @@ export const EFFECT_SECTIONS =
   ['Instant', 'Over time', 'Buff', 'Debuff', 'Control', 'Cleanse', 'Immunity'];
 
 export const SECTION_LABEL: Record<string, Localized> = {
-  Instant: { en: 'Instant', ko: '즉시', ja: '即時' },
-  'Over time': { en: 'Over time', ko: '지속', ja: '継続' },
-  Buff: { en: 'Buff', ko: '버프', ja: 'バフ' },
-  Debuff: { en: 'Debuff', ko: '디버프', ja: 'デバフ' },
-  Control: { en: 'Control', ko: '군중 제어', ja: 'CC' },
-  Cleanse: { en: 'Cleanse', ko: '해제', ja: '解除' },
-  Immunity: { en: 'Immunity', ko: '면역', ja: '無効' },
+  Instant: { en: 'Instant', ko: '즉시', ja: '即時', zh: '即时' },
+  'Over time': { en: 'Over time', ko: '지속', ja: '継続', zh: '持续' },
+  Buff: { en: 'Buff', ko: '버프', ja: 'バフ', zh: '增益' },
+  Debuff: { en: 'Debuff', ko: '디버프', ja: 'デバフ', zh: '减益' },
+  Control: { en: 'Control', ko: '군중 제어', ja: 'CC', zh: '控制' },
+  Cleanse: { en: 'Cleanse', ko: '해제', ja: '解除', zh: '解除' },
+  Immunity: { en: 'Immunity', ko: '면역', ja: '無効', zh: '免疫' },
 };
 
 export function effectSection(value: string): string {
@@ -125,7 +125,7 @@ export function effectLabel(value: string, lang: Lang = 'en'): string {
     : lower(labelOf(OP_LABEL, addressed, lang), lang);
   const verb = DETAIL_VERB[op];
   if (!verb) return `${labelOf(OP_LABEL, op, lang)} — ${what}`;
-  return lang === 'ko' ? `${what} ${verb.ko}` : lang === 'ja' ? `${what}${verb.ja}` : `${verb.en} ${what}`;
+  return lang === 'ko' ? `${what} ${verb.ko}` : lang === 'ja' ? `${what}${verb.ja}` : lang === 'zh' ? `${verb.zh}${what}` : `${verb.en} ${what}`;
 }
 
 /** As its chip reads, so a result names the thing that was searched for. */

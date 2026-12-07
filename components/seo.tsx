@@ -47,7 +47,7 @@ export function Seo({ title, description, image, noindex, jsonLd }: SeoProps) {
   }, site.canonicalUrl(path));
   const bare = stripLang(path);
   const alternates: [string, string][] = hidden ? [] : [
-    ...LANGS.map(({ value }): [string, string] => [value, localizePath(bare, value)]),
+    ...LANGS.map(({ value, hreflang }): [string, string] => [hreflang, localizePath(bare, value)]),
     ['x-default', bare],
   ];
   return (

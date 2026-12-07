@@ -1,12 +1,12 @@
 import type { UrlObject } from 'url';
 
-export type Lang = 'en' | 'ko' | 'ja';
+export type Lang = 'en' | 'ko' | 'ja' | 'zh';
 
-export const LANG_CODES: Lang[] = ['en', 'ko', 'ja'];
+export const LANG_CODES: Lang[] = ['en', 'ko', 'ja', 'zh'];
 
 export const LANG_COOKIE = 'mad_lang';
 
-const PREFIX = /^\/(ko|ja)(?=[/?#]|$)/;
+const PREFIX = /^\/(ko|ja|zh)(?=[/?#]|$)/;
 
 export function langOfPath(path: string): Lang {
   return (PREFIX.exec(path)?.[1] as Lang | undefined) ?? 'en';

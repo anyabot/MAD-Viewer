@@ -234,7 +234,7 @@ export default function CharacterPage({ seo }: { seo: CharacterSeo | null }) {
   if (bond && bondChats?.length) {
     tabs.push({
       key: 'bond',
-      label: lang === 'ja' ? 'もちトーク' : dataText(lang, '모찌톡', 'MochiTalk'),
+      label: lang === 'ja' ? 'もちトーク' : lang === 'zh' ? 'MochiTalk' : dataText(lang, '모찌톡', 'MochiTalk'),
       count: bondChats.length,
       panel: (
         <BondChats code={entry.code} chats={bondChats} refs={bond.refs} chars={chars} icons={icons}
@@ -562,7 +562,7 @@ function EquipmentSlots({ entry, data, icons }: {
             <VStack key={slot.type} spacing={0.5} flex="1" minW={0}>
               <GameIcon manifest={icons} group="equip" name={slot.icon} size={10} />
               <Text fontSize="xs" color="gray.300" noOfLines={1}>{label}</Text>
-              {lang !== 'ja' && slot.name && slot.name !== label && (
+              {lang !== 'ja' && lang !== 'zh' && slot.name && slot.name !== label && (
                 <Text fontSize="0.6rem" color="gray.600" noOfLines={1}>{slot.name}</Text>
               )}
             </VStack>
@@ -692,7 +692,7 @@ function GearSlot({ slot, icons, tier, level, onChange }: {
       <HStack spacing={2} align="center" mb={1}>
         <GameIcon manifest={icons} group="equip" name={slot.icon} size={7} />
         <Text fontSize="sm">{label}</Text>
-        {lang !== 'ja' && slot.name && slot.name !== label && (
+        {lang !== 'ja' && lang !== 'zh' && slot.name && slot.name !== label && (
           <Text fontSize="xs" color="gray.600">{slot.name}</Text>
         )}
       </HStack>
