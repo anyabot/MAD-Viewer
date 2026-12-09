@@ -6,7 +6,7 @@ const SITE = 'https://mad.altterisk.cc';
 test.describe('SEO', () => {
   const ROUTES = [
     '/', '/viewer/', '/characters/', `/character/${SAMPLE.character.code}/`, '/effects/', '/stages/', '/items/',
-    '/farm/', '/party/', '/story/', '/artists/', '/changelog/', '/formula/', '/field/', '/dps/', '/timeline/', '/jukebox/',
+    '/farm/', '/party/', '/story/', '/artists/', '/changelog/', '/formula/', '/field/', '/dps/', '/timeline/', '/tiers/', '/jukebox/',
     '/chibis/', '/rewards/', '/shop/', '/gacha/', '/archive/', `/event/${SAMPLE.event.id}/`,
   ];
   for (const route of ROUTES) {
