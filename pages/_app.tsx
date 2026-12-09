@@ -19,6 +19,7 @@ import { restoreGameLang, useGameLang } from '@/lib/gameText';
 import { restoreFarm } from '@/lib/farmStore';
 import { restoreCollection } from '@/lib/collectionStore';
 import { restoreParty } from '@/lib/partyStore';
+import { restoreTiers } from '@/lib/tierStore';
 import { restoreSkillView } from '@/lib/skillViewStore';
 import { restoreSeen } from '@/lib/seenStore';
 import { restoreSpoilers } from '@/lib/spoilers';
@@ -51,6 +52,7 @@ export default function App({ Component, pageProps }: AppProps) {
   useEffect(restoreFarm, []);
   useEffect(restoreCollection, []);
   useEffect(restoreParty, []);
+  useEffect(restoreTiers, []);
   useEffect(restoreSkillView, []);
   useEffect(restoreSeen, []);
   useEffect(restoreSpoilers, []);

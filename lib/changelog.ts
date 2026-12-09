@@ -28,6 +28,21 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-09',
+    title: { en: 'Tier maker', ko: '티어 메이커', ja: 'ティアメーカー', zh: '梯度表制作' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'Tier maker under Tools: drag characters into your own tiers (or tap a character, then a tier), rename and recolour the tiers, keep several lists, and save one as an image or share it as a code.',
+          ko: '도구에 티어 메이커 추가: 캐릭터를 나만의 티어로 끌어다 놓기(또는 캐릭터를 누른 뒤 티어 누르기), 티어 이름·색 변경, 여러 리스트 보관, 이미지로 저장하거나 코드로 공유',
+          ja: 'ツールにティアメーカーを追加しました。キャラクターを自分のティアへドラッグ（またはキャラクター、ティアの順にタップ）し、ティアの名前や色を変え、複数のリストを保存して、画像で保存したりコードで共有したりできます。',
+          zh: '工具中新增梯度表制作: 将角色拖入自己的梯度（或先点角色再点梯度），可修改梯度名称和颜色、保存多个列表，并保存为图片或以代码分享。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-07',
     title: { en: 'Simplified Chinese', ko: '중국어 간체', ja: '簡体字中国語', zh: '简体中文' },
     entries: [
