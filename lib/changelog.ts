@@ -34,10 +34,19 @@ export const RELEASES: Release[] = [
       {
         kind: 'feature',
         text: {
-          en: 'Tier maker under Tools: drag characters into your own tiers (or tap a character, then a tier), rename and recolour the tiers, keep several lists, and save one as an image or share it as a code.',
-          ko: '도구에 티어 메이커 추가: 캐릭터를 나만의 티어로 끌어다 놓기(또는 캐릭터를 누른 뒤 티어 누르기), 티어 이름·색 변경, 여러 리스트 보관, 이미지로 저장하거나 코드로 공유',
-          ja: 'ツールにティアメーカーを追加しました。キャラクターを自分のティアへドラッグ（またはキャラクター、ティアの順にタップ）し、ティアの名前や色を変え、複数のリストを保存して、画像で保存したりコードで共有したりできます。',
-          zh: '工具中新增梯度表制作: 将角色拖入自己的梯度（或先点角色再点梯度），可修改梯度名称和颜色、保存多个列表，并保存为图片或以代码分享。',
+          en: 'Tier maker under Tools: drag characters into your own tiers (or tap a character, then a tier), rename and recolour the tiers, keep several lists, and save one as an image or share it as a code. Names show under the pictures (switch them off with Show names), and Include NPCs adds 140 NPCs. Tier names can be bold, italic, underlined or struck through.',
+          ko: '도구에 티어 메이커 추가: 캐릭터를 나만의 티어로 끌어다 놓기(또는 캐릭터를 누른 뒤 티어 누르기), 티어 이름·색 변경, 여러 리스트 보관, 이미지로 저장하거나 코드로 공유. 그림 아래 이름 표시(이름 표시로 끄기), NPC 포함으로 NPC 140명 추가. 티어 이름에 굵게·기울임·밑줄·취소선 사용 가능',
+          ja: 'ツールにティアメーカーを追加しました。キャラクターを自分のティアへドラッグ（またはキャラクター、ティアの順にタップ）し、ティアの名前や色を変え、複数のリストを保存して、画像で保存したりコードで共有したりできます。絵の下に名前が出ます（「名前を表示」でオフ）。「NPCを含む」でNPC 140人を追加できます。ティア名は太字・斜体・下線・取り消し線にできます。',
+          zh: '工具中新增梯度表制作: 将角色拖入自己的梯度（或先点角色再点梯度），可修改梯度名称和颜色、保存多个列表，并保存为图片或以代码分享。图片下方显示名称（可用“显示名称”关闭），勾选“包含NPC”可加入140名NPC。梯度名称可设为粗体、斜体、下划线或删除线。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'NPCs now show the face they talk with in the story, in the viewer, the story reader and the tier maker, instead of their battle chibi. Shade, Hermina, the Quartet Attendants and a Lesser Aberrant Spirit gained one.',
+          ko: 'NPC가 뷰어·스토리 읽기·티어 메이커에서 전투 SD 대신 스토리 대화 아이콘으로 표시됩니다. 쉐이드, 에르미나, 사군자 수행원, 하급 원령 아이콘 추가',
+          ja: 'NPCはビューア・ストーリー・ティアメーカーで、戦闘SDではなくストーリーの会話アイコンで表示されるようになりました。シェイド、エルミナ、四君子配下、下級怨霊のアイコンを追加しました。',
+          zh: 'NPC在查看器、剧情阅读和梯度表制作中改为显示剧情对话头像，而不是战斗Q版。新增谢德、艾尔米娜、四君子修行者和低级异形灵的头像。',
         },
       },
     ],

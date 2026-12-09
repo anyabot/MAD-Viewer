@@ -1239,6 +1239,14 @@ export function colorRuns(text: string): GameTextRun[] {
   return split;
 }
 
+// The dialogue speaker icon; playable characters have none and speak with their portrait.
+export function speakerIconNames(code: string): string[] {
+  return [`Thumbnail_Icon_ST_${code}`, `Thumbnail_Icon_${code}`];
+}
+
+// Speaker icons named after something other than the code (the story's own avatar table).
+export const SPEAKER_PORTRAITS: Record<string, string> = { NP0103: 'Icon_NPC_Thumb_0918_Maid_A' };
+
 // A standing rig has no thumbnail: the portrait is the standing art.
 export function skinIconNames(skin: SkinListEntry, entry: CharacterEntry | null): {
   skin: string[]; char: string[];

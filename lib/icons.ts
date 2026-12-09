@@ -2,7 +2,7 @@
 // the type tables carry a candidate list and the manifest is consulted before
 // anything is rendered.
 import { loadIcons, type CharacterEntry, type IconManifest, type SkinListEntry } from '@/lib/data';
-import { skinIconNames } from '@/lib/characters';
+import { SPEAKER_PORTRAITS, skinIconNames, speakerIconNames } from '@/lib/characters';
 
 const PUBLIC_BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -42,7 +42,21 @@ export function skinIcon(
 ): string | null {
   const names = skinIconNames(skin, entry);
   return resolveIcon(manifest, 'skin', names.skin)
+    ?? speakerIcon(manifest, skin.character)
     ?? resolveIcon(manifest, 'char', names.char);
+}
+
+/** The icon the character talks with in the story, if it has its own. */
+export function speakerIcon(manifest: IconManifest | null, code: string): string | null {
+  return resolveIcon(manifest, 'skin', speakerIconNames(code))
+    ?? resolveIcon(manifest, 'char', [SPEAKER_PORTRAITS[code]]);
+}
+
+/** The speaker icon, else the portrait (an NPC's is its chibi). */
+export function portraitIcon(manifest: IconManifest | null, entry: CharacterEntry | null | undefined): string | null {
+  if (!entry) return null;
+  return speakerIcon(manifest, entry.code)
+    ?? resolveIcon(manifest, 'char', [entry.iconPath, `Icon_${entry.code}`]);
 }
 
 /** The standing rig's, else any rig's, else the plain portrait — so a
@@ -52,8 +66,7 @@ export function characterIcon(
 ): string | null {
   const rig = skins.find((s) => s.kind === 'standing') ?? skins[0] ?? null;
   return (rig ? skinIcon(manifest, rig, entry) : null)
-    ?? resolveIcon(manifest, 'char',
-      [entry?.iconPath, entry ? `Icon_${entry.code}` : null]);
+    ?? portraitIcon(manifest, entry);
 }
 
 export { loadIcons };
