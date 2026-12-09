@@ -1,4 +1,4 @@
-import { NavMenu, SiteShell, homeLink, routerLinks, type NavIconName } from '@altterisk/game-hub';
+import { LanguageSuggest, NavMenu, SiteShell, homeLink, routerLinks, type NavIconName } from '@altterisk/game-hub';
 import NextLink from '@/components/appLink';
 import { useRouter } from 'next/router';
 import type { ReactNode } from 'react';
@@ -8,7 +8,7 @@ import { LinkPreview } from '@/components/linkPreview';
 import { SpoilerToggle } from '@/components/spoilers';
 import { SyncButton, SyncConflict } from '@/components/syncButton';
 import { LANGS, rememberLang, useRouteLang, useT, type Lang, type UiKey } from '@/lib/i18n';
-import { hrefFor, localizePath, stripLang } from '@/lib/langPath';
+import { LANG_CODES, hrefFor, localizePath, stripLang } from '@/lib/langPath';
 import { ensureTextTable, uiGameLang } from '@/lib/gameLangStore';
 import { quickSearchEntries, quickSearchSuggest } from '@/lib/quickSearch';
 
@@ -56,23 +56,38 @@ const NAV_GROUPS: { title: UiKey; items: NavItem[] }[] = [
 const nextHome = homeLink(NextLink);
 const nextLinks = routerLinks(NextLink);
 
-function LanguagePicker() {
-  const t = useT();
+/** The one-time language line, each in the language it offers. No Chinese: the browser tag cannot tell Simplified
+ *  from Traditional here, and the site's Chinese is Simplified (the redirect in _document.tsx makes the same call). */
+const SUGGEST = {
+  en: { message: 'This site is also available in English.', switchTo: 'Show English', keep: 'No thanks' },
+  ko: { message: '이 사이트는 한국어로도 볼 수 있습니다.', switchTo: '한국어로 보기', keep: '괜찮습니다' },
+  ja: { message: 'このサイトは日本語でも表示できます。', switchTo: '日本語で表示', keep: 'このままにする' },
+};
+const LANG_CONFIG = { languages: LANG_CODES, savedKey: 'mad.lang' };
+
+/** Remember the choice and open this page in that language, in one render (game text loaded first). */
+function useSwitchLang() {
   const lang = useRouteLang();
   const router = useRouter();
-  // Hover starts the loads the click waits for.
-  const warm = (next: Lang) => {
-    if (next === lang) return;
-    void router.prefetch(localizePath(router.asPath, next));
-    void ensureTextTable(uiGameLang(next));
-  };
-  // Waiting for both keeps the switch to one render instead of chrome first and game text later.
-  const setLang = async (next: Lang) => {
+  return async (next: Lang) => {
     rememberLang(next);
     if (next === lang) return;
     const target = localizePath(router.asPath, next);
     await Promise.all([ensureTextTable(uiGameLang(next)), router.prefetch(target)]);
     void router.push(target, undefined, { scroll: false });
+  };
+}
+
+function LanguagePicker() {
+  const t = useT();
+  const lang = useRouteLang();
+  const router = useRouter();
+  const setLang = useSwitchLang();
+  // Hover starts the loads the click waits for.
+  const warm = (next: Lang) => {
+    if (next === lang) return;
+    void router.prefetch(localizePath(router.asPath, next));
+    void ensureTextTable(uiGameLang(next));
   };
   return (
     <LangMenu<Lang> label={t('language')} value={lang} onChange={(next) => { void setLang(next); }} onWarm={warm}
@@ -82,6 +97,8 @@ function LanguagePicker() {
 
 export default function Layout({ children }: { children: ReactNode }) {
   const router = useRouter();
+  const routeLang = useRouteLang();
+  const switchLang = useSwitchLang();
   const { pathname, asPath, basePath } = router;
   const t = useT();
   const route = stripLang(pathname);
@@ -99,6 +116,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         <NavMenu key={g.title} label={t(g.title)} showActiveLabel renderLink={nextLinks} items={links(g.items)} />
       ))}
       actions={<><SyncButton /><SpoilerToggle /><GameTextPicker /><LanguagePicker /></>}
+      belowBar={<LanguageSuggest config={LANG_CONFIG} current={routeLang} labels={SUGGEST}
+        onSwitch={(next) => { void switchLang(next); }} onKeep={rememberLang} />}
       menu={[{ items: links([HOME]) }, ...NAV_GROUPS.map((g) => ({ title: t(g.title), items: links(g.items) }))]}
       renderLink={nextLinks}
       search={{
