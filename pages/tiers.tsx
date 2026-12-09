@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Button, Flex, Input, Select, Text, Wrap, WrapItem } from '@altterisk/game-hub/ui';
+import { Box, Button, Checkbox, Flex, Input, Select, Text, Wrap, WrapItem } from '@altterisk/game-hub/ui';
 import {
   copyText, FilterChip, LoadState, PageHeader, TierBoard, moveTierItem, placedTierItems, tierListImage, type TierRow,
 } from '@altterisk/game-hub';
@@ -76,6 +76,8 @@ function ListBar({ chars, icons, lang, list }: {
   const setLists = useTiers((s) => s.setLists);
   const setActive = useTiers((s) => s.setActive);
   const updateList = useTiers((s) => s.updateList);
+  const names = useTiers((s) => s.names);
+  const setNames = useTiers((s) => s.setNames);
   const [status, flash] = useStatus();
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState('');
@@ -89,6 +91,7 @@ function ListBar({ chars, icons, lang, list }: {
     const blob = await tierListImage({
       title: name,
       footer: 'MAD Viewer',
+      names,
       rows: list.rows.map((r) => ({
         label: r.label,
         color: r.color,
@@ -145,6 +148,9 @@ function ListBar({ chars, icons, lang, list }: {
         </WrapItem>
         <WrapItem><Button size="xs" variant="outline" onClick={unrankAll}>{t('tierUnrankAll')}</Button></WrapItem>
         <WrapItem><Button size="xs" variant="outline" colorScheme="red" onClick={remove}>{t('partyDelete')}</Button></WrapItem>
+        <WrapItem>
+          <Checkbox size="sm" px={1} isChecked={names} onChange={(e) => setNames(e.target.checked)}>{t('tierShowNames')}</Checkbox>
+        </WrapItem>
         {status && <WrapItem><Text fontSize="xs" color="green.300">{status}</Text></WrapItem>}
       </Wrap>
       <Flex wrap="wrap" gap={2} align="center">
@@ -164,6 +170,7 @@ function Board({ chars, icons, lang, list }: {
 }) {
   const t = useT();
   const updateList = useTiers((s) => s.updateList);
+  const names = useTiers((s) => s.names);
   const spoilerUnit = useSpoilerUnit();
   const [query, setQuery] = useState('');
   const [attribute, setAttribute] = useState<number | null>(null);
@@ -217,12 +224,12 @@ function Board({ chars, icons, lang, list }: {
       itemLabel={(c) => characterName(chars.characters[c], lang) || c}
       renderItem={(c) => {
         const src = charIcon(icons, chars.characters[c]);
-        return src
-          ? <img src={thumbUrl(src)} alt="" loading="lazy" />
-          : <Box as="span" fontSize="0.6rem" p={1} noOfLines={3}>{characterName(chars.characters[c], lang) || c}</Box>;
+        if (src) return <img src={thumbUrl(src)} alt="" loading="lazy" />;
+        return names ? null : <Box as="span" fontSize="0.6rem" p={1} noOfLines={3}>{characterName(chars.characters[c], lang) || c}</Box>;
       }}
       onMove={onMove}
       onRowsChange={onRowsChange}
+      showNames={names}
       poolTools={(
         <Flex direction="column" gap={2}>
           <Input size="sm" maxW={{ base: '100%', md: '18rem' }} value={query} placeholder={t('search')} aria-label={t('search')}

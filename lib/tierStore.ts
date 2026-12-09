@@ -8,16 +8,17 @@ export const TIER_LIST_NAME_MAX = 60;
 
 export type TierListDoc = { id: string; name: string; rows: TierRow[] };
 
-type TierState = { lists: TierListDoc[]; active: string | null };
+type TierState = { lists: TierListDoc[]; active: string | null; names: boolean };
 
 type TierStore = TierState & {
   ready: boolean;
   setLists: (lists: TierListDoc[], active?: string | null) => void;
   setActive: (id: string) => void;
+  setNames: (names: boolean) => void;
   updateList: (id: string, patch: Partial<Omit<TierListDoc, 'id'>>) => void;
 };
 
-const EMPTY: TierState = { lists: [], active: null };
+const EMPTY: TierState = { lists: [], active: null, names: true };
 
 export function newTierList(name = ''): TierListDoc {
   return { id: newTierRowId(), name, rows: defaultTierRows() };
@@ -42,7 +43,7 @@ function sanitize(raw: unknown): TierState {
     return true;
   });
   const active = typeof doc.active === 'string' && ids.has(doc.active) ? doc.active : lists[0]?.id ?? null;
-  return { lists, active };
+  return { lists, active, names: doc.names !== false };
 }
 
 const stored = createPersisted<TierState>({ key: 'mad.tiers', version: 1, empty: () => EMPTY, sanitize });
@@ -51,17 +52,21 @@ export const useTiers = create<TierStore>((set) => ({
   ...EMPTY,
   ready: false,
   setLists: (lists, active) => set((s) => {
-    const next = sanitize({ lists, active: active === undefined ? s.active : active });
+    const next = sanitize({ lists, active: active === undefined ? s.active : active, names: s.names });
     stored.save(next);
     return next;
   }),
   setActive: (id) => set((s) => {
-    stored.save({ lists: s.lists, active: id });
+    stored.save({ lists: s.lists, active: id, names: s.names });
     return { active: id };
+  }),
+  setNames: (names) => set((s) => {
+    stored.save({ lists: s.lists, active: s.active, names });
+    return { names };
   }),
   updateList: (id, patch) => set((s) => {
     const lists = s.lists.map((l) => (l.id === id ? { ...l, ...patch } : l));
-    stored.save({ lists, active: s.active });
+    stored.save({ lists, active: s.active, names: s.names });
     return { lists };
   }),
 }));

@@ -1071,6 +1071,7 @@ export const UI = {
   tierMoveHere: { en: 'Move here: {name}', ko: '여기로 이동: {name}', ja: 'ここへ移動: {name}', zh: '移到此处: {name}' },
   tierList: { en: 'Tier list', ko: '티어 리스트', ja: 'ティアリスト', zh: '梯度表' },
   tierListName: { en: 'Tier list {n}', ko: '티어 리스트 {n}', ja: 'ティアリスト {n}', zh: '梯度表 {n}' },
+  tierShowNames: { en: 'Show names', ko: '이름 표시', ja: '名前を表示', zh: '显示名称' },
   tierNewList: { en: 'New list', ko: '새 리스트', ja: '新しいリスト', zh: '新建列表' },
   tierListNamePlaceholder: { en: 'List name', ko: '리스트 이름', ja: 'リスト名', zh: '列表名称' },
   tierUnrankAll: { en: 'Unrank all', ko: '모두 미배치로', ja: 'すべて未配置に', zh: '全部取消分级' },
