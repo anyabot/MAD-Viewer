@@ -43,14 +43,14 @@ function TiersContent() {
     if (ready && !lists.length) setLists([newTierList()]);
   }, [ready, lists.length, setLists]);
 
-  // Playable characters first, then NPCs that have an icon.
+  // Playable characters first, then NPCs with a picture; an unreleased unit that already talks in the story counts as one.
   const roster = useMemo(() => {
     if (!chars) return [];
     const byName = (a: CharacterEntry, b: CharacterEntry) => characterName(a, lang).localeCompare(characterName(b, lang));
-    const shown = Object.values(chars.characters).filter((e) => !e.unreleased && !spoilerUnit(e.code));
+    const shown = Object.values(chars.characters).filter((e) => e.inStory || (!e.unreleased && !spoilerUnit(e.code)));
     return [
-      ...shown.filter(isPlayable).sort(byName),
-      ...(npcs ? shown.filter((e) => !isPlayable(e) && portraitIcon(icons, e)).sort(byName) : []),
+      ...shown.filter((e) => isPlayable(e) && !e.unreleased).sort(byName),
+      ...(npcs ? shown.filter((e) => (!isPlayable(e) || e.unreleased) && portraitIcon(icons, e)).sort(byName) : []),
     ];
   }, [chars, icons, lang, npcs, spoilerUnit]);
   const shownIds = useMemo(() => new Set(roster.map((e) => e.code)), [roster]);

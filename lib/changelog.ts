@@ -34,10 +34,10 @@ export const RELEASES: Release[] = [
       {
         kind: 'feature',
         text: {
-          en: 'Tier maker under Tools: drag characters into your own tiers (or tap a character, then a tier), rename and recolour the tiers, keep several lists, and save one as an image or share it as a code. Names show under the pictures (switch them off with Show names), and Include NPCs adds 140 NPCs. Tier names can be bold, italic, underlined or struck through.',
-          ko: '도구에 티어 메이커 추가: 캐릭터를 나만의 티어로 끌어다 놓기(또는 캐릭터를 누른 뒤 티어 누르기), 티어 이름·색 변경, 여러 리스트 보관, 이미지로 저장하거나 코드로 공유. 그림 아래 이름 표시(이름 표시로 끄기), NPC 포함으로 NPC 140명 추가. 티어 이름에 굵게·기울임·밑줄·취소선 사용 가능',
-          ja: 'ツールにティアメーカーを追加しました。キャラクターを自分のティアへドラッグ（またはキャラクター、ティアの順にタップ）し、ティアの名前や色を変え、複数のリストを保存して、画像で保存したりコードで共有したりできます。絵の下に名前が出ます（「名前を表示」でオフ）。「NPCを含む」でNPC 140人を追加できます。ティア名は太字・斜体・下線・取り消し線にできます。',
-          zh: '工具中新增梯度表制作: 将角色拖入自己的梯度（或先点角色再点梯度），可修改梯度名称和颜色、保存多个列表，并保存为图片或以代码分享。图片下方显示名称（可用“显示名称”关闭），勾选“包含NPC”可加入140名NPC。梯度名称可设为粗体、斜体、下划线或删除线。',
+          en: 'Tier maker under Tools: drag characters into your own tiers (or tap a character, then a tier), rename and recolour the tiers, keep several lists, and save one as an image or share it as a code. Names show under the pictures (switch them off with Show names), and Include NPCs adds 148 NPCs, including unreleased characters who already appear in the story, such as Mu. Tier names can be bold, italic, underlined or struck through.',
+          ko: '도구에 티어 메이커 추가: 캐릭터를 나만의 티어로 끌어다 놓기(또는 캐릭터를 누른 뒤 티어 누르기), 티어 이름·색 변경, 여러 리스트 보관, 이미지로 저장하거나 코드로 공유. 그림 아래 이름 표시(이름 표시로 끄기), NPC 포함으로 NPC 148명 추가(뮤처럼 아직 출시 전이지만 스토리에 나오는 캐릭터 포함). 티어 이름에 굵게·기울임·밑줄·취소선 사용 가능',
+          ja: 'ツールにティアメーカーを追加しました。キャラクターを自分のティアへドラッグ（またはキャラクター、ティアの順にタップ）し、ティアの名前や色を変え、複数のリストを保存して、画像で保存したりコードで共有したりできます。絵の下に名前が出ます（「名前を表示」でオフ）。「NPCを含む」でNPC 148人を追加できます（ミューのように未実装でもストーリーに登場するキャラクターを含む）。ティア名は太字・斜体・下線・取り消し線にできます。',
+          zh: '工具中新增梯度表制作: 将角色拖入自己的梯度（或先点角色再点梯度），可修改梯度名称和颜色、保存多个列表，并保存为图片或以代码分享。图片下方显示名称（可用“显示名称”关闭），勾选“包含NPC”可加入148名NPC（包括缪这样尚未实装但已在剧情中登场的角色）。梯度名称可设为粗体、斜体、下划线或删除线。',
         },
       },
       {
