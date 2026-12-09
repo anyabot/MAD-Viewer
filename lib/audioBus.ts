@@ -1,16 +1,48 @@
+import { volumeFor, volumeSetting } from '@altterisk/game-hub';
+
+export type AudioKind = 'voice' | 'music' | 'sfx';
+
 // Every viewer player is created here so a recording can tap all of them at once.
 const players = new Set<HTMLAudioElement>();
 const sources = new Map<HTMLAudioElement, MediaElementAudioSourceNode>();
+const kinds = new Map<HTMLAudioElement, AudioKind>();
+const bases = new Map<HTMLAudioElement, number>();
 let context: AudioContext | null = null;
 let capture: MediaStreamAudioDestinationNode | null = null;
+let listening = false;
 
-export function busAudio(): HTMLAudioElement {
+// Sound effects follow the master level only.
+export function mixFor(kind: AudioKind): number {
+  return kind === 'sfx' ? volumeSetting.get().master : volumeFor(kind);
+}
+
+function apply(player: HTMLAudioElement) {
+  player.volume = Math.min(1, Math.max(0, (bases.get(player) ?? 1) * mixFor(kinds.get(player) ?? 'sfx')));
+}
+
+export function busAudio(kind: AudioKind): HTMLAudioElement {
   const player = new Audio();
   // A streamed clip loaded without this is opaque to Web Audio and captures as silence.
   player.crossOrigin = 'anonymous';
   players.add(player);
+  kinds.set(player, kind);
+  apply(player);
+  if (!listening) {
+    listening = true;
+    volumeSetting.subscribe(() => { for (const p of players) apply(p); });
+  }
   if (capture) route(player);
   return player;
+}
+
+// The script's own level (0 to 1); the reader's volume settings are applied on top.
+export function setLevel(player: HTMLAudioElement, level: number) {
+  bases.set(player, Math.min(1, Math.max(0, level)));
+  apply(player);
+}
+
+export function levelOf(player: HTMLAudioElement): number {
+  return bases.get(player) ?? 1;
 }
 
 function route(player: HTMLAudioElement) {

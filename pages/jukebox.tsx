@@ -4,7 +4,7 @@ import {
   Badge, Box, Center, Flex, HStack, IconButton, SimpleGrid, Slider, SliderFilledTrack, SliderThumb,
   SliderTrack, Spinner, Text, VStack,
 } from '@altterisk/game-hub/ui';
-import { Panel } from '@altterisk/game-hub';
+import { Panel, volumeFor, volumeSetting } from '@altterisk/game-hub';
 import { loadSceneAudio } from '@/lib/data';
 import { Jukebox } from '@/lib/jukebox';
 import type { BgmTrack } from '@/lib/sceneAudio';
@@ -49,7 +49,8 @@ function JukeboxContent() {
   const [failed, setFailed] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [repeat, setRepeat] = useState(true);
-  const [volume, setVolume] = useState(0.8);
+  const [levels, setLevels] = volumeSetting.use();
+  const volume = volumeFor('music', levels);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const player = useRef<Jukebox | null>(null);
@@ -77,6 +78,10 @@ function JukeboxContent() {
     }
     return player.current;
   }, [volume, repeat]);
+
+  useEffect(() => {
+    if (player.current) player.current.volume = volume;
+  }, [volume]);
 
   const play = useCallback(async (track: BgmTrack) => {
     const box = jukebox();
@@ -214,11 +219,8 @@ function JukeboxContent() {
               <Text fontSize="xs" color="gray.400" minW="2.5rem">{clock(duration)}</Text>
             </Flex>
             <Slider aria-label={t('jukeboxVolume')} w={{ base: 'full', md: '6rem' }} min={0} max={1}
-              step={0.01} value={volume}
-              onChange={(value) => {
-                setVolume(value);
-                if (player.current) player.current.volume = value;
-              }}>
+              step={0.01} value={levels.music}
+              onChange={(value) => setLevels((p) => ({ ...p, music: value }))}>
               <SliderTrack bg="whiteAlpha.200"><SliderFilledTrack bg="gray.300" /></SliderTrack>
               <SliderThumb boxSize={3} />
             </Slider>

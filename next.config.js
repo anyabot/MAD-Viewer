@@ -10,6 +10,7 @@ const nextConfig = {
   images: { unoptimized: true },
   trailingSlash: true,
   eslint: { ignoreDuringBuilds: false },
+  env: { NEXT_PUBLIC_BUILD_DATE: new Date().toISOString().slice(0, 10) },
 };
 
 module.exports = nextConfig;

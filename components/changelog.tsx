@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import {
   ChangelogDialog as HubChangelogDialog, ReleaseList, type Release,
 } from '@altterisk/game-hub';
-import { isFreshVisitor, markSeen, useShouldShow } from '@/lib/seenStore';
+import { isFreshVisitor, markSeen, restoreSeen, useShouldShow, useUnseenCount } from '@/lib/seenStore';
 import { KIND_LABEL, KIND_ORDER, RELEASES, latestKey, type ChangeKind } from '@/lib/changelog';
 import { pick, useLang, useT, type Lang } from '@/lib/i18n';
 
@@ -47,8 +47,14 @@ export function ChangelogDialog() {
   );
 }
 
+const RELEASE_KEYS = RELEASES.map((r) => `changelog:${r.date}`);
+
+export const useUnseenReleases = () => useUnseenCount(RELEASE_KEYS);
+
 export function ChangelogList() {
   const lang = useLang();
+  // Reading the page clears the menu badge; restoring first keeps the stored record from being overwritten.
+  useEffect(() => { restoreSeen(); markSeen(latestKey()); }, []);
   return <ReleaseList releases={releasesFor(lang)} kindLabel={(k) => pick(KIND_LABEL[k as ChangeKind], lang)} />;
 }
 

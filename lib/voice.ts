@@ -152,7 +152,7 @@ export async function playVoice(index: VoiceIndex | null, voiceId: string, loop 
     if (!cached) download(index, voiceId)?.catch(() => { /* streamed instead */ });
     const sources = cached ? [cached] : await voiceClipUrls(folder, voiceId);
     if (mine !== token) return;
-    if (!audio) audio = busAudio();
+    if (!audio) audio = busAudio('voice');
     audio.loop = loop;
     await playFrom(audio, sources, rate);
   } catch {

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Seo, plainText, useBreadcrumbs } from '@/components/seo';
 import { characterHref } from '@/lib/routes';
+import { hrefFor } from '@/lib/langPath';
 import { characterPaths, characterProps, type CharacterSeo } from '@/lib/pageProps';
 import { useSpoilerGate } from '@/components/spoilers';
 import { useHideSpoilers, useSpoilerFacts } from '@/lib/spoilers';
@@ -24,7 +25,7 @@ import { GameIcon, StarRating } from '@/components/gameIcon';
 import { ShareButton } from '@/components/shareButton';
 import { GameText, Rotation, Skills } from '@/components/skillKit';
 import {
-  Breadcrumbs, EmptyState, InfoBox, LevelControl, LoadState, PageHeader, Panel, TabPanel, UrlTabs, tabParam,
+  Breadcrumbs, EmptyState, InfoBox, LevelControl, LoadState, PageHeader, Panel, TabPanel, UnitNeighbors, UrlTabs, tabParam,
 } from '@altterisk/game-hub';
 import { nextLink } from '@/lib/hubLink';
 import InfusionTree, { bonusText, infusionLabel } from '@/components/infusionTree';
@@ -319,6 +320,9 @@ export default function CharacterPage({ seo }: { seo: CharacterSeo | null }) {
       {head}
       <Breadcrumbs renderLink={nextLink} label={t('navCharacters')}
         items={[{ label: t('navCharacters'), href: '/characters' }, { label: characterName(entry, lang) }]} />
+      <UnitNeighbors listKey="characters" id={entry.code} hrefFor={characterHref} renderLink={nextLink}
+        navigate={(href) => { void router.push(hrefFor(router, href)); }}
+        labels={{ nav: t('neighborsNav'), prev: t('neighborsPrev'), next: t('neighborsNext'), back: t('neighborsBack') }} />
       <PageHeader title={characterName(entry, lang)} id={entry.code}
         art={headerArt && <Box as="img" src={headerArt} alt="" className="mad-header-art" />}
         subtitle={(characterSubName(entry, lang) || altNameEn(entry)) && (

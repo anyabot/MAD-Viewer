@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import NextLink from '@/components/appLink';
+import { TimeLeft, type TimeWindow } from '@altterisk/game-hub/time';
 import {
   Badge, Box, Button, ButtonGroup, Center, Flex, HStack, SimpleGrid, Spinner, Text, VStack, Wrap,
   WrapItem,
@@ -13,10 +14,10 @@ import {
   type IconManifest,
 } from '@/lib/data';
 import {
-  PHASE_LABEL, bannerNames, eventPhase, formatMoment, remaining, zoneLabel, type EventPhase,
+  PHASE_LABEL, bannerNames, eventPhase, formatMoment, zoneLabel, type EventPhase,
 } from '@/lib/events';
 import { gameName, gameText, useGameLang, type GameLang } from '@/lib/gameText';
-import { pick, useLang, useT, type UiKey } from '@/lib/i18n';
+import { pick, text, useLang, useT, type UiKey } from '@/lib/i18n';
 import { hasIcon } from '@/lib/icons';
 import { itemHref } from '@/lib/items';
 import { DROP_ICON_GROUPS } from '@/lib/stages';
@@ -74,6 +75,20 @@ export function TimeControls({ serverTime, onChange }: {
   );
 }
 
+export function EventTimeLeft({ window }: { window: TimeWindow }) {
+  const t = useT();
+  const lang = useLang();
+  return (
+    <TimeLeft window={window}
+      units={{ d: text(lang, 'unitDay'), h: text(lang, 'unitHour'), m: text(lang, 'unitMinute') }}
+      labels={{
+        left: (time) => t('eventsEndsIn', { time }),
+        startsIn: (time) => t('eventsStartsIn', { time }),
+        exchange: (time) => t('eventsExchangeEndsIn', { time }),
+      }} />
+  );
+}
+
 export function EventTiming({ event, now, serverTime }: {
   event: GameEvent; now: number; serverTime: boolean;
 }) {
@@ -85,27 +100,9 @@ export function EventTiming({ event, now, serverTime }: {
       <WrapItem>
         <Badge colorScheme={PHASE_COLOR[phase]} variant="solid">{pick(PHASE_LABEL[phase], lang)}</Badge>
       </WrapItem>
-      {phase === 'running' && (
-        <WrapItem>
-          <Text fontSize="xs" color="gray.300">
-            {t('eventsEndsIn', { time: remaining(Date.parse(event.end) - now, lang) })}
-          </Text>
-        </WrapItem>
-      )}
-      {phase === 'exchange' && (
-        <WrapItem>
-          <Text fontSize="xs" color="gray.300">
-            {t('eventsExchangeEndsIn', { time: remaining(Date.parse(event.end) - now, lang) })}
-          </Text>
-        </WrapItem>
-      )}
-      {phase === 'upcoming' && (
-        <WrapItem>
-          <Text fontSize="xs" color="gray.300">
-            {t('eventsStartsIn', { time: remaining(Date.parse(event.start) - now, lang) })}
-          </Text>
-        </WrapItem>
-      )}
+      <WrapItem>
+        <EventTimeLeft window={{ start: event.start, end: event.end, stagesEnd: event.stagesEnd }} />
+      </WrapItem>
       <WrapItem>
         <Badge colorScheme="blue" textTransform="none" fontWeight="normal">
           {formatMoment(event.start, lang, serverTime)} – {formatMoment(event.end, lang, serverTime)}
