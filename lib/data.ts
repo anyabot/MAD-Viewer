@@ -112,6 +112,8 @@ export type CharacterEntry = {
   unreleased?: boolean;
   /** Scenario-only rig — no base row either, and never fought. */
   storyOnly?: boolean;
+  /** Unreleased, but already speaks in a story chapter that is out. */
+  inStory?: boolean;
   /** ISO date the skins become available; absent once they are listed. */
   skinsLockedUntil?: string;
   /** The id the scripts address this character by, e.g. `dandelion`. */

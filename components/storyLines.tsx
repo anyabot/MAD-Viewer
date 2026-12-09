@@ -3,12 +3,12 @@ import NextLink from '@/components/appLink';
 import { Box, IconButton } from '@altterisk/game-hub/ui';
 import { StoryLines, routerLinks, type StoryLineView } from '@altterisk/game-hub';
 import { RichText, replaceTag, type MarkupRule } from '@altterisk/game-hub/text';
-import { GameIcon } from '@/components/gameIcon';
 import type { CharacterData, IconManifest, StoryLine } from '@/lib/data';
 import type { GameLang } from '@/lib/gameText';
 import { text, useLang, useT } from '@/lib/i18n';
 import { playVoice, type VoiceIndex } from '@/lib/voice';
 import { characterHref } from '@/lib/routes';
+import { portraitIcon, thumbUrl } from '@/lib/icons';
 
 const EMPHASIS = { textEmphasis: 'filled dot', WebkitTextEmphasis: 'filled dot', textEmphasisPosition: 'over right' };
 const nextLinks = routerLinks(NextLink);
@@ -41,6 +41,7 @@ export function SceneLines({ lines, chars, icons, voice, lang }: {
     }
     const entry = line.c ? chars?.characters[line.c] : undefined;
     const playable = entry?.characterType === 1;
+    const face = portraitIcon(icons, entry);
     return {
       kind: 'say',
       text: <LineText text={line.t} />,
@@ -48,9 +49,9 @@ export function SceneLines({ lines, chars, icons, voice, lang }: {
       nameHref: playable && line.c ? characterHref(line.c) : undefined,
       highlight: playable,
       avatar: (
-        <GameIcon manifest={icons} group="char"
-          names={line.c ? [entry?.iconPath, `Icon_${line.c}`] : []}
-          size={8} borderRadius="full" mt={0.5} />
+        face
+          ? <Box as="img" src={thumbUrl(face)} alt="" boxSize={8} objectFit="cover" borderRadius="full" mt={0.5} flexShrink={0} loading="lazy" />
+          : <Box boxSize={8} flexShrink={0} mt={0.5} aria-hidden />
       ),
       action: line.v && voice?.clips[line.v] ? (
         <IconButton aria-label={t('storyPlayVoice')} size="xs" variant="ghost"
