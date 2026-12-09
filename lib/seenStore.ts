@@ -9,3 +9,4 @@ export const resetSeen = seen.reset;
 export const isFreshVisitor = seen.isFresh;
 // Only after `restoreSeen` has run, so a first paint never flashes a notice.
 export const useShouldShow = seen.useShouldShow;
+export const useUnseenCount = seen.useUnseenCount;

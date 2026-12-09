@@ -1,7 +1,7 @@
 // Character dialogue stays independent in `voice.ts`, so muting one channel
 // does not mute the other.
 import { fetchFirst, playFrom, sceneAudioClipUrls } from '@/lib/cdn';
-import { busAudio } from '@/lib/audioBus';
+import { busAudio, levelOf, setLevel } from '@/lib/audioBus';
 
 export type BgmTrack = {
   id: string;
@@ -117,7 +117,7 @@ export async function playSceneSound(
   if (!clip) return;
   const sources = await urls(index, clip);
   if (!sources) return;
-  if (!effect) effect = busAudio();
+  if (!effect) effect = busAudio('sfx');
   try { await playFrom(effect, sources, effectRate); } catch { /* autoplay refusal or unavailable CDN */ }
 }
 
@@ -150,11 +150,11 @@ export async function playSfx(
   const mine = sfxToken;
   const sources = await urls(index, clip);
   if (!sources || mine !== sfxToken) return;
-  const player = sfx.get(clip) ?? busAudio();
+  const player = sfx.get(clip) ?? busAudio('sfx');
   sfx.set(clip, player);
   player.pause();
   player.loop = loop;
-  player.volume = fade > 0 ? 0 : level;
+  setLevel(player, fade > 0 ? 0 : level);
   try { await playFrom(player, sources, effectRate); } catch { return; }
   if (fade > 0) rampVolume(player, level, fade);
 }
@@ -169,12 +169,12 @@ export function stopSfx(clip: string | null = null, fade = 0): void {
 }
 
 function rampVolume(player: HTMLAudioElement, target: number, seconds: number, done?: () => void) {
-  const from = player.volume;
+  const from = levelOf(player);
   const started = performance.now();
   const span = (seconds * 1000) / effectRate;
   const tick = () => {
     const t = Math.min(1, (performance.now() - started) / span);
-    player.volume = from + (target - from) * t;
+    setLevel(player, from + (target - from) * t);
     if (t < 1) requestAnimationFrame(tick);
     else done?.();
   };
@@ -188,7 +188,7 @@ export async function playBgm(
   const level = Math.min(1, Math.max(0, volume));
   if (music && pausedClip === clip && musicClip === clip) {
     pausedClip = null;
-    music.volume = fade > 0 ? 0 : level;
+    setLevel(music, fade > 0 ? 0 : level);
     try { await music.play(); } catch { return; }
     if (fade > 0) fadeVolume(music, level, fade, mine);
     return;
@@ -199,10 +199,10 @@ export async function playBgm(
   musicClip = clip;
   const introUrls = intro ? await urls(index, intro) : null;
   if (mine !== musicToken) return;
-  if (!music) music = busAudio();
+  if (!music) music = busAudio('music');
   const player = music;
   player.pause();
-  player.volume = fade > 0 ? 0 : level;
+  setLevel(player, fade > 0 ? 0 : level);
   player.loop = !introUrls;
   player.onended = introUrls ? () => {
     if (mine !== musicToken) return;
@@ -249,13 +249,13 @@ function fadeVolume(
   player: HTMLAudioElement, target: number, seconds: number, token: number,
   done?: () => void,
 ) {
-  const from = player.volume;
+  const from = levelOf(player);
   const started = performance.now();
   const span = (seconds * 1000) / effectRate;
   const tick = () => {
     if (token !== musicToken) return;
     const t = span > 0 ? Math.min(1, (performance.now() - started) / span) : 1;
-    player.volume = from + (target - from) * t;
+    setLevel(player, from + (target - from) * t);
     if (t < 1) requestAnimationFrame(tick);
     else done?.();
   };

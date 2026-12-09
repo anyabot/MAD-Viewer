@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SAMPLE, count, openSettled, showSpoilers, stored, withheldCode } from './fixtures';
+import { SAMPLE, count, openSettings, openSettled, showSpoilers, stored, withheldCode } from './fixtures';
 
 const tile = (code: string) => `a[href="/character/${code}/"]`;
 const box = 'name or keywords: role:tank star>=3';
@@ -94,6 +94,7 @@ test.describe('/characters', () => {
     await page.getByRole('button', { name: 'Include unreleased' }).click();
     await expect.poll(async () => (await count(page)).total).toBeGreaterThan(before.total);
     await page.reload();
-    await expect(page.getByRole('button', { name: 'Spoilers shown' })).toBeVisible();
+    const settings = await openSettings(page);
+    await expect(settings.getByRole('button', { name: 'Shown', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 });

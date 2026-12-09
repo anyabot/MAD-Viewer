@@ -42,7 +42,6 @@ function EffectsContent() {
   const [skins, setSkins] = useState<SkinListEntry[]>([]);
   const [icons, setIcons] = useState<IconManifest | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [more, setMore] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { query, npcs, unreleased, picked } = useFilters((s) => s.effects);
   const set = useFilters((s) => s.setEffects);
@@ -101,7 +100,28 @@ function EffectsContent() {
         labels={{ clearFilters: t('clearFilters') }} />
       <FilterPanel open={filtersOpen} onToggle={() => setFiltersOpen(!filtersOpen)}
         activeCount={activeFilters}
-        labels={{ filters: t('filtersTitle'), show: t('filtersShow'), hide: t('filtersHide') }}>
+        labels={{ filters: t('filtersTitle'), show: t('filtersShow'), hide: t('filtersHide'), more: t('moreFilters'), fewer: t('filtersFewer') }}
+        more={{
+          summary: EXTRA_GROUPS.map((group) => GROUP_LABEL[group][lang]).join(', '),
+          active: EXTRA_GROUPS.reduce((n, group) => n + (picked[group]?.length ?? 0), 0),
+          content: (
+            <VStack align="stretch" spacing={2}>
+              {EXTRA_GROUPS.map((group) => {
+                const options = facetOptions(scoped, picked, group, lang);
+                if (!options.length) return null;
+                return (
+                  <FilterRow key={group} label={GROUP_LABEL[group][lang]}>
+                    {options.map((option) => (
+                      <Chip key={option.value} option={option}
+                        active={(picked[group] ?? []).includes(option.value)}
+                        onClick={() => toggle(group, option.value)} />
+                    ))}
+                  </FilterRow>
+                );
+              })}
+            </VStack>
+          ),
+        }}>
       <VStack align="stretch" spacing={2}>
         {EFFECT_SECTIONS.map((section) => {
           const options = effects.filter((o) => effectSection(o.value) === section);
@@ -126,26 +146,7 @@ function EffectsContent() {
           </FilterRow>
         )}
 
-        {more && EXTRA_GROUPS.map((group) => {
-          const options = facetOptions(scoped, picked, group, lang);
-          if (!options.length) return null;
-          return (
-            <FilterRow key={group} label={GROUP_LABEL[group][lang]}>
-              {options.map((option) => (
-                <Chip key={option.value} option={option}
-                  active={(picked[group] ?? []).includes(option.value)}
-                  onClick={() => toggle(group, option.value)} />
-              ))}
-            </FilterRow>
-          );
-        })}
-
         <Wrap spacing={2} align="center" pt={1}>
-          <WrapItem>
-            <FilterChip active={more} onClick={() => setMore(!more)}>
-              <Text>{t('moreFilters')}</Text>
-            </FilterChip>
-          </WrapItem>
           <WrapItem>
             <FilterChip active={npcs} onClick={() => set({ npcs: !npcs })}>
               <Text>{t('includeNpcs')}</Text>

@@ -1,39 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
-import {
-  Box, Button, useToast, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalOverlay,
-} from '@altterisk/game-hub/ui';
+import { SegmentedButtons, SettingRow } from '@altterisk/game-hub';
+import { Box, Button, Flex, Text, useToast } from '@altterisk/game-hub/ui';
 import { useT } from '@/lib/i18n';
 import { hrefFor } from '@/lib/langPath';
 import { useSpoilers } from '@/lib/spoilers';
 
-export function SpoilerToggle() {
+export function SpoilerSetting() {
   const t = useT();
   const { show, setShow } = useSpoilers();
   const [asking, setAsking] = useState(false);
   const cancelRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (asking) cancelRef.current?.focus(); }, [asking]);
   return (
-    <>
-      <Box as="button" px={2.5} py={1.5} borderRadius="lg" fontSize="xs" borderWidth="1px"
-        borderColor={show ? 'red.400' : 'whiteAlpha.200'} bg={show ? 'red.900' : 'blackAlpha.300'}
-        color={show ? 'red.200' : 'gray.400'} aria-pressed={show} title={t('spoilersHint')}
-        onClick={() => (show ? setShow(false) : setAsking(true))}>
-        {show ? t('spoilersOn') : t('spoilersOff')}
-      </Box>
-      <Modal isOpen={asking} initialFocusRef={cancelRef} onClose={() => setAsking(false)} isCentered>
-        <ModalOverlay />
-        <ModalContent mx={4}>
-          <ModalHeader>{t('spoilersConfirmTitle')}</ModalHeader>
-          <ModalBody>{t('spoilersConfirmBody')}</ModalBody>
-          <ModalFooter gap={2}>
+    <SettingRow label={t('settingsSpoilers')} hint={t('spoilersHint')}>
+      <SegmentedButtons label={t('settingsSpoilers')} selected={show ? 'on' : 'off'}
+        options={[{ value: 'off', label: t('settingsHidden') }, { value: 'on', label: t('settingsShown') }]}
+        onToggle={(v) => {
+          if (v === 'off') { setAsking(false); setShow(false); } else if (!show) setAsking(true);
+        }} />
+      {asking && (
+        <Box role="alertdialog" aria-label={t('spoilersConfirmTitle')} mt={2} p={3} borderWidth="1px" borderColor="red.400"
+          borderRadius="md" bg="blackAlpha.300" fontSize="sm">
+          <Text fontWeight="bold" mb={1}>{t('spoilersConfirmTitle')}</Text>
+          <Text color="gray.300" mb={3}>{t('spoilersConfirmBody')}</Text>
+          <Flex gap={2} justify="flex-end">
             <Button ref={cancelRef} size="sm" onClick={() => setAsking(false)}>{t('planCancel')}</Button>
             <Button size="sm" colorScheme="red" onClick={() => { setShow(true); setAsking(false); }}>
               {t('spoilersConfirm')}
             </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
-    </>
+          </Flex>
+        </Box>
+      )}
+    </SettingRow>
   );
 }
 

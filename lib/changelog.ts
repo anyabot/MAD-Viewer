@@ -28,6 +28,39 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-10',
+    title: { en: 'Settings and art-first cards', ko: '설정과 그림 중심 카드', ja: '設定とイラスト中心のカード', zh: '设置与以立绘为主的卡片' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'One Settings panel (the gear in the top bar, or in the menu on phones) holds spoilers, language and game text, plus motion, high contrast, internal IDs and one volume for voice lines and music across the viewer, story, lobby and jukebox.',
+          ko: '상단 바의 톱니바퀴(휴대폰은 메뉴 안)에 설정을 모았습니다: 스포일러, 언어, 게임 텍스트, 움직임, 고대비, 내부 ID, 그리고 뷰어·스토리·로비·주크박스에 함께 적용되는 보이스·음악 음량.',
+          ja: '上部バーの歯車（スマホではメニュー内）に設定をまとめました。ネタバレ、言語、ゲームテキスト、モーション、ハイコントラスト、内部ID、そしてビューア・ストーリー・ロビー・ジュークボックス共通のボイスと音楽の音量。',
+          zh: '设置集中到顶栏的齿轮（手机在菜单中）：剧透、语言、游戏文本、动态效果、高对比度、内部ID，以及查看器、剧情、大厅和点唱机共用的语音与音乐音量。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Character cards show the art first, framed by rarity (silver, gold, prism), with element, role, stars and faction in one row under the name. Position, Division, Artist and Faction filters sit behind More filters, and a character opened from the list has Previous and Next (also the ← → keys).',
+          ko: '캐릭터 카드는 그림이 먼저 보이고 등급별 테두리(은·금·프리즘)를 두르며, 속성·역할·성급·소속은 이름 아래 한 줄에 모였습니다. 포지션·분대·일러스트·소속 필터는 필터 더보기로 옮겼고, 목록에서 연 캐릭터 페이지에는 이전·다음(← → 키도 가능)이 생겼습니다.',
+          ja: 'キャラクターカードはイラストを大きく見せ、等級ごとの枠（銀・金・プリズム）で囲み、属性・ロール・★・所属を名前の下の1行にまとめました。ポジション・分隊・イラスト・所属のフィルターは「その他のフィルター」へ移り、一覧から開いたキャラクターページには「前へ」「次へ」（← →キーも可）が付きました。',
+          zh: '角色卡片以立绘为主，按稀有度加边框（银、金、棱彩），属性、职责、星级和阵营集中在名称下方一行。站位、分队、画师和阵营筛选移至“更多筛选”，从列表打开的角色页面可用“上一个”“下一个”（也可按 ← →）。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Running events, banners and quest events show a bar of the time left. The story player can hide its UI (tap the scene to bring it back). The menu marks updates you have not read yet, under What’s new.',
+          ko: '진행 중인 이벤트·픽업·퀘스트 이벤트에 남은 시간 막대가 표시됩니다. 스토리 플레이어에서 UI를 숨길 수 있습니다(장면을 누르면 다시 표시). 메뉴의 새로운 소식에 아직 안 본 업데이트 수가 표시됩니다.',
+          ja: '開催中のイベント・ピックアップ・クエストイベントに残り時間のバーが付きました。ストーリープレイヤーでUIを非表示にできます（シーンをタップすると戻ります）。メニューの「新着情報」に未読の更新数が表示されます。',
+          zh: '进行中的活动、卡池和任务活动显示剩余时间条。剧情播放器可隐藏UI（点击场景即可恢复）。菜单中的“更新内容”会标出尚未阅读的更新。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-09',
     title: { en: 'Tier maker', ko: '티어 메이커', ja: 'ティアメーカー', zh: '梯度表制作' },
     entries: [

@@ -9,7 +9,7 @@ export function GameTextPicker() {
   const choice = useGameLangStore((s) => s.choice);
   const setChoice = useGameLangStore((s) => s.setChoice);
   return (
-    <LangMenu<GameLangChoice> label={t('gameText')} value={choice} onChange={setChoice}
+    <LangMenu<GameLangChoice> label={t('gameText')} value={choice} onChange={setChoice} showLabel={false}
       options={[
         { value: 'auto', label: t('gameTextAuto'), flag: uiGameLang(lang) },
         ...GAME_LANGS.map((l) => ({ value: l.value, label: l.label, flag: l.value })),

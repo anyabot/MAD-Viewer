@@ -48,6 +48,7 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
   const [fxIndex, setFxIndex] = useState<FxIndex | null>(null);
   const [bark, setBark] = useState<StoryBark | null>(null);
   const [theater, setTheater] = useState(false);
+  const [uiHidden, setUiHidden] = useState(false);
   const soundRef = useRef(sound);
   soundRef.current = sound;
 
@@ -244,10 +245,13 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
       <Box ref={frameRef} {...(theater ? THEATER_FRAME : {})}>
         {theater && <style>{THEATER_CSS}</style>}
         <Box position="relative" w={theater ? undefined : '100%'} bg="black" borderRadius={theater ? undefined : 'md'} overflow="hidden"
-          className={theater ? 'mad-story-theater-stage' : undefined} style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }} onClick={advance} cursor="pointer" userSelect="none">
+          className={theater ? 'mad-story-theater-stage' : undefined} style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
+          onClick={uiHidden ? () => setUiHidden(false) : advance} cursor="pointer" userSelect="none">
           <Box ref={hostRef} position="absolute" inset={0} />
-          <GameUi line={line && { ...line, text: printed, waiting: shown >= line.text.length }} choices={choices} place={place}
-            fx={fxIndex} printerRef={printerRef} bark={bark && { icon: bark.icon, side: bark.side, text: gameText(bark.text ?? undefined, lang) }} />
+          {!uiHidden && (
+            <GameUi line={line && { ...line, text: printed, waiting: shown >= line.text.length }} choices={choices} place={place}
+              fx={fxIndex} printerRef={printerRef} bark={bark && { icon: bark.icon, side: bark.side, text: gameText(bark.text ?? undefined, lang) }} />
+          )}
           {state === 'loading' && <Center position="absolute" inset={0}><Spinner /></Center>}
           {state === 'done' && (
             <Center position="absolute" inset={0} bg="blackAlpha.600">
@@ -265,6 +269,9 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
       <Flex gap={2} wrap="wrap" align="center">
         <Button size="xs" variant="outline" onClick={() => setRun((n) => n + 1)}>{t('storyReplay')}</Button>
         <Button size="xs" variant="outline" onClick={enterTheater}>{t('rowTheatre')}</Button>
+        <Button size="xs" variant={uiHidden ? 'solid' : 'outline'} aria-pressed={uiHidden} onClick={() => setUiHidden(!uiHidden)}>
+          {t('storyHideUi')}
+        </Button>
         <Button size="xs" variant={sound ? 'solid' : 'outline'}
           onClick={() => {
             soundRef.current = !sound;

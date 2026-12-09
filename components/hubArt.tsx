@@ -5,6 +5,7 @@ import {
 import { CanvasStage } from '@altterisk/game-hub/viewer';
 import { useEffect, useRef, useState } from 'react';
 
+import { mixFor } from '@/lib/audioBus';
 import { playFrom, voiceClipUrls } from '@/lib/cdn';
 import type { HubArt, HubClip, HubImage, HubPhoto, HubPlaced, HubRoom } from '@/lib/data';
 import { useT } from '@/lib/i18n';
@@ -223,7 +224,11 @@ export function HubRoomView({ room }: { room: HubRoom }) {
       const fire = (clip: HubClip, from: number, to: number) => {
         for (const event of clip.events ?? []) {
           if (event.time < from || event.time >= to) continue;
-          if (event.name === 'PlaySFXByIndex' && sounds[event.int]) void new Audio(sounds[event.int]).play().catch(() => {});
+          if (event.name === 'PlaySFXByIndex' && sounds[event.int]) {
+            const sound = new Audio(sounds[event.int]);
+            sound.volume = mixFor('sfx');
+            void sound.play().catch(() => {});
+          }
           if (event.name === 'OnTransitionClosed' && !state.applied) {
             state.applied = true;
             state.displayed = state.selected;
@@ -232,7 +237,7 @@ export function HubRoomView({ room }: { room: HubRoom }) {
           }
           if (event.name === 'PlayTransitionVoice' && room.voices.ids.length) {
             const id = room.voices.ids[Math.floor(Math.random() * room.voices.ids.length)];
-            void voiceClipUrls(room.voices.folder, id).then((list) => playFrom(voice, list));
+            void voiceClipUrls(room.voices.folder, id).then((list) => { voice.volume = mixFor('voice'); return playFrom(voice, list); });
           }
         }
       };
