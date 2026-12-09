@@ -15,8 +15,10 @@ import {
   TIER_LIST_NAME_MAX, newTierList, readTierCode, tierShareCode, useTiers, type TierListDoc,
 } from '@/lib/tierStore';
 
+// Story-only characters have just their dialogue thumbnail.
 const charIcon = (icons: IconManifest | null, e: CharacterEntry | undefined) =>
-  resolveIcon(icons, 'char', [e?.iconPath, e ? `Icon_${e.code}` : null]);
+  resolveIcon(icons, 'char', [e?.iconPath, e ? `Icon_${e.code}` : null])
+  ?? (e ? resolveIcon(icons, 'skin', [`Thumbnail_Icon_ST_${e.code}`, `Thumbnail_ST_${e.code}`]) : null);
 
 const fileName = (name: string) => `${name.replace(/[\\/:*?"<>|]+/g, '_') || 'tier-list'}.png`;
 
@@ -35,6 +37,8 @@ function TiersContent() {
   const lists = useTiers((s) => s.lists);
   const active = useTiers((s) => s.active);
   const setLists = useTiers((s) => s.setLists);
+  const npcs = useTiers((s) => s.npcs);
+  const spoilerUnit = useSpoilerUnit();
 
   useEffect(() => {
     loadCharacters().then(setChars).catch((e) => setError(String(e)));
@@ -44,6 +48,18 @@ function TiersContent() {
     if (ready && !lists.length) setLists([newTierList()]);
   }, [ready, lists.length, setLists]);
 
+  // Playable characters first, then NPCs that have an icon.
+  const roster = useMemo(() => {
+    if (!chars) return [];
+    const byName = (a: CharacterEntry, b: CharacterEntry) => characterName(a, lang).localeCompare(characterName(b, lang));
+    const shown = Object.values(chars.characters).filter((e) => !e.unreleased && !spoilerUnit(e.code));
+    return [
+      ...shown.filter(isPlayable).sort(byName),
+      ...(npcs ? shown.filter((e) => !isPlayable(e) && charIcon(icons, e)).sort(byName) : []),
+    ];
+  }, [chars, icons, lang, npcs, spoilerUnit]);
+  const shownIds = useMemo(() => new Set(roster.map((e) => e.code)), [roster]);
+
   const list = lists.find((l) => l.id === active) ?? lists[0];
   if (error || !chars || !list) {
     return <LoadState loading={!error} error={error} labels={{ loading: t('loading'), error }} />;
@@ -51,8 +67,8 @@ function TiersContent() {
   return (
     <Flex direction="column" gap={4}>
       <PageHeader title={t('navTiers')} />
-      <ListBar chars={chars} icons={icons} lang={lang} list={list} />
-      <Board key={list.id} chars={chars} icons={icons} lang={lang} list={list} />
+      <ListBar chars={chars} icons={icons} lang={lang} list={list} shownIds={shownIds} />
+      <Board key={list.id} chars={chars} icons={icons} lang={lang} list={list} roster={roster} shownIds={shownIds} />
     </Flex>
   );
 }
@@ -68,8 +84,8 @@ function useStatus(): [string, (text: string) => void] {
   }];
 }
 
-function ListBar({ chars, icons, lang, list }: {
-  chars: CharacterData; icons: IconManifest | null; lang: Lang; list: TierListDoc;
+function ListBar({ chars, icons, lang, list, shownIds }: {
+  chars: CharacterData; icons: IconManifest | null; lang: Lang; list: TierListDoc; shownIds: Set<string>;
 }) {
   const t = useT();
   const lists = useTiers((s) => s.lists);
@@ -78,6 +94,8 @@ function ListBar({ chars, icons, lang, list }: {
   const updateList = useTiers((s) => s.updateList);
   const names = useTiers((s) => s.names);
   const setNames = useTiers((s) => s.setNames);
+  const npcs = useTiers((s) => s.npcs);
+  const setNpcs = useTiers((s) => s.setNpcs);
   const [status, flash] = useStatus();
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState('');
@@ -95,7 +113,7 @@ function ListBar({ chars, icons, lang, list }: {
       rows: list.rows.map((r) => ({
         label: r.label,
         color: r.color,
-        items: r.items.filter((c) => chars.characters[c]).map((c) => ({
+        items: r.items.filter((c) => shownIds.has(c)).map((c) => ({
           src: charIcon(icons, chars.characters[c]), label: characterName(chars.characters[c], lang),
         })),
       })),
@@ -112,6 +130,7 @@ function ListBar({ chars, icons, lang, list }: {
     }
     setImportFailed(false);
     setCode('');
+    if (doc.rows.some((r) => r.items.some((c) => !isPlayable(chars.characters[c])))) setNpcs(true);
     add(doc);
   };
   const unrankAll = () => {
@@ -151,6 +170,9 @@ function ListBar({ chars, icons, lang, list }: {
         <WrapItem>
           <Checkbox size="sm" px={1} isChecked={names} onChange={(e) => setNames(e.target.checked)}>{t('tierShowNames')}</Checkbox>
         </WrapItem>
+        <WrapItem>
+          <Checkbox size="sm" px={1} isChecked={npcs} onChange={(e) => setNpcs(e.target.checked)}>{t('includeNpcs')}</Checkbox>
+        </WrapItem>
         {status && <WrapItem><Text fontSize="xs" color="green.300">{status}</Text></WrapItem>}
       </Wrap>
       <Flex wrap="wrap" gap={2} align="center">
@@ -165,21 +187,16 @@ function ListBar({ chars, icons, lang, list }: {
   );
 }
 
-function Board({ chars, icons, lang, list }: {
-  chars: CharacterData; icons: IconManifest | null; lang: Lang; list: TierListDoc;
+function Board({ chars, icons, lang, list, roster, shownIds }: {
+  chars: CharacterData; icons: IconManifest | null; lang: Lang; list: TierListDoc; roster: CharacterEntry[]; shownIds: Set<string>;
 }) {
   const t = useT();
   const updateList = useTiers((s) => s.updateList);
   const names = useTiers((s) => s.names);
-  const spoilerUnit = useSpoilerUnit();
   const [query, setQuery] = useState('');
   const [attribute, setAttribute] = useState<number | null>(null);
   const [role, setRole] = useState<number | null>(null);
 
-  const roster = useMemo(() => Object.values(chars.characters)
-    .filter((e) => isPlayable(e) && !e.unreleased && !spoilerUnit(e.code))
-    .sort((a, b) => characterName(a, lang).localeCompare(characterName(b, lang))), [chars, lang, spoilerUnit]);
-  const shownIds = useMemo(() => new Set(roster.map((e) => e.code)), [roster]);
   const rows = useMemo(() => list.rows.map((r) => ({ ...r, items: r.items.filter((c) => shownIds.has(c)) })), [list.rows, shownIds]);
   const placed = placedTierItems(list.rows);
   const q = query.trim().toLowerCase();
@@ -193,7 +210,7 @@ function Board({ chars, icons, lang, list }: {
     Object.entries(table).filter(([id]) => roster.some((e) => String(e[key]) === id));
 
   const setRows = (next: TierRow[]) => updateList(list.id, { rows: next });
-  // A hidden (spoiler) unit keeps its place: positions count only what the board shows.
+  // A hidden (spoiler or NPC) unit keeps its place: positions count only what the board shows.
   const onMove = (id: string, row: string | null, index: number) => {
     const target = row === null ? undefined : list.rows.find((r) => r.id === row);
     const shown = target?.items.filter((c) => c !== id && shownIds.has(c)) ?? [];

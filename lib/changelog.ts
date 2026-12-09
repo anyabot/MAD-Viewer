@@ -34,10 +34,10 @@ export const RELEASES: Release[] = [
       {
         kind: 'feature',
         text: {
-          en: 'Tier maker under Tools: drag characters into your own tiers (or tap a character, then a tier), rename and recolour the tiers, keep several lists, and save one as an image or share it as a code.',
-          ko: '도구에 티어 메이커 추가: 캐릭터를 나만의 티어로 끌어다 놓기(또는 캐릭터를 누른 뒤 티어 누르기), 티어 이름·색 변경, 여러 리스트 보관, 이미지로 저장하거나 코드로 공유',
-          ja: 'ツールにティアメーカーを追加しました。キャラクターを自分のティアへドラッグ（またはキャラクター、ティアの順にタップ）し、ティアの名前や色を変え、複数のリストを保存して、画像で保存したりコードで共有したりできます。',
-          zh: '工具中新增梯度表制作: 将角色拖入自己的梯度（或先点角色再点梯度），可修改梯度名称和颜色、保存多个列表，并保存为图片或以代码分享。',
+          en: 'Tier maker under Tools: drag characters into your own tiers (or tap a character, then a tier), rename and recolour the tiers, keep several lists, and save one as an image or share it as a code. Names show under the pictures (switch them off with Show names), and Include NPCs adds 140 NPCs.',
+          ko: '도구에 티어 메이커 추가: 캐릭터를 나만의 티어로 끌어다 놓기(또는 캐릭터를 누른 뒤 티어 누르기), 티어 이름·색 변경, 여러 리스트 보관, 이미지로 저장하거나 코드로 공유. 그림 아래 이름 표시(이름 표시로 끄기), NPC 포함으로 NPC 140명 추가',
+          ja: 'ツールにティアメーカーを追加しました。キャラクターを自分のティアへドラッグ（またはキャラクター、ティアの順にタップ）し、ティアの名前や色を変え、複数のリストを保存して、画像で保存したりコードで共有したりできます。絵の下に名前が出ます（「名前を表示」でオフ）。「NPCを含む」でNPC 140人を追加できます。',
+          zh: '工具中新增梯度表制作: 将角色拖入自己的梯度（或先点角色再点梯度），可修改梯度名称和颜色、保存多个列表，并保存为图片或以代码分享。图片下方显示名称（可用“显示名称”关闭），勾选“包含NPC”可加入140名NPC。',
         },
       },
     ],
