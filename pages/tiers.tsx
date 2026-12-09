@@ -7,18 +7,13 @@ import { saveBlob } from '@altterisk/game-hub/persist';
 import { Seo } from '@/components/seo';
 import { GameIcon } from '@/components/gameIcon';
 import { characterName, isPlayable, typeLabel } from '@/lib/characters';
-import { resolveIcon, thumbUrl } from '@/lib/icons';
+import { portraitIcon, thumbUrl } from '@/lib/icons';
 import { useLang, useT, type Lang } from '@/lib/i18n';
 import { loadCharacters, loadIcons, type CharacterData, type CharacterEntry, type IconManifest } from '@/lib/data';
 import { useSpoilerUnit } from '@/lib/spoilers';
 import {
   TIER_LIST_NAME_MAX, newTierList, readTierCode, tierShareCode, useTiers, type TierListDoc,
 } from '@/lib/tierStore';
-
-// Story-only characters have just their dialogue thumbnail.
-const charIcon = (icons: IconManifest | null, e: CharacterEntry | undefined) =>
-  resolveIcon(icons, 'char', [e?.iconPath, e ? `Icon_${e.code}` : null])
-  ?? (e ? resolveIcon(icons, 'skin', [`Thumbnail_Icon_ST_${e.code}`, `Thumbnail_ST_${e.code}`]) : null);
 
 const fileName = (name: string) => `${name.replace(/[\\/:*?"<>|]+/g, '_') || 'tier-list'}.png`;
 
@@ -55,7 +50,7 @@ function TiersContent() {
     const shown = Object.values(chars.characters).filter((e) => !e.unreleased && !spoilerUnit(e.code));
     return [
       ...shown.filter(isPlayable).sort(byName),
-      ...(npcs ? shown.filter((e) => !isPlayable(e) && charIcon(icons, e)).sort(byName) : []),
+      ...(npcs ? shown.filter((e) => !isPlayable(e) && portraitIcon(icons, e)).sort(byName) : []),
     ];
   }, [chars, icons, lang, npcs, spoilerUnit]);
   const shownIds = useMemo(() => new Set(roster.map((e) => e.code)), [roster]);
@@ -114,7 +109,7 @@ function ListBar({ chars, icons, lang, list, shownIds }: {
         label: r.label,
         color: r.color,
         items: r.items.filter((c) => shownIds.has(c)).map((c) => ({
-          src: charIcon(icons, chars.characters[c]), label: characterName(chars.characters[c], lang),
+          src: portraitIcon(icons, chars.characters[c]), label: characterName(chars.characters[c], lang),
         })),
       })),
     });
@@ -240,7 +235,7 @@ function Board({ chars, icons, lang, list, roster, shownIds }: {
       pool={pool}
       itemLabel={(c) => characterName(chars.characters[c], lang) || c}
       renderItem={(c) => {
-        const src = charIcon(icons, chars.characters[c]);
+        const src = portraitIcon(icons, chars.characters[c]);
         if (src) return <img src={thumbUrl(src)} alt="" loading="lazy" />;
         return names ? null : <Box as="span" fontSize="0.6rem" p={1} noOfLines={3}>{characterName(chars.characters[c], lang) || c}</Box>;
       }}
@@ -268,6 +263,7 @@ function Board({ chars, icons, lang, list, roster, shownIds }: {
         removeConfirm: (name, n) => t('tierRemoveConfirm', { name, n }),
         selected: (name) => t('tierSelected', { name }),
         moveHere: (name) => t('tierMoveHere', { name }),
+        format: t('tierFormat'), bold: t('tierBold'), italic: t('tierItalic'), underline: t('tierUnderline'), strike: t('tierStrike'),
       }}
     />
   );
