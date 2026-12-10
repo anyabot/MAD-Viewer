@@ -36,6 +36,7 @@ export class StoryCutscene {
   private tick: (() => void) | null = null;
   alpha = 0;
   visible = false;
+  fade = 0;
   ready: Promise<void>;
 
   constructor(private readonly stage: StoryStage, readonly id: string, rig: string) {

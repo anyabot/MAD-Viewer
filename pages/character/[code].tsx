@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import { Seo, plainText, useBreadcrumbs } from '@/components/seo';
 import { characterHref } from '@/lib/routes';
 import { hrefFor } from '@/lib/langPath';
@@ -9,7 +10,7 @@ import { useHideSpoilers, useSpoilerFacts } from '@/lib/spoilers';
 import { createPersisted } from '@altterisk/game-hub/persist';
 import NextLink from '@/components/appLink';
 import {
-  Badge, Box, Flex, Grid, HStack, Popover, PopoverBody,
+  Badge, Box, Button, Flex, Grid, HStack, Popover, PopoverBody,
   PopoverContent, PopoverTrigger, Portal, SimpleGrid, Text, VStack, Wrap,
   WrapItem, useMediaQuery,
 } from '@altterisk/game-hub/ui';
@@ -47,10 +48,12 @@ import {
 } from '@/lib/characters';
 import { dataText, useLang, useT, type Lang, type UiKey } from '@/lib/i18n';
 import {
-  KIND_COLOR, KIND_LABEL, loadBondIndex, loadCharacters, loadGrowth, loadIcons, loadSdIndex, loadSkinList,
-  type BondIndex, type CharacterData, type CharacterEntry, type IconManifest,
+  KIND_COLOR, KIND_LABEL, loadBondIndex, loadCharacters, loadGrowth, loadIcons, loadSdIndex, loadSkinList, loadStoryScript,
+  type StoryPart, type BondIndex, type CharacterData, type CharacterEntry, type IconManifest,
   type GrowthData, type SdIndex, type SkinListEntry,
 } from '@/lib/data';
+
+const StoryPlayer = dynamic(() => import('@/components/storyPlayer'), { ssr: false });
 
 const INFO_TABLES: TypeTable[] = ['attribute', 'role', 'position', 'division', 'faction'];
 
@@ -612,8 +615,33 @@ function DateVenues({ entry, data, icons }: {
 }) {
   const t = useT();
   const lang = useLang();
+  const [course, setCourse] = useState<number[]>([]);
+  const [parts, setParts] = useState<StoryPart[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { setCourse([]); setParts(null); setFailed(false); }, [entry.code]);
   const regions = datePlacesOf(entry, data.places).filter((r) => r.places.length);
+  const scripted = !!entry.datePlaces?.length;
   if (!regions.length) return null;
+  const pick = (id: number) => {
+    setParts(null);
+    setCourse((now) => (now.includes(id) ? now.filter((x) => x !== id) : now.length < 3 ? [...now, id] : now));
+  };
+  // The date script opens one section per venue in `datePlaces` order; the course runs start, venues joined by move, end.
+  const play = async () => {
+    const script = `relationshipstory/${entry.code.toLowerCase()}/${entry.code.toLowerCase()}_anymeet`;
+    try {
+      const data = await loadStoryScript(script);
+      const labels = data.commands.filter((c) => c.class === 'Label' && c.label && !['start', 'move', 'end'].includes(c.label))
+        .map((c) => c.label as string);
+      const order = entry.datePlaces ?? [];
+      if (labels.length !== order.length) throw new Error('label count');
+      const venues = course.map((id) => labels[order.indexOf(id)]);
+      setFailed(false);
+      setParts([{ script, labels: ['start', ...venues.flatMap((v, i) => (i ? ['move', v] : [v])), 'end'] }]);
+    } catch {
+      setFailed(true);
+    }
+  };
   return (
     <>
       {regions.map(({ division, places }) => {
@@ -621,21 +649,42 @@ function DateVenues({ entry, data, icons }: {
         return (
           <Panel key={division} title={t('panelDateVenues')}
             note={`${typeLabel(row, lang) || division} · ${places.length}`}>
-            <Wrap spacing={2}>
-              {places.map((place) => (
-                <WrapItem key={place.id}>
-                  <VStack spacing={1} w="72px"
-                    title={dataText(lang, place.desc, place.descEn) || undefined}>
-                    <GameIcon manifest={icons} group="place" name={place.thumbnail}
-                      size="auto" w="72px" h="44px" borderRadius="sm" reserve={false} />
-                    <Text fontSize="0.65rem" color="gray.400" noOfLines={2}
-                      textAlign="center">
-                      {dataText(lang, place.name, place.nameEn) || place.id}
-                    </Text>
-                  </VStack>
-                </WrapItem>
-              ))}
-            </Wrap>
+            <VStack align="stretch" spacing={3}>
+              <Wrap spacing={2}>
+                {places.map((place) => {
+                  const slot = course.indexOf(place.id);
+                  return (
+                    <WrapItem key={place.id}>
+                      <VStack as={scripted ? 'button' : 'div'} spacing={1} w="72px" position="relative"
+                        title={dataText(lang, place.desc, place.descEn) || undefined}
+                        {...(scripted ? { onClick: () => pick(place.id), 'aria-pressed': slot >= 0, cursor: 'pointer' } : {})}>
+                        <Box borderWidth="2px" borderRadius="md" borderColor={slot >= 0 ? 'accent.400' : 'transparent'}>
+                          <GameIcon manifest={icons} group="place" name={place.thumbnail}
+                            size="auto" w="68px" h="42px" borderRadius="sm" reserve={false} />
+                        </Box>
+                        {slot >= 0 && (
+                          <Badge position="absolute" top={0.5} left={0.5} colorScheme="pink" fontSize="0.6rem">{slot + 1}</Badge>
+                        )}
+                        <Text fontSize="0.65rem" color={slot >= 0 ? 'gray.100' : 'gray.400'} noOfLines={2}
+                          textAlign="center">
+                          {dataText(lang, place.name, place.nameEn) || place.id}
+                        </Text>
+                      </VStack>
+                    </WrapItem>
+                  );
+                })}
+              </Wrap>
+              {scripted && (
+                <Flex gap={2} align="center" wrap="wrap">
+                  <Button size="xs" variant="outline" colorScheme="pink" isDisabled={!course.length} onClick={() => { void play(); }}>
+                    {t('datePlay')}
+                  </Button>
+                  <Text fontSize="xs" color="gray.500">{t('dateCourseHint')}</Text>
+                  {failed && <Text fontSize="xs" color="red.400">{t('dateMissing')}</Text>}
+                </Flex>
+              )}
+              {parts && <StoryPlayer key={JSON.stringify(parts)} parts={parts} />}
+            </VStack>
           </Panel>
         );
       })}

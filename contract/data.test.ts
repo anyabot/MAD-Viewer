@@ -7,7 +7,7 @@ import { ICONS, exists, jsonFiles, read } from './source';
 
 const ROOT_FILES = new Set(['index', 'fx', 'battles']);
 // the game's own scripts name these, and no build ships them
-const NOT_IN_GAME = new Set(['se_force_02', 'se_']);
+const NOT_IN_GAME = new Set(['se_force_02', 'se_', 'sse_drum_01', 'se_shock_014', 'se_net_01', 'se_boil_02']);
 const CUTSCENE_PREFIX: Record<string, (id: string) => string> = {
   DesireCommand: (id) => `DesireAndAffections/${id}/desire`,
   PleasureCommand: (id) => `Pleasures/${id}`,

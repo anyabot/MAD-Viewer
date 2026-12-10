@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, Button, Center, Flex, Spinner, Text, VStack, Wrap, WrapItem } from '@altterisk/game-hub/ui';
+import { Box, Button, Center, Flex, HStack, Spinner, Text, VStack, Wrap, WrapItem } from '@altterisk/game-hub/ui';
 import { createPixiApp, type PixiAppHandle } from '@altterisk/game-hub/spine';
+import NextLink from 'next/link';
+import { useRouter } from 'next/router';
+import { hrefFor } from '@/lib/langPath';
 import {
-  loadSceneAudio, loadSkinList, loadStoryBattles, loadStoryFx, loadStoryScript, loadStoryScriptIndex, type StoryBark, type StoryPart,
+  loadSceneAudio, loadSkinList, loadStoryBattles, loadStoryFx, loadStoryScript, loadStoryScriptIndex, type BondSceneKind, type StoryBark, type StoryPart,
 } from '@/lib/data';
 import type { FxIndex } from './fx';
 import { playBgm, stopBgm, stopSfx } from '@/lib/sceneAudio';
@@ -28,6 +31,7 @@ function densityFor(host: HTMLElement): number {
 export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
   const partsKey = JSON.stringify(parts);
   const t = useT();
+  const router = useRouter();
   const lang = useGameLang();
   const frameRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -47,6 +51,7 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
   const [sound, setSound] = useState(true);
   const [fxIndex, setFxIndex] = useState<FxIndex | null>(null);
   const [bark, setBark] = useState<StoryBark | null>(null);
+  const [scene, setScene] = useState<{ kind: BondSceneKind; skin?: string; resume: () => void } | null>(null);
   const [theater, setTheater] = useState(false);
   const [uiHidden, setUiHidden] = useState(false);
   const soundRef = useRef(sound);
@@ -64,6 +69,7 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
     setPlace(null);
     setMissing([]);
     setBark(null);
+    setScene(null);
 
     const sequence = JSON.parse(partsKey) as StoryPart[];
     (async () => {
@@ -123,13 +129,13 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
           if (node) node.style.transform = x || y ? `translate(${x * unit}px, ${-y * unit}px)` : '';
         },
       };
-      const play = async (name: string, keepMusic: boolean) => {
+      const play = async (name: string, keepMusic: boolean, labels?: string[]) => {
         const data = await loadStoryScript(name);
         if (destroyed) return;
         runtime = new StoryRuntime(data, live, index, lang, ui, audio);
         runtime.keepMusic = keepMusic;
         runtimeRef.current = runtime;
-        await runtime.run();
+        await runtime.run(labels);
       };
       // A wait the viewer can cut short with a click.
       const pause = (seconds: number) => new Promise<void>((resolve) => {
@@ -139,7 +145,13 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
       setState('playing');
       for (const part of sequence) {
         if (destroyed) return;
-        if ('script' in part) { await play(part.script, false); continue; }
+        if ('script' in part) { await play(part.script, false, part.labels); continue; }
+        // A Bond Story's desire/affection scene is interactive; the skin viewer plays it.
+        if ('scene' in part) {
+          await new Promise<void>((resume) => setScene({ kind: part.scene, skin: part.skin, resume }));
+          setScene(null);
+          continue;
+        }
         // The battle itself is not fought: its music, barks and in-battle scripts play in firing order, then the forced win.
         const battle = battles?.[String(part.battle)];
         if (!battle) continue;
@@ -251,6 +263,22 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
           {!uiHidden && (
             <GameUi line={line && { ...line, text: printed, waiting: shown >= line.text.length }} choices={choices} place={place}
               fx={fxIndex} printerRef={printerRef} bark={bark && { icon: bark.icon, side: bark.side, text: gameText(bark.text ?? undefined, lang) }} />
+          )}
+          {scene && (
+            <Center position="absolute" inset={0} bg="blackAlpha.800" onClick={(e) => e.stopPropagation()} cursor="default">
+              <VStack spacing={3} px={4}>
+                <Text color="gray.100" fontWeight="bold">{t(scene.kind === 'desire' ? 'ctxDesireStory' : 'ctxAffectionStory')}</Text>
+                <HStack spacing={2} flexWrap="wrap" justify="center">
+                  {scene.skin && (
+                    <Button as={NextLink} size="sm" variant="outline" target="_blank" rel="noopener"
+                      href={hrefFor(router, `/viewer?skin=${encodeURIComponent(scene.skin)}&view=${scene.kind}_story`)}>
+                      {t('storyOpenScene')}
+                    </Button>
+                  )}
+                  <Button size="sm" onClick={scene.resume}>{t('storyContinue')}</Button>
+                </HStack>
+              </VStack>
+            </Center>
           )}
           {state === 'loading' && <Center position="absolute" inset={0}><Spinner /></Center>}
           {state === 'done' && (
