@@ -521,7 +521,22 @@ export function opClause(
   const lock = op.kind === 'duration' && op.dispellable === false && (op.categorize ?? 0) > 0
     ? (ko ? ' (해제 불가)' : ja ? ' (解除不可)' : zh ? ' (不可解除)' : ' (cannot be removed)') : '';
   const check = op.when && !sameCheck(op) ? workCheck(op.when, lang, states) : '';
-  const gated = !gate ? '' : ko ? ` — ${gate.endsWith('만') ? gate : `${gate}만`}` : ja ? ` — ${gate.endsWith('のみ') ? gate : `${gate}のみ`}` : zh ? ` — ${gate.startsWith('仅') ? gate : `仅在${gate}`}` : ` — ${gate.startsWith('only ') ? gate : `only ${gate}`}`;
+  // the give condition tests the unit the effect is sent to; an effect redirected to the caster would otherwise read as the caster's state
+  const sentTo = gate && op.gate?.on === 'HOLDER' && op.applyTo === 'CASTER' && op.team !== 'SELF'
+    ? who({ ...op, applyTo: null }, inHit, lang, castName) : '';
+  // several targets are each checked and each sends its own copy
+  const each = op.pick === 'ALL' || (op.count ?? 0) > 1;
+  const one = `${ONE[op.team ?? ''] ?? 'target'}${inHit ? ' hit' : ''}`;
+  const enGate = (subject: string, verb: string) => (/^with(out)? /.test(gate)
+    ? `${subject} ${gate.replace(/^without /, verb === 'is' ? 'lacks ' : 'that lacks ').replace(/^with /, verb === 'is' ? 'has ' : 'that has ')}`
+    : /^(at|above|below) /.test(gate) ? `${subject} ${verb === 'is' ? 'is ' : ''}${gate}` : '');
+  const holderGate = !sentTo ? ''
+    : ko ? (each ? ` — 대상별로 ${gate.endsWith('만') ? gate : `${gate}만`}` : ` — ${sentTo}이(가) ${gate.endsWith('만') ? gate : `${gate}만`}`)
+      : ja ? (each ? ` — 対象ごとに${gate.endsWith('のみ') ? gate : `${gate}のみ`}` : ` — ${sentTo}が${gate.endsWith('のみ') ? gate : `${gate}のみ`}`)
+        : zh ? (each ? ` — 对每个目标分别判定，仅在其${gate.replace(/^仅限?在?/, '')}` : ` — 仅在${sentTo}${gate.replace(/^仅限?在?/, '')}`)
+          : each ? (enGate(`once for each ${one}`, 'that') ? ` — ${enGate(`once for each ${one}`, 'that')}` : '')
+            : enGate(sentTo === 'it' ? 'the target' : sentTo, 'is') ? ` — only ${/^with(out)? /.test(gate) ? 'if' : 'while'} ${enGate(sentTo === 'it' ? 'the target' : sentTo, 'is')}` : '';
+  const gated = holderGate ? holderGate : !gate ? '' : ko ? ` — ${gate.endsWith('만') ? gate : `${gate}만`}` : ja ? ` — ${gate.endsWith('のみ') ? gate : `${gate}のみ`}` : zh ? ` — ${gate.startsWith('仅') ? gate : `仅在${gate}`}` : ` — ${gate.startsWith('only ') ? gate : `only ${gate}`}`;
   const only = [gated, check ? ` — ${check}` : ''].join('');
   const chance = odds ? (ko ? `${odds}로 ` : ja ? `${odds}で` : zh ? `以${odds}` : `${odds}: `) : '';
   const again = op.repeat
