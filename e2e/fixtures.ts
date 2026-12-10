@@ -32,10 +32,26 @@ export const openMenuIfCollapsed = async (page: Page) => {
   return page.getByRole('navigation', { name: 'Sections' });
 };
 
+const SETTINGS = /^(Settings|설정|設定|设置)$/;
+
+// The bar's gear, or the drawer's on phones; a panel already open is reused.
+export const openSettings = async (page: Page) => {
+  const dialog = page.getByRole('dialog', { name: SETTINGS });
+  if (await dialog.isVisible()) return dialog;
+  const gear = page.getByRole('button', { name: SETTINGS });
+  if (!await gear.first().isVisible()) await openMenuIfCollapsed(page);
+  await gear.first().click();
+  await expect(dialog).toBeVisible();
+  return dialog;
+};
+
 export const showSpoilers = async (page: Page) => {
-  await page.getByRole('button', { name: 'Spoilers hidden' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Show spoilers' }).click();
-  await expect(page.getByRole('button', { name: 'Spoilers shown' })).toBeVisible();
+  const settings = await openSettings(page);
+  await settings.getByRole('button', { name: 'Shown', exact: true }).click();
+  await settings.getByRole('alertdialog').getByRole('button', { name: 'Show spoilers' }).click();
+  await expect(settings.getByRole('button', { name: 'Shown', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  await expect(settings).toBeHidden();
 };
 
 export const withheldCode = async (page: Page) => {

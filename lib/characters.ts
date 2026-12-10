@@ -1080,7 +1080,7 @@ export function gateSummary(
       .map((r) => (r.break ? ' ' : r.text)).join('').trim()
     : '';
   const state = (stateName && id ? stateName(id) : '') || own || INTERNAL_STATE[lang];
-  const n = second?.id ?? '';
+  const n = second?.id ?? (gate.condition === 'HAS_DURATION_STACK_SAME' || gate.condition === 'HAS_DURATION_STACK_NOT_SAME' ? '0' : '');
   const pct = `${Number((Number(id) * 100).toPrecision(6))}%`;
   const typed = (table: TypeTable) => typeLabel(data.types[table][id] ?? null, lang) || id;
   const named = () => {

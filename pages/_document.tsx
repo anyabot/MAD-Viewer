@@ -1,5 +1,5 @@
 import Document, { Html, Head, Main, NextScript, type DocumentContext, type DocumentInitialProps } from 'next/document';
-import { sidebarInitScript } from '@altterisk/game-hub';
+import { settingsInitScript, sidebarInitScript } from '@altterisk/game-hub';
 import { LANG_COOKIE, langOfPath, type Lang } from '@/lib/langPath';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -34,6 +34,7 @@ export default class MadDocument extends Document<{ lang: Lang }> {
           <script dangerouslySetInnerHTML={{ __html: LANG_REDIRECT }} />
           <script dangerouslySetInnerHTML={{ __html: RESTORE_GATE }} />
           <script dangerouslySetInnerHTML={{ __html: sidebarInitScript }} />
+          <script dangerouslySetInnerHTML={{ __html: settingsInitScript }} />
         </Head>
         <body>
           <Main />

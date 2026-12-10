@@ -6,7 +6,7 @@ import { useRouter } from 'next/router';
 import { HomeHero, SectionHead, SectionTiles } from '@altterisk/game-hub';
 import { Badge, Box, Center, HStack, SimpleGrid, Text, VStack } from '@altterisk/game-hub/ui';
 import {
-  EventCard, TimeControls, useNow, useServerTime,
+  EventCard, EventTimeLeft, TimeControls, useNow, useServerTime,
 } from '@/components/eventsBoard';
 import { ArtBox } from '@/components/artBox';
 import { bounded } from '@/components/seasonRewards';
@@ -16,7 +16,7 @@ import {
   type ArchiveIndex, type CharacterData, type EventIndex, type IconManifest, type RewardIndex,
   type StageData,
 } from '@/lib/data';
-import { eventPhase, formatMoment, remaining, zoneLabel } from '@/lib/events';
+import { eventPhase, formatMoment, zoneLabel } from '@/lib/events';
 import { gameText, useGameLang } from '@/lib/gameText';
 import { characterName } from '@/lib/characters';
 import type { IconGroup } from '@/lib/icons';
@@ -149,9 +149,7 @@ export default function Home({ lead }: { lead: HomeLead | null }) {
               return (
                 <Tile key={m.id} href={`/rewards?tab=missions#mission-${m.id}`} live={live} icons={icons}
                   art={[['banner', m.tab]]} title={gameText(m.name, gameLang)}
-                  note={live
-                    ? t('eventsEndsIn', { time: remaining(Date.parse(m.open!.end) - now, lang) })
-                    : t('eventsStartsIn', { time: remaining(Date.parse(m.open!.start) - now, lang) })} />
+                  note={<EventTimeLeft window={{ start: m.open!.start, end: m.open!.end }} />} />
               );
             })}
           </SimpleGrid>
@@ -165,7 +163,7 @@ export default function Home({ lead }: { lead: HomeLead | null }) {
               <Tile href="/archive" live={now >= Date.parse(season.open.start)}
                 art={[['banner', 'Ascent_Infinity'], ['banner', 'Thumbnail_PastStory_Content_ArchiveAscent']]} icons={icons}
                 title={`${gameText(archive?.title, gameLang) || t('archiveTitle')} · ${t('archiveSeason', { n: season.id })}`}
-                note={t('eventsEndsIn', { time: remaining(Date.parse(season.open.end) - now, lang) })} />
+                note={<EventTimeLeft window={{ start: season.open.start, end: season.open.end }} />} />
             )}
             {core.map((g) => (
               <Tile key={g.key} href={`/stages?group=${encodeURIComponent(g.key)}`} live icons={icons}
@@ -202,7 +200,7 @@ function Section({ title, href, children }: { title: string; href?: string; chil
 
 function Tile({ href, live, art, icons, title, note }: {
   href: string; live: boolean; art: [IconGroup, string | null | undefined][];
-  icons: IconManifest | null; title: string; note: string;
+  icons: IconManifest | null; title: string; note: React.ReactNode;
 }) {
   const t = useT();
   return (
@@ -212,7 +210,7 @@ function Tile({ href, live, art, icons, title, note }: {
       <ArtBox manifest={icons} w="100%" sources={art} />
       <HStack spacing={1.5} wrap="wrap">
         <Badge colorScheme={live ? 'pink' : 'blue'} variant="solid">{live ? t('stageLive') : t('stageUpcoming')}</Badge>
-        <Text fontSize="xs" color="gray.400">{note}</Text>
+        {typeof note === 'string' ? <Text fontSize="xs" color="gray.400">{note}</Text> : note}
       </HStack>
       <Text fontSize="sm" fontWeight="bold" noOfLines={2}>{title}</Text>
     </VStack>
@@ -231,9 +229,6 @@ function BannerTile({ banner, now, serverTime, chars, icons, priority }: {
   const code = banner.codes[0];
   const entry = chars?.characters[code];
   const name = banner.codes.map((c) => characterName(chars?.characters[c] ?? null, lang) || c).join(' · ');
-  const when = running
-    ? t('eventsEndsIn', { time: remaining(Date.parse(banner.end) - now, lang) })
-    : t('eventsStartsIn', { time: remaining(Date.parse(banner.start) - now, lang) });
   return (
     <VStack align="stretch" spacing={2} p={2} borderRadius="lg" minW={0}
       borderWidth={running ? '2px' : '1px'} borderColor={running ? 'pink.400' : 'whiteAlpha.200'} bg="whiteAlpha.50">
@@ -252,7 +247,7 @@ function BannerTile({ banner, now, serverTime, chars, icons, priority }: {
       )}
       <HStack spacing={1.5} wrap="wrap">
         <Badge colorScheme={running ? 'pink' : 'blue'} variant="solid">{running ? t('stageLive') : t('stageUpcoming')}</Badge>
-        <Text fontSize="xs" color="gray.400">{when}</Text>
+        <EventTimeLeft window={{ start: banner.start, end: banner.end }} />
       </HStack>
       <Text fontSize="sm" fontWeight="bold" noOfLines={1}>
         {t('homePickup')}{revealed ? ` · ${name}` : ''}

@@ -18,7 +18,7 @@ const CASES: PageCase[] = [
   { path: '/party/', title: full('Party'), text: 'New team' },
   { path: '/story/', title: full('Story'), text: SAMPLE.chapter },
   { path: '/artists/', title: full('Artists'), text: 'SNOWBALL' },
-  { path: '/changelog/', title: full('Changelog'), text: 'Changelog' },
+  { path: '/changelog/', title: full('What’s new'), text: 'What’s new' },
   { path: '/formula/', title: full('Battle formulas'), text: 'Raw value (I)' },
   { path: '/field/', title: full('Battle field'), text: 'Formation planner' },
   { path: '/dps/', title: full('DPS comparison'), text: 'Ranking' },

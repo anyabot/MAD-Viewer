@@ -8,6 +8,7 @@ import '@altterisk/game-hub/ui-reset.css';
 import '@altterisk/game-hub/ui.css';
 import '@altterisk/game-hub/hub.css';
 import '@altterisk/game-hub/components.css';
+import '@altterisk/game-hub/fonts.css';
 import '@/styles/site.css';
 import Layout from '@/components/Layout';
 import { Seo } from '@/components/seo';

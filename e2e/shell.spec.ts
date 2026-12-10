@@ -1,8 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
-import { SAMPLE, openSettled, stored } from './fixtures';
+import { SAMPLE, openSettings, openSettled, stored } from './fixtures';
 
 async function pickLanguage(page: Page, name: string) {
-  await page.getByRole('button', { name: /^(Language|언어|言語|语言):/ }).click();
+  const settings = await openSettings(page);
+  await settings.getByRole('button', { name: /^(Language|언어|言語|语言):/ }).click();
   await page.getByRole('menuitem', { name, exact: true }).click();
 }
 
@@ -56,22 +57,24 @@ test.describe('language', () => {
   test('game text language is separate from the site language', async ({ page }) => {
     await openSettled(page, `/character/${SAMPLE.character.code}/`);
     await expect(page.getByRole('heading', { name: SAMPLE.character.name, level: 1 })).toBeVisible();
-    await page.getByRole('button', { name: /^Game text:/ }).click();
+    const settings = await openSettings(page);
+    await settings.getByRole('button', { name: /^Game text:/ }).click();
     await page.getByRole('menuitem', { name: '한국어', exact: true }).click();
     await expect(page.getByRole('heading', { name: SAMPLE.character.ko, level: 1 })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 });
 
-test.describe('spoiler dialog', () => {
+test.describe('spoiler confirmation', () => {
   test('opens focused on cancel and cancelling changes nothing', async ({ page }) => {
     await openSettled(page, '/');
-    await page.getByRole('button', { name: 'Spoilers hidden' }).click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(dialog).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Spoilers hidden' })).toBeVisible();
+    const settings = await openSettings(page);
+    await settings.getByRole('button', { name: 'Shown', exact: true }).click();
+    const confirm = settings.getByRole('alertdialog');
+    await expect(confirm.getByRole('button', { name: 'Cancel' })).toBeFocused();
+    await confirm.getByRole('button', { name: 'Cancel' }).click();
+    await expect(confirm).toBeHidden();
+    await expect(settings.getByRole('button', { name: 'Hidden', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 });
 
