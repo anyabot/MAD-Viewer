@@ -58,6 +58,16 @@ export const RELEASES: Release[] = [
           zh: '进行中的活动、卡池和任务活动显示剩余时间条。剧情播放器可隐藏UI（点击场景即可恢复）。菜单中的“更新内容”会标出尚未阅读的更新。',
         },
       },
+      {
+        kind: 'fix',
+        code: 'CH0003',
+        text: {
+          en: 'DPS comparison: Yomi’s Thousand Miles now deals its damage, including the 3-hit follow-up every second use and the guaranteed crits under Curse Bind, and her burst’s single-target hit counts. Her DPS roughly triples.',
+          ko: 'DPS 비교: 요미의 천리가 피해를 입히도록 수정(2회마다 3연타, 주박 중 확정 치명타 포함), 궁극기의 단일 대상 피해도 반영. DPS가 약 3배가 됩니다.',
+          ja: 'DPS比較: ヨミの千里がダメージを与えるようになりました（2回ごとの3連撃、呪縛中の確定クリティカルを含む）。必殺技の単体ダメージも反映されます。DPSは約3倍になります。',
+          zh: 'DPS对比：尤米的千里现在会造成伤害（包括每2次使用的3连击和咒缚期间的必定暴击），必杀技的单体伤害也会计入。她的DPS约提高到3倍。',
+        },
+      },
     ],
   },
   {

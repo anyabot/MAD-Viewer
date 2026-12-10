@@ -146,6 +146,17 @@ export function passiveStats(
   return out;
 }
 
+function opRuns(hit: SkillHit): { hit: SkillHit; from: number }[] {
+  const isDamage = (op: SkillOp) => !!op.op && DAMAGE_OPS.has(op.op);
+  const out: { hit: SkillHit; from: number }[] = [];
+  hit.ops.forEach((op, i) => {
+    const last = out[out.length - 1];
+    if (last && isDamage(last.hit.ops[0]) === isDamage(op)) last.hit.ops.push(op);
+    else out.push({ hit: { ...hit, ops: [op] }, from: i });
+  });
+  return out;
+}
+
 function landings(hit: SkillHit, op?: SkillOp): number {
   if (op?.once) return 1;
   return hit.ticks > 0 ? hit.ticks
@@ -464,6 +475,7 @@ export function unitYield(
     }
     const side = gate.on === 'CASTER' ? 'self' : holder;
     const named = (gate.values ?? []).map((x) => x.id).filter((id) => id && Number.isNaN(Number(id)));
+    const counted = (gate.values ?? []).some((x) => x.id && !Number.isNaN(Number(x.id)));
     const need = Number((gate.values ?? []).find((x) => x.id && !Number.isNaN(Number(x.id)))?.id ?? 1);
     const known = named.filter((id) => defines.has(id));
     const stack = known.length ? Math.max(...known.map((id) => count(side, id, at))) : (target.marked ? need : 0);
@@ -472,8 +484,9 @@ export function unitYield(
       case 'HAS_DURATIONS': case 'HAS_ANY_DURATIONS': return has;
       case 'LACKS_DURATIONS': case 'LACKS_ANY_DURATIONS': return 1 - has;
       case 'HAS_DURATION_STACK_MORE': return stack >= need - 1e-9 ? 1 : 0;
-      case 'HAS_DURATION_STACK_SAME': return Math.floor(stack + 1e-9) === need ? 1 : 0;
-      case 'HAS_DURATION_STACK_NOT_SAME': return Math.floor(stack + 1e-9) === need ? 0 : 1;
+      // the export drops a count of "0"; the client parses a blank count as 0
+      case 'HAS_DURATION_STACK_SAME': return Math.floor(stack + 1e-9) === (counted ? need : 0) ? 1 : 0;
+      case 'HAS_DURATION_STACK_NOT_SAME': return Math.floor(stack + 1e-9) === (counted ? need : 0) ? 0 : 1;
       default: return null;
     }
   };
@@ -823,12 +836,13 @@ export function unitYield(
   const cast = (id: string, t0: number) => {
     const skill = data.skills[id];
     trace?.push({ id, start: t0 });
-    for (const a of armed.get('TRIGGER_TYPE_USE_SKILL') ?? []) {
-      if ((a.trig.value ?? []).includes(String(skill.skillType))) fire(a, t0, { target: 'self', instigator: 'self' });
-    }
+    // the variant is decided before the use-skill event is published (`UnitStateAttackReady01`)
     const v = skill.variant;
     const useVariant = !!v?.behaviour && v.when.type === 'CHECK_DURATION_DEFINE'
       && compare(count('self', v.when.define, t0), v.when.op, v.when.value);
+    for (const a of armed.get('TRIGGER_TYPE_USE_SKILL') ?? []) {
+      if ((a.trig.value ?? []).includes(String(skill.skillType))) fire(a, t0, { target: 'self', instigator: 'self' });
+    }
     const behaviour = useVariant ? v!.behaviour : skill.behaviour;
     const level = levelOf(skill, build);
     const period = skill.levelPeriod ?? 0;
@@ -838,14 +852,17 @@ export function unitYield(
       sample(at);
       casts.set(id, (casts.get(id) ?? 0) + 1);
     }
-    (behaviour?.hits ?? []).forEach((hit, h) => {
-      const y = hitYield(hit, level, period, skill.skillType, ctxAt(at, 'self', base, { burst: id === burstId && counted }), (k) => skipped.add(`${id}:${h}:${k}`));
-      credit(y, at);
-      if (id === burstId && counted) {
-        burstSum.damage += y.damage; burstSum.heal += y.heal; burstSum.healPct += y.healPct;
+    (behaviour?.hits ?? []).forEach((whole, h) => {
+      // a work's effects run in list order, so a gate reads the states earlier effects of the same hit set
+      for (const { hit, from } of opRuns(whole)) {
+        const y = hitYield(hit, level, period, skill.skillType, ctxAt(at, 'self', base, { burst: id === burstId && counted }), (k) => skipped.add(`${id}:${h}:${from + k}`));
+        credit(y, at);
+        if (id === burstId && counted) {
+          burstSum.damage += y.damage; burstSum.heal += y.heal; burstSum.healPct += y.healPct;
+        }
+        landed('self', skill.skillType, hit, level, period, at, 0);
+        applyHit(hit, level, period, at);
       }
-      landed('self', skill.skillType, hit, level, period, at, 0);
-      applyHit(hit, level, period, at);
     });
     if (behaviour?.summons?.length) spawn(behaviour.summons, at);
   };
