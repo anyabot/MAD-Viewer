@@ -120,8 +120,16 @@ export class StoryRuntime {
     stopSfx(null);
   }
 
-  async run(): Promise<void> {
-    await this.walk(0, this.script.commands.length);
+  // `sections` plays those labels in order, each up to its `Return`, as the date course calls them.
+  async run(sections?: string[]): Promise<void> {
+    const end = this.script.commands.length;
+    if (!sections?.length) await this.walk(0, end);
+    for (const label of sections ?? []) {
+      if (this.stopped) break;
+      const at = this.labelIndex(`.${label}`);
+      if (at == null) { this.miss(`label ${label}`); continue; }
+      await this.walk(at + 1, end);
+    }
     await Promise.all(this.pending);
     for (const loop of this.loops.values()) loop.active = false;
     this.ui.hidePrinter();
@@ -252,7 +260,11 @@ export class StoryRuntime {
         return at + 1;
       }
       case 'End':
+      case 'Return':
         return this.script.commands.length;
+      case 'ClearChoiceHandler':
+        this.choices = [];
+        return null;
       case 'SetCustomVariable':
         this.vars = applyExpression(f.Expression, this.vars);
         return null;
@@ -594,6 +606,7 @@ export class StoryRuntime {
     const fresh = !layer.visible;
     layer.visible = true;
     const from = { ...layer, tint: layer.tint };
+    const fade = fresh || layer.alpha < 1 ? ++layer.fade : -1;
     // Unlike the other fields, the layer's z (draw order) switches at once.
     layer.z = to.z;
     tasks.push(stage.tween(duration, ease, (t) => {
@@ -603,7 +616,7 @@ export class StoryRuntime {
       layer.rotation = mix(from.rotation, to.rotation);
       layer.scaleX = mix(from.scaleX, to.scaleX);
       layer.scaleY = mix(from.scaleY, to.scaleY);
-      layer.alpha = fresh ? mix(from.alpha, 1) : 1;
+      if (layer.fade === fade) layer.alpha = mix(from.alpha, 1);
       layer.tintAlpha = mix(from.tintAlpha, tintAlpha);
       if (tint != null) layer.tint = mixColor(from.tint, tint, t);
       stage.renderBack(layer);
@@ -646,7 +659,7 @@ export class StoryRuntime {
 
   // Per-property tweens, a newer one taking its property over (Naninovel's actor tweens), so a face change mid-move cannot freeze the move.
   private async tweenActor(actor: StoryActor, change: { pos?: { x: number; y: number; z: number }; alpha?: number; rotation?: number; turn?: { x: number; y: number }; tint?: { rgb: number; alpha: number } },
-    duration: number, ease?: string): Promise<void> {
+    duration: number, ease?: string): Promise<{ pos: boolean; alpha: boolean }> {
     const from = { pos: { ...actor.pos }, alpha: actor.alpha, rotation: actor.rotation, turn: { ...actor.turn }, tint: actor.tint, tintAlpha: actor.tintAlpha };
     const owners = this.owners.get(actor) ?? { pos: 0, alpha: 0, rotation: 0, tint: 0 };
     this.owners.set(actor, owners);
@@ -671,6 +684,7 @@ export class StoryRuntime {
       }
       actor.apply();
     });
+    return { pos: owners.pos === mine.pos, alpha: owners.alpha === mine.alpha };
   }
 
   private async modifyCharacter(c: StoryCommand): Promise<void> {
@@ -690,14 +704,14 @@ export class StoryRuntime {
     const [rx, ry, z] = f.Rotation ? parts(f.Rotation) : [null, null, null];
     const turn = rx != null || ry != null ? { x: rx ?? actor.turn.x, y: ry ?? actor.turn.y } : undefined;
     const duration = num(f.Duration, DEFAULT_DURATION);
-    await this.tweenActor(actor, {
+    const owned = await this.tweenActor(actor, {
       pos: moves ? this.target(actor, f.ScenePosition, f.Position) : undefined,
       alpha: !show ? 0 : appearing || actor.alpha < 1 ? 1 : undefined,
       rotation: z != null ? -z : undefined,
       turn,
       tint: tint != null ? { rgb: tint, alpha: colorAlpha(f.TintColor) } : undefined,
     }, duration, f.EasingTypeName);
-    if (!show) { actor.visible = false; actor.apply(); }
+    if (!show && owned.alpha) { actor.visible = false; actor.apply(); }
   }
 
   // A named destination is a custom variable (`Near` -> ",,-25"); each component left empty keeps the current one.
@@ -731,8 +745,9 @@ export class StoryRuntime {
     const appearing = show && !actor.visible;
     if (appearing) { actor.visible = true; actor.alpha = 0; }
     const to = this.destination(actor, f.Destination, f.Offset);
-    await this.tweenActor(actor, { pos: to, alpha: !show ? 0 : appearing ? 1 : undefined }, num(f.Duration, DEFAULT_DURATION), f.EasingTypeName);
-    if (!show) { actor.visible = false; actor.apply(); }
+    const restore = appearing || (flag(f.Visible, false) && actor.alpha < 1);
+    const owned = await this.tweenActor(actor, { pos: to, alpha: !show ? 0 : restore ? 1 : undefined }, num(f.Duration, DEFAULT_DURATION), f.EasingTypeName);
+    if (!show && owned.alpha) { actor.visible = false; actor.apply(); }
   }
 
   // CharacterMoveSequenceCommand: each step tweens the named scene-percent components from the base position, in order.
@@ -1063,7 +1078,7 @@ export class StoryRuntime {
     actor.visible = true;
     actor.alpha = 1;
     actor.apply();
-    await this.tweenActor(actor, { pos: to }, num(f.Duration, DEFAULT_DURATION), f.EasingTypeName);
+    await this.tweenActor(actor, { pos: to, alpha: 1 }, num(f.Duration, DEFAULT_DURATION), f.EasingTypeName);
   }
 
   private async disappear(c: StoryCommand, side: number): Promise<void> {
@@ -1072,13 +1087,16 @@ export class StoryRuntime {
     const actor = this.actor(id);
     await actor.ready;
     const to = { ...actor.pos, x: sceneToWorld(side > 0 ? 150 : -50, 0).x };
-    await this.tweenActor(actor, { pos: to }, num(f.Duration, DEFAULT_DURATION), f.EasingTypeName);
+    const owned = await this.tweenActor(actor, { pos: to }, num(f.Duration, DEFAULT_DURATION), f.EasingTypeName);
+    if (!owned.pos) return;
     actor.visible = false;
     actor.apply();
   }
 
   private async fadeOut(actor: StoryActor, duration: number): Promise<void> {
-    await this.tweenActor(actor, { alpha: 0 }, duration);
+    await actor.ready;
+    const owned = await this.tweenActor(actor, { alpha: 0 }, duration);
+    if (!owned.alpha) return;
     actor.visible = false;
     actor.alpha = 1;
     actor.apply();
@@ -1130,12 +1148,14 @@ export class StoryRuntime {
       shown: true, type, value: from ?? current.value, softness, color: startColor, alpha: startAlpha,
       x: tweenPosition ? current.x : position[0], y: tweenPosition ? current.y : position[1],
     };
+    const mine = ++stage.coverOwner;
     stage.transition = base;
     stage.drawCover();
     const endAlpha = tint != null ? colorAlpha(f.TintColor) : startAlpha;
     // with nothing to tween, FadePanel.Play awaits only completed tasks
     const moving = to != null || tint != null || tweenPosition;
     await stage.tween(moving ? num(f.Duration, FADE_DURATION) : 0, f.EasingTypeName, (t) => {
+      if (stage.coverOwner !== mine) return;
       stage.transition = {
         ...base,
         value: to == null ? base.value : base.value + (to - base.value) * t,

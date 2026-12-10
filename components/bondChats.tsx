@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import NextLink from '@/components/appLink';
 import {
   Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel, Badge, Box, Button,
@@ -10,11 +11,13 @@ import { LineText, SceneLines } from '@/components/storyLines';
 import {
   KIND_COLOR, KIND_LABEL, loadBondText,
   type BondChat, type BondIndex, type BondMessage, type BondScene, type BondStoryPart, type BondText,
-  type CharacterData, type IconManifest,
+  type CharacterData, type IconManifest, type StoryPart,
 } from '@/lib/data';
 import { gameText, useGameLang } from '@/lib/gameText';
 import { dataText, useLang, useT } from '@/lib/i18n';
 import { characterHref } from '@/lib/routes';
+
+const StoryPlayer = dynamic(() => import('@/components/storyPlayer'), { ssr: false });
 
 export function BondChats({ code, chats, refs, chars, icons, skinKeys }: {
   code: string; chats: BondChat[]; refs: BondIndex['refs']; chars: CharacterData;
@@ -186,6 +189,10 @@ function StoryCard({ chat, parts, code, chars, icons, skinKeys }: {
   const lang = useLang();
   const gameLang = useGameLang();
   const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const scene = chat.scene?.key && skinKeys.has(chat.scene.key) ? chat.scene : null;
+  const play: StoryPart[] = (chat.play ?? []).map((part) => ('script' in part ? part
+    : { scene: part.scene, skin: scene?.kind === part.scene ? scene.key : undefined }));
   return (
     <Box my={2} borderWidth="1px" borderColor="pink.400" borderRadius="lg" bg="whiteAlpha.50">
       <Flex align="center" gap={2} px={3} py={2} wrap="wrap">
@@ -195,11 +202,18 @@ function StoryCard({ chat, parts, code, chars, icons, skinKeys }: {
           </Text>
           <Text fontSize="sm" fontWeight="bold">{gameText(chat.name, gameLang)}</Text>
         </Box>
+        {play.length > 0 && (
+          <Button size="xs" variant={playing ? 'solid' : 'outline'} colorScheme="pink" aria-pressed={playing}
+            onClick={() => setPlaying((v) => !v)}>
+            {t('storyPlay')}
+          </Button>
+        )}
         <Button size="xs" variant="outline" colorScheme="pink" onClick={() => setOpen((v) => !v)}
           aria-expanded={open}>
           {open ? t('bondHide') : t('bondRead')}
         </Button>
       </Flex>
+      {playing && <Box px={{ base: 1, md: 3 }} pb={3}><StoryPlayer parts={play} /></Box>}
       {open && (
         <VStack align="stretch" spacing={3} px={{ base: 2, md: 3 }} pb={3}>
           {parts.map((part, i) => (part.k === 'text' ? (

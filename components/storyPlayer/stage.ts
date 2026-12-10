@@ -41,6 +41,8 @@ export type BackLayer = {
   sprite: any;
   x: number; y: number; z: number; rotation: number; scaleX: number; scaleY: number;
   tint: number; tintAlpha: number; alpha: number; visible: boolean; order: number;
+  // the newest alpha tween owns the layer's alpha
+  fade: number;
 };
 
 export type DrawShape = {
@@ -249,6 +251,8 @@ export class StoryStage {
   shake = { x: 0, y: 0 };
   // the prefab's serialized UIFade: type 5, pos (1, 10), value 0, softness 1, hidden until a fade command shows it
   transition: Transition = { shown: false, type: 5, value: 0, x: 1, y: 10, softness: 1, color: 0x000000, alpha: 1 };
+  // the newest fade command owns the cover
+  coverOwner = 0;
   speed = 1;
   time = 0;
   emoticons: EmoticonManifest | null = null;
@@ -513,8 +517,13 @@ export class StoryStage {
   async fadeCutscene(cutscene: StoryCutscene, to: number, duration: number): Promise<void> {
     if (to > 0) cutscene.visible = true;
     const from = cutscene.alpha;
-    await this.tween(duration, undefined, (t) => { cutscene.alpha = from + (to - from) * t; cutscene.apply(); });
-    if (to <= 0) { cutscene.visible = false; cutscene.apply(); }
+    const mine = ++cutscene.fade;
+    await this.tween(duration, undefined, (t) => {
+      if (cutscene.fade !== mine) return;
+      cutscene.alpha = from + (to - from) * t;
+      cutscene.apply();
+    });
+    if (to <= 0 && cutscene.fade === mine) { cutscene.visible = false; cutscene.apply(); }
   }
 
   actor(id: string, origin?: string): StoryActor {
@@ -534,7 +543,7 @@ export class StoryStage {
       const node = new this.PIXI.Container();
       this.backdrop.addChild(node);
       layer = { id, name: null, node, sprite: null, x: 0, y: 0, z: BACK_Z, rotation: 0, scaleX: 1, scaleY: 1, tint: 0xffffff,
-        tintAlpha: 1, alpha: 0, visible: false, order: this.backLayers.size };
+        tintAlpha: 1, alpha: 0, visible: false, order: this.backLayers.size, fade: 0 };
       this.backLayers.set(id, layer);
     }
     return layer;
@@ -603,8 +612,11 @@ export class StoryStage {
     // the story's closing fade-out would otherwise keep the battle dark
     const from = layer?.alpha ?? 1;
     const value = this.transition.value;
+    const fade = revive ? ++layer.fade : -1;
+    const cover = ++this.coverOwner;
     await this.tween(duration, undefined, (t) => {
-      if (revive) { layer.alpha = from + (1 - from) * t; this.renderBack(layer); }
+      if (revive && layer.fade === fade) { layer.alpha = from + (1 - from) * t; this.renderBack(layer); }
+      if (this.coverOwner !== cover) return;
       this.transition = { ...this.transition, value: value + ((value < 0 ? -1 : 1) - value) * t };
       this.drawCover();
     });
@@ -614,6 +626,11 @@ export class StoryStage {
     if (!layer.visible) return;
     layer.visible = false;
     const from = layer.alpha;
-    await this.tween(duration, ease, (t) => { layer.alpha = from * (1 - t); this.renderBack(layer); });
+    const mine = ++layer.fade;
+    await this.tween(duration, ease, (t) => {
+      if (layer.fade !== mine) return;
+      layer.alpha = from * (1 - t);
+      this.renderBack(layer);
+    });
   }
 }

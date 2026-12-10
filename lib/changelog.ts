@@ -28,6 +28,39 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-11',
+    title: { en: 'Bond Stories and dates', ko: '인연 스토리와 데이트', ja: '絆ストーリーとデート', zh: '羁绊剧情与约会' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'Bond Stories play in the story player: open a character’s MochiTalk tab and press Play on a Bond Story. Its desire or affection scene opens in the viewer, then Continue plays the ending.',
+          ko: '인연 스토리를 스토리 플레이어로 재생할 수 있습니다. 캐릭터의 모찌톡 탭에서 인연 스토리의 재생을 누르세요. 데자이어·어펙션 장면은 뷰어에서 열고, 계속을 누르면 마무리가 이어집니다.',
+          ja: '絆ストーリーをストーリープレイヤーで再生できます。キャラクターのもちトークタブで絆ストーリーの「再生」を押してください。デザイア・アフェクションのシーンはビューアで開き、「続ける」で結末が流れます。',
+          zh: '羁绊剧情可在剧情播放器中播放：在角色的MochiTalk标签中点击羁绊剧情的“播放”。欲望或好感场景在查看器中打开，点击“继续”播放结尾。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Dates play too: on a character’s page, pick up to three venues under Date venues, in order, and press Play date.',
+          ko: '데이트도 재생됩니다. 캐릭터 페이지의 데이트 장소에서 최대 세 곳을 순서대로 고르고 데이트 재생을 누르세요.',
+          ja: 'デートも再生できます。キャラクターページのデート場所で最大3か所を順に選び、「デートを再生」を押してください。',
+          zh: '约会也可播放：在角色页面的约会地点中按顺序选择最多三个地点，然后点击“播放约会”。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Story player: characters no longer vanish and the screen no longer stays black when a scene fades out and straight back in.',
+          ko: '스토리 플레이어: 장면이 페이드아웃 직후 다시 나타날 때 캐릭터가 사라지거나 화면이 검게 남던 문제를 고쳤습니다.',
+          ja: 'ストーリープレイヤー: シーンがフェードアウト直後に戻るとき、キャラクターが消えたり画面が黒いままになる問題を修正しました。',
+          zh: '剧情播放器：修复场景淡出后立即淡入时角色消失、画面保持黑屏的问题。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-10',
     title: { en: 'Settings and art-first cards', ko: '설정과 그림 중심 카드', ja: '設定とイラスト中心のカード', zh: '设置与以立绘为主的卡片' },
     entries: [

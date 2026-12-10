@@ -1395,7 +1395,8 @@ export type StoryScene = {
   voiced?: number;
 };
 
-export type StoryPart = { script: string } | { battle: number };
+// `labels` plays those sections of the script in order; a `scene` part hands over to the skin viewer's story scene.
+export type StoryPart = { script: string; labels?: string[] } | { battle: number } | { scene: BondSceneKind; skin?: string };
 
 export type StoryBark = { icon: string | null; text: GameLocalized | null; side: 'left' | 'right'; delay: number; hold: number };
 
@@ -1506,6 +1507,7 @@ export type BondChat = {
   scene?: BondScene;
   lines?: number;
   story?: number;
+  play?: ({ script: string } | { scene: BondSceneKind })[];
 };
 export type BondIndex = { refs: Record<string, EventRef>; characters: Record<string, BondChat[]> };
 export type BondMessage =
