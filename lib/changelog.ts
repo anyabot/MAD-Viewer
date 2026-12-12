@@ -28,6 +28,21 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-12',
+    title: { en: 'Team positions', ko: '팀 위치', ja: 'チーム位置', zh: '队伍站位' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'Team positions: set the front, middle and back units of both teams to see where everyone stops, who is furthest, and who skills that target the furthest enemy will hit.',
+          ko: '팀 위치: 양 팀의 전열·중열·후열 유닛을 정하면 멈추는 위치, 가장 먼 유닛, 가장 먼 적을 노리는 스킬의 대상을 볼 수 있습니다.',
+          ja: 'チーム位置: 両チームの前衛・中衛・後衛を選ぶと、停止位置、最も遠いユニット、最も遠い敵を狙うスキルの対象がわかります。',
+          zh: '队伍站位：设置双方的前排、中排和后排单位，查看各单位停下的位置、谁最远，以及瞄准最远敌人的技能会命中谁。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-11',
     title: { en: 'Bond Stories and dates', ko: '인연 스토리와 데이트', ja: '絆ストーリーとデート', zh: '羁绊剧情与约会' },
     entries: [

@@ -40,6 +40,19 @@ test.describe('/timeline', () => {
   });
 });
 
+test.describe('/positions', () => {
+  test('swapping a back unit changes who is furthest', { tag: '@smoke' }, async ({ page }) => {
+    await page.goto('/positions/');
+    const far = page.locator('[data-furthest="right"]');
+    await expect(far).toHaveText('Kouchou (Halloween)');
+    const right = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Right team', exact: true }) });
+    await right.getByRole('button', { name: 'Remove Kouchou (Halloween)' }).click();
+    await expect(far).toHaveText('Yomi');
+    await page.getByLabel('Right team Back').selectOption('CH0015');
+    await expect(far).toHaveText('Ines');
+  });
+});
+
 test.describe('/gacha', () => {
   test('old banners expand', async ({ page }) => {
     await page.goto('/gacha/');
