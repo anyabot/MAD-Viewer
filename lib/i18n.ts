@@ -190,6 +190,7 @@ export const UI = {
   navField: { en: 'Battle field', ko: '전장 배치', ja: '戦場配置', zh: '战场布局' },
   navDps: { en: 'DPS comparison', ko: 'DPS 비교', ja: 'DPS比較', zh: 'DPS对比' },
   navTimeline: { en: 'Skill timeline', ko: '스킬 타임라인', ja: 'スキルタイムライン', zh: '技能时间轴' },
+  navPositions: { en: 'Team positions', ko: '팀 위치', ja: 'チーム位置', zh: '队伍站位' },
   navTiers: { en: 'Tier maker', ko: '티어 메이커', ja: 'ティアメーカー', zh: '梯度表制作' },
   aoeLink: { en: 'AoE', ko: '범위', ja: '範囲', zh: '范围' },
   aoeLinkHint: { en: 'Show the area on the battle field', ko: '전장에서 이 스킬의 범위 보기', ja: '戦場でこのスキルの範囲を見る', zh: '在战场上显示范围' },
@@ -1269,6 +1270,12 @@ export const UI = {
     ko: '메이크 드라마 팀의 각 유닛이 스킬을 시전하는 시점과 효과가 발동·적중하는 시점.',
     ja: 'メイクドラマのチームで各ユニットがスキルを使う時点と、効果が発動・着弾する時点。',
     zh: '队伍中每个Make Drama单位何时施放技能，以及效果何时生效或命中。',
+  },
+  seoDescPositions: {
+    en: 'Set up two Make Drama teams and see where every unit stops and which one is furthest.',
+    ko: '메이크 드라마 두 팀을 구성해 각 유닛이 멈추는 위치와 가장 먼 유닛을 확인.',
+    ja: 'メイクドラマの2チームを組み、各ユニットの停止位置と最も遠いユニットを確認。',
+    zh: '配置两支Make Drama队伍，查看每个单位停在何处以及谁最远。',
   },
   seoDescArtists: {
     en: 'Every credited Make Drama illustrator, their links and the characters they drew.',

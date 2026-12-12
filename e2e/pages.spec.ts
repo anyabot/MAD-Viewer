@@ -23,6 +23,7 @@ const CASES: PageCase[] = [
   { path: '/field/', title: full('Battle field'), text: 'Formation planner' },
   { path: '/dps/', title: full('DPS comparison'), text: 'Ranking' },
   { path: '/timeline/', title: full('Skill timeline'), text: 'In order' },
+  { path: '/positions/', title: full('Team positions'), text: 'Furthest unit' },
   { path: '/tiers/', title: full('Tier maker'), text: 'Unranked' },
   { path: '/jukebox/', title: full('Jukebox'), text: 'Menus' },
   { path: '/chibis/', title: full('Chibis'), text: 'Chibis' },
