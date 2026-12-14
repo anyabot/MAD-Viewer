@@ -140,6 +140,7 @@ export class StoryActor {
     this.layout = layout;
     this.spine = spine;
     this.holder.addChild(spine);
+    this.stage.onRig?.(this.id, spine, this.holder);
     // SetFlip gives the emote the actor's world scale and UIParticle draws 100 px per particle unit, so a particle unit is a world unit.
     this.bubble = createEmoteBubble({
       PIXI: this.stage.PIXI, scene: this.holder, spine, now: () => this.stage.time, isDestroyed: () => this.holder.destroyed,
@@ -258,6 +259,7 @@ export class StoryStage {
   emoticons: EmoticonManifest | null = null;
   fx: FxIndex | null = null;
   skinStores = new Map<string, StoreKey[]>();
+  onRig: ((id: string, spine: any, holder: any) => void) | null = null;
   readonly fxLayer: any;
   private readonly fxRuns = new Map<string, Set<FxRun>>();
   private readonly fxSheets = new Map<string, any>();

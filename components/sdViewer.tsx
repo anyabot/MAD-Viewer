@@ -1,4 +1,4 @@
-import { Button, Flex, Select, Text } from '@altterisk/game-hub/ui';
+import { Box, Button, Flex, Select, Text } from '@altterisk/game-hub/ui';
 import { useEffect, useRef, useState } from 'react';
 import {
   ANIM_EXT, ANIM_FPS, ANIM_MAX_DIM, ExportControls, encodeAnimation, stillBlob, useCanvasCapture,
@@ -18,6 +18,8 @@ import { createCutinEffects } from '@/components/sdViewer/effects';
 import { curveAt, frameBounds, shakeOffset } from '@/components/sdViewer/timeline';
 import { MAX_EXPORT_DIM, MAX_RECORD_DIM, speedOptions } from '@/components/skinViewer/constants';
 import { attachmentScales, sourcePixelScale } from '@/components/skinViewer/exportPng';
+import { LayerTooltip } from '@/components/skinViewer/chrome';
+import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
 import { captureLabels, exportLabels } from '@/components/skinViewer/exportLabels';
 
 type Controls = {
@@ -44,6 +46,9 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const appRef = useRef<any>(null);
+  const layers = useLayers();
+  const layersRef = useRef(layers);
+  layersRef.current = layers;
   const ctrlRef = useRef<Controls | null>(null);
   const capture = useCanvasCapture({
     app: () => appRef.current,
@@ -81,7 +86,7 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
     let pixi: PixiAppHandle | null = null;
     let cutinEffects: Awaited<ReturnType<typeof createCutinEffects>> | null = null;
     let tick: (() => void) | null = null;
-    let resize: (() => void) | null = null;
+    let detachHover: (() => void) | null = null;
     const surface = hostRef.current;
     const cacheKey = `sd:${character.archive}`;
     setReady(false);
@@ -100,6 +105,7 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
       });
       const spine = new spineRuntime.Spine({ skeletonData });
       guardClippingSlot(spine);
+      layersRef.current.store.bind(spine);
       spine.state.timeScale = playingRef.current ? speedRef.current : 0;
       const initial = animationRef.current;
       if (initial) spine.state.setAnimation(0, initial, character.loop ?? true);
@@ -154,8 +160,16 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
       };
       fit();
       fitRef.current = fit;
-      resize = fit;
-      window.addEventListener('resize', fit);
+      let size = { width: app.screen.width, height: app.screen.height };
+      // A capture resizes the renderer's resolution, not the screen, and must keep its framing.
+      app.renderer.on('resize', () => {
+        const { width, height } = app.screen;
+        if (width === size.width && height === size.height) return;
+        size = { width, height };
+        fit();
+      });
+      layersRef.current.store.show([{ spine, module: spineRuntime }]);
+      detachHover = layersRef.current.attachHover(app, app.canvas);
       tick = () => {
         const current = spine.state.getCurrent(0);
         const isCutin = current?.animation?.name === character.cutin?.animation;
@@ -287,7 +301,8 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
       ctrlRef.current = null;
       captureRef.current.cancel();
       appRef.current = null;
-      if (resize) window.removeEventListener('resize', resize);
+      detachHover?.();
+      layersRef.current.store.show([]);
       if (app && tick) app.ticker.remove(tick);
       cutinEffects?.destroy();
       spineRef.current = null;
@@ -372,12 +387,20 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
             <option key={option.value} value={option.value}>{option.label}</option>
           ))}
         </Select>
+        <LayersButton layers={layers} />
       </Flex>
       <ExportControls capture={capture} ready={ready} labels={exportLabels(t)}
         onSave={() => { void capture.run(async () => { await ctrlRef.current?.exportStill(capture.stillFormat, capture.stillCrop); }); }} />
-      <CanvasStage hostRef={hostRef} ready={ready} error={error}
-        h={{ base: '440px', md: 'min(72vh, 720px)' }} borderWidth="1px" borderColor="whiteAlpha.200"
-        borderRadius="xl" bg="blackAlpha.300" />
+      <Flex direction={{ base: 'column', lg: 'row' }} gap={2}>
+        <CanvasStage hostRef={hostRef} ready={ready} error={error} flex={{ base: '0 0 auto', lg: '1' }}
+          h={{ base: '440px', md: 'min(72vh, 720px)' }} borderWidth="1px" borderColor="whiteAlpha.200"
+          borderRadius="xl" bg="blackAlpha.300">
+          <LayerTooltip tooltipRef={layers.tooltipRef} />
+        </CanvasStage>
+        {layers.open && (
+          <Box w={{ base: '100%', lg: '260px', xl: '300px' }} flexShrink={0}><LayersPanel layers={layers} /></Box>
+        )}
+      </Flex>
     </Flex>
   );
 }

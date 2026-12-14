@@ -28,6 +28,21 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-14',
+    title: { en: 'Layers in every viewer', ko: '모든 뷰어에 레이어', ja: 'すべてのビューアにレイヤー', zh: '所有查看器支持图层' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'The gacha, chibi and story viewers have the Layers panel too: hide or show any part of a figure, and hover it to see its name.',
+          ko: '가챠, 치비, 스토리 뷰어에서도 레이어 패널을 쓸 수 있습니다. 그림의 각 부분을 숨기거나 표시하고, 마우스를 올리면 이름이 보입니다.',
+          ja: 'ガチャ、ちび、ストーリーのビューアでもレイヤーパネルが使えます。パーツごとに表示・非表示を切り替えられ、カーソルを合わせると名前が表示されます。',
+          zh: '抽卡、Q版和剧情查看器也加入了图层面板：可隐藏或显示角色的任意部分，悬停即可查看名称。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-12',
     title: { en: 'Team positions', ko: '팀 위치', ja: 'チーム位置', zh: '队伍站位' },
     entries: [

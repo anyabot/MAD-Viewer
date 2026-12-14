@@ -7,6 +7,8 @@ import {
 import { CanvasStage } from '@altterisk/game-hub/viewer';
 import { useEffect, useRef, useState } from 'react';
 
+import { LayerTooltip } from '@/components/skinViewer/chrome';
+import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
 import type { EventArt, EventArtRig } from '@/lib/data';
 import { useT, type UiKey } from '@/lib/i18n';
 import { loadEventArchive } from '@/lib/skinArchive';
@@ -35,11 +37,15 @@ export default function EventBoxArt({ art, maxDraws }: { art: EventArt; maxDraws
   const [playing, setPlaying] = useState<string | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
   const [grade, setGrade] = useState<Grade>(3);
+  const layers = useLayers();
+  const layersRef = useRef(layers);
+  layersRef.current = layers;
 
   useEffect(() => {
     let destroyed = false;
     let app: any = null;
     let pixi: PixiAppHandle | null = null;
+    let detachHover: (() => void) | null = null;
     const surface = hostRef.current;
     setReady(false);
     setError(null);
@@ -56,6 +62,7 @@ export default function EventBoxArt({ art, maxDraws }: { art: EventArt; maxDraws
         });
         const spine = new spineModule.Spine({ skeletonData });
         guardClippingSlot(spine);
+        layersRef.current.store.bind(spine);
         spine.state.setAnimation(0, rig.start, true);
         spine.update(0);
         return { rig, spine };
@@ -84,12 +91,18 @@ export default function EventBoxArt({ art, maxDraws }: { art: EventArt; maxDraws
       layout();
       app.renderer.on('resize', layout);
       playersRef.current = players;
+      layersRef.current.store.show(players.map(({ rig, spine }) => ({
+        spine, module: spineModule, label: players.length > 1 ? rig.asset : undefined,
+      })));
+      detachHover = layersRef.current.attachHover(app, app.canvas);
       setReady(true);
     })().catch((e) => { if (!destroyed) setError(String(e)); });
 
     return () => {
       destroyed = true;
       playersRef.current = [];
+      detachHover?.();
+      layersRef.current.store.show([]);
       if (pixi) for (const child of [...pixi.app.stage.children]) child.destroy({ children: true });
       pixi?.dispose();
     };
@@ -150,7 +163,9 @@ export default function EventBoxArt({ art, maxDraws }: { art: EventArt; maxDraws
   return (
     <Box>
       <CanvasStage hostRef={hostRef} ready={ready} error={error}
-        h={{ base: '240px', md: '320px' }} borderRadius="md" bg="whiteAlpha.50" />
+        h={{ base: '240px', md: '320px' }} borderRadius="md" bg="whiteAlpha.50">
+        <LayerTooltip tooltipRef={layers.tooltipRef} />
+      </CanvasStage>
       {ready && draw && (
         <HStack spacing={2} mt={2} wrap="wrap">
           {draw.style === 'bead' && (
@@ -170,6 +185,8 @@ export default function EventBoxArt({ art, maxDraws }: { art: EventArt; maxDraws
           )}
         </HStack>
       )}
+      {ready && <Box mt={2}><LayersButton layers={layers} /></Box>}
+      {layers.open && <Box mt={2}><LayersPanel layers={layers} /></Box>}
       {ready && art.rigs.map((rig) => (
         <Wrap key={rig.asset} spacing={1} mt={2}>
           {playable(rig).map((name) => (

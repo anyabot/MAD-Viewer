@@ -12,6 +12,8 @@ import { playBgm, stopBgm, stopSfx } from '@/lib/sceneAudio';
 import { loadEmoticons } from '@/lib/emoticons';
 import { gameText, useGameLang } from '@/lib/gameText';
 import { useT } from '@/lib/i18n';
+import { LayerTooltip } from '@/components/skinViewer/chrome';
+import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
 import { GameUi } from './gameUi';
 import { StoryRuntime, type PrinterId, type StoryUi } from './runtime';
 import { SCENE_H, SCENE_W, StoryStage } from './stage';
@@ -54,6 +56,9 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
   const [scene, setScene] = useState<{ kind: BondSceneKind; skin?: string; resume: () => void } | null>(null);
   const [theater, setTheater] = useState(false);
   const [uiHidden, setUiHidden] = useState(false);
+  const layers = useLayers();
+  const layersRef = useRef(layers);
+  layersRef.current = layers;
   const soundRef = useRef(sound);
   soundRef.current = sound;
 
@@ -62,6 +67,7 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
     let pixi: PixiAppHandle | null = null;
     let stage: StoryStage | null = null;
     let runtime: StoryRuntime | null = null;
+    let detachHover: (() => void) | null = null;
     const host = hostRef.current!;
     setState('loading');
     setLine(null);
@@ -86,6 +92,13 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
       const app = pixi.app;
       const live = new StoryStage(PIXI, SPINE, app, index, (message) => console.warn('[story]', message));
       stage = live;
+      live.onRig = (id, spine, holder) => {
+        if (destroyed) return;
+        layersRef.current.store.bind(spine);
+        layersRef.current.store.add({ spine, module: SPINE, label: id, holder });
+      };
+      // The game UI covers the canvas, so hover is read from the box around both.
+      detachHover = layersRef.current.attachHover(app, host.parentElement!);
       live.emoticons = emoticons;
       live.fx = fx;
       setFxIndex(fx);
@@ -184,6 +197,8 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
       runtime?.stop();
       inputRef.current?.();
       revealedRef.current?.();
+      detachHover?.();
+      layersRef.current.store.show([]);
       stage?.dispose();
       pixi?.dispose();
     };
@@ -260,6 +275,7 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
           className={theater ? 'mad-story-theater-stage' : undefined} style={{ aspectRatio: `${SCENE_W} / ${SCENE_H}` }}
           onClick={uiHidden ? () => setUiHidden(false) : advance} cursor="pointer" userSelect="none">
           <Box ref={hostRef} position="absolute" inset={0} />
+          <LayerTooltip tooltipRef={layers.tooltipRef} />
           {!uiHidden && (
             <GameUi line={line && { ...line, text: printed, waiting: shown >= line.text.length }} choices={choices} place={place}
               fx={fxIndex} printerRef={printerRef} bark={bark && { icon: bark.icon, side: bark.side, text: gameText(bark.text ?? undefined, lang) }} />
@@ -308,8 +324,10 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
           }}>
           {t(sound ? 'storySoundOn' : 'storySoundOff')}
         </Button>
+        <LayersButton layers={layers} size="xs" />
         {error && <Text fontSize="xs" color="red.400">{error}</Text>}
       </Flex>
+      {layers.open && <LayersPanel layers={layers} />}
       {missing.length > 0 && (
         <Box fontSize="0.65rem" color="gray.500">
           <Text mb={1}>{t('storyNotPlayed')}</Text>

@@ -1,5 +1,5 @@
 // A tap on the surface advances the phase the machine is parked on.
-import { Badge, Button, Flex, HStack, Select, Text } from '@altterisk/game-hub/ui';
+import { Badge, Box, Button, Flex, HStack, Select, Text } from '@altterisk/game-hub/ui';
 import { ExportControls, stillBlob, useCanvasCapture, type StillCrop, type StillFormat } from '@altterisk/game-hub/capture';
 import { saveBlob } from '@altterisk/game-hub/persist';
 import { attachmentBounds, createPixiApp, loadSkeletonData, type PixiAppHandle } from '@altterisk/game-hub/spine';
@@ -12,9 +12,11 @@ import {
 } from '@/components/gachaViewer/machine';
 import { MAX_RECORD_DIM, REFERENCE_VIEW_WIDTH, speedOptions } from '@/components/skinViewer/constants';
 import { attachmentScales, renderFigure, sourcePixelScale } from '@/components/skinViewer/exportPng';
+import { LayerTooltip } from '@/components/skinViewer/chrome';
 import { captureLabels, exportLabels } from '@/components/skinViewer/exportLabels';
 import { captureAudioTracks } from '@/lib/audioBus';
 import { rigCameraTransform } from '@/components/skinViewer/scenes';
+import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
 import { gachaArchiveUrls } from '@/lib/cdn';
 import { useLang, useT } from '@/lib/i18n';
 import type { GachaIndex, GachaRig } from '@/lib/data';
@@ -59,6 +61,9 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
   const [clip, setClip] = useState(index.rigs.child.animations[0] ?? '');
   const [loop, setLoop] = useState(true);
   const [parked, setParked] = useState(false);
+  const layers = useLayers();
+  const layersRef = useRef(layers);
+  layersRef.current = layers;
 
   const gradeRef = useRef<Grade>(grade);
   gradeRef.current = forced ?? grade;
@@ -113,6 +118,7 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
           PIXI, spine: spineModule, name: rig.key, files, atlas: rig.atlas, skeleton: rig.skel, scale: rig.dataScale,
         });
         const spine = new spineModule.Spine({ skeletonData, autoUpdate: false });
+        layersRef.current.store.bind(spine);
         spine.update(0);
         const camBone = rig.cameraBone ? spine.skeleton.findBone(rig.cameraBone) : null;
         return {
@@ -195,6 +201,7 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
         view.addChild(next.spine);
         next.spine.position.set(0, 0);
         fit();
+        layersRef.current.store.show([{ spine: next.spine, module: spineModule }]);
       };
       stage(child);
 
@@ -203,9 +210,8 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
         followCamera();
       });
 
-      const onResize = () => fit();
-      window.addEventListener('resize', onResize);
-      teardown.push(() => window.removeEventListener('resize', onResize));
+      app.renderer.on('resize', () => { fit(); followCamera(); });
+      teardown.push(layersRef.current.attachHover(app, app.canvas));
 
       // A new run or clip bumps the token; anything parked on an older one stops.
       let token = 0;
@@ -364,6 +370,7 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
       captureRef.current.cancel();
       for (const off of teardown) off();
       tapParkRef.current = null;
+      layersRef.current.store.show([]);
       pixi?.dispose();
       surface?.replaceChildren();
     };
@@ -438,6 +445,7 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
         {mode === 'scene' && (
           <Button size="sm" isDisabled={!parked} onClick={onTap}>{t('btnAdvance')}</Button>
         )}
+        <LayersButton layers={layers} />
         <ExportControls capture={capture} ready={ready} labels={exportLabels(t)}
           onSave={() => { const ctrl = ctrlRef.current; if (ctrl) void capture.run(() => ctrl.exportStill(capture.stillFormat, capture.stillCrop)); }} />
         {mode === 'scene' && <>
@@ -448,9 +456,16 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
           )}
         </>}
       </Flex>}
-      <CanvasStage hostRef={hostRef} ready={ready} error={error} bg="black" borderRadius="md"
-        h={{ base: '60vh', lg: '70vh' }} minH="320px" onPointerDown={onTap}
-        style={{ touchAction: 'none', cursor: mode === 'scene' ? 'pointer' : 'default' }} />
+      <Flex direction={{ base: 'column', lg: 'row' }} gap={2}>
+        <CanvasStage hostRef={hostRef} ready={ready} error={error} bg="black" borderRadius="md"
+          flex={{ base: '0 0 auto', lg: '1' }} h={{ base: '60vh', lg: '70vh' }} minH="320px" onPointerDown={onTap}
+          style={{ touchAction: 'none', cursor: mode === 'scene' ? 'pointer' : 'default' }}>
+          <LayerTooltip tooltipRef={layers.tooltipRef} />
+        </CanvasStage>
+        {layers.open && (
+          <Box w={{ base: '100%', lg: '260px', xl: '300px' }} flexShrink={0}><LayersPanel layers={layers} /></Box>
+        )}
+      </Flex>
     </Flex>
   );
 }

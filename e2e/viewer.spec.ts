@@ -48,3 +48,15 @@ test('a shared viewer link draws the skin', { tag: '@smoke' }, async ({ page }) 
     return drawn.colors >= MIN_COLORS && drawn.nonBg >= MIN_NON_BG;
   }, { timeout: 45_000, intervals: [1000] }).toBe(true);
 });
+
+test('the gacha scene hides and restores layers', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('/viewer/');
+  await page.getByRole('tab', { name: 'Gacha', exact: true }).click();
+  const toggle = page.getByRole('button', { name: 'Layers', exact: true });
+  await expect(toggle).toBeEnabled({ timeout: 45_000 });
+  await toggle.click();
+  await page.getByRole('button', { name: /^Hide all .* layers$/ }).first().click();
+  await expect(page.getByText(/Layers — \d+ hidden/)).toBeVisible();
+  await page.getByRole('button', { name: 'Show all layers' }).click();
+  await expect(page.getByText(/Layers — \d+ hidden/)).toBeHidden();
+});
