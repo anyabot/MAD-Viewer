@@ -110,6 +110,7 @@ export class StoryCutscene {
     };
     this.stage.app.ticker.add(this.tick);
     this.spine = spine;
+    this.stage.onRig?.(this.id, spine, this.holder);
   }
 
   // Only a non-looping clip holds the script (`DesireAndAffectionController::SetAnimation`).

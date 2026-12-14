@@ -5,7 +5,7 @@ import {
 } from '@/lib/skinArchive';
 import {
   BORING_DELAY_MS, actorPhases, archiveName, attachPanZoom, baseSkinKey,
-  effectOf, layerGroup, mappedSourcePixelScale, overlayAnimations, regionLiveInPhase,
+  effectOf, mappedSourcePixelScale, overlayAnimations, regionLiveInPhase,
   spineTrack, storySequences,
   type ActorPhase, type Layout, type PlayMode, type StoreKey, type TouchRegion,
 } from '@/components/skinViewer/types';
@@ -17,6 +17,7 @@ import {
 import { dataText, text, useLang, useT } from '@/lib/i18n';
 import { buildBackgrounds } from '@/components/skinViewer/background';
 import { createEmoteBubble } from '@/components/skinViewer/emote';
+import { attachLayerHover, layerAt, restoreSlots, spineLayers } from '@/components/skinViewer/layers';
 import { createTouchOverlay } from '@/components/skinViewer/touchOverlay';
 import {
   attachmentScales, renderFigure, sourcePixelScale,
@@ -57,7 +58,7 @@ import {
   type SceneAudioIndex,
 } from '@/lib/sceneAudio';
 import {
-  ActionButton, ControlRow, ControlSection, LayerPanel, OverlaySelect, SegmentedControl,
+  ActionButton, ControlRow, ControlSection, LayerPanel, LayerTooltip, OverlaySelect, SegmentedControl,
   StoreStrip, ToggleRow, type LayerItem, type SelectOption,
 } from '@/components/skinViewer/chrome';
 import { copyText } from '@altterisk/game-hub';
@@ -803,116 +804,17 @@ export default function SkinViewer({
       let jiggleTapUntil = 0;
       let sceneDragTapUntil = 0;
 
-      const activeSpineSkin = spine.skeleton.skin ?? skeletonData.defaultSkin;
-      const attachmentsBySlot = new Map<number, string[]>();
-      for (const entry of activeSpineSkin?.getAttachments() ?? []) {
-        if (!(entry.attachment instanceof RegionAttachment)
-          && !(entry.attachment instanceof MeshAttachment)) continue;
-        const list = attachmentsBySlot.get(entry.slotIndex);
-        if (list) list.push(entry.name);
-        else attachmentsBySlot.set(entry.slotIndex, [entry.name]);
-      }
-      const renderableSlots: LayerItem[] = [];
-      for (const slot of spine.skeleton.slots) {
-        const names = attachmentsBySlot.get(slot.data.index);
-        if (!names?.length) continue;
-        renderableSlots.push({
-          slot: slot.data.name,
-          attachment: names.length > 1 ? `${names.length} attachments` : names[0],
-          group: layerGroup(slot.data.name),
-        });
-      }
-      renderableSlots.sort((a, b) =>
-        a.group.localeCompare(b.group) || a.slot.localeCompare(b.slot));
-      setLayerItems(renderableSlots);
-
-      const triangleContains = (
-        x: number, y: number,
-        ax: number, ay: number, bx: number, by: number, cx: number, cy: number,
-      ) => {
-        const ab = (x - bx) * (ay - by) - (ax - bx) * (y - by);
-        const bc = (x - cx) * (by - cy) - (bx - cx) * (y - cy);
-        const ca = (x - ax) * (cy - ay) - (cx - ax) * (y - ay);
-        return !((ab < 0 || bc < 0 || ca < 0) && (ab > 0 || bc > 0 || ca > 0));
-      };
-      const layerAt = (x: number, y: number) => {
-        const drawOrder = spine.skeleton.drawOrder ?? spine.skeleton.slots;
-        for (let slotIndex = drawOrder.length - 1; slotIndex >= 0; slotIndex--) {
-          const slot = drawOrder[slotIndex];
-          if (!slot.bone.active || hiddenSlotsRef.current.has(slot.data.name)
-            || slot.color.a * spine.skeleton.color.a <= 1e-3) continue;
-          const attachment = slot.getAttachment();
-          let vertices: Float32Array;
-          let triangles: ArrayLike<number>;
-          if (attachment instanceof RegionAttachment) {
-            if ((attachment.color?.a ?? 1) <= 1e-3) continue;
-            vertices = new Float32Array(8);
-            attachment.computeWorldVertices(slot, vertices, 0, 2);
-            triangles = [0, 1, 2, 0, 2, 3];
-          } else if (attachment instanceof MeshAttachment) {
-            if ((attachment.color?.a ?? 1) <= 1e-3) continue;
-            vertices = new Float32Array(attachment.worldVerticesLength);
-            attachment.computeWorldVertices(
-              slot, 0, attachment.worldVerticesLength, vertices, 0, 2);
-            triangles = attachment.triangles;
-          } else {
-            continue;
-          }
-          for (let i = 0; i < triangles.length; i += 3) {
-            const a = triangles[i] * 2;
-            const b = triangles[i + 1] * 2;
-            const c = triangles[i + 2] * 2;
-            if (triangleContains(
-              x, y,
-              vertices[a], vertices[a + 1],
-              vertices[b], vertices[b + 1],
-              vertices[c], vertices[c + 1],
-            )) return { slot: slot.data.name, attachment: attachment.name };
-          }
-        }
-        return null;
-      };
-      const hideLayerHover = () => {
-        if (layerHoverRef.current) layerHoverRef.current.style.display = 'none';
-      };
-      const moveLayerHover = (event: PointerEvent) => {
-        const tooltip = layerHoverRef.current;
-        const panel = panelRef.current;
-        if (!tooltip || !panel || !showLayersRef.current) {
-          hideLayerHover();
-          return;
-        }
-        const canvasRect = app.canvas.getBoundingClientRect();
-        if (!canvasRect.width || !canvasRect.height) return;
-        const local = spine.toLocal({
-          x: (event.clientX - canvasRect.left) * app.screen.width / canvasRect.width,
-          y: (event.clientY - canvasRect.top) * app.screen.height / canvasRect.height,
-        });
-        const layer = layerAt(local.x, local.y);
-        if (!layer) {
-          hideLayerHover();
-          return;
-        }
-        const panelRect = panel.getBoundingClientRect();
-        const x = event.clientX - panelRect.left;
-        const y = Math.min(event.clientY - panelRect.top + 12, panelRect.height - 52);
-        tooltip.textContent = layer.attachment === layer.slot
-          ? layer.slot
-          : `${layer.slot}\n${layer.attachment}`;
-        tooltip.style.display = 'block';
-        tooltip.style.left = `${x}px`;
-        tooltip.style.top = `${Math.max(8, y)}px`;
-        tooltip.style.transform = x > panelRect.width / 2
-          ? 'translateX(calc(-100% - 12px))'
-          : 'translateX(12px)';
-      };
-      app.canvas.addEventListener('pointermove', moveLayerHover);
-      app.canvas.addEventListener('pointerleave', hideLayerHover);
-      detachLayerHover = () => {
-        app.canvas.removeEventListener('pointermove', moveLayerHover);
-        app.canvas.removeEventListener('pointerleave', hideLayerHover);
-        hideLayerHover();
-      };
+      setLayerItems(spineLayers(spine, spineModule));
+      detachLayerHover = attachLayerHover({
+        app,
+        target: app.canvas,
+        tooltip: () => layerHoverRef.current,
+        enabled: () => showLayersRef.current,
+        pick: (point) => {
+          const local = spine.toLocal(point);
+          return layerAt(spine, spineModule, hiddenSlotsRef.current, local.x, local.y);
+        },
+      });
 
       const slotByName = new Map<string, any>(
         spine.skeleton.slots.map((s: any) => [s.data.name, s]));
@@ -1908,12 +1810,7 @@ export default function SkinViewer({
       return next;
     });
     if (hide) return;
-    const skeleton = spineRef.current?.skeleton;
-    if (!skeleton) return;
-    for (const name of slots) {
-      const slot = skeleton.findSlot(name);
-      if (slot) slot.color.a = slot.data.color.a;
-    }
+    if (spineRef.current) restoreSlots(spineRef.current, slots);
   };
 
   // --- save ----------------------------------------------------------------
@@ -2171,10 +2068,7 @@ export default function SkinViewer({
             <Box ref={hostRef} style={hostBox}
               opacity={loadState === 'ready' ? 1 : 0} />
           </Center>
-          <Box ref={layerHoverRef} role="tooltip" display="none" position="absolute"
-            zIndex={3} pointerEvents="none" maxW="220px" px={2} py={1.5}
-            borderRadius="md" bg="blackAlpha.800" color="gray.100" fontSize="xs"
-            fontFamily="mono" lineHeight="short" whiteSpace="pre-line" boxShadow="md" />
+          <LayerTooltip tooltipRef={layerHoverRef} />
           {loadState !== 'ready' && !error && !unavailable && (
             <Center position="absolute" inset={0} color="gray.500" pointerEvents="none"
               flexDirection="column" gap={2}>

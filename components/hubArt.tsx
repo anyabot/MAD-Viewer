@@ -1,10 +1,12 @@
-import { Box, Button, ButtonGroup } from '@altterisk/game-hub/ui';
+import { Box, Button, ButtonGroup, Flex } from '@altterisk/game-hub/ui';
 import {
   createPixiApp, guardClippingSlot, loadSkeletonData, type PixiAppHandle,
 } from '@altterisk/game-hub/spine';
 import { CanvasStage } from '@altterisk/game-hub/viewer';
 import { useEffect, useRef, useState } from 'react';
 
+import { LayerTooltip } from '@/components/skinViewer/chrome';
+import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
 import { mixFor } from '@/lib/audioBus';
 import { playFrom, voiceClipUrls } from '@/lib/cdn';
 import type { HubArt, HubClip, HubImage, HubPhoto, HubPlaced, HubRoom } from '@/lib/data';
@@ -144,12 +146,16 @@ export function HubRoomView({ room }: { room: HubRoom }) {
   const [error, setError] = useState<string | null>(null);
   const [displayed, setDisplayed] = useState(0);
   const [selected, setSelected] = useState(0);
+  const layers = useLayers();
+  const layersRef = useRef(layers);
+  layersRef.current = layers;
   const doorFrame = door.size as Frame;
 
   useEffect(() => {
     if (!urls) return undefined;
     let destroyed = false;
     let pixi: PixiAppHandle | null = null;
+    let detachHover: (() => void) | null = null;
     const surface = hostRef.current;
     setReady(false);
     setError(null);
@@ -177,6 +183,7 @@ export function HubRoomView({ room }: { room: HubRoom }) {
       });
       const spine = new spineModule.Spine({ skeletonData });
       guardClippingSlot(spine);
+      layersRef.current.store.bind(spine);
       spine.state.setAnimation(0, room.steps[0], true);
       spine.update(0);
       const shadows = await Promise.all(room.shadow.images.map(async (image) => {
@@ -276,6 +283,8 @@ export function HubRoomView({ room }: { room: HubRoom }) {
         }
         doorAt(clip, state.time);
       });
+      layersRef.current.store.show([{ spine, module: spineModule }]);
+      detachHover = layersRef.current.attachHover(app, app.canvas);
       setReady(true);
     })().catch((e) => { if (!destroyed) setError(String(e)); });
 
@@ -283,6 +292,8 @@ export function HubRoomView({ room }: { room: HubRoom }) {
       destroyed = true;
       selectRef.current = null;
       voice.pause();
+      detachHover?.();
+      layersRef.current.store.show([]);
       if (pixi) for (const child of [...pixi.app.stage.children]) child.destroy({ children: true });
       pixi?.dispose();
     };
@@ -302,15 +313,20 @@ export function HubRoomView({ room }: { room: HubRoom }) {
           <HubImg key={image.path} image={image} frame={doorFrame} src={urls[`${image.sprite}.png`]}
             imgRef={(el) => { doorRefs.current[image.path] = el; }} />
         ))}
+        <LayerTooltip tooltipRef={layers.tooltipRef} />
       </Box>
-      <ButtonGroup size="sm" isAttached variant="outline" mt={2} isDisabled={!ready}>
-        {room.steps.map((name, step) => (
-          <Button key={name} isActive={selected === step} title={name} onClick={() => selectRef.current?.(step)}
-            aria-label={t('hubStep', { n: step })}>
-            {step}
-          </Button>
-        ))}
-      </ButtonGroup>
+      <Flex mt={2} gap={2} wrap="wrap">
+        <ButtonGroup size="sm" isAttached variant="outline" isDisabled={!ready}>
+          {room.steps.map((name, step) => (
+            <Button key={name} isActive={selected === step} title={name} onClick={() => selectRef.current?.(step)}
+              aria-label={t('hubStep', { n: step })}>
+              {step}
+            </Button>
+          ))}
+        </ButtonGroup>
+        <LayersButton layers={layers} />
+      </Flex>
+      {layers.open && <Box mt={2}><LayersPanel layers={layers} /></Box>}
     </Box>
   );
 }

@@ -1,11 +1,13 @@
 // Every control carries a visible name. A fixed set of choices is a segmented
 // control or an on/off row; only an open-ended, rig-dependent list is a
 // dropdown.
+import { Box } from '@altterisk/game-hub/ui';
 import {
   LayerPanel as HubLayerPanel, OverlaySelect as HubOverlaySelect, SegmentedControl,
   ToggleRow as HubToggleRow, type LayerItem, type ViewerIconName,
   type SelectOption,
 } from '@altterisk/game-hub/viewer';
+import type { Ref } from 'react';
 import { useLang, useT, type Localized } from '@/lib/i18n';
 import type { StoreKey } from './types';
 
@@ -33,6 +35,15 @@ export function OverlaySelect({ placeholder, ...props }: {
 }) {
   const t = useT();
   return <HubOverlaySelect {...props} placeholder={placeholder ?? t('optNone')} />;
+}
+
+export function LayerTooltip({ tooltipRef }: { tooltipRef: Ref<HTMLDivElement> }) {
+  return (
+    <Box ref={tooltipRef} role="tooltip" display="none" position="absolute"
+      zIndex={3} pointerEvents="none" maxW="220px" px={2} py={1.5}
+      borderRadius="md" bg="blackAlpha.800" color="gray.100" fontSize="xs"
+      fontFamily="mono" lineHeight="short" whiteSpace="pre-line" boxShadow="md" />
+  );
 }
 
 export function LayerPanel(props: {
