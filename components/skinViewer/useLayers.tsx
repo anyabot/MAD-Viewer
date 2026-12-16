@@ -23,7 +23,15 @@ function createLayerStore(redraw: () => void) {
       spine.beforeUpdateWorldTransforms = () => hideSlots(spine, hiddenOf(spine));
     },
     show(next: LayerRig[]) { rigs = next; redraw(); },
-    add(rig: LayerRig) { rigs = [...rigs, rig]; redraw(); },
+    add(rig: LayerRig, replaced?: any) {
+      const at = replaced ? rigs.findIndex((r) => r.spine === replaced) : -1;
+      if (at < 0) rigs = [...rigs, rig];
+      else {
+        hidden.set(rig.spine, new Set(hiddenOf(replaced)));
+        rigs = rigs.map((r, i) => (i === at ? rig : r));
+      }
+      redraw();
+    },
     set(spine: any, slots: string[], hide: boolean) {
       const next = new Set(hiddenOf(spine));
       for (const slot of slots) {

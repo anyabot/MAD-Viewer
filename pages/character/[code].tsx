@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
+import { useArtStore, useSkinStore } from '@/lib/artStore';
 import { Seo, plainText, useBreadcrumbs } from '@/components/seo';
 import { characterHref } from '@/lib/routes';
 import { hrefFor } from '@/lib/langPath';
@@ -21,7 +22,6 @@ import SdViewer from '@/components/sdViewer';
 import { VoiceLines } from '@/components/voiceLines';
 import { BondChats } from '@/components/bondChats';
 import { STORE_META } from '@/components/skinViewer/chrome';
-import type { StoreKey } from '@/components/skinViewer/types';
 import { GameIcon, StarRating } from '@/components/gameIcon';
 import { ShareButton } from '@/components/shareButton';
 import { GameText, Rotation, Skills } from '@/components/skillKit';
@@ -78,7 +78,6 @@ export default function CharacterPage({ seo }: { seo: CharacterSeo | null }) {
   const [bond, setBond] = useState<BondIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [store, setStore] = useState<StoreKey>('onestore');
 
   useEffect(() => {
     // Together: the collection editor and the portrait size the page, so neither may arrive after it.
@@ -103,13 +102,8 @@ export default function CharacterPage({ seo }: { seo: CharacterSeo | null }) {
   const current = useMemo(
     () => mine.find((s) => s.key === selected) ?? mine[0] ?? null, [mine, selected]);
 
-  useEffect(() => {
-    if (current && sharedStore && current.stores.includes(sharedStore)) {
-      setStore(sharedStore);
-      return;
-    }
-    if (current && !current.stores.includes(store)) setStore(current.stores[0] ?? 'onestore');
-  }, [current, store, sharedStore]);
+  const store = useSkinStore(current?.stores, sharedStore);
+  const setStore = useArtStore((s) => s.setStore);
 
   const live = code && chars ? chars.characters[code] ?? null : null;
   const seoName = live ? characterName(live, lang) : seo?.name;

@@ -3,7 +3,7 @@ import { loadSkinArchive, readText } from '@/lib/skinArchive';
 import { buildBackgrounds } from '@/components/skinViewer/background';
 import { REFERENCE_VIEW_WIDTH } from '@/components/skinViewer/constants';
 import { gameViewFit, rigCameraTransform } from '@/components/skinViewer/scenes';
-import { archiveName } from '@/components/skinViewer/types';
+import { carryTracks } from './carryTracks';
 import { SCENE_H, SCENE_W, type StoryStage } from './stage';
 
 type Layout = {
@@ -34,12 +34,13 @@ export class StoryCutscene {
   private spine: any = null;
   private layout: Layout | null = null;
   private tick: (() => void) | null = null;
+  private archive = '';
   alpha = 0;
   visible = false;
   fade = 0;
   ready: Promise<void>;
 
-  constructor(private readonly stage: StoryStage, readonly id: string, rig: string) {
+  constructor(private readonly stage: StoryStage, readonly id: string, private readonly rig: string) {
     this.holder = new stage.PIXI.Container();
     this.view = new stage.PIXI.Container();
     this.holder.addChild(this.view);
@@ -51,11 +52,9 @@ export class StoryCutscene {
 
   private async load(rig: string): Promise<void> {
     const { PIXI, SPINE } = this.stage;
-    const stores = this.stage.skinStores.get(rig) ?? [];
-    const archive = archiveName(rig, stores[0] ?? 'onestore', stores.length > 1);
+    const archive = this.stage.archiveOf(rig);
     const files = await loadSkinArchive(archive);
     const layout = JSON.parse(await readText(files, 'spine.json')) as Layout;
-    this.layout = layout;
     if (layout.static) {
       // Inferred: a still drama image covers the scene, as a background does.
       const texture = await loadTexture(PIXI, archive, files, layout.static.image);
@@ -63,7 +62,12 @@ export class StoryCutscene {
       const scale = Math.max(SCENE_W / texture.width, SCENE_H / texture.height);
       sprite.anchor.set(0.5);
       sprite.scale.set(scale);
+      if (!(await this.current(rig, archive))) { sprite.destroy(); return; }
+      const shown = [...this.view.children];
       this.view.addChild(sprite);
+      for (const child of shown) child.destroy({ children: true });
+      this.layout = layout;
+      this.archive = archive;
       return;
     }
     const sk = layout.world?.skeleton ?? { x: 0, y: 0, scale: 1, dataScale: 1 };
@@ -77,10 +81,10 @@ export class StoryCutscene {
     const scene = new PIXI.Container();
     scene.sortableChildren = true;
     scene.addChild(spine);
-    this.view.addChild(scene);
     const rooms = await buildBackgrounds({
       PIXI, archive, files, scene, spine, world: layout.world ?? {}, showBg: () => true, isDestroyed: () => this.holder.destroyed,
     });
+    if (!(await this.current(rig, archive))) { scene.destroy({ children: true }); return; }
     const idle = layout.actor?.idle;
     if (idle && spine.skeleton.data.findAnimation(idle)) spine.state.setAnimation(findClip([idle], idle)?.track ?? 0, idle, true);
     spine.update(0);
@@ -94,6 +98,10 @@ export class StoryCutscene {
     const centre = { x: spine.position.x + camSetup.x * prefabScale, y: spine.position.y + camSetup.y * prefabScale };
     this.holder.scale.set(SCENE_W / viewW);
     this.holder.pivot.set(centre.x, centre.y);
+    const previous = this.spine;
+    const shown = [...this.view.children];
+    this.dispose();
+    this.view.addChild(scene);
     this.tick = () => {
       rooms?.applyTransforms();
       if (!camBone) return;
@@ -110,7 +118,25 @@ export class StoryCutscene {
     };
     this.stage.app.ticker.add(this.tick);
     this.spine = spine;
-    this.stage.onRig?.(this.id, spine, this.holder);
+    this.layout = layout;
+    this.archive = archive;
+    this.stage.onRig?.(this.id, spine, this.holder, previous);
+    if (previous) carryTracks(previous, spine);
+    for (const child of shown) child.destroy({ children: true });
+  }
+
+  // False when this load is stale; a store changed meanwhile is loaded before returning.
+  private async current(rig: string, archive: string): Promise<boolean> {
+    if (this.holder.destroyed || this.archive === archive) return false;
+    if (archive === this.stage.archiveOf(rig)) return true;
+    await this.load(rig);
+    return false;
+  }
+
+  // A rig still loading picks the new store up itself.
+  swapStore(): void {
+    if (!this.archive || this.archive === this.stage.archiveOf(this.rig)) return;
+    this.load(this.rig).catch((e) => this.stage.report(`rig ${this.rig}: ${String(e)}`));
   }
 
   // Only a non-looping clip holds the script (`DesireAndAffectionController::SetAnimation`).

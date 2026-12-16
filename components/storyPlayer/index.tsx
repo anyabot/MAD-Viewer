@@ -12,11 +12,14 @@ import { playBgm, stopBgm, stopSfx } from '@/lib/sceneAudio';
 import { loadEmoticons } from '@/lib/emoticons';
 import { gameText, useGameLang } from '@/lib/gameText';
 import { useT } from '@/lib/i18n';
-import { LayerTooltip } from '@/components/skinViewer/chrome';
+import { useArtStore } from '@/lib/artStore';
+import { LayerTooltip, StoreStrip } from '@/components/skinViewer/chrome';
+import { STORE_KEYS } from '@/components/skinViewer/types';
 import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
 import { GameUi } from './gameUi';
 import { StoryRuntime, type PrinterId, type StoryUi } from './runtime';
 import { SCENE_H, SCENE_W, StoryStage } from './stage';
+import { hasStoreArt } from './storeArt';
 
 type Printed = { author: string; actor: string | null; text: string; printer: PrinterId };
 const REVEAL_MS = 22;
@@ -56,6 +59,10 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
   const [scene, setScene] = useState<{ kind: BondSceneKind; skin?: string; resume: () => void } | null>(null);
   const [theater, setTheater] = useState(false);
   const [uiHidden, setUiHidden] = useState(false);
+  const [storeArt, setStoreArt] = useState(false);
+  const store = useArtStore((s) => s.store);
+  const setStore = useArtStore((s) => s.setStore);
+  const stageRef = useRef<StoryStage | null>(null);
   const layers = useLayers();
   const layersRef = useRef(layers);
   layersRef.current = layers;
@@ -76,6 +83,7 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
     setMissing([]);
     setBark(null);
     setScene(null);
+    setStoreArt(false);
 
     const sequence = JSON.parse(partsKey) as StoryPart[];
     (async () => {
@@ -92,10 +100,12 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
       const app = pixi.app;
       const live = new StoryStage(PIXI, SPINE, app, index, (message) => console.warn('[story]', message));
       stage = live;
-      live.onRig = (id, spine, holder) => {
+      stageRef.current = live;
+      live.store = useArtStore.getState().store;
+      live.onRig = (id, spine, holder, previous) => {
         if (destroyed) return;
         layersRef.current.store.bind(spine);
-        layersRef.current.store.add({ spine, module: SPINE, label: id, holder });
+        layersRef.current.store.add({ spine, module: SPINE, label: id, holder }, previous);
       };
       // The game UI covers the canvas, so hover is read from the box around both.
       detachHover = layersRef.current.attachHover(app, host.parentElement!);
@@ -103,6 +113,12 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
       live.fx = fx;
       setFxIndex(fx);
       live.skinStores = new Map((skins?.skins ?? []).map((s) => [s.key, s.stores]));
+      const scripts = sequence.flatMap((p) => ('script' in p ? [p.script]
+        : 'battle' in p ? (battles?.[String(p.battle)]?.steps ?? []).flatMap((s) => (s.script ? [s.script] : [])) : []));
+      const linked = sequence.some((p) => 'scene' in p && !!p.skin && (live.skinStores.get(p.skin)?.length ?? 0) > 1);
+      void Promise.all(scripts.map((name) => loadStoryScript(name).catch(() => null))).then((loaded) => {
+        if (!destroyed) setStoreArt(linked || loaded.some((s) => !!s && hasStoreArt(s, index, fx?.cutscenes, live.skinStores)));
+      });
       const layout = () => {
         const density = densityFor(host);
         if (Math.abs(density - app.renderer.resolution) > 0.01) app.renderer.resize(app.screen.width, app.screen.height, density);
@@ -199,10 +215,13 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
       revealedRef.current?.();
       detachHover?.();
       layersRef.current.store.show([]);
+      stageRef.current = null;
       stage?.dispose();
       pixi?.dispose();
     };
   }, [partsKey, lang, run]);
+
+  useEffect(() => { stageRef.current?.setStore(store); }, [store]);
 
   useEffect(() => {
     if (!line) return undefined;
@@ -324,6 +343,11 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
           }}>
           {t(sound ? 'storySoundOn' : 'storySoundOff')}
         </Button>
+        {storeArt && (
+          <Box flex="0 0 9rem">
+            <StoreStrip stores={STORE_KEYS} active={store} onSelect={setStore} />
+          </Box>
+        )}
         <LayersButton layers={layers} size="xs" />
         {error && <Text fontSize="xs" color="red.400">{error}</Text>}
       </Flex>
