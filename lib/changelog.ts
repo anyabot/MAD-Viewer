@@ -28,6 +28,21 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-16',
+    title: { en: 'Uncensored art in stories', ko: '스토리 무수정 아트', ja: 'ストーリーの無修正アート', zh: '剧情无删减立绘' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'The story player, Bond Stories and dates included, can switch between the ONE store (uncensored) and Google Play (censored) art while a scene plays. It starts on the uncensored art. Settings has the same choice, saved for stories and the skin viewer.',
+          ko: '인연 스토리와 데이트를 포함한 스토리 플레이어에서 재생 중에 원스토어(무수정)와 구글 플레이(수정판) 아트를 바꿀 수 있습니다. 기본값은 무수정 아트입니다. 설정에서도 고를 수 있으며, 스토리와 스킨 뷰어에 함께 저장됩니다.',
+          ja: '絆ストーリーやデートを含むストーリープレイヤーで、再生中にONE store(無修正)とGoogle Play(修正版)のアートを切り替えられます。初期設定は無修正です。設定からも選べ、ストーリーとスキンビューアの両方に保存されます。',
+          zh: '剧情播放器（包括羁绊剧情和约会）可在播放时切换 ONE store（无删减）与 Google Play（删减版）立绘，默认使用无删减立绘。也可在设置中选择，剧情和皮肤查看器都会记住。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-14',
     title: { en: 'Layers in every viewer', ko: '모든 뷰어에 레이어', ja: 'すべてのビューアにレイヤー', zh: '所有查看器支持图层' },
     entries: [

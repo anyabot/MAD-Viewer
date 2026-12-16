@@ -10,7 +10,7 @@ import SkinViewer from '@/components/skinViewer';
 import { useSpoilerGate } from '@/components/spoilers';
 import { useSpoilerFilter } from '@/lib/spoilers';
 import { STORE_META } from '@/components/skinViewer/chrome';
-import type { SkinKind, StoreKey } from '@/components/skinViewer/types';
+import type { SkinKind } from '@/components/skinViewer/types';
 import { GameIcon } from '@/components/gameIcon';
 import { KIND_ICON, characterName, characterSubName, rosterNote } from '@/lib/characters';
 import { skinIcon } from '@/lib/icons';
@@ -21,6 +21,7 @@ import {
   KIND_COLOR, KIND_LABEL, loadCharacters, loadIcons, loadSkinList,
   type CharacterData, type CharacterEntry, type IconManifest, type SkinListEntry,
 } from '@/lib/data';
+import { useArtStore, useSkinStore } from '@/lib/artStore';
 import { Seo } from '@/components/seo';
 import { PageTitle } from '@/components/pageTitle';
 import { characterHref } from '@/lib/routes';
@@ -64,7 +65,6 @@ function SkinGallery() {
   const [charData, setCharData] = useState<CharacterData | null>(null);
   const [icons, setIcons] = useState<IconManifest | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [store, setStore] = useState<StoreKey>('onestore');
   // In the store so leaving for a character page and back restores the search.
   const { kind, query, divergedOnly, selected } = useFilters((s) => s.skins);
   const set = useFilters((s) => s.setSkins);
@@ -77,8 +77,6 @@ function SkinGallery() {
         const selected = shared && l.skins.some((skin) => skin.key === shared.skin)
           ? shared.skin : useFilters.getState().skins.selected ?? l.skins[0]?.key ?? null;
         set({ selected });
-        const entry = l.skins.find((skin) => skin.key === selected);
-        if (shared?.store && entry?.stores.includes(shared.store)) setStore(shared.store);
       })
       .catch((e) => setError(String(e)));
   }, [set]);
@@ -127,10 +125,9 @@ function SkinGallery() {
   }, [foundSpoiler, pending, filtered, set]);
   const current = foundSpoiler ? null : found;
 
-  // Keep the store selection valid when switching to a skin that has only one.
-  useEffect(() => {
-    if (current && !current.stores.includes(store)) setStore(current.stores[0] ?? 'onestore');
-  }, [current, store]);
+  const sharedStore = typeof window === 'undefined' ? null : parseViewerShare(window.location.search)?.store ?? null;
+  const store = useSkinStore(current?.stores, sharedStore);
+  const setStore = useArtStore((s) => s.setStore);
 
   if (error) return <Text color="red.400">{error}</Text>;
   if (!skins) {

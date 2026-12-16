@@ -9,6 +9,7 @@ import { GameTextPicker } from '@/components/gameTextPicker';
 import { LangMenu } from '@/components/langMenu';
 import { LinkPreview } from '@/components/linkPreview';
 import { useUnseenReleases } from '@/components/changelog';
+import { ArtSetting } from '@/components/artSetting';
 import { SpoilerSetting } from '@/components/spoilers';
 import { SyncButton, SyncConflict } from '@/components/syncButton';
 import { LANGS, rememberLang, useRouteLang, useT, type Lang, type UiKey } from '@/lib/i18n';
@@ -169,6 +170,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           labels: settingsLabels(t),
           sections: [
             { title: t('settingsSpoilers'), children: <SpoilerSetting /> },
+            { title: t('settingsArt'), children: <ArtSetting /> },
             {
               title: t('language'),
               children: (

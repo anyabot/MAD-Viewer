@@ -4,6 +4,7 @@ import { storyAssetUrl, storyBackgroundUrl, type StoryScriptIndex } from '@/lib/
 import { FxRun, type FxIndex } from './fx';
 import { StoryCutscene } from './cutscene';
 import { archiveName, type StoreKey } from '@/components/skinViewer/types';
+import { carryTracks } from './carryTracks';
 import { easeOf } from './ease';
 import { FilterStack } from './filters';
 import { FADE_FRAGMENT, FADE_VERTEX } from './fadeShader';
@@ -107,6 +108,7 @@ export class StoryActor {
   readonly filters: FilterStack;
   spine: any = null;
   layout: Layout | null = null;
+  private archive = '';
   ready: Promise<void>;
 
   constructor(readonly stage: StoryStage, readonly id: string, readonly rig: string | null, readonly facing: number) {
@@ -119,15 +121,16 @@ export class StoryActor {
 
   private async load(rig: string): Promise<void> {
     const { PIXI, SPINE } = this.stage;
-    // A rig whose art differs by store ships one archive per store; the first listed store plays, as in the skin viewer.
-    const stores = this.stage.skinStores.get(rig) ?? [];
-    const archive = archiveName(rig, stores[0] ?? 'onestore', stores.length > 1);
+    const archive = this.stage.archiveOf(rig);
     const files = await loadSkinArchive(archive);
     const layout = JSON.parse(await readText(files, 'spine.json')) as Layout;
     const skeletonData = await loadSkeletonData({
       PIXI, spine: SPINE, name: archive, files, atlas: layout.atlas, skeleton: layout.skel,
       scale: layout.world?.skeleton?.dataScale ?? 1,
     });
+    if (this.holder.destroyed || this.archive === archive) return;
+    if (archive !== this.stage.archiveOf(rig)) { await this.load(rig); return; }
+    const previous = this.spine;
     const spine = new SPINE.Spine({ skeletonData });
     guardClippingSlot(spine);
     const idle = layout.actor?.idle;
@@ -139,17 +142,28 @@ export class StoryActor {
     spine.position.set(-pivot.x * render, pivot.y * render);
     this.layout = layout;
     this.spine = spine;
-    this.holder.addChild(spine);
-    this.stage.onRig?.(this.id, spine, this.holder);
+    this.archive = archive;
+    this.holder.addChildAt(spine, previous ? this.holder.getChildIndex(previous) : this.holder.children.length);
+    this.stage.onRig?.(this.id, spine, this.holder, previous);
+    this.dispose();
     // SetFlip gives the emote the actor's world scale and UIParticle draws 100 px per particle unit, so a particle unit is a world unit.
     this.bubble = createEmoteBubble({
       PIXI: this.stage.PIXI, scene: this.holder, spine, now: () => this.stage.time, isDestroyed: () => this.holder.destroyed,
       unit: 1 / render,
     });
     this.stage.app.ticker.add(this.bubble.tick);
-    if (this.face) this.setFace(this.face);
+    if (previous) {
+      carryTracks(previous, spine);
+      previous.destroy();
+    } else if (this.face) this.setFace(this.face);
     spine.state.timeScale = this.timeScale;
     this.apply();
+  }
+
+  // A rig still loading picks the new store up itself.
+  swapStore(): void {
+    if (!this.rig || !this.spine || this.archive === this.stage.archiveOf(this.rig)) return;
+    this.load(this.rig).catch((e) => this.stage.report(`rig ${this.rig}: ${String(e)}`));
   }
 
   // SpineCharacter: the pivot sits on the actor position, lifted by the height offset and scaled by depth.
@@ -259,7 +273,8 @@ export class StoryStage {
   emoticons: EmoticonManifest | null = null;
   fx: FxIndex | null = null;
   skinStores = new Map<string, StoreKey[]>();
-  onRig: ((id: string, spine: any, holder: any) => void) | null = null;
+  store: StoreKey = 'onestore';
+  onRig: ((id: string, spine: any, holder: any, previous: any) => void) | null = null;
   readonly fxLayer: any;
   private readonly fxRuns = new Map<string, Set<FxRun>>();
   private readonly fxSheets = new Map<string, any>();
@@ -306,6 +321,18 @@ export class StoryStage {
     for (const actor of this.actorMap.values()) actor.dispose();
     for (const cutscene of this.cutscenes.values()) cutscene.dispose();
     this.root.destroy({ children: true });
+  }
+
+  // A rig whose art differs by store ships one archive per store.
+  archiveOf(rig: string): string {
+    const stores = this.skinStores.get(rig) ?? [];
+    return archiveName(rig, stores.includes(this.store) ? this.store : stores[0] ?? 'onestore', stores.length > 1);
+  }
+
+  setStore(store: StoreKey): void {
+    this.store = store;
+    for (const actor of this.actorMap.values()) actor.swapStore();
+    for (const cutscene of this.cutscenes.values()) cutscene.swapStore();
   }
 
   resize(width: number, height: number): void {

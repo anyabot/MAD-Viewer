@@ -24,6 +24,7 @@ import { restoreTiers } from '@/lib/tierStore';
 import { restoreSkillView } from '@/lib/skillViewStore';
 import { restoreSeen } from '@/lib/seenStore';
 import { restoreSpoilers } from '@/lib/spoilers';
+import { restoreArtStore } from '@/lib/artStore';
 import { startSync } from '@/lib/sync';
 
 const ChangelogDialog = dynamic(() => import('@/components/changelog').then((m) => m.ChangelogDialog), { ssr: false });
@@ -57,6 +58,7 @@ export default function App({ Component, pageProps }: AppProps) {
   useEffect(restoreSkillView, []);
   useEffect(restoreSeen, []);
   useEffect(restoreSpoilers, []);
+  useEffect(restoreArtStore, []);
   // batched with the restores above, so the content reveals on the render that applies them
   useEffect(() => setRestored(true), []);
   useClientLayoutEffect(() => { if (restored) document.documentElement.removeAttribute('data-restoring'); }, [restored]);

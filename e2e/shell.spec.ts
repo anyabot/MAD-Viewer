@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { SAMPLE, openSettings, openSettled, stored } from './fixtures';
 
 async function pickLanguage(page: Page, name: string) {
@@ -76,6 +77,24 @@ test.describe('spoiler confirmation', () => {
     await expect(confirm).toBeHidden();
     await expect(settings.getByRole('button', { name: 'Hidden', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
+});
+
+test('the character art choice is saved and the viewer follows it', async ({ page }) => {
+  const skin = JSON.parse(readFileSync('public/data/skin_list.json', 'utf8')).skins.find((s: any) => s.stores.length > 1 && s.kind === 'standing');
+  const loaded: string[] = [];
+  page.on('request', (r) => loaded.push(r.url()));
+  const has = (store: string) => loaded.some((url) => url.includes(`${skin.key}__${store}`));
+  await openSettled(page, '/');
+  const settings = await openSettings(page);
+  await expect(settings.getByRole('button', { name: 'Uncensored', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await settings.getByRole('button', { name: 'Censored', exact: true }).click();
+  expect(await stored(page, 'mad.art')).toContain('google');
+  await page.goto(`/viewer/?skin=${skin.key}`);
+  await expect.poll(() => has('google')).toBe(true);
+  expect(has('onestore')).toBe(false);
+  await page.goto(`/viewer/?skin=${skin.key}&store=onestore`);
+  await expect.poll(() => has('onestore')).toBe(true);
+  expect(await stored(page, 'mad.art')).toContain('google');
 });
 
 test.describe('home', () => {

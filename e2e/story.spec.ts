@@ -40,6 +40,38 @@ test.describe('/story', () => {
     await expect(exit).toBeHidden();
   });
 
+  test('the store switch reloads the art of a scene already playing', async ({ page }) => {
+    const read = (file: string) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'));
+    const diverged = new Set(read('skin_list.json').skins.filter((s: any) => s.stores.length > 1).map((s: any) => s.key));
+    const actors: Record<string, string> = read('story_scripts/index.json').actors;
+    const opensWith = (path: string) => {
+      const first = read(`story_scripts/${path}.json`).commands.find((c: any) => c.class === 'ModifyCharacter' && c.fields?.IdAndAppearance);
+      const rig = actors[String(first?.fields.IdAndAppearance).split('.')[0]];
+      return diverged.has(rig) ? rig : null;
+    };
+    const chapters: { id: number; kind: string; scenes: { id: number; script?: string; parts?: unknown[] }[] }[] =
+      Object.values(read('story/index.json').chapters);
+    const found = chapters.filter((c) => c.kind === 'main').flatMap((c) => c.scenes
+      .filter((s) => s.script && !s.parts && opensWith(s.script)).map((s) => ({ chapter: c.id, scene: s.id, rig: opensWith(s.script!) })))[0];
+    test.skip(!found, 'no main scene opens on art that differs by store');
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    const loaded = new Set<string>();
+    page.on('response', (r) => { if (r.ok() && r.url().endsWith('.skel')) loaded.add(r.url()); });
+    const has = (store: string) => [...loaded].some((url) => url.includes(`${found.rig}__${store}`));
+    await page.goto(`/story/?chapter=${found.chapter}&scene=${found.scene}`);
+    await page.getByRole('button', { name: 'Play', exact: true }).first().click();
+    const stage = page.locator('div[style*="aspect-ratio"]').first();
+    await expect(async () => {
+      await stage.click({ position: { x: 40, y: 40 } });
+      expect(has('onestore')).toBe(true);
+    }).toPass({ timeout: 40_000, intervals: [1000] });
+    expect(has('google')).toBe(false);
+    await page.getByRole('group', { name: 'Store build' }).getByText('GP', { exact: true }).click();
+    await expect.poll(() => has('google')).toBe(true);
+    expect(errors).toHaveLength(0);
+  });
+
   test('unknown chapter does not crash', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
