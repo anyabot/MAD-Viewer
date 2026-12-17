@@ -723,6 +723,12 @@
    "icon": "Icon_Character_Piece_CH0071",
    "kind": "piece"
   },
+  "item:72": {
+   "name": "빅토리아(모델)의 메모리",
+   "nameEn": "Victoria (Model)'s Memory",
+   "icon": "Icon_Character_Piece_CH0072",
+   "kind": "piece"
+  },
   "item:75": {
    "name": "홍접(할로윈)의 메모리",
    "nameEn": "Kouchou (Halloween)'s Memory",
@@ -6210,6 +6216,7 @@
    "CH0068": "item:68",
    "CH0069": "item:69",
    "CH0071": "item:71",
+   "CH0072": "item:72",
    "CH0075": "item:75"
   },
   "exchange": {
@@ -6291,6 +6298,7 @@
     "CH0068",
     "CH0069",
     "CH0071",
+    "CH0072",
     "CH0075"
    ],
    "ladders": null

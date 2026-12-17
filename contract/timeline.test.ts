@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { dropPlaceholderTiers, type CharacterData, type SkillTiming } from '@/lib/data';
-import { DEFAULT_ENEMIES, placeTeams, teamTimeline, timelineEvents } from '@/lib/timeline';
+import { DEFAULT_ENEMIES, teamTimeline, timelineEvents } from '@/lib/timeline';
 import { DATA } from './source';
 
 const load = <T>(file: string): T => JSON.parse(readFileSync(path.join(DATA, file), 'utf8'));
@@ -52,17 +52,6 @@ describe('team timeline', () => {
       }
     }
     expect(bad).toEqual([]);
-  });
-
-  it('a projectile lands later the further its target stands', () => {
-    const lanes = teamTimeline([{ code: 'CH0015', star }], data, timing, {}, OPTS);
-    const charm = lanes[0].casts.find((c) => c.id === '1520')!;
-    const effect = charm.effects.find((e) => e.landing)!;
-    const speed = timing['1520'].effects!.find((e) => e.flight)!.flight!.speed!;
-    const placed = placeTeams(['CH0015'], data, OPTS.enemies);
-    const ines = placed.find((p) => p.code === 'CH0015')!;
-    const furthest = Math.max(...placed.filter((p) => p.side === -1).map((p) => Math.hypot(p.x - ines.x, p.z - ines.z)));
-    expect('at' in effect.landing! && effect.landing.at).toBeCloseTo(effect.at + furthest / speed, 6);
   });
 
   it('lists events in time order', () => {

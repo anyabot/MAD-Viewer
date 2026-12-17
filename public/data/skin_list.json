@@ -926,6 +926,64 @@
    }
   },
   {
+   "key": "af_ch0072",
+   "kind": "affection",
+   "character": "CH0072",
+   "stores": [
+    "google",
+    "onestore"
+   ],
+   "animations": 39,
+   "faces": 4,
+   "bodyGroups": [
+    "ani",
+    "lobby"
+   ],
+   "hasBg": true,
+   "uncensored": true,
+   "divergeReasons": [
+    "skeleton",
+    "atlas",
+    "texture:AF_CH0072.png"
+   ],
+   "divergeEdit": {
+    "censorship": true,
+    "mechanisms": [
+     "rename",
+     "dropped",
+     "added"
+    ],
+    "renamed": [
+     "oppai_hand_L_oppai_1_B",
+     "oppai_hand_L_oppai_1_B2",
+     "oppai_hand_L_oppai_5_B",
+     "oppai_strab_L_A",
+     "oppai_strab_R_A",
+     "oppai_strab_R_A_2"
+    ],
+    "dropped": [
+     "areola_L_B_2_UNCEN",
+     "areola_L_B_UNCEN",
+     "areola_R_B_UNCEN",
+     "nipple_L_A_UNCEN",
+     "nipple_L_B_UNCEN",
+     "nipple_L_B_shadow_UNCEN",
+     "nipple_R_A_UNCEN",
+     "nipple_R_B_UNCEN",
+     "nipple_R_B_shadow_UNCEN",
+     "oppai_strab_R_A_2_back_UNCEN"
+    ],
+    "added": [
+     "nipple_L_CEN",
+     "nipple_R_CEN"
+    ]
+   },
+   "bytes": {
+    "google": 20072630,
+    "onestore": 20175432
+   }
+  },
+  {
    "key": "af_ch0075",
    "kind": "affection",
    "character": "CH0075",
@@ -992,7 +1050,7 @@
     "added": []
    },
    "bytes": {
-    "google": 1892137,
+    "google": 1892194,
     "onestore": 1903821
    }
   },
@@ -1021,8 +1079,8 @@
     "added": []
    },
    "bytes": {
-    "google": 5656740,
-    "onestore": 5639989
+    "google": 5611024,
+    "onestore": 5593608
    }
   },
   {
@@ -2032,6 +2090,75 @@
    }
   },
   {
+   "key": "ds_ch0072",
+   "kind": "desire",
+   "character": "CH0072",
+   "stores": [
+    "google",
+    "onestore"
+   ],
+   "animations": 31,
+   "faces": 0,
+   "bodyGroups": [
+    "10_ani",
+    "10_basic",
+    "10_lobby",
+    "30_overlay"
+   ],
+   "hasBg": true,
+   "uncensored": true,
+   "divergeReasons": [
+    "skeleton",
+    "atlas",
+    "texture:DS_CH0072.png"
+   ],
+   "divergeEdit": {
+    "censorship": true,
+    "mechanisms": [
+     "rename",
+     "dropped"
+    ],
+    "renamed": [
+     "body_lower",
+     "body_lower_climax",
+     "nipple_L_B",
+     "nipple_R_B",
+     "oppai_strab_L_A",
+     "oppai_strab_L_B",
+     "oppai_strab_R_A",
+     "oppai_strab_R_A_hide",
+     "oppai_strab_R_B"
+    ],
+    "dropped": [
+     "Breast_hand_R_hand_10_UNCEN",
+     "Breast_hand_R_hand_11_UNCEN",
+     "Breast_hand_R_hand_1_UNCEN",
+     "Breast_hand_R_hand_2_UNCEN",
+     "Breast_hand_R_hand_3_UNCEN",
+     "Breast_hand_R_hand_4_UNCEN",
+     "Breast_hand_R_hand_5_UNCEN",
+     "Breast_hand_R_hand_6_UNCEN",
+     "Breast_hand_R_hand_7_UNCEN",
+     "Breast_hand_R_hand_8_UNCEN",
+     "Breast_hand_R_hand_9_UNCEN",
+     "areola_L_B_nobra_UNCEN",
+     "areola_L_B_nobra_hand_uncen",
+     "areola_R_B_nobra_UNCEN",
+     "body_lower_climax_drawn_UNCEN",
+     "body_lower_climax_drawn_UNCEN_2",
+     "body_lower_pantie_climax_UNCEN",
+     "body_lower_pantie_climax_drawn_UNCEN",
+     "body_lower_pantie_climax_drawn_shadow_UNCEN",
+     "body_lower_pantie_climax_shadow_UNCEN"
+    ],
+    "added": []
+   },
+   "bytes": {
+    "google": 15028828,
+    "onestore": 16006618
+   }
+  },
+  {
    "key": "ds_ch0075",
    "kind": "desire",
    "character": "CH0075",
@@ -2262,6 +2389,65 @@
    }
   },
   {
+   "key": "pl_ev0003",
+   "kind": "pleasure",
+   "character": "EV0003",
+   "stores": [
+    "google",
+    "onestore"
+   ],
+   "animations": 3,
+   "faces": 0,
+   "bodyGroups": [
+    "basic",
+    "lobby"
+   ],
+   "hasBg": true,
+   "uncensored": true,
+   "divergeReasons": [
+    "skeleton",
+    "atlas",
+    "texture:PL_EV0003.png"
+   ],
+   "divergeEdit": {
+    "censorship": true,
+    "mechanisms": [
+     "rename",
+     "dropped",
+     "added"
+    ],
+    "renamed": [
+     "gin_core",
+     "gin_core_shadow",
+     "gin_core_string",
+     "god_innercloth",
+     "vic_Lingerie_L",
+     "vic_Lingerie_R",
+     "vic_body"
+    ],
+    "dropped": [
+     "gin_areola_L_UNCEN",
+     "gin_areola_R_UNCEN",
+     "gin_nipple_L_UNCEN",
+     "gin_nipple_R_UNCEN",
+     "god_areola_R_UNCEN",
+     "god_nipple_R_UNCEN"
+    ],
+    "added": [
+     "gin_nipplepatch_L_CEN",
+     "gin_nipplepatch_R_CEN",
+     "gin_nipplepatch_shadow_L_CEN",
+     "gin_nipplepatch_shadow_R_CEN",
+     "god_nipplepatch_R_CEN",
+     "vic_chest_effect_CEN"
+    ]
+   },
+   "bytes": {
+    "google": 11476719,
+    "onestore": 11504109
+   }
+  },
+  {
    "key": "pl_ma0003",
    "kind": "pleasure",
    "character": "MA0003",
@@ -2461,9 +2647,10 @@
     "google",
     "onestore"
    ],
-   "animations": 15,
+   "animations": 16,
    "faces": 11,
    "bodyGroups": [
+    "",
     "00"
    ],
    "hasBg": false,
@@ -2494,8 +2681,8 @@
     ]
    },
    "bytes": {
-    "google": 4240681,
-    "onestore": 4246592
+    "google": 4241065,
+    "onestore": 4246977
    }
   },
   {
@@ -3335,8 +3522,8 @@
     "added": []
    },
    "bytes": {
-    "google": 12210876,
-    "onestore": 12216599
+    "google": 12223830,
+    "onestore": 12229554
    }
   },
   {
@@ -3767,8 +3954,8 @@
     "added": []
    },
    "bytes": {
-    "google": 4485277,
-    "onestore": 4532206
+    "google": 4486784,
+    "onestore": 4533716
    }
   },
   {
@@ -4282,6 +4469,26 @@
    }
   },
   {
+   "key": "st_np6032",
+   "kind": "standing",
+   "character": "NP6032",
+   "stores": [
+    "onestore"
+   ],
+   "animations": 9,
+   "faces": 8,
+   "bodyGroups": [
+    "00"
+   ],
+   "hasBg": false,
+   "uncensored": false,
+   "divergeReasons": [],
+   "divergeEdit": null,
+   "bytes": {
+    "onestore": 3599970
+   }
+  },
+  {
    "key": "st_np8203",
    "kind": "standing",
    "character": "NP8203",
@@ -4782,6 +4989,46 @@
    "divergeEdit": null,
    "bytes": {
     "onestore": 1999437
+   }
+  },
+  {
+   "key": "st_sc3014",
+   "kind": "standing",
+   "character": "SC3014",
+   "stores": [
+    "onestore"
+   ],
+   "animations": 10,
+   "faces": 9,
+   "bodyGroups": [
+    "00"
+   ],
+   "hasBg": false,
+   "uncensored": false,
+   "divergeReasons": [],
+   "divergeEdit": null,
+   "bytes": {
+    "onestore": 2651158
+   }
+  },
+  {
+   "key": "st_sc3015",
+   "kind": "standing",
+   "character": "SC3015",
+   "stores": [
+    "onestore"
+   ],
+   "animations": 10,
+   "faces": 9,
+   "bodyGroups": [
+    "00"
+   ],
+   "hasBg": false,
+   "uncensored": false,
+   "divergeReasons": [],
+   "divergeEdit": null,
+   "bytes": {
+    "onestore": 2554455
    }
   }
  ]

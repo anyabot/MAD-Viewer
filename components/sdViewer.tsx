@@ -16,8 +16,8 @@ import type { SdCharacter } from '@/lib/data';
 import { loadSdArchive } from '@/lib/skinArchive';
 import { createCutinEffects } from '@/components/sdViewer/effects';
 import { curveAt, frameBounds, shakeOffset } from '@/components/sdViewer/timeline';
-import { MAX_EXPORT_DIM, MAX_RECORD_DIM, speedOptions } from '@/components/skinViewer/constants';
-import { attachmentScales, sourcePixelScale } from '@/components/skinViewer/exportPng';
+import { MAX_RECORD_DIM, speedOptions } from '@/components/skinViewer/constants';
+import { attachmentScales, maxExportDim, sourcePixelScale } from '@/components/skinViewer/exportPng';
 import { LayerTooltip } from '@/components/skinViewer/chrome';
 import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
 import { captureLabels, exportLabels } from '@/components/skinViewer/exportLabels';
@@ -223,7 +223,7 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
         }
         const bounds = app.stage.getBounds();
         if (!(bounds.width > 0 && bounds.height > 0)) return;
-        const scale = Math.min(nativeScale(), MAX_EXPORT_DIM / Math.max(bounds.width, bounds.height));
+        const scale = Math.min(nativeScale(), maxExportDim(app) / Math.max(bounds.width, bounds.height));
         const canvas = tightCrop(render(bounds, scale,
           Math.max(1, Math.ceil(bounds.width * scale)), Math.max(1, Math.ceil(bounds.height * scale))));
         if (!canvas) return;

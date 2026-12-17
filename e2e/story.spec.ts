@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { SAMPLE } from './fixtures';
+import { SAMPLE, readData } from './fixtures';
 
 test.describe('/story', () => {
   test('a chapter opens with its scenes and speaker links', { tag: '@smoke' }, async ({ page }) => {
@@ -14,7 +13,7 @@ test.describe('/story', () => {
   });
 
   test('Activity Log lists the side stories and opens one', async ({ page }) => {
-    const index = JSON.parse(readFileSync('public/data/story/index.json', 'utf8'));
+    const index = readData('story/index.json');
     const chapters: { kind: string; name: { en: string }; scenes: { name: { en: string } }[] }[] =
       Object.values(index.chapters);
     const side = chapters.find((c) => c.kind === 'side')!;
@@ -41,16 +40,15 @@ test.describe('/story', () => {
   });
 
   test('the store switch reloads the art of a scene already playing', async ({ page }) => {
-    const read = (file: string) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'));
-    const diverged = new Set(read('skin_list.json').skins.filter((s: any) => s.stores.length > 1).map((s: any) => s.key));
-    const actors: Record<string, string> = read('story_scripts/index.json').actors;
+    const diverged = new Set(readData('skin_list.json').skins.filter((s: any) => s.stores.length > 1).map((s: any) => s.key));
+    const actors: Record<string, string> = readData('story_scripts/index.json').actors;
     const opensWith = (path: string) => {
-      const first = read(`story_scripts/${path}.json`).commands.find((c: any) => c.class === 'ModifyCharacter' && c.fields?.IdAndAppearance);
+      const first = readData(`story_scripts/${path}.json`).commands.find((c: any) => c.class === 'ModifyCharacter' && c.fields?.IdAndAppearance);
       const rig = actors[String(first?.fields.IdAndAppearance).split('.')[0]];
       return diverged.has(rig) ? rig : null;
     };
     const chapters: { id: number; kind: string; scenes: { id: number; script?: string; parts?: unknown[] }[] }[] =
-      Object.values(read('story/index.json').chapters);
+      Object.values(readData('story/index.json').chapters);
     const found = chapters.filter((c) => c.kind === 'main').flatMap((c) => c.scenes
       .filter((s) => s.script && !s.parts && opensWith(s.script)).map((s) => ({ chapter: c.id, scene: s.id, rig: opensWith(s.script!) })))[0];
     test.skip(!found, 'no main scene opens on art that differs by store');

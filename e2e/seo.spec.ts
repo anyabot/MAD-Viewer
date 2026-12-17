@@ -20,8 +20,8 @@ test.describe('SEO', () => {
   }
 
   const SETTLED = [
-    ...ROUTES, `/stage/?id=${SAMPLE.stage.id}`, '/stage/', '/item/', '/item/?ref=item%3A10024',
-    '/story/?chapter=101', '/stages/?mode=event', '/stages/?mode=story', '/stages/?mode=nemesis',
+    ...ROUTES, `/stage/?id=${SAMPLE.stage.id}`, '/stage/', '/item/', `/item/?ref=${encodeURIComponent(SAMPLE.item.ref)}`,
+    `/story/?chapter=${SAMPLE.chapterId}`, '/stages/?mode=event', '/stages/?mode=story', '/stages/?mode=nemesis',
   ];
   for (const route of SETTLED) {
     test(`${route} has exactly one h1`, async ({ page }) => {

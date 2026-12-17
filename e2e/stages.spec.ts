@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { SAMPLE } from './fixtures';
+import { SAMPLE, readData } from './fixtures';
 
 test.describe('/stages', () => {
   test('a mode card opens that mode and all modes returns', async ({ page }) => {
@@ -9,7 +8,7 @@ test.describe('/stages', () => {
     await expect(page).toHaveURL(/mode=arena/);
     await page.getByRole('link', { name: 'All modes' }).click();
     await expect(page).toHaveURL(/\/stages\/$/);
-    await expect(page.getByText('Supply run')).toBeVisible();
+    await expect(page.getByText(SAMPLE.mode).first()).toBeVisible();
   });
 
   test('story mode lists groups that lead to a stage', async ({ page }) => {
@@ -67,8 +66,8 @@ test.describe('/event', () => {
   });
 
   test('shows an event minigame songs with their art', async ({ page }) => {
-    const { events } = JSON.parse(readFileSync('public/data/events.json', 'utf8'));
-    const event = events.find((e: { songs?: unknown[] }) => e.songs?.length);
+    const event = readData('events.json').events.find((e: { songs?: unknown[] }) => e.songs?.length);
+    test.skip(!event, 'no event carries songs');
     await page.goto(`/event/${event.id}/`);
     await expect(page.getByText('Minigame songs')).toBeVisible();
     const song = page.getByRole('img', { name: event.songs[0].name.en });
@@ -83,13 +82,16 @@ test.describe('/event', () => {
   });
 });
 
-test('Ascent lists Basic first and ended seasons under Past seasons', async ({ page }) => {
+test('Ascent lists the permanent archive first and ended seasons under Past seasons', async ({ page }) => {
+  const groups: any[] = Object.values(readData('stages.json').groups);
+  const permanent = groups.find((g) => g.mode === 'ascent' && !g.from)!.name.en;
   await page.goto('/stages/?mode=ascent');
   const main = page.locator('main');
   await expect(main.getByText('Past seasons')).toBeVisible();
-  await expect(main.getByText('Infinity Archive', { exact: false }).first()).toBeVisible();
   const text = await main.innerText();
-  expect(text.indexOf('Basic Archive')).toBeLessThan(text.indexOf('Past seasons'));
-  expect(text.slice(text.indexOf('Past seasons'))).toContain('Ended');
-  expect(text.slice(text.indexOf('Past seasons'))).not.toContain('Basic Archive');
+  const past = text.slice(text.indexOf('Past seasons'));
+  expect(text.indexOf(permanent)).toBeGreaterThanOrEqual(0);
+  expect(text.indexOf(permanent)).toBeLessThan(text.indexOf('Past seasons'));
+  expect(past).toContain('Ended');
+  expect(past).not.toContain(permanent);
 });

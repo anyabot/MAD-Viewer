@@ -10,6 +10,8 @@ export type Command = {
   inline: number | null;
   indent: number;
   fields: Record<string, string>;
+  // a UI action's own named arguments
+  params?: Record<string, string>;
   clip?: string;
   box?: string;
   text?: string;
@@ -95,6 +97,8 @@ export type SceneRig = {
   // `DesireAndAffectionActor::Play` starts the clip's animation sound first.
   sfx(clip: string, loop: boolean): void;
   show(): void;
+  // `AnimationState.TimeScale`, on top of the viewer's own speed.
+  timeScale?(scale: number): void;
 };
 
 // `SkeletonCharacterAnimation`: scene source tracks sit one above Spine track 0.
@@ -428,6 +432,32 @@ export class SceneActor {
 
   removeTrigger(spot: number): void { this.triggers = this.triggers.filter((t) => t.spot !== spot); }
 
+  timeScale = 1;
+
+  private scaling: Token | null = null;
+
+  // `SpineCharacter.ChangeAnimationTimeScale`: a new change ends the one still running.
+  async changeTimeScale(target: number, duration: number, ease: ((t: number) => number) | undefined, clock: Clock): Promise<void> {
+    this.scaling?.cancel();
+    const token = new Token();
+    this.scaling = token;
+    const from = this.timeScale;
+    const at = clock.now();
+    const set = (value: number) => { this.timeScale = value; this.rig.timeScale?.(value); };
+    while (duration > 0 && clock.now() - at < duration) {
+      const t = (clock.now() - at) / duration;
+      set(from + (target - from) * (ease ? ease(t) : t));
+      await nextFrame(clock, token);
+    }
+    set(target);
+  }
+
+  resetTimeScale(): void {
+    this.scaling?.cancel();
+    this.timeScale = 1;
+    this.rig.timeScale?.(1);
+  }
+
   containsTrigger(spot: number): boolean { return this.triggers.some((t) => t.spot === spot); }
 
   clearTriggers(): void { this.triggers = []; }
@@ -465,6 +495,8 @@ export type SceneHost = {
   shake?(scale: number): void;
   sfx?(clip: string, loop: boolean, fade: number): void;
   stopSfx?(clip: string | null, fade: number): void;
+  showUI?(name: string, visible: boolean, duration: number | null): void;
+  uiAction?(ui: string, action: string, params: Record<string, string>): Promise<void> | void;
   ending(): void;
   contains?(box: string, x: number, y: number): boolean;
   unsupported?(what: string): void;
@@ -517,15 +549,26 @@ function vector(value: string | undefined): (number | null)[] | null {
   });
 }
 
+// `AssignmentParser`: `x++` is `x=x+1` and `x+=y` is `x=x+y`; `;` separates assignments.
+export function parseAssignments(expr: string): { name: string; value: string }[] {
+  return expr.split(';').filter((part) => part.trim()).map((part) => {
+    const unary = /^(.*?)(\+\+|--)$/.exec(part.trim());
+    const text = unary ? `${unary[1]}=${unary[1]}${unary[2] === '++' ? '+1' : '-1'}` : part;
+    const eq = text.indexOf('=');
+    const name = eq < 0 ? '' : text.slice(0, eq).trim();
+    const value = eq < 0 ? '' : text.slice(eq + 1).trim();
+    return /[-+*/]$/.test(name) ? { name: name.slice(0, -1).trim(), value: name + value } : { name, value };
+  });
+}
+
 export function applyExpression(expr: string | undefined, vars: Vars): Vars {
-  if (!expr) return vars;
-  const eq = expr.indexOf('=');
-  if (eq <= 0) return vars;
-  const name = expr.slice(0, eq).trim();
-  if (!/^[A-Za-z_][\w.]*$/.test(name)) return vars;
-  const value = evaluate(expr.slice(eq + 1), vars);
-  if (value === null) return vars;
-  return { ...vars, [name]: value };
+  let out = vars;
+  for (const { name, value } of expr ? parseAssignments(expr) : []) {
+    if (!/^[A-Za-z_][\w.]*$/.test(name)) continue;
+    const result = evaluate(value, out);
+    if (result !== null) out = { ...out, [name]: result };
+  }
+  return out;
 }
 
 export function stripLabel(path: string): string {
@@ -542,6 +585,12 @@ export function waitSeconds(mode: string): number {
   const n = Number(trimmed);
   return Number.isFinite(n) ? n : 0;
 }
+
+// `Naninovel.EasingFunctions`, by the script's `EasingTypeName`; a name it does not carry is linear.
+const EASING: Record<string, (t: number) => number> = {
+  EaseOutQuad: (t) => t * (2 - t),
+  EaseOutCubic: (t) => 1 + (t - 1) ** 3,
+};
 
 type Ctx = { scene: Scene; cursor: Cursor; token: Token };
 
@@ -627,6 +676,9 @@ class AnimationCommand implements Impl {
       scene.host.camera(vector(f.Offset), f.Zoom === undefined ? null : num(f.Zoom, 0), duration);
       if (duration > 0) jobs.push(after(scene.host.clock, duration, ctx.token));
     }
+    if (f.TimeScale !== undefined) {
+      jobs.push(scene.actor.changeTimeScale(Math.max(0, num(f.TimeScale, 1)), Math.max(0, num(f.Duration, 0)), EASING[f.EasingTypeName ?? ''], scene.host.clock));
+    }
     if (bool(f.Reset)) {
       const mix = num(f.Mix, 0);
       if (this.clip) scene.actor.controller.clearClip(this.clip, mix);
@@ -651,7 +703,7 @@ class AnimationCommand implements Impl {
       return;
     }
     this.animation?.cancel();
-    const animation = Token.linked(ctx.token);
+    const animation = ctx.scene.clipToken(ctx);
     this.animation = animation;
     const work = this.modify(ctx, animation);
     if (waits(this.c.fields)) {
@@ -777,7 +829,7 @@ class TriggerCommand implements Impl {
         this.version += 1;
         this.state = TriggerState.Execute;
         actor.clearTriggers();
-        const token = Token.linked(ctx.token);
+        const token = ctx.scene.clipToken(ctx);
         this.reaction = token;
         swallow(this.runReaction(ctx, token));
         return;
@@ -968,6 +1020,60 @@ class WaitCommand implements Impl {
   }
 }
 
+const UIReturn = { None: 0, Stop: 1, Host: 2, After: 3, Again: 4 } as const;
+type UIReturnValue = typeof UIReturn[keyof typeof UIReturn];
+
+// `UIEventCommand`: registers its body to run when the UI raises the event, then goes back to what playback was doing.
+class UIEventCommand implements Impl {
+  mode: UIReturnValue = UIReturn.None;
+
+  target = 0;
+
+  readonly c: Command;
+
+  readonly index: number;
+
+  constructor(c: Command, index: number) {
+    this.c = c;
+    this.index = index;
+  }
+
+  shouldExecute(): boolean { return true; }
+
+  shouldTrigger(scene: Scene): boolean { return conditional(this.c)(scene); }
+
+  async execute(ctx: Ctx): Promise<void> {
+    if (this.mode === UIReturn.Stop) {
+      this.mode = UIReturn.None;
+      ctx.scene.main.stop();
+      return;
+    }
+    if (this.c.fields.Target) ctx.scene.uiEvents.set(this.c.fields.Target, this);
+  }
+
+  next(cursor: Cursor, played: number): number {
+    const pl = cursor.scene;
+    if (played === this.index && pl.isEnteringNestedAt(played)) return pl.skipNestedAt(played, this.c.indent);
+    if (!pl.isExitingNestedAt(played, this.c.indent)) return played + 1;
+    const { mode, target } = this;
+    const targetImpl = pl.impl(target);
+    if (mode === UIReturn.None) return pl.exitNestedAt(played, this.c.indent);
+    this.mode = UIReturn.None;
+    if (mode === UIReturn.Again) return target;
+    if (mode === UIReturn.After) {
+      return targetImpl?.next && pl.isEnteringNestedAt(target)
+        ? pl.skipNestedAt(target, pl.program[target].indent) : pl.moveAt(target, cursor);
+    }
+    if (mode === UIReturn.Host && targetImpl?.next) {
+      return targetImpl.next(cursor, pl.nestedExitIndexAt(target, pl.program[target].indent));
+    }
+    this.mode = UIReturn.Stop;
+    return this.index;
+  }
+
+  interrupted(): void { this.mode = UIReturn.None; }
+}
+
 // --- playlist and player ---------------------------------------------------------
 
 // A Naninovel playback routine over the playlist; the main player and every transient run are one.
@@ -1065,6 +1171,9 @@ export class Scene {
   navigateToReset: (() => void) | null = null;
 
   waitingInput: (() => void) | null = null;
+
+  // `UIEventService` registrations, by the script's own `ui.event`.
+  readonly uiEvents = new Map<string, UIEventCommand>();
 
   private impls: (Impl | null)[];
 
@@ -1209,6 +1318,9 @@ export class Scene {
     };
   }
 
+  // `ScriptPlayer.Stop` cancels the play routine only: a clip ends with its own command, when that is interrupted.
+  clipToken(ctx: Ctx): Token { return Token.linked(ctx.cursor === this.main ? this.root : ctx.token); }
+
   // --- playback control
 
   // `ScriptPlayer.Play` at an index, interrupting the hosts the old position sits in.
@@ -1224,8 +1336,7 @@ export class Scene {
     if (!this.main.playing) return;
     let at = this.main.index;
     let indent = this.program[at]?.indent ?? 0;
-    const hosts: number[] = [];
-    if (this.isEnteringNestedAt(at) && this.impls[at]?.next) hosts.push(at);
+    const hosts: number[] = [at];
     while (indent > 0) {
       const host = this.nestedHostIndex(at, indent - 1);
       if (host < 0) break;
@@ -1234,7 +1345,7 @@ export class Scene {
       indent = this.program[host].indent;
     }
     for (const host of hosts) {
-      if (target > host && target < this.endOfBody(host)) continue;
+      if (target >= host && target < this.endOfBody(host)) continue;
       this.impls[host]?.interrupted?.(this);
     }
   }
@@ -1246,6 +1357,8 @@ export class Scene {
     for (const token of Array.from(this.loops.values())) token.cancel();
     this.loops.clear();
     this.waitingInput = null;
+    this.uiEvents.clear();
+    this.actor.resetTimeScale();
   }
 
   dispose(): void {
@@ -1265,6 +1378,57 @@ export class Scene {
       list.push({ kind: 'reset', at: -1, box: null, clip: null, destination: this.resetDestination });
     }
     return list;
+  }
+
+  private insideUIEvent(index: number): boolean {
+    if (this.impls[index] instanceof UIEventCommand) return true;
+    for (let at = index, { indent } = this.program[index] ?? { indent: 0 }; indent > 0;) {
+      at = this.nestedHostIndex(at, indent - 1);
+      if (at < 0) return false;
+      if (this.impls[at] instanceof UIEventCommand) return true;
+      indent = this.program[at].indent;
+    }
+    return false;
+  }
+
+  private bodyHolds(host: number, index: number): boolean {
+    return index > host && this.isEnteringNestedAt(host) && this.nestedExitIndexAt(host, this.program[host].indent) >= index;
+  }
+
+  // `UIEventService.HandleEventRaised`.
+  raiseUI(event: string): void {
+    const played = this.main.index;
+    if (this.main.playing && (this.insideUIEvent(played) || this.gosub.some((spot) => this.insideUIEvent(spot)))) return;
+    const command = this.uiEvents.get(event);
+    if (!command || !command.shouldTrigger(this)) return;
+    let mode: UIReturnValue | null = UIReturn.Stop;
+    if (this.main.playing) {
+      if (this.waitingInput) mode = UIReturn.Again;
+      else if (this.impls[played]?.next && this.bodyHolds(played, command.index)) mode = UIReturn.Host;
+      else {
+        mode = null;
+        for (let at = command.index; mode === null;) {
+          const { indent } = this.program[at];
+          if (indent <= 0) break;
+          at = this.nestedHostIndex(at, indent - 1);
+          if (at < 0) break;
+          if (this.bodyHolds(at, played)) mode = UIReturn.After;
+        }
+        if (mode === null) return;
+      }
+    }
+    if (command.c.fields.Once === 'true') this.uiEvents.delete(event);
+    if (!this.isEnteringNestedAt(command.index)) return;
+    command.mode = mode;
+    command.target = played;
+    this.playAt(command.index + 1, false);
+  }
+
+  clearUI(target: string | undefined): void {
+    if (!target) { this.uiEvents.clear(); return; }
+    for (const key of Array.from(this.uiEvents.keys())) {
+      if (key === target || (!target.includes('.') && key.startsWith(`${target}.`))) this.uiEvents.delete(key);
+    }
   }
 
   activeDrag(): DragCommand | null {
@@ -1304,7 +1468,6 @@ export class Scene {
       case 'DesireDragCommand': return new DragCommand(c, i);
       case 'Label':
       case 'UsingScopeCommand':
-      case 'ShowUI':
       case 'Group':
       case 'NaniSummary':
       case 'Skip':
@@ -1314,6 +1477,30 @@ export class Scene {
       case 'DesireDragResolveCommand':
       case 'DesireDragBoneCommand':
         return basic(() => {});
+      case 'ShowUI':
+      case 'HideUI':
+        return basic(() => {
+          for (const name of (f.UINames ?? '').split(',')) {
+            if (name.trim()) host.showUI?.(name.trim(), c.class === 'ShowUI', f.Duration === undefined ? null : num(f.Duration, 0));
+          }
+        });
+      case 'UIActionCommand':
+        return basic(async () => {
+          const [ui, action] = (f.Target ?? '').split('.');
+          const task = host.uiAction?.(ui, action ?? '', c.params ?? {});
+          if (waits(f)) await task;
+        });
+      case 'UIEventCommand': return new UIEventCommand(c, i);
+      case 'UIClearEventCommand':
+        return basic(() => this.clearUI(f.Target));
+      case 'While': {
+        const impl = new Basic(c, i, () => {});
+        impl.next = (_cursor, played) => {
+          if (played === i && this.isEnteringNestedAt(i)) return holds(f.Expression, this.vars) ? i + 1 : this.skipNestedAt(i, c.indent);
+          return this.isExitingNestedAt(played, c.indent) ? i : played + 1;
+        };
+        return impl;
+      }
       case 'SetCustomVariable':
         return basic(() => { this.vars = applyExpression(f.Expression, this.vars); });
       case 'Goto':
@@ -1333,8 +1520,13 @@ export class Scene {
       case 'Return':
         return basic(() => {
           const back = this.gosub.pop();
-          if (back === undefined) this.main.stop();
-          else this.playAt(back);
+          if (back === undefined) { this.main.stop(); return; }
+          // the section the gosub left is current again, not the subroutine
+          for (let at = back; at >= 0; at--) {
+            const { class: cls, label } = this.program[at] ?? { class: '', label: null };
+            if (cls === 'Label' && label) { this.label = label; break; }
+          }
+          this.playAt(back);
         });
       case 'Stop':
       case 'End':
@@ -1346,9 +1538,13 @@ export class Scene {
         impl.next = (cursor, played) => {
           if (played === i) {
             if (holds(f.Expression, this.vars)) return this.isEnteringNestedAt(i) ? i + 1 : i + 1;
-            const end = this.endOfBody(i);
-            const after = this.program[end];
-            return after && after.class === 'Else' && after.indent === c.indent ? end + 1 : end;
+            // `GetNextIndexWithNested`: the first `Else` that holds, else out through the enclosing host
+            let end = this.endOfBody(i);
+            for (let after = this.program[end]; after?.class === 'Else' && after.indent === c.indent; after = this.program[end]) {
+              if (holds(after.fields.ConditionalExpression, this.vars)) return end + 1;
+              end = this.endOfBody(end);
+            }
+            return this.moveAt(end - 1, cursor);
           }
           return blockNext({ index: i, indent: c.indent }, cursor, played);
         };
@@ -1357,7 +1553,7 @@ export class Scene {
       case 'Else': {
         const impl = new Basic(c, i, () => {});
         impl.next = (cursor, played) => (played === i
-          ? this.endOfBody(i)
+          ? this.moveAt(this.endOfBody(i) - 1, cursor)
           : blockNext({ index: i, indent: c.indent }, cursor, played));
         return impl;
       }
@@ -1658,6 +1854,7 @@ export function createScenePlayer(program: Command[], host: SceneHost, vars: Var
 
     goto(label: string): void {
       const at = scene.labelAt(label);
+      scene.actor.resetTimeScale();
       if (at !== null) play(at);
     },
 
@@ -1757,6 +1954,11 @@ export function createScenePlayer(program: Command[], host: SceneHost, vars: Var
         pick.released = true;
       }
       return scene.actor.checkTrigger(play);
+    },
+
+    raiseUI(event: string): void {
+      if (disposed) return;
+      scene.raiseUI(event);
     },
 
     // The view menu's reset button.

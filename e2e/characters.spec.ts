@@ -26,11 +26,11 @@ test.describe('/characters', () => {
 
   test('a keyword query filters, reads back and reports unknown terms', async ({ page }) => {
     const before = await count(page);
-    await page.getByPlaceholder(box).fill('el:urge');
-    await expect(page.getByText('Searching for: Element Urge')).toBeVisible();
+    await page.getByPlaceholder(box).fill(`el:${SAMPLE.character.element.toLowerCase()}`);
+    await expect(page.getByText(`Searching for: Element ${SAMPLE.character.element}`)).toBeVisible();
     await expect.poll(async () => (await count(page)).shown).toBeLessThan(before.shown);
     await expect(page.locator(tile(SAMPLE.character.code)).first()).toBeVisible();
-    await page.getByPlaceholder(box).fill('el:urge nosuch:1');
+    await page.getByPlaceholder(box).fill(`el:${SAMPLE.character.element.toLowerCase()} nosuch:1`);
     await expect(page.getByText(/Unknown field "nosuch".*\(ignored\)/)).toBeVisible();
   });
 
@@ -43,12 +43,12 @@ test.describe('/characters', () => {
 
   test('element filter hides the other elements and toggles off', async ({ page }) => {
     const before = await count(page);
-    await page.getByRole('button', { name: 'Passion', exact: true }).click();
+    await page.getByRole('button', { name: SAMPLE.character.otherElement, exact: true }).click();
     await expect.poll(async () => (await count(page)).shown).toBeLessThan(before.shown);
     await expect(page.locator(tile(SAMPLE.character.code))).toHaveCount(0);
-    await page.getByRole('button', { name: 'Urge', exact: true }).click();
+    await page.getByRole('button', { name: SAMPLE.character.element, exact: true }).click();
     await expect(page.locator(tile(SAMPLE.character.code)).first()).toBeVisible();
-    await page.getByRole('button', { name: 'Urge', exact: true }).click();
+    await page.getByRole('button', { name: SAMPLE.character.element, exact: true }).click();
     await expect.poll(async () => (await count(page)).shown).toBe(before.shown);
   });
 

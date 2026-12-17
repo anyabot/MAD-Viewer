@@ -34,7 +34,7 @@ export const storyFx = z.looseObject({ cutscenes: z.record(z.string(), z.string(
 
 export const storyBattles = z.record(z.string(), z.unknown());
 
-export const sceneAudio = z.looseObject({ clips: z.record(z.string(), z.string()) });
+export const sceneAudio = z.looseObject({ clips: z.record(z.string(), z.string()), absent: z.array(z.string()) });
 
 export const icons = z.looseObject({ groups: z.record(z.string(), z.array(z.string())) });
 

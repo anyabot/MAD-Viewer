@@ -15,7 +15,7 @@
         },
         "3": {
           "repo": "MAD-assets-3",
-          "ref": "v2",
+          "ref": "v3",
           "owner": "Altterisk-Sites"
         }
       },
@@ -61,6 +61,8 @@
         "af_ch0069__onestore": "2",
         "af_ch0071__google": "2",
         "af_ch0071__onestore": "2",
+        "af_ch0072__google": "3",
+        "af_ch0072__onestore": "3",
         "af_ch0075__google": "2",
         "af_ch0075__onestore": "2",
         "dm_ev0001__google": "2",
@@ -110,6 +112,8 @@
         "ds_ch0069__onestore": "2",
         "ds_ch0071__google": "3",
         "ds_ch0071__onestore": "3",
+        "ds_ch0072__google": "3",
+        "ds_ch0072__onestore": "3",
         "ds_ch0075__google": "2",
         "ds_ch0075__onestore": "2",
         "pl_cutin_0001__google": "1",
@@ -119,6 +123,8 @@
         "pl_ev0001": "1",
         "pl_ev0002__google": "2",
         "pl_ev0002__onestore": "2",
+        "pl_ev0003__google": "3",
+        "pl_ev0003__onestore": "3",
         "pl_ma0003__google": "2",
         "pl_ma0003__onestore": "2",
         "pl_title_0001": "1",
@@ -219,6 +225,7 @@
         "st_np0802": "2",
         "st_np6023": "1",
         "st_np6028": "2",
+        "st_np6032": "3",
         "st_np8203__google": "3",
         "st_np8203__onestore": "3",
         "st_sc0002": "1",
@@ -243,7 +250,9 @@
         "st_sc3007__google": "2",
         "st_sc3007__onestore": "2",
         "st_sc3008": "3",
-        "st_sc3012": "2"
+        "st_sc3012": "2",
+        "st_sc3014": "3",
+        "st_sc3015": "3"
       }
     },
     "voice": {
@@ -456,6 +465,10 @@
         "jp/ch0071/ingame": "1",
         "jp/ch0071/lobby": "1",
         "jp/ch0071/outgame": "1",
+        "jp/ch0072/affection": "1",
+        "jp/ch0072/desire": "1",
+        "jp/ch0072/ingame": "1",
+        "jp/ch0072/lobby": "1",
         "jp/ch0072/outgame": "1",
         "jp/ch0075/affection": "1",
         "jp/ch0075/desire": "1",
@@ -469,7 +482,7 @@
       "buckets": {
         "1": {
           "repo": "MAD-audio-1",
-          "ref": "v20"
+          "ref": "v21"
         }
       },
       "units": {
@@ -513,6 +526,7 @@
         "view/ds_ch0068": "1",
         "view/ds_ch0069": "1",
         "view/ds_ch0071": "1",
+        "view/ds_ch0072": "1",
         "view/ds_ch0075": "1"
       }
     },
@@ -521,7 +535,7 @@
       "buckets": {
         "1": {
           "repo": "MAD-sd-1",
-          "ref": "v17"
+          "ref": "v18"
         }
       },
       "units": {
@@ -529,6 +543,7 @@
         "event_1004": "1",
         "event_1010": "1",
         "event_1011": "1",
+        "event_1013": "1",
         "hub_Attendance_New_0005": "1",
         "hub_QuestPointStack_0002": "1",
         "sd_ch0001": "1",
@@ -583,6 +598,7 @@
         "sd_ch0068": "1",
         "sd_ch0069": "1",
         "sd_ch0071": "1",
+        "sd_ch0072": "1",
         "sd_ch0075": "1",
         "sd_np0101": "1",
         "sd_np0102": "1",

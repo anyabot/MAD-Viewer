@@ -19,7 +19,7 @@ const TARGET: Target = {
   levelGap: 0, advantage: false, maxLife: 10000, hpRate: 1, marked: false, seconds: 120,
 };
 const playable = Object.entries(data.characters).filter(([, c]) => c.defaultStar && !c.unreleased).map(([code]) => code);
-const SAMPLE = 'CH0058';
+const SAMPLE = playable.find((code) => (unitYield(code, data, BUILD, { ...TARGET, defense: 0 }, timing)?.dps ?? 0) > 0)!;
 
 describe('dps', () => {
   it('every playable unit yields finite, non-negative output', () => {

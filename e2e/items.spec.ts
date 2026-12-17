@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { count, openSettled, stored } from './fixtures';
+import { SAMPLE, count, openSettled, stored } from './fixtures';
 
 test.describe('/items', () => {
   test('search narrows and a nonsense query empties', async ({ page }) => {
     await openSettled(page, '/items/');
     await expect(page.getByText(/^\d+ of \d+$/)).toBeVisible();
     const before = await count(page);
-    await page.getByPlaceholder('search…').fill('Dumbbell');
+    await page.getByPlaceholder('search…').fill(SAMPLE.item.name);
     await expect.poll(async () => (await count(page)).shown).toBeLessThan(before.shown);
     await page.getByPlaceholder('search…').fill('zzz-no-such-item');
     await expect(page.getByText('no match')).toBeVisible();

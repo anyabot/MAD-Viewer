@@ -6,8 +6,6 @@ import * as S from './schemas';
 import { ICONS, exists, jsonFiles, read } from './source';
 
 const ROOT_FILES = new Set(['index', 'fx', 'battles']);
-// the game's own scripts name these, and no build ships them
-const NOT_IN_GAME = new Set(['se_force_02', 'se_', 'sse_drum_01', 'se_shock_014', 'se_net_01', 'se_boil_02']);
 const CUTSCENE_PREFIX: Record<string, (id: string) => string> = {
   DesireCommand: (id) => `DesireAndAffections/${id}/desire`,
   PleasureCommand: (id) => `Pleasures/${id}`,
@@ -23,7 +21,7 @@ describe('story', () => {
   const skins = new Set(read('skin_list.json', S.skinList).skins.map((s) => s.key));
   const published = jsonFiles('story_scripts').filter((p) => !ROOT_FILES.has(p));
   const bodies = published.map((p) => read(`story_scripts/${p}.json`, S.storyScript));
-  const clips = new Set(Object.keys(audio.clips).map((c) => c.toLowerCase()));
+  const known = new Set([...Object.keys(audio.clips), ...audio.absent].map((c) => c.toLowerCase()));
 
   it('every scene plays scripts and battles that are published', () => {
     const missing: string[] = [];
@@ -67,12 +65,12 @@ describe('story', () => {
     expect([...missing]).toEqual([]);
   });
 
-  it('every sound and track a script plays is in scene_audio.json', () => {
+  it('every sound and track a script plays is published, or listed as one the game never shipped', () => {
     const missing = new Set<string>();
     for (const script of bodies) {
       for (const c of script.commands) {
         const name = c.class === 'PlaySfx' ? c.fields?.SfxPath : c.class === 'PlayBgm' ? c.fields?.BgmPath : undefined;
-        if (name && !clips.has(name.toLowerCase()) && !NOT_IN_GAME.has(name.toLowerCase())) missing.add(`${name} (${script.path})`);
+        if (name && !known.has(name.toLowerCase())) missing.add(`${name} (${script.path})`);
       }
     }
     expect([...missing]).toEqual([]);

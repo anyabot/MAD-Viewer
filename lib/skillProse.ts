@@ -13,6 +13,7 @@ export type StateNamer = ((id: string) => string) & {
   rows?: (define: string) => number;
   cap?: (define: string) => number | undefined;
   reader?: (id: string) => string | undefined;
+  instant?: (id: string) => string[] | undefined;
 };
 
 export type Delivery = 'projectile' | 'travelling' | 'instant';
@@ -129,6 +130,7 @@ export function kitStates(skills: SkillEntry[], lang: Lang, data?: CharacterData
   const stacks = new Set<string>();
   const rowsOf = new Map<string, Set<number>>();
   const caps = new Map<string, number>();
+  const instants = new Map<string, Set<string>>();
   for (const skill of skills) {
     for (const b of behavioursOf(skill)) {
       const add = (op: SkillOp, start: boolean) => {
@@ -142,7 +144,10 @@ export function kitStates(skills: SkillEntry[], lang: Lang, data?: CharacterData
         }
         if (op.when?.state && Number(op.when.value) > 1) stacks.add(op.when.state);
       };
-      for (const hit of b.hits ?? []) for (const op of hit.ops) add(op, false);
+      for (const hit of b.hits ?? []) for (const op of hit.ops) {
+        add(op, false);
+        if (op.instant) instants.set(op.instant, (instants.get(op.instant) ?? new Set()).add(label(skill)));
+      }
       for (const tr of b.triggers ?? []) for (const op of tr.ops) add(op, tr.on === 'TRIGGER_TYPE_BATTLE_START' || tr.on === 'TRIGGER_TYPE_WAVE_START');
     }
   }
@@ -214,6 +219,7 @@ export function kitStates(skills: SkillEntry[], lang: Lang, data?: CharacterData
   namer.cap = (define) => caps.get(define);
   namer.signal = (id) => signals.get(id);
   namer.reader = (id) => readers.get(id);
+  namer.instant = (id) => (instants.has(id) ? [...instants.get(id)!] : undefined);
   namer.skill = (type) => {
     const s = skills.find((x) => x.skillType === type);
     return s ? label(s) : (lang === 'ko' ? `스킬 ${type}` : lang === 'ja' ? `スキル${type}` : lang === 'zh' ? `技能${type}` : `Skill ${type}`);
@@ -859,6 +865,12 @@ function whenText(t: SkillTrigger, lang: Lang, states: StateNamer): string {
       const from = t.value?.[0] ? states.signal?.(t.value[0]) : undefined;
       if (from?.length) return ko ? `${list(from, lang)} 사용 시` : ja ? `${list(from, lang)}使用時` : zh ? `使用${list(from, lang)}时` : `After using ${list(from, lang, true)}`;
       if (state) return ko ? `${on ? `${on}에게 ` : ''}${state}이(가) 부여될 때` : ja ? `${on ? `${on}に` : ''}${state}が付与されたとき` : zh ? `${on ? `${on}` : ''}被施加${state}时` : `When ${state} is applied${on ? ` to ${on}` : ''}`;
+      break;
+    }
+    case 'TRIGGER_TYPE_ONETIME_DEFINE_APPLY': {
+      const from = t.value?.length ? t.value.flatMap((v) => states.instant?.(v) ?? []) : [];
+      const holder = HOLDER_ONE[t.check ?? ''];
+      if (from.length && holder) return ko ? `${list(from, lang)}이(가) ${holder.ko}에게 적중할 때` : ja ? `${list(from, lang)}が${holder.ja}に命中したとき` : zh ? `${list(from, lang)}命中${holder.zh}时` : `When ${list(from, lang, true)} lands on ${holder.en}`;
       break;
     }
     case 'TRIGGER_TYPE_DURATION_DEFINE_EXPIRED':

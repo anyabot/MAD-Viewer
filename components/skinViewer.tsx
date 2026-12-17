@@ -19,6 +19,8 @@ import { buildBackgrounds } from '@/components/skinViewer/background';
 import { createEmoteBubble } from '@/components/skinViewer/emote';
 import { attachLayerHover, layerAt, restoreSlots, spineLayers } from '@/components/skinViewer/layers';
 import { createTouchOverlay } from '@/components/skinViewer/touchOverlay';
+import { CAMERA_UI, DesireCamera } from '@/components/skinViewer/desireCamera';
+import { DesireCameraPanel } from '@/components/skinViewer/desireCameraPanel';
 import {
   attachmentScales, renderFigure, sourcePixelScale,
 } from '@/components/skinViewer/exportPng';
@@ -122,6 +124,7 @@ export default function SkinViewer({
   const [loadState, setLoadState] = useState<'fetching' | 'unpacking' | 'ready' | 'error'>('fetching');
   // Bumped when a Pixi/Spine build finishes; anything driving the rig waits on it, not on `layout`.
   const [rigBuilt, setRigBuilt] = useState(0);
+  const [rigReady, setRigReady] = useState(false);
   const [hasRigCamera, setHasRigCamera] = useState(false);
   const [panelSize, setPanelSize] = useState({ w: 0, h: 0 });
   const [resetKey, setResetKey] = useState(0);
@@ -190,6 +193,9 @@ export default function SkinViewer({
   const [sceneAudioIndex, setSceneAudioIndex] = useState<SceneAudioIndex | null>(null);
   // `@popupImage`: the script's picture card, shown over the scene.
   const [popup, setPopup] = useState<{ image: string; visible: boolean; duration: number } | null>(null);
+  const [photoCamera, setPhotoCamera] = useState<DesireCamera | null>(null);
+  // a script's own slow motion, on top of the speed control
+  const sceneTimeScaleRef = useRef(1);
   const [subtitle, setSubtitle] = useState<
     { text: string; texts?: Record<string, string>; author?: string } | null>(null);
   const gameLang = useGameLang();
@@ -546,6 +552,7 @@ export default function SkinViewer({
   useEffect(() => {
     const install = installScenePlayerRef.current;
     if (!rigBuilt || !scriptScene || !install) {
+      setPhotoCamera(null);
       scenePlayerRef.current?.stop();
       scenePlayerRef.current = null;
       setSceneState(null);
@@ -616,6 +623,7 @@ export default function SkinViewer({
         app.renderer.on('resize', fit);
         fit();
         setRigBuilt((built) => built + 1);
+        setRigReady(true);
         return;
       }
 
@@ -729,7 +737,7 @@ export default function SkinViewer({
       app.ticker.add(() => {
         const holding = sceneHeld();
         if (holding !== soundHeld) { soundHeld = holding; holdSceneSound(holding); }
-        spine.state.timeScale = playingRef.current && !holding ? speedRef.current : 0;
+        spine.state.timeScale = playingRef.current && !holding ? speedRef.current * sceneTimeScaleRef.current : 0;
         clock.tick(app.ticker.deltaMS);
       });
       app.ticker.add(fadeCover.tick);
@@ -967,12 +975,22 @@ export default function SkinViewer({
           if (!loop) setReaction(clip);
         },
         show: () => showActor(),
+        timeScale: (scale) => { sceneTimeScaleRef.current = scale; },
       };
 
       installScenePlayerRef.current = (program) => {
         unsupportedSeen.current = new Set();
         setUnsupported([]);
+        const photo = new DesireCamera({ now: sceneNow, schedule: scheduleScene },
+          () => scenePlayerRef.current?.raiseUI(`${CAMERA_UI}.Shot`));
+        const usesCamera = program.some((c) => c.class === 'ShowUI' && (c.fields.UINames ?? '').includes(CAMERA_UI));
+        setPhotoCamera(usesCamera ? photo : null);
         return createScenePlayer(program, {
+          showUI: (name, visible, duration) => { if (name === CAMERA_UI) photo.setVisible(visible, duration); },
+          uiAction: (ui, action, params) => {
+            if (ui !== CAMERA_UI) { noteUnsupportedRef.current(`@UIAction ${ui}`); return undefined; }
+            return photo.invoke(action, params);
+          },
           clock: { now: sceneNow, schedule: scheduleScene, cancel: cancelScene },
           rig: sceneRig,
           unsupported: (what) => noteUnsupportedRef.current(`@${what}`),
@@ -1626,10 +1644,12 @@ export default function SkinViewer({
       }, zoomEnabled: manualCameraAllowed, panEnabled: manualCameraAllowed });
 
       setRigBuilt((built) => built + 1);
+      if (!destroyed) setRigReady(true);
     })().catch((e) => !destroyed && setError(String(e)));
 
     return () => {
       destroyed = true;
+      setRigReady(false);
       // The scene clock dies with the app, so every handle on it goes too.
       sceneTimerRef.current = { set: () => 0, clear: () => {}, now: () => 0 };
       scenePlayerRef.current?.stop();
@@ -2080,7 +2100,7 @@ export default function SkinViewer({
           )}
 
           {showDebug && autoMode && loadState === 'ready' && (
-            <Box position="absolute" top={2} left={2} bg="blackAlpha.700" borderRadius="md"
+            <Box position="absolute" top={photoCamera ? '16%' : 2} left={2} bg="blackAlpha.700" borderRadius="md"
               px={2} py={1} pointerEvents="none" maxW="calc(100% - 16px)" zIndex={2}>
               <Text fontSize="xs" color="gray.300" noOfLines={1}>
                 {sceneState?.park.kind === 'wait-input'
@@ -2123,6 +2143,11 @@ export default function SkinViewer({
                 </Text>
               )}
             </Box>
+          )}
+
+          {photoCamera && (
+            <DesireCameraPanel camera={photoCamera} store={store}
+              labels={{ shoot: t('cameraShoot'), album: t('cameraAlbum'), close: t('cameraAlbumClose') }} />
           )}
 
           {popup && (
@@ -2180,8 +2205,8 @@ export default function SkinViewer({
               </WrapItem>
               {sceneState && (
                 <WrapItem>
-                  <ActionButton icon="touch" label={t('btnAdvance')} disabled={!canAdvance}
-                    onClick={() => scenePlayerRef.current?.autoAdvance()} />
+                  <ActionButton icon="touch" label={t('btnAdvance')} disabled={!canAdvance && !photoCamera}
+                    onClick={() => { if (!photoCamera?.pressShot() && canAdvance) scenePlayerRef.current?.autoAdvance(); }} />
                 </WrapItem>
               )}
               {/* A parked `reset` waits on the view menu's own button. */}
@@ -2234,7 +2259,7 @@ export default function SkinViewer({
               </WrapItem>
               <WrapItem>
                 <ActionButton icon="save" label={t('btnSave')} onClick={() => { void handleStill(); }}
-                  disabled={loadState !== 'ready' || recording || exporting} />
+                  disabled={!rigReady || recording || exporting} />
               </WrapItem>
             </Wrap>
             {shareStatus && <Text fontSize="xs" color="green.300">{shareStatus}</Text>}
