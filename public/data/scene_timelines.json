@@ -97821,6 +97821,9 @@
             "indent": 0,
             "fields": {
               "Target": "Desire_CameraPanel.SetBatteryVisible"
+            },
+            "params": {
+              "visible": "true"
             }
           },
           {
@@ -97830,6 +97833,9 @@
             "indent": 0,
             "fields": {
               "Target": "Desire_CameraPanel.SetBattery"
+            },
+            "params": {
+              "level": "0"
             }
           },
           {
@@ -98093,6 +98099,9 @@
             "fields": {
               "Target": "Desire_CameraPanel.Shoot",
               "Wait": "true"
+            },
+            "params": {
+              "image": "DS_CH0072_A1_1"
             }
           },
           {
@@ -98293,6 +98302,9 @@
             "fields": {
               "Target": "Desire_CameraPanel.Shoot",
               "Wait": "true"
+            },
+            "params": {
+              "image": "DS_CH0072_A2_1"
             }
           },
           {
@@ -98493,6 +98505,9 @@
             "fields": {
               "Target": "Desire_CameraPanel.Shoot",
               "Wait": "true"
+            },
+            "params": {
+              "image": "DS_CH0072_A3_1"
             }
           },
           {
@@ -99142,6 +99157,9 @@
             "fields": {
               "Target": "Desire_CameraPanel.Shoot",
               "Wait": "true"
+            },
+            "params": {
+              "image": "DS_CH0072_A1_2"
             }
           },
           {
@@ -99333,6 +99351,9 @@
             "fields": {
               "Target": "Desire_CameraPanel.Shoot",
               "Wait": "true"
+            },
+            "params": {
+              "image": "DS_CH0072_A2_2"
             }
           },
           {
@@ -99740,6 +99761,9 @@
             "fields": {
               "Target": "Desire_CameraPanel.Shoot",
               "Wait": "true"
+            },
+            "params": {
+              "image": "DS_CH0072_H1"
             }
           },
           {
@@ -99873,6 +99897,9 @@
             "indent": 1,
             "fields": {
               "Target": "Desire_CameraPanel.SetBatteryVisible"
+            },
+            "params": {
+              "visible": "false"
             }
           },
           {
@@ -100271,6 +100298,9 @@
             "indent": 1,
             "fields": {
               "Target": "Desire_CameraPanel.SetBattery"
+            },
+            "params": {
+              "level": "0"
             }
           },
           {
@@ -100289,6 +100319,9 @@
             "indent": 1,
             "fields": {
               "Target": "Desire_CameraPanel.SetBattery"
+            },
+            "params": {
+              "level": "1"
             }
           },
           {
@@ -100307,6 +100340,9 @@
             "indent": 1,
             "fields": {
               "Target": "Desire_CameraPanel.SetBattery"
+            },
+            "params": {
+              "level": "2"
             }
           },
           {
@@ -100323,6 +100359,9 @@
             "indent": 1,
             "fields": {
               "Target": "Desire_CameraPanel.SetBattery"
+            },
+            "params": {
+              "level": "3"
             }
           },
           {
