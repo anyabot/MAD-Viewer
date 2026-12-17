@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { SAMPLE } from './fixtures';
 
 test.describe('/dps', () => {
   test('the unit list can shrink and grow', async ({ page }) => {
@@ -16,8 +17,8 @@ test.describe('/dps', () => {
   test('a chosen unit enters the ranking and defence changes it', { tag: '@smoke' }, async ({ page }) => {
     await page.goto('/dps/');
     const ranking = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Ranking', exact: true }) });
-    await page.locator('select', { has: page.locator('option', { hasText: /^Lucia$/ }) }).first().selectOption({ label: 'Lucia' });
-    await expect(ranking).toContainText('Lucia');
+    await page.locator('select', { has: page.locator('option').getByText(SAMPLE.character.name, { exact: true }) }).first().selectOption({ label: SAMPLE.character.name });
+    await expect(ranking).toContainText(SAMPLE.character.name);
     const before = await ranking.innerText();
     await page.getByRole('button', { name: 'Heavy', exact: true }).click();
     await expect(ranking).not.toHaveText(before);
@@ -41,15 +42,15 @@ test.describe('/timeline', () => {
 });
 
 test.describe('/positions', () => {
-  test('swapping a back unit changes who is furthest', { tag: '@smoke' }, async ({ page }) => {
+  test('removing the furthest unit hands the mark to another', { tag: '@smoke' }, async ({ page }) => {
     await page.goto('/positions/');
     const far = page.locator('[data-furthest="right"]');
-    await expect(far).toHaveText('Kouchou (Halloween)');
+    await expect(far).toHaveText(/\S/);
+    const name = await far.innerText();
     const right = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Right team', exact: true }) });
-    await right.getByRole('button', { name: 'Remove Kouchou (Halloween)' }).click();
-    await expect(far).toHaveText('Yomi');
-    await page.getByLabel('Right team Back').selectOption('CH0015');
-    await expect(far).toHaveText('Ines');
+    await right.getByRole('button', { name: `Remove ${name}`, exact: true }).click();
+    await expect(far).toHaveText(/\S/);
+    await expect(far).not.toHaveText(name);
   });
 });
 
@@ -65,11 +66,11 @@ test.describe('/gacha', () => {
   test('summons are tallied and reset clears them', { tag: '@smoke' }, async ({ page }) => {
     await page.goto('/gacha/');
     await page.getByRole('button', { name: 'Summon ×1', exact: true }).click();
-    await expect(page.getByText('Mileage 1/200')).toBeVisible();
+    await expect(page.getByText(/^Mileage 1\/\d+$/)).toBeVisible();
     await page.getByRole('button', { name: /^Summon ×10/ }).click();
-    await expect(page.getByText('Mileage 11/200')).toBeVisible();
+    await expect(page.getByText(/^Mileage 11\/\d+$/)).toBeVisible();
     await page.getByRole('button', { name: 'Reset history' }).click();
-    await expect(page.getByText('Mileage 0/200')).toBeVisible();
+    await expect(page.getByText(/^Mileage 0\/\d+$/)).toBeVisible();
   });
 });
 
@@ -93,7 +94,7 @@ test.describe('tabbed pages', () => {
 test.describe('/artists', () => {
   test('an artist links to the characters they drew', async ({ page }) => {
     await page.goto('/artists/');
-    await expect(page.getByRole('heading', { name: 'SNOWBALL' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: SAMPLE.artist })).toBeVisible();
     await page.locator('a[href^="/character/"]').first().click();
     await expect(page).toHaveURL(/\/character\/CH\d+\/$/);
   });

@@ -2622,5 +2622,13 @@
       "loop": "bgm_minigame_005",
       "seconds": 139.6
     }
+  ],
+  "absent": [
+    "SE_",
+    "SE_Boil_02",
+    "SE_Force_02",
+    "SE_Net_01",
+    "SE_Shock_014",
+    "SSE_Drum_01"
   ]
 }

@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { SAMPLE, openSettings, openSettled, stored } from './fixtures';
+import { SAMPLE, readData, openSettings, openSettled, stored } from './fixtures';
 
 async function pickLanguage(page: Page, name: string) {
   const settings = await openSettings(page);
@@ -80,7 +79,7 @@ test.describe('spoiler confirmation', () => {
 });
 
 test('the character art choice is saved and the viewer follows it', async ({ page }) => {
-  const skin = JSON.parse(readFileSync('public/data/skin_list.json', 'utf8')).skins.find((s: any) => s.stores.length > 1 && s.kind === 'standing');
+  const skin = readData('skin_list.json').skins.find((s: any) => s.stores.length > 1 && s.kind === 'standing');
   const loaded: string[] = [];
   page.on('request', (r) => loaded.push(r.url()));
   const has = (store: string) => loaded.some((url) => url.includes(`${skin.key}__${store}`));
