@@ -61,7 +61,7 @@ export const TOUCH_INTERRUPT_DELAY = 0.5;
 // reads as a bubble over the head rather than across the body.
 export const EMOTE_UNIT_SCALE = 4;
 
-// The minimum GL_MAX_TEXTURE_SIZE the WebGL2 baseline guarantees.
+// Upper bound only; `maxExportDim` lowers it to the device's texture limit.
 export const MAX_EXPORT_DIM = 16384;
 
 // Position in the sorted per-attachment source-pixel scales.

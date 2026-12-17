@@ -122,6 +122,7 @@ export default function SkinViewer({
   const [loadState, setLoadState] = useState<'fetching' | 'unpacking' | 'ready' | 'error'>('fetching');
   // Bumped when a Pixi/Spine build finishes; anything driving the rig waits on it, not on `layout`.
   const [rigBuilt, setRigBuilt] = useState(0);
+  const [rigReady, setRigReady] = useState(false);
   const [hasRigCamera, setHasRigCamera] = useState(false);
   const [panelSize, setPanelSize] = useState({ w: 0, h: 0 });
   const [resetKey, setResetKey] = useState(0);
@@ -616,6 +617,7 @@ export default function SkinViewer({
         app.renderer.on('resize', fit);
         fit();
         setRigBuilt((built) => built + 1);
+        setRigReady(true);
         return;
       }
 
@@ -1626,10 +1628,12 @@ export default function SkinViewer({
       }, zoomEnabled: manualCameraAllowed, panEnabled: manualCameraAllowed });
 
       setRigBuilt((built) => built + 1);
+      if (!destroyed) setRigReady(true);
     })().catch((e) => !destroyed && setError(String(e)));
 
     return () => {
       destroyed = true;
+      setRigReady(false);
       // The scene clock dies with the app, so every handle on it goes too.
       sceneTimerRef.current = { set: () => 0, clear: () => {}, now: () => 0 };
       scenePlayerRef.current?.stop();
@@ -2234,7 +2238,7 @@ export default function SkinViewer({
               </WrapItem>
               <WrapItem>
                 <ActionButton icon="save" label={t('btnSave')} onClick={() => { void handleStill(); }}
-                  disabled={loadState !== 'ready' || recording || exporting} />
+                  disabled={!rigReady || recording || exporting} />
               </WrapItem>
             </Wrap>
             {shareStatus && <Text fontSize="xs" color="green.300">{shareStatus}</Text>}
