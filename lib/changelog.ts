@@ -28,6 +28,31 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-17',
+    title: { en: 'Victoria (Model)', ko: '빅토리아(모델)', ja: 'ヴィクトリア(モデル)', zh: '维多利亚(模特)' },
+    entries: [
+      {
+        kind: 'unit',
+        code: 'CH0072',
+        text: {
+          en: 'Victoria (Model) added, with her Affection and Desire scenes.',
+          ko: '빅토리아(모델) 추가, 어펙션·데자이어 장면 포함',
+          ja: 'ヴィクトリア(モデル)を追加。アフェクション・デザイアのシーンを含む。',
+          zh: '新增维多利亚(模特)，包含好感与欲望场景。',
+        },
+      },
+      {
+        kind: 'scene',
+        text: {
+          en: '1.14.5 data, including the CODE: Velvet Royale event and its story.',
+          ko: '1.14.5 데이터 반영, CODE: Velvet Royale 이벤트와 스토리 포함',
+          ja: '1.14.5のデータ。CODE: Velvet Royaleイベントとそのストーリーを含む。',
+          zh: '1.14.5数据，包含“代号：皇家丝绒”活动及其剧情。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-16',
     title: { en: 'Uncensored art in stories', ko: '스토리 무수정 아트', ja: 'ストーリーの無修正アート', zh: '剧情无删减立绘' },
     entries: [

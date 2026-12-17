@@ -18808,6 +18808,28 @@
         ]
       }
     },
+    "NP6032": {
+      "look": "Left",
+      "bones": {
+        "Mouth": "mouth",
+        "OutsideHead": "face",
+        "InsideHead": "face"
+      },
+      "offsets": {
+        "Mouth": [
+          0.692,
+          -0.4088
+        ],
+        "OutsideHead": [
+          1.9868,
+          3.226
+        ],
+        "InsideHead": [
+          -3.7963,
+          3.223
+        ]
+      }
+    },
     "NP8203": {
       "look": "Left",
       "bones": {
@@ -19289,6 +19311,50 @@
         "InsideHead": [
           -15.6404,
           2.2668
+        ]
+      }
+    },
+    "SC3014": {
+      "look": "Right",
+      "bones": {
+        "Mouth": "mouth",
+        "OutsideHead": "face",
+        "InsideHead": "face"
+      },
+      "offsets": {
+        "Mouth": [
+          0.0,
+          0.0
+        ],
+        "OutsideHead": [
+          4.5911,
+          7.6785
+        ],
+        "InsideHead": [
+          -5.8705,
+          6.7763
+        ]
+      }
+    },
+    "SC3015": {
+      "look": "Right",
+      "bones": {
+        "Mouth": "mouth",
+        "OutsideHead": "face",
+        "InsideHead": "face"
+      },
+      "offsets": {
+        "Mouth": [
+          0.0,
+          0.0
+        ],
+        "OutsideHead": [
+          5.0755,
+          7.4513
+        ],
+        "InsideHead": [
+          -5.1549,
+          7.1042
         ]
       }
     }

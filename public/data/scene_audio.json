@@ -185,6 +185,7 @@
     "DS_CH0071_reaction_A3_2": "view/ds_ch0071",
     "DS_CH0071_reaction_A3_3": "view/ds_ch0071",
     "DS_CH0071_reaction_H1": "view/ds_ch0071",
+    "DS_CH0072_ani_enter": "view/ds_ch0072",
     "DS_CH0075_basic_enter": "view/ds_ch0075",
     "DS_CH0075_reaction_A1": "view/ds_ch0075",
     "DS_CH0075_reaction_A1_2": "view/ds_ch0075",
@@ -198,6 +199,8 @@
     "SE_Absurd_01": "sfx",
     "SE_Aiming_01": "sfx",
     "SE_Angry_01": "sfx",
+    "SE_Appearance_01": "sfx",
+    "SE_Appearance_02": "sfx",
     "SE_Arcade_01_AMB": "sfx",
     "SE_Awakening_01": "sfx",
     "SE_Awakening_01_LP": "sfx",
@@ -262,6 +265,7 @@
     "SE_Chainsaw_01": "sfx",
     "SE_Chainsaw_02": "sfx",
     "SE_Chair_01": "sfx",
+    "SE_Chant_03": "sfx",
     "SE_Chaos_01": "sfx",
     "SE_Chat_01": "sfx",
     "SE_Chatter_01": "sfx",
@@ -291,6 +295,7 @@
     "SE_Cocktail_Shake_01": "sfx",
     "SE_Cocktail_Shake_02": "sfx",
     "SE_Cocktail_Shake_03": "sfx",
+    "SE_Coin_Drop_02": "sfx",
     "SE_Collapse_02": "sfx",
     "SE_Construction_site_01": "sfx",
     "SE_Cooking_01": "sfx",
@@ -304,6 +309,7 @@
     "SE_Depressed_01": "sfx",
     "SE_Dice_01": "sfx",
     "SE_Dig_crash_01": "sfx",
+    "SE_Ding_01": "sfx",
     "SE_Ding_02": "sfx",
     "SE_Discord_01": "sfx",
     "SE_Dish_01": "sfx",
@@ -385,6 +391,7 @@
     "SE_Flop_03": "sfx",
     "SE_Flop_04": "sfx",
     "SE_Flop_05": "sfx",
+    "SE_Flop_06": "sfx",
     "SE_Flullly_step_01": "sfx",
     "SE_Flully_01": "sfx",
     "SE_Flully_02": "sfx",
@@ -402,11 +409,13 @@
     "SE_Glitch_04": "sfx",
     "SE_Glow_01": "sfx",
     "SE_Gogo_01": "sfx",
+    "SE_Grill_01": "sfx",
     "SE_Grip_01": "sfx",
     "SE_Gulpdown_01": "sfx",
     "SE_Gunfire_01": "sfx",
     "SE_Gunfire_02": "sfx",
     "SE_Gunfire_03": "sfx",
+    "SE_Hammer_01": "sfx",
     "SE_Handcuff_01": "sfx",
     "SE_Handcuff_02": "sfx",
     "SE_Harmony_01": "sfx",
@@ -416,6 +425,7 @@
     "SE_Heavy_Bush_Walk_01": "sfx",
     "SE_Hiccups_01": "sfx",
     "SE_Hit_Punch_01": "sfx",
+    "SE_Hit_Punch_02": "sfx",
     "SE_Hit_Thud_01": "sfx",
     "SE_Horsetoy_01": "sfx",
     "SE_Hug_01": "sfx",
@@ -461,11 +471,13 @@
     "SE_Mech_Switch_On_01": "sfx",
     "SE_Mech_start_01": "sfx",
     "SE_Melting_01": "sfx",
+    "SE_Mess_01": "sfx",
     "SE_Messguitar_01": "sfx",
     "SE_MetalStamping_01": "sfx",
     "SE_MicTest_01": "sfx",
     "SE_MicTest_02": "sfx",
     "SE_MikeTest_01": "sfx",
+    "SE_Mining_01": "sfx",
     "SE_Money_Received_01": "sfx",
     "SE_Monster_01": "sfx",
     "SE_Neonsign_01": "sfx",
@@ -503,6 +515,7 @@
     "SE_Rewind_01": "sfx",
     "SE_Rewind_02": "sfx",
     "SE_Ring_01": "sfx",
+    "SE_Ringtone_01": "sfx",
     "SE_Ringtone_02": "sfx",
     "SE_Rope_01": "sfx",
     "SE_Rope_02": "sfx",
@@ -534,8 +547,10 @@
     "SE_Sand_move_03": "sfx",
     "SE_Sand_run_01": "sfx",
     "SE_Sand_run_02": "sfx",
+    "SE_Shake_01": "sfx",
     "SE_Ship_horn_01": "sfx",
     "SE_Shivering_01": "sfx",
+    "SE_Shivering_02": "sfx",
     "SE_Shock_01": "sfx",
     "SE_Shock_02": "sfx",
     "SE_Shock_03": "sfx",
@@ -553,6 +568,7 @@
     "SE_Signature_01": "sfx",
     "SE_Silence_01": "sfx",
     "SE_Siren_01": "sfx",
+    "SE_Siren_02": "sfx",
     "SE_Siren_03": "sfx",
     "SE_Sizzle_01": "sfx",
     "SE_Slap_01": "sfx",
@@ -577,6 +593,7 @@
     "SE_Sonic_boom_01": "sfx",
     "SE_Spear_01": "sfx",
     "SE_Spike_01": "sfx",
+    "SE_Spotlight_01": "sfx",
     "SE_Steel_Hit_01": "sfx",
     "SE_Step_01": "sfx",
     "SE_Suction_01": "sfx",
@@ -622,6 +639,7 @@
     "SE_Unlock_01": "sfx",
     "SE_Vibraslap_01": "sfx",
     "SE_Vibration_02": "sfx",
+    "SE_Vibration_03": "sfx",
     "SE_Victory_01": "sfx",
     "SE_Walk_01_A": "sfx",
     "SE_Walk_01_B": "sfx",
@@ -686,6 +704,7 @@
     "SFX_BG_04_Love": "sfx",
     "SFX_BG_04_LoveOff": "sfx",
     "SFX_BG_04_Love_Loop": "sfx",
+    "SFX_BG_05_LoveOff_Loop": "sfx",
     "SFX_BG_07_SandStorm_Loop": "sfx",
     "SFX_BG_08_Shinning": "sfx",
     "SFX_BG_09_ShinningOff": "sfx",
@@ -712,6 +731,8 @@
     "SFX_BG_49_BigShock": "sfx",
     "SFX_BG_50_RedButterfly": "sfx",
     "SFX_BG_51_RedButterfly2": "sfx",
+    "SFX_BG_57_ElectronicBrain": "sfx",
+    "SFX_BG_58_Dirty": "sfx",
     "SFX_Blackout_01": "sfx",
     "SFX_Blackout_02": "sfx",
     "SFX_Boom_01": "sfx",
@@ -812,6 +833,11 @@
     "bgm_battle_018_lp": "bgm",
     "bgm_battle_019": "bgm",
     "bgm_battle_020": "bgm",
+    "bgm_battle_022_a": "bgm",
+    "bgm_battle_022_b": "bgm",
+    "bgm_battle_022_c": "bgm",
+    "bgm_battle_022_in": "bgm",
+    "bgm_battle_022_tr": "bgm",
     "bgm_character_001": "bgm",
     "bgm_character_002": "bgm",
     "bgm_character_003": "bgm",
@@ -837,6 +863,8 @@
     "bgm_event_011_lp": "bgm",
     "bgm_event_013_in": "bgm",
     "bgm_event_013_lp": "bgm",
+    "bgm_event_014_in": "bgm",
+    "bgm_event_014_lp": "bgm",
     "bgm_faction_001": "bgm",
     "bgm_faction_002": "bgm",
     "bgm_faction_003": "bgm",
@@ -855,6 +883,7 @@
     "bgm_minigame_003_sample": "bgm",
     "bgm_minigame_004": "bgm",
     "bgm_minigame_004_sample": "bgm",
+    "bgm_minigame_005": "bgm",
     "bgm_outgame_003": "bgm",
     "bgm_outgame_004": "bgm",
     "bgm_outgame_005": "bgm",
@@ -879,6 +908,7 @@
     "bgm_outgame_019_lp": "bgm",
     "bgm_outgame_020": "bgm",
     "bgm_outgame_022": "bgm",
+    "bgm_outgame_023": "bgm",
     "bgm_romance_001_in": "bgm",
     "bgm_romance_001_lp": "bgm",
     "bgm_romance_002_in": "bgm",
@@ -963,6 +993,7 @@
     "bgm_romance_044_lp": "bgm",
     "bgm_romance_047_in": "bgm",
     "bgm_romance_047_lp": "bgm",
+    "bgm_romance_048": "bgm",
     "bgm_romance_049_in": "bgm",
     "bgm_romance_049_lp": "bgm",
     "bgm_romance_050": "bgm",
@@ -1036,6 +1067,7 @@
     "bgm_story_092": "bgm",
     "bgm_story_093": "bgm",
     "bgm_story_094": "bgm",
+    "bgm_story_095": "bgm",
     "bgm_story_096": "bgm"
   },
   "animations": {
@@ -1300,6 +1332,9 @@
       "10_reaction/10_A3_3": "DS_CH0071_reaction_A3_3",
       "10_reaction/10_H1": "DS_CH0071_reaction_H1"
     },
+    "ds_ch0072": {
+      "10_ani/10_enter": "DS_CH0072_ani_enter"
+    },
     "ds_ch0075": {
       "10_basic/10_enter": "DS_CH0075_basic_enter",
       "10_reaction/A1": "DS_CH0075_reaction_A1",
@@ -1432,6 +1467,12 @@
       "group": "outgame",
       "loop": "bgm_outgame_022",
       "seconds": 57.6
+    },
+    {
+      "id": "bgm_outgame_023",
+      "group": "outgame",
+      "loop": "bgm_outgame_023",
+      "seconds": 118.7
     },
     {
       "id": "bgm_story_001",
@@ -1854,6 +1895,12 @@
       "seconds": 61.6
     },
     {
+      "id": "bgm_story_095",
+      "group": "story",
+      "loop": "bgm_story_095",
+      "seconds": 67.9
+    },
+    {
       "id": "bgm_story_096",
       "group": "story",
       "loop": "bgm_story_096",
@@ -1997,6 +2044,36 @@
       "seconds": 72.5
     },
     {
+      "id": "bgm_battle_022_a",
+      "group": "battle",
+      "loop": "bgm_battle_022_a",
+      "seconds": 29.6
+    },
+    {
+      "id": "bgm_battle_022_b",
+      "group": "battle",
+      "loop": "bgm_battle_022_b",
+      "seconds": 30.0
+    },
+    {
+      "id": "bgm_battle_022_c",
+      "group": "battle",
+      "loop": "bgm_battle_022_c",
+      "seconds": 36.0
+    },
+    {
+      "id": "bgm_battle_022_in",
+      "group": "battle",
+      "loop": "bgm_battle_022_in",
+      "seconds": 23.6
+    },
+    {
+      "id": "bgm_battle_022_tr",
+      "group": "battle",
+      "loop": "bgm_battle_022_tr",
+      "seconds": 4.5
+    },
+    {
       "id": "bgm_event_001",
       "group": "event",
       "loop": "bgm_event_001_lp",
@@ -2071,6 +2148,13 @@
       "loop": "bgm_event_013_lp",
       "intro": "bgm_event_013_in",
       "seconds": 180.5
+    },
+    {
+      "id": "bgm_event_014",
+      "group": "event",
+      "loop": "bgm_event_014_lp",
+      "intro": "bgm_event_014_in",
+      "seconds": 87.2
     },
     {
       "id": "bgm_faction_001",
@@ -2466,6 +2550,12 @@
       "seconds": 108.4
     },
     {
+      "id": "bgm_romance_048",
+      "group": "romance",
+      "loop": "bgm_romance_048",
+      "seconds": 79.6
+    },
+    {
       "id": "bgm_romance_049",
       "group": "romance",
       "loop": "bgm_romance_049_lp",
@@ -2525,6 +2615,12 @@
       "group": "minigame",
       "loop": "bgm_minigame_004_sample",
       "seconds": 20.2
+    },
+    {
+      "id": "bgm_minigame_005",
+      "group": "minigame",
+      "loop": "bgm_minigame_005",
+      "seconds": 139.6
     }
   ]
 }
