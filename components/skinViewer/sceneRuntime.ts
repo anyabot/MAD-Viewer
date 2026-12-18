@@ -1086,11 +1086,12 @@ class Cursor {
 
   readonly scene: Scene;
 
-  readonly bound: number | null;
+  // a command tree's own span: leaving it either way ends the routine
+  readonly span: readonly [number, number];
 
-  constructor(scene: Scene, bound: number | null = null) {
+  constructor(scene: Scene, span: readonly [number, number] = [0, scene.program.length]) {
     this.scene = scene;
-    this.bound = bound;
+    this.span = span;
   }
 
   play(index: number, parent: Token): Promise<void> {
@@ -1140,7 +1141,7 @@ class Cursor {
     const next = !executed && scene.isEnteringNestedAt(this.index)
       ? scene.exitNestedAt(scene.nestedExitIndexAt(this.index, c.indent), c.indent)
       : impl?.next ? impl.next(this, this.index) : scene.moveAt(this.index, this);
-    if (next < 0 || next >= scene.program.length || (this.bound !== null && next >= this.bound)) {
+    if (next < this.span[0] || next >= this.span[1]) {
       this.stop();
       return false;
     }
@@ -1304,7 +1305,7 @@ export class Scene {
 
   // `ExecuteCommandTree` / a transient: the command at `at` and its body on their own routine.
   runTree(at: number, token: Token): Promise<void> {
-    const cursor = new Cursor(this, this.endOfBody(at));
+    const cursor = new Cursor(this, [at, this.endOfBody(at)]);
     return cursor.play(at, token);
   }
 

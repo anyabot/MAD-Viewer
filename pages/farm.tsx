@@ -896,7 +896,7 @@ function RouteLine({ route, labels, alternatives, growth, stages, icons, lang }:
               {t('farmSwappedFrom', { name: stageName(stages, route.swappedFrom, lang) })}
             </Text>
             <Box as="button" fontSize="0.65rem" color="gray.500" _hover={{ color: 'gray.200' }}
-              onClick={() => setSwap(home.id, null)}>
+              onClick={() => setSwap(home.id, home.id)}>
               {t('farmSwapUndo')}
             </Box>
           </HStack>

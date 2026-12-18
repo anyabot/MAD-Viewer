@@ -44,6 +44,8 @@ const SCALE_STAT: Record<string, string> = {
   EVASION_RATE: 'EVASION', ACCURACY_RATE: 'ACCURACY', CRITICAL_CHANCE_RESIST_RATE: 'CRITICAL_CHANCE_RESIST',
   TOTAL_ATTACK_RATE: 'PHYSICS_ATTACK', TOTAL_HEAL_RATE: 'HEAL',
 };
+// A lasting effect multiplies the unit's stat before passives and buffs; only a `TOTAL_*` multiple reads the live one.
+const readsTotal = (scale: string | null | undefined) => !!scale?.startsWith('TOTAL_');
 const SELF_BUFF: Record<string, string> = {
   BUFF_PHYSICS_ATTACK_UP: 'PHYSICS_ATTACK', BUFF_PHYSICS_CRITICAL_POWER_ADD_UP: 'PHYSICS_CRITICAL_DAMAGE',
   BUFF_PHYSICS_CRITICAL_CHANCE_UP: 'PHYSICS_CRITICAL_CHANCE', BUFF_HEAL_UP: 'HEAL',
@@ -72,7 +74,7 @@ type State = { name: string; nameEn: string; list: { row: string; until: number;
 // One application of a damage-over-time state: `tick` is one stack's damage per interval, `stacks` its expected count.
 type Dot = { row: string; every: number; secs: number; cap: number; replace: boolean; tick: Yield; stacks: number };
 type Ctx = {
-  stats: Record<string, number>; target: Target; gate: (gate: SkillGate, holder: Side) => number | null; dot?: (d: Dot) => void;
+  stats: Record<string, number>; origin: Record<string, number>; target: Target; gate: (gate: SkillGate, holder: Side) => number | null; dot?: (d: Dot) => void;
 };
 type Yield = { damage: number; heal: number; healPct: number };
 
@@ -224,7 +226,8 @@ function hitYield(hit: SkillHit, level: number, period: number, skillType: numbe
     const coef = growValue(op.value, level, period, 0);
     const extra = growValue(op.value, level, period, 1);
     const onHolder = op.scaleOf === 'HOLDER';
-    const base = onHolder ? 0 : stat(SCALE_STAT[op.scale] ?? '');
+    const from = SCALE_STAT[op.scale] ?? '';
+    const base = onHolder ? 0 : op.kind === 'duration' && !readsTotal(op.scale) ? ctx.origin[from] ?? 0 : stat(from);
     for (let landing = 0; landing < hit.count; landing += 1) {
       for (let tick = 0; tick < ticks; tick += 1) {
         const w = weightAt(op, landing) * tickWeightAt(op, tick);
@@ -431,15 +434,16 @@ export function unitYield(
     return n;
   };
   // a summon's buffs scale off its caster's stats when the state says so, else off its own
-  const statsAt = (at: number, side: Side = 'self', own: Record<string, number> = base) => {
-    const out = { ...own };
+  const casterOf = (e: Effect) => (readsTotal(e.scale) ? base : own);
+  const statsAt = (at: number, side: Side = 'self', unit: Record<string, number> = base) => {
+    const out = { ...unit };
     for (const [k, s] of states) {
       if (sideOfKey(k) !== side || !s.effects.length) continue;
       const n = count(side, defineOfKey(k), at);
       for (const e of s.effects) {
         const stat = SELF_BUFF[e.op];
         const from = SCALE_STAT[e.scale ?? ''];
-        const of = side === 'self' || e.scaleOf === 'CASTER' ? base : own;
+        const of = side === 'self' || e.scaleOf === 'CASTER' ? casterOf(e) : unit;
         if (stat && from && n) out[stat] = (out[stat] ?? 0) + n * e.value * (of[from] ?? 0);
       }
     }
@@ -454,7 +458,7 @@ export function unitYield(
         const field = TARGET_DEBUFF[e.op];
         const from = SCALE_STAT[e.scale ?? ''];
         if (!field || !from || !n) continue;
-        lower[field] += n * e.value * (e.scaleOf === 'CASTER' ? base[from] ?? 0 : target[field]);
+        lower[field] += n * e.value * (e.scaleOf === 'CASTER' ? casterOf(e)[from] ?? 0 : target[field]);
       }
     }
     const defenseCap = data.battle?.minusDefDamageAmpCap ?? null;
@@ -490,8 +494,8 @@ export function unitYield(
       default: return null;
     }
   };
-  const ctxAt = (at: number, side: Side = 'self', own: Record<string, number> = base, dot?: { source?: Labelled; weight?: number; burst?: boolean }): Ctx => ({
-    stats: statsAt(at, side, own), target: targetAt(at), gate: gateAt(at),
+  const ctxAt = (at: number, side: Side = 'self', unit: Record<string, number> = base, dot?: { source?: Labelled; weight?: number; burst?: boolean }): Ctx => ({
+    stats: statsAt(at, side, unit), origin: side === 'self' ? own : unit, target: targetAt(at), gate: gateAt(at),
     dot: (d) => addDot({ ...d, stacks: d.stacks * (dot?.weight ?? 1) }, at, dot?.source, !!dot?.burst),
   });
 
@@ -747,12 +751,12 @@ export function unitYield(
         if (side === 'self' && SELF_BUFF[e.op]) {
           const stat = SELF_BUFF[e.op];
           const u = buffSum.get(`${label}|${stat}`) ?? { label, stat, amount: 0 };
-          u.amount += n * e.value * (base[from] ?? 0);
+          u.amount += n * e.value * (casterOf(e)[from] ?? 0);
           buffSum.set(`${label}|${stat}`, u);
         } else if (side === 'target' && TARGET_DEBUFF[e.op]) {
           const field = TARGET_DEBUFF[e.op];
           const u = debuffSum.get(`${label}|${field}`) ?? { label, stat: TARGET_STAT[field], amount: 0 };
-          u.amount += n * e.value * (e.scaleOf === 'CASTER' ? base[from] ?? 0 : target[field]);
+          u.amount += n * e.value * (e.scaleOf === 'CASTER' ? casterOf(e)[from] ?? 0 : target[field]);
           debuffSum.set(`${label}|${field}`, u);
         }
       }

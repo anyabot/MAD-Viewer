@@ -4,7 +4,7 @@ import { GameIcon } from '@/components/gameIcon';
 import { useFarm } from '@/lib/farmStore';
 import {
   billCovered, billIsEmpty, emptyPlan, formatAmount, gearLevelCap, infusionPayerRef,
-  levellableSkills, parseAmount, partBill, planStar, skillCap,
+  levellableSkills, parseAmount, partBill, planStar, skillCap, stepPart,
   type GearPlan, type PlanPart, type UnitPlan, type UnitPlanPair,
 } from '@/lib/farm';
 import { baseStar, starCap } from '@/lib/rank';
@@ -113,6 +113,7 @@ export type PartCheck = {
   /** What coverage is judged against, which is not always the whole inventory. */
   inventory: Record<string, number>;
   onComplete: (part: PlanPart) => void;
+  onStep: (part: PlanPart) => void;
 };
 
 function PartCheckCell({ part, entry, data, growth, pair, check }: {
@@ -120,20 +121,32 @@ function PartCheckCell({ part, entry, data, growth, pair, check }: {
   pair: UnitPlanPair; check: PartCheck;
 }) {
   const t = useT();
-  const bill = partBill(growth, entry, data, pair, part);
-  const owing = !billIsEmpty(bill);
-  const ready = owing && billCovered(growth, bill, check.inventory);
+  const state = (bill: ReturnType<typeof partBill>) => {
+    const owing = !billIsEmpty(bill);
+    return { owing, ready: owing && billCovered(growth, bill, check.inventory) };
+  };
+  const full = state(partBill(growth, entry, data, pair, part));
+  const next = stepPart(growth, entry, pair, part);
+  const step = state(partBill(growth, entry, data, { current: pair.current, target: next.current }, part));
+  const look = ({ owing, ready }: { owing: boolean; ready: boolean }, hint: string) => ({
+    'aria-disabled': !ready || undefined,
+    px: 1, py: 0.5, borderRadius: 'md', lineHeight: 1,
+    title: ready ? hint : !owing ? t('planNothingOwed') : t('farmCompleteShort'),
+    color: ready ? 'green.300' : 'whiteAlpha.300',
+    cursor: ready ? 'pointer' : 'not-allowed',
+    _hover: ready ? { bg: 'whiteAlpha.200', color: 'green.200' } : undefined,
+  });
   return (
-    <Box as="button" aria-label={t('farmCompletePart')} aria-disabled={!ready || undefined}
-      px={1} py={0.5} borderRadius="md" lineHeight={1} justifySelf="center"
-      title={ready ? t('farmCompletePartHint')
-        : !owing ? t('planNothingOwed') : t('farmCompleteShort')}
-      color={ready ? 'green.300' : 'whiteAlpha.300'}
-      cursor={ready ? 'pointer' : 'not-allowed'}
-      _hover={ready ? { bg: 'whiteAlpha.200', color: 'green.200' } : undefined}
-      onClick={() => ready && check.onComplete(part)}>
-      <CheckIcon boxSize={3} />
-    </Box>
+    <HStack spacing={0} justifySelf="center">
+      <Box as="button" aria-label={t('farmStepPart')} fontSize="0.65rem" fontFamily="mono"
+        {...look(step, t('farmStepPartHint'))}
+        onClick={() => step.ready && check.onStep(part)}>+1</Box>
+      <Box as="button" aria-label={t('farmCompletePart')}
+        {...look(full, t('farmCompletePartHint'))}
+        onClick={() => full.ready && check.onComplete(part)}>
+        <CheckIcon boxSize={3} />
+      </Box>
+    </HStack>
   );
 }
 

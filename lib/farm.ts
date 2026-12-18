@@ -382,6 +382,40 @@ export function applyPart(pair: UnitPlanPair, part: PlanPart): UnitPlanPair {
   }
 }
 
+// One step of the row toward its target: +1 level, star, skill level or infusion node; gear moves one tier, levelled to that tier's cap or the target.
+export function stepPart(growth: GrowthData, entry: CharacterEntry, pair: UnitPlanPair, part: PlanPart): UnitPlanPair {
+  const { current, target } = pair;
+  return applySide(pair, 'current', (plan) => {
+    switch (part.kind) {
+      case 'level':
+        return { ...plan, level: Math.min(plan.level + 1, Math.max(plan.level, target.level)) };
+      case 'star': {
+        const star = planStar(current, entry);
+        return { ...plan, star: Math.min(star + 1, Math.max(star, planStar(target, entry))) };
+      }
+      case 'infusion': {
+        const have = infusionCount(entry, current, part.path);
+        const want = infusionCount(entry, target, part.path);
+        return { ...plan, infusion: { ...plan.infusion, [part.path]: Math.min(have + 1, Math.max(have, want)) } };
+      }
+      case 'skill': {
+        const key = String(part.id);
+        const have = plan.skills[key] ?? 1;
+        return { ...plan, skills: { ...plan.skills, [part.id]: Math.min(have + 1, Math.max(have, target.skills[key] ?? 1)) } };
+      }
+      default: {
+        const worn = plan.gear[String(part.slot)] ?? { tier: 0, level: 1 };
+        const want = target.gear[String(part.slot)];
+        if (!want?.tier || want.tier < worn.tier) return plan;
+        const tier = want.tier > worn.tier ? worn.tier + 1 : worn.tier;
+        const level = tier === want.tier ? want.level : gearLevelCap(growth, tier);
+        if (tier === worn.tier && level <= worn.level) return plan;
+        return { ...plan, gear: { ...plan.gear, [part.slot]: { tier, level } } };
+      }
+    }
+  });
+}
+
 export function poolItems(growth: GrowthData, pool: PoolKey): Record<string, number> {
   return pool === 'unitExp' ? growth.unit.expItems : growth.equipment.expItems;
 }
@@ -937,20 +971,44 @@ function routeAlternatives(
   return out.sort((a, b) => Number(b.open) - Number(a.open) || (a.stage.order ?? 0) - (b.stage.order ?? 0));
 }
 
-// A swap that would leave a need short, or no longer fits (stage closed), is skipped.
+// Fewest held of the stage's below-top tiered drops; Infinity when it has none.
+function lesserHeld(growth: GrowthData, stage: StageEntry, inventory: Record<string, number>): number {
+  const refs = (stage.rewards?.repeat ?? []).map((d) => d.ref).filter((ref): ref is string => !!ref);
+  const grade = (ref: string) => growth.materials[ref]?.grade;
+  const top = Math.max(0, ...refs.map((ref) => grade(ref) ?? 0));
+  const held = refs.filter((ref) => { const g = grade(ref); return g != null && g < top; })
+    .map((ref) => inventory[ref] ?? 0);
+  return held.length ? Math.min(...held) : Infinity;
+}
+
+// A swap that would leave a need short, or no longer fits (stage closed), is skipped; unset routes default to the equivalent whose lesser drop is scarcer.
 function applySwaps(
   growth: GrowthData, stages: StageEntry[], needs: Need[], planned: FarmRoute[],
   kinds: Map<string, Need['kind']>, swaps: Record<string, number>,
-  clears: Record<string, number>, sweepOnly: boolean,
+  clears: Record<string, number>, sweepOnly: boolean, inventory: Record<string, number>,
 ): FarmRoute[] {
   const routes = [...planned];
+  const fits = (stage: StageEntry, route: FarmRoute) => sameChapter(stage, route.stage)
+    && isFarmable(starsOf(clears, stage), sweepOnly) && !routes.some((r) => r.stage.id === stage.id);
   routes.forEach((route, i) => {
     const to = swaps[String(route.stage.id)];
-    const stage = to != null ? stages.find((s) => s.id === to) : undefined;
-    if (!stage || !sameChapter(stage, route.stage) || !isFarmable(starsOf(clears, stage), sweepOnly)
-      || routes.some((r) => r.stage.id === stage.id)) return;
-    const alt = swapOn(growth, stage, route, madeBy(growth, routes, needs, kinds), needs, kinds);
-    if (alt) routes[i] = { ...alt, swappedFrom: route.stage };
+    let pick: FarmRoute | null = null;
+    if (to != null) {
+      const stage = stages.find((s) => s.id === to);
+      if (stage && fits(stage, route)) {
+        pick = swapOn(growth, stage, route, madeBy(growth, routes, needs, kinds), needs, kinds);
+      }
+    } else {
+      let best = lesserHeld(growth, route.stage, inventory);
+      const made = madeBy(growth, routes, needs, kinds);
+      for (const stage of stages) {
+        const held = lesserHeld(growth, stage, inventory);
+        if (held >= best || !fits(stage, route)) continue;
+        const alt = swapOn(growth, stage, route, made, needs, kinds);
+        if (alt) { pick = alt; best = held; }
+      }
+    }
+    if (pick) routes[i] = { ...pick, swappedFrom: route.stage };
   });
   return routes;
 }
@@ -974,7 +1032,8 @@ export function farmPlan(
     growth, stages, needs.map((p) => p.need), inventory, clears, sweepOnly, mode, exchanges);
   const kinds = new Map(needs.map((p) => [p.need.key, p.need.kind] as const));
   const all = needs.map((p) => p.need);
-  const routes = applySwaps(growth, stages, all, planned.routes, kinds, swaps, clears, sweepOnly);
+  const routes = applySwaps(growth, stages, all, planned.routes, kinds, swaps, clears, sweepOnly,
+    inventory);
   const alternatives: Record<number, RouteAlternative[]> = {};
   for (const route of routes) {
     alternatives[route.stage.id] = routeAlternatives(growth, stages, routes, route, all, kinds,
