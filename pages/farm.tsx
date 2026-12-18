@@ -880,6 +880,7 @@ function RouteLine({ route, labels, alternatives, growth, stages, icons, lang }:
   const spend = route.entry ? stages.drops[route.entry.ref] : null;
   const drops = repeatDrops(route.stage);
   const home = route.swappedFrom ?? route.stage;
+  const options = route.chosen ? alternatives : alternatives.filter((alt) => alt.stage.id !== home.id);
   return (
     <Box borderTopWidth="1px" borderColor="whiteAlpha.100" py={0.5}>
       <Flex align="center" gap={2} wrap="wrap">
@@ -895,10 +896,12 @@ function RouteLine({ route, labels, alternatives, growth, stages, icons, lang }:
             <Text fontSize="0.65rem" color="purple.300">
               {t('farmSwappedFrom', { name: stageName(stages, route.swappedFrom, lang) })}
             </Text>
-            <Box as="button" fontSize="0.65rem" color="gray.500" _hover={{ color: 'gray.200' }}
-              onClick={() => setSwap(home.id, home.id)}>
-              {t('farmSwapUndo')}
-            </Box>
+            {route.chosen && (
+              <Box as="button" fontSize="0.65rem" color="gray.500" _hover={{ color: 'gray.200' }}
+                onClick={() => setSwap(home.id, null)}>
+                {t('farmSwapUndo')}
+              </Box>
+            )}
           </HStack>
         )}
         {drops.length > 0 && (
@@ -907,10 +910,10 @@ function RouteLine({ route, labels, alternatives, growth, stages, icons, lang }:
             {t('farmDrops')} ({drops.length})
           </Box>
         )}
-        {alternatives.length > 0 && (
+        {options.length > 0 && (
           <Box as="button" fontSize="0.65rem" color={altOpen ? 'gray.200' : 'gray.500'}
             _hover={{ color: 'gray.200' }} onClick={() => setAltOpen(!altOpen)}>
-            {t('farmEquivalent')} ({alternatives.length})
+            {t('farmEquivalent')} ({options.length})
           </Box>
         )}
         <Box flex="1" />
@@ -947,7 +950,7 @@ function RouteLine({ route, labels, alternatives, growth, stages, icons, lang }:
       )}
       {altOpen && (
         <VStack align="stretch" spacing={0.5} mt={1} pl={2} borderLeftWidth="2px" borderColor="whiteAlpha.200">
-          {alternatives.map((alt) => (
+          {options.map((alt) => (
             <AlternativeLine key={alt.stage.id} alt={alt} drops={drops} stages={stages} icons={icons}
               lang={lang} onUse={() => { setSwap(home.id, alt.stage.id); setAltOpen(false); }} />
           ))}
