@@ -203,7 +203,7 @@ export const useFarm = create<FarmStore>((set) => ({
   setUseExchange: (on) => set((s) => save(s, { useExchange: on })),
   setSwap: (from, to) => set((s) => {
     const swaps = { ...s.swaps };
-    if (to == null) delete swaps[from]; else swaps[from] = to;
+    if (to == null || to === from) delete swaps[from]; else swaps[from] = to;
     return save(s, { swaps });
   }),
 }));
@@ -263,7 +263,7 @@ function parse(doc: Partial<FarmState>): FarmState {
       ? doc.routeMode as RouteMode : EMPTY.routeMode,
     useBoxes: doc.useBoxes !== false,
     useExchange: doc.useExchange !== false,
-    swaps: record(doc.swaps),
+    swaps: Object.fromEntries(Object.entries(record(doc.swaps)).filter(([from, to]) => from !== String(to))),
   };
 }
 

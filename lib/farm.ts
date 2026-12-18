@@ -562,6 +562,8 @@ export type FarmRoute = {
   entry: { ref: string; amount: number } | null;
   cost: number | null;
   swappedFrom?: StageEntry;
+  // Swapped by the player rather than by the default.
+  chosen?: boolean;
 };
 
 export type RouteAlternative = FarmRoute & { stars: number; open: boolean };
@@ -993,10 +995,12 @@ function applySwaps(
   routes.forEach((route, i) => {
     const to = swaps[String(route.stage.id)];
     let pick: FarmRoute | null = null;
-    if (to != null) {
+    let chosen = false;
+    if (to != null && to !== route.stage.id) {
       const stage = stages.find((s) => s.id === to);
       if (stage && fits(stage, route)) {
         pick = swapOn(growth, stage, route, madeBy(growth, routes, needs, kinds), needs, kinds);
+        chosen = !!pick;
       }
     } else {
       let best = lesserHeld(growth, route.stage, inventory);
@@ -1008,7 +1012,7 @@ function applySwaps(
         if (alt) { pick = alt; best = held; }
       }
     }
-    if (pick) routes[i] = { ...pick, swappedFrom: route.stage };
+    if (pick) routes[i] = { ...pick, swappedFrom: route.stage, chosen };
   });
   return routes;
 }
