@@ -1622,24 +1622,30 @@ export default function SkinViewer({
           if (area < bestArea) { bestArea = area; box = name; }
         }
         if (!box) return null;
-        const initial = jiggle.pokeToward(box, local.x, local.y);
+        const initial = dragJiggleRef.current
+          ? jiggle.hold(box, local.x, local.y) : jiggle.pokeToward(box, local.x, local.y);
         if (!initial) return null;
         jiggleTapUntil = performance.now() + 1000;
         setTouchInfo({ box, effect: 'jiggle', detail: initial.bone });
         if (!dragJiggleRef.current) return null;
         const held = box;
+        let moved = false;
         return {
           move: (mx: number, my: number) => {
             const p = spine.toLocal({ x: mx, y: my });
-            const hit = jiggle.pokeToward(held, p.x, p.y);
+            const hit = jiggle.hold(held, p.x, p.y);
             if (!hit) return;
+            moved = true;
             setTouchInfo({
               box: held,
               effect: 'jiggle',
               detail: `drag ${hit.bone}`,
             });
           },
-          end: () => undefined,
+          end: () => {
+            jiggle.release();
+            if (!moved) jiggle.pokeToward(held, local.x, local.y);
+          },
         };
       }, zoomEnabled: manualCameraAllowed, panEnabled: manualCameraAllowed });
 
@@ -2100,8 +2106,9 @@ export default function SkinViewer({
           )}
 
           {showDebug && autoMode && loadState === 'ready' && (
-            <Box position="absolute" top={photoCamera ? '16%' : 2} left={2} bg="blackAlpha.700" borderRadius="md"
-              px={2} py={1} pointerEvents="none" maxW="calc(100% - 16px)" zIndex={2}>
+            // The photo camera keeps its album top left and its battery top right.
+            <Box position="absolute" top={2} left={photoCamera ? '23.5%' : 2} bg="blackAlpha.700" borderRadius="md"
+              px={2} py={1} pointerEvents="none" maxW={photoCamera ? '58.5%' : 'calc(100% - 16px)'} zIndex={photoCamera ? 3 : 2}>
               <Text fontSize="xs" color="gray.300" noOfLines={1}>
                 {sceneState?.park.kind === 'wait-input'
                   ? t('hintClickAdvance')
