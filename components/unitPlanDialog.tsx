@@ -15,6 +15,7 @@ import { useFarm } from '@/lib/farmStore';
 import { useCollection } from '@/lib/collectionStore';
 import {
   MATERIAL_ICON_GROUPS, applyPart, applySide, billCovered, emptyPlan, partBill, planStar,
+  stepPart, withPart,
   spendBill, unitBill,
   type Bill, type PlanPart, type UnitPlanPair,
 } from '@/lib/farm';
@@ -225,13 +226,16 @@ export function UnitPlanDialog({
   const covered = billCovered(growth, bill, spendable);
 
   // Banking writes this row alone; other pending edits stay in the draft, and only a star row spends the edited held count.
-  const bankPart = (part: PlanPart) => {
-    const spent = spendBill(growth, partBill(growth, entry, data, draft, part),
+  const bank = (part: PlanPart, done: UnitPlanPair) => {
+    const spent = spendBill(growth,
+      partBill(growth, entry, data, { current: draft.current, target: done.current }, part),
       part.kind === 'star' ? spendable : inventory);
-    completePart(entry.code, part, draft, spent);
-    setDraft((kept) => (kept ? applyPart(kept, part) : kept));
+    completePart(entry.code, part, done, spent);
+    setDraft((kept) => (kept ? withPart(kept, done, part) : kept));
     if (memoryRef && part.kind === 'star') setHeld(spent[memoryRef] ?? 0);
   };
+  const bankPart = (part: PlanPart) => bank(part, applyPart(draft, part));
+  const bankStep = (part: PlanPart) => bank(part, stepPart(growth, entry, draft, part));
 
   const leave = () => {
     if (dirty && !window.confirm(t('planDiscardConfirm'))) return;
@@ -272,7 +276,7 @@ export function UnitPlanDialog({
             <Panel title={t('planTargets')}>
               <PlanGrid entry={entry} data={data} growth={growth} icons={icons}
                 sides={['current', 'target']} draft={planDraft}
-                check={{ inventory: spendable, onComplete: bankPart }} />
+                check={{ inventory: spendable, onComplete: bankPart, onStep: bankStep }} />
             </Panel>
 
             <MemoryPanel entry={entry} growth={growth} stages={stages} hard={hard}

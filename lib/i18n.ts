@@ -807,6 +807,13 @@ export const UI = {
     ja: 'この行だけを差し引いて現在の状態にする',
     zh: '仅扣除此行并设为当前状态',
   },
+  farmStepPart: { en: 'Complete the next step', ko: '다음 단계 완료', ja: '次の段階を完了', zh: '完成下一阶段' },
+  farmStepPartHint: {
+    en: 'Deduct one step of this row (+1 level, star or skill level, or the next gear tier)',
+    ko: '이 항목의 한 단계만 차감 (레벨·성급·스킬 레벨 +1, 또는 장비 다음 티어)',
+    ja: 'この行の1段階だけを差し引く（レベル・星・スキルレベル+1、または装備の次のティア）',
+    zh: '仅扣除此行的一个阶段（等级、星级或技能等级+1，或装备的下一阶）',
+  },
   farmPriority: { en: 'Priority', ko: '우선', ja: '優先', zh: '优先' },
   farmPriorityHint: {
     en: 'Finish this unit first; the rest gets what is left',

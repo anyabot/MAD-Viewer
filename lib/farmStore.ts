@@ -3,7 +3,7 @@ import { createPersisted } from '@altterisk/game-hub/persist';
 import type { SyncEntry } from '@altterisk/game-hub/sync';
 import { create } from 'zustand';
 import {
-  ROUTE_MODES, applyPart, applySide, atLeastCurrent, emptyPlan, withPart,
+  ROUTE_MODES, applySide, atLeastCurrent, emptyPlan, withPart,
   type GearPlan, type RouteMode, type PlanPart, type UnitPlan, type UnitPlanPair,
 } from '@/lib/farm';
 
@@ -164,7 +164,7 @@ export const useFarm = create<FarmStore>((set) => ({
 
   completePart: (code, part, from, inventory) => set((s) => {
     const pair = s.units[code] ?? { current: emptyPlan(), target: emptyPlan() };
-    return save(s, { inventory, units: { ...s.units, [code]: applyPart(withPart(pair, from, part), part) } });
+    return save(s, { inventory, units: { ...s.units, [code]: withPart(pair, from, part) } });
   }),
 
   setPlan: (code, side, patch) => set((s) => save(s, {
@@ -203,7 +203,7 @@ export const useFarm = create<FarmStore>((set) => ({
   setUseExchange: (on) => set((s) => save(s, { useExchange: on })),
   setSwap: (from, to) => set((s) => {
     const swaps = { ...s.swaps };
-    if (to == null || to === from) delete swaps[from]; else swaps[from] = to;
+    if (to == null) delete swaps[from]; else swaps[from] = to;
     return save(s, { swaps });
   }),
 }));
