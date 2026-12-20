@@ -15,15 +15,14 @@ const opsOf = (code: string, grade: number) => skillsAtGrade(unit(code), data, g
 
 describe('stat calculator', () => {
   it.each([
-    { code: 'CH0015', stat: 'PHYSICS_DEFENSE', star: 3, tiers: [3, 2, 2], want: 168 },
-    { code: 'CH0023', stat: 'MAX_LIFE', star: 1, tiers: [2, 2, 2], want: 15780 },
-    { code: 'CH0046', stat: 'MAX_LIFE', star: 3, tiers: [2, 3, 2], want: 15305 },
-  ])('$code $stat matches the value read in game', ({ code, stat, star, tiers, want }) => {
-    const equipment = unit(code).equipmentSlots!.map((type, i) => {
-      const tier = data.equipment[String(type)].tiers!.find((t) => t.tier === tiers[i])!;
-      return { type, tier: tier.tier, level: tier.maxLevel };
-    });
-    const rows = computeStats(unit(code), data, { level: 33, star, love: 1, equipment });
+    { stat: 'PHYSICS_ATTACK', want: 328.25 },
+    { stat: 'MAX_LIFE', want: 6927.43 },
+    { stat: 'PHYSICS_CRITICAL_CHANCE', want: 183 },
+    { stat: 'PHYSICS_CRITICAL_DAMAGE', want: 1.52 },
+    { stat: 'CRITICAL_CHANCE_RESIST', want: 80 },
+  ])('CH0002 2★ Lv30 T1 Lv1 gear $stat matches the value read in game', ({ stat, want }) => {
+    const equipment = unit('CH0002').equipmentSlots!.map((type) => ({ type, tier: 1, level: 1 }));
+    const rows = computeStats(unit('CH0002'), data, { level: 30, star: 2, love: 1, equipment });
     expect(rows.find((r) => r.stat === stat)!.total).toBe(want);
   });
 

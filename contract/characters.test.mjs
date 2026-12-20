@@ -376,7 +376,7 @@ it('characters.json, icons.json and skin_list.json agree', () => {
       .reduce((a, g) => a + g.value, 0);
     assert.equal(row.equipment, roundStat(row.display, flat + row.base * rate),
       `${row.stat} equipment term`);
-    assert.equal(row.total, row.base + row.equipment + row.love, `${row.stat} total`);
+    assert.equal(row.total, Number((row.base + row.equipment + row.love).toPrecision(15)), `${row.stat} total`);
   }
   const infused = Object.values(characters).filter((e) => e.infusion);
   assert.ok(infused.length > 0, 'some characters carry an infusion tree');
