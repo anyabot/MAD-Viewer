@@ -280,11 +280,15 @@ function truncate(value: number): number {
   return value < 0 ? Math.ceil(value) : Math.floor(value);
 }
 
+// Trims double noise to 15 significant digits.
+function decimal(value: number): number {
+  return Number(value.toPrecision(15));
+}
+
 // Applied to the base block and the equipment delta separately: rounding only the total drifts from the game.
 export function roundStat(display: number, value: number): number {
-  if (display === 1) return truncate(value);
-  if (display === 2) return truncate(value * 100) / 100;
-  return value;
+  const scale = display === 1 ? 100 : display === 2 ? 10000 : 0;
+  return scale ? truncate(decimal(decimal(value) * scale)) / scale : value;
 }
 
 /** As the game prints it: a percentage when the display type is 2. */
@@ -382,7 +386,7 @@ export function computeStats(
       equipment: gear,
       love: bond,
       infusion: infused,
-      total: own + gear + bond + infused,
+      total: decimal(own + gear + bond + infused),
     });
   }
   return rows.sort((a, b) =>
