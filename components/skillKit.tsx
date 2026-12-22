@@ -636,7 +636,7 @@ export function PatternRotation({ patterns, skillOf, data, icons, title, states 
                     const ambiguous = !!skill?.name && (idsByName.get(skill.name)?.size ?? 0) > 1;
                     const label = !skill ? t('skillSlot', { n: step })
                       : ambiguous ? t('skillSlotName', { n: skill.skillType })
-                        : dataText(lang, skill.name, skill.nameEn);
+                        : skill.name ? dataText(lang, skill.name, skill.nameEn) : skillLabel(skill, [], lang);
                     const chip = (
                       <HStack as={hit ? 'button' : undefined} type={hit ? 'button' : undefined} spacing={1}
                         borderWidth="1px" borderRadius="md" px={1.5} py={0.5}

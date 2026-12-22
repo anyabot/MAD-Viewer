@@ -678,6 +678,7 @@ export const TRIGGER_LABEL: Record<string, Localized> = {
   TRIGGER_TYPE_HIT_CRI: { en: 'When crit', ko: '치명타 피격 시', ja: '会心被弾時', zh: '被暴击时' },
   TRIGGER_TYPE_ATTACK: { en: 'On attack', ko: '공격 시', ja: '攻撃時', zh: '攻击时' },
   TRIGGER_TYPE_ATTACK_CRI: { en: 'On critical hit', ko: '치명타 공격 시', ja: '会心攻撃時', zh: '暴击时' },
+  TRIGGER_TYPE_SHIELD_BREAK: { en: 'When its shield is broken', ko: '보호막이 파괴될 때', ja: 'シールドが破壊されたとき', zh: '护盾被击破时' },
   TRIGGER_TYPE_HEAL: { en: 'On heal', ko: '치유 시', ja: '回復時', zh: '治疗时' },
   TRIGGER_TYPE_USE_SKILL: { en: 'On skill use', ko: '스킬 사용 시', ja: 'スキル使用時', zh: '使用技能时' },
   TRIGGER_TYPE_DURATION_CATEGORIZE_APPLY: {

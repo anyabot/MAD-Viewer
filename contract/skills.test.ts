@@ -29,6 +29,16 @@ describe('humanized skills', () => {
     expect(topLines().filter((l) => /the cast target|no effect|an instant lands|×\d|Single target|any distance|\bwithin \d/.test(l))).toEqual([]);
   });
 
+  it('the three-form boss kits are exported and their states are named', () => {
+    for (const code of ['NP6030', 'NP6031', 'NP6032']) {
+      const kit = kitSkills(data.characters[code].skillSetGroup, data);
+      expect(kit.length, code).toBeGreaterThan(0);
+      const states = kitStates(kit, 'en', data);
+      const ids = new Set(JSON.stringify(kit).match(/define_trigger_\w+/g));
+      expect([...ids].map((id) => states(id)).filter((n) => /internal state|mark\b|^Mark /i.test(n)), code).toEqual([]);
+    }
+  });
+
   it('no two states in a kit share a name', () => {
     const clashes: string[] = [];
     for (const [code, c] of Object.entries(data.characters)) {
