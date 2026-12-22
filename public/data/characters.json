@@ -46625,6 +46625,111 @@
    "cv": null,
    "cvEn": null,
    "skillSetGroup": 206030,
+   "battlePatterns": {
+    "start": [
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 0,
+      "condition": 0,
+      "conditionValue": [
+       "0"
+      ],
+      "steps": [
+       2060301
+      ]
+     }
+    ],
+    "repeat": [
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 0,
+      "condition": 20,
+      "conditionValue": [
+       "define_trigger_np6030_phase_40",
+       "1"
+      ],
+      "steps": [
+       2060301,
+       2060304,
+       2060305
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 1,
+      "condition": 20,
+      "conditionValue": [
+       "define_trigger_np6030_phase_10",
+       "1"
+      ],
+      "steps": [
+       2060303,
+       2060304,
+       2060305
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 2,
+      "condition": 1,
+      "conditionValue": [
+       "2"
+      ],
+      "steps": [
+       2060301,
+       2060301,
+       2060304
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 3,
+      "condition": 1,
+      "conditionValue": [
+       "1"
+      ],
+      "steps": [
+       2060301,
+       2060301,
+       2060303
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 4,
+      "condition": 20,
+      "conditionValue": [
+       "define_trigger_np6030_phase_80",
+       "1"
+      ],
+      "steps": [
+       2060301,
+       2060304,
+       2060305
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 5,
+      "condition": 0,
+      "conditionValue": [
+       "0"
+      ],
+      "steps": [
+       2060301,
+       2060301,
+       2060302
+      ]
+     }
+    ]
+   },
    "baseStats": {
     "1": {
      "PHYSICS_ATTACK": 160.0,
@@ -46665,6 +46770,63 @@
    "cv": null,
    "cvEn": null,
    "skillSetGroup": 206031,
+   "battlePatterns": {
+    "start": [
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 0,
+      "condition": 0,
+      "conditionValue": [
+       "0"
+      ],
+      "steps": [
+       2060311,
+       2060313
+      ]
+     }
+    ],
+    "repeat": [
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 0,
+      "condition": 1,
+      "conditionValue": [
+       "1"
+      ],
+      "steps": [
+       2060312
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 1,
+      "condition": 22,
+      "conditionValue": [
+       "define_buff_shield_per_hp_rate_caster"
+      ],
+      "steps": [
+       2060312,
+       2060311,
+       2060311
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 2,
+      "condition": 0,
+      "conditionValue": [
+       "0"
+      ],
+      "steps": [
+       2060313
+      ]
+     }
+    ]
+   },
    "baseStats": {
     "1": {
      "PHYSICS_ATTACK": 120.0,
@@ -46706,6 +46868,102 @@
    "cv": null,
    "cvEn": null,
    "skillSetGroup": 206032,
+   "battlePatterns": {
+    "start": [
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 0,
+      "condition": 0,
+      "conditionValue": [
+       "0"
+      ],
+      "steps": [
+       2060323
+      ]
+     }
+    ],
+    "repeat": [
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 0,
+      "condition": 22,
+      "conditionValue": [
+       "define_trigger_np6032_shift_req"
+      ],
+      "steps": [
+       2060330
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 1,
+      "condition": 22,
+      "conditionValue": [
+       "define_trigger_np6032_s8_done"
+      ],
+      "steps": [
+       2060328,
+       2060327
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 2,
+      "condition": 22,
+      "conditionValue": [
+       "define_trigger_np6032_form_03"
+      ],
+      "steps": [
+       2060329
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 3,
+      "condition": 22,
+      "conditionValue": [
+       "define_trigger_np6032_form_02"
+      ],
+      "steps": [
+       2060321,
+       2060324,
+       2060324,
+       2060325,
+       2060324,
+       2060326
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 4,
+      "condition": 22,
+      "conditionValue": [
+       "define_buff_shield_per_hp_rate_caster"
+      ],
+      "steps": [
+       2060322
+      ]
+     },
+     {
+      "name": null,
+      "nameEn": null,
+      "order": 5,
+      "condition": 0,
+      "conditionValue": [
+       "0"
+      ],
+      "steps": [
+       2060323
+      ]
+     }
+    ]
+   },
    "baseStats": {
     "1": {
      "PHYSICS_ATTACK": 144.0,
@@ -52952,13 +53210,39 @@
    ]
   },
   "206030": {
-   "1": []
+   "1": [
+    2060300,
+    2060301,
+    2060302,
+    2060303,
+    2060304,
+    2060305
+   ]
   },
   "206031": {
-   "1": []
+   "1": [
+    2060310,
+    2060311,
+    2060312,
+    2060313,
+    2060319
+   ]
   },
   "206032": {
-   "1": []
+   "1": [
+    2060320,
+    2060321,
+    2060322,
+    2060323,
+    2060324,
+    2060325,
+    2060326,
+    2060327,
+    2060328,
+    2060329,
+    2060330,
+    2060331
+   ]
   },
   "208004": {
    "1": [
@@ -162123,6 +162407,8299 @@
         },
         "team": "ENEMY",
         "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060300": {
+   "name": null,
+   "nameEn": "Passive",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_Passive_01",
+   "openStar": 0,
+   "categorize": 4,
+   "skillType": 13,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "triggers": [
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": null,
+      "cooldown": 0.0,
+      "limit": 1,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_immune_cc",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Immune_CC",
+        "categorize": 1,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "passive_common_cc_immune",
+        "stacking": "STACK",
+        "op": "IMMUNE_DURATION_CATEGORIZE_TYPE",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "durationCategory",
+         "values": [
+          {
+           "name": "CATEGORIZE_CC",
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_immune_cc",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Immune_CC",
+        "categorize": 1,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "passive_common_cc_immune",
+        "stacking": "STACK",
+        "op": "IMMUNE_ONETIME_CATEGORIZE_TYPE",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "instantCategory",
+         "values": [
+          {
+           "name": "MOVE_CONTROL",
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": null,
+      "cooldown": 0.0,
+      "limit": 1,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HIT",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_ignite",
+        "name": "<color=#FF5179>화상</color>",
+        "nameEn": "<color=#FF5179>Burn</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ignite",
+        "categorize": 2,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.1
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_02",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_ignite_cd"
+          }
+         ]
+        },
+        "op": "OVERTIME_DAMAGE",
+        "scale": "TOTAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "interval": 1,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_ignite",
+        "name": "<color=#FF5179>화상</color>",
+        "nameEn": "<color=#FF5179>Burn</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ignite",
+        "categorize": 2,
+        "dispellable": true,
+        "value": {
+         "base": [
+          -0.5
+         ],
+         "up": [
+          -0.025
+         ],
+         "extra": [
+          0.025
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_02",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_ignite_cd"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": "<color=#FF5179>받는 치유량 감소</color>",
+           "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+           "id": "define_debuff_np6030_ember"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_EXPIRED",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_trigger_np6030_ignite"
+      ],
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_np6030_rage",
+        "name": "<color=#0C9F14>공격력 증가</color>",
+        "nameEn": "<color=#0C9F14>Attack Power Increase</color>",
+        "icon": "Icon_BattleBuff_Np6030_Rage",
+        "categorize": 1,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.06,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 10,
+        "row": "np6030_passive_duration_03",
+        "rowMaxStack": 10,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_groggy_np6030"
+          }
+         ]
+        },
+        "op": "BUFF_PHYSICS_ATTACK_UP",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_ignite_cd",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_ignite_cd_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HEAL",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_quench",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 4,
+        "row": "np6030_quench_duration_01",
+        "rowMaxStack": 4,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_np6030_ignite",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "4"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_np6030_ignite",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "4"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_np6030_ignite",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_DISPEL",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_trigger_np6030_ignite"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_quench_count",
+        "name": "<color=#0C9F14>진화</color>",
+        "nameEn": "<color=#0C9F14>Quell</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Quench",
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 99,
+        "row": "np6030_quench_count_duration_01",
+        "rowMaxStack": 99,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_groggy_np6030"
+          }
+         ]
+        },
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_ignite_cd",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_ignite_cd_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_REPEAT_COOLTIME",
+      "check": null,
+      "cooldown": 1.0,
+      "limit": 1,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_phase_40",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_phase_40_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_HP",
+         "on": "SELF",
+         "state": "40",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "0"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_REPEAT_COOLTIME",
+      "check": null,
+      "cooldown": 1.0,
+      "limit": 1,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_phase_10",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_phase_10_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_HP",
+         "on": "SELF",
+         "state": "10",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "0"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HEAL",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_quench",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 4,
+        "row": "np6030_quench_duration_01",
+        "rowMaxStack": 4,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": "<color=#FF5179>받는 치유량 감소</color>",
+           "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+           "id": "define_debuff_np6030_ember"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "4"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "4"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_DISPEL",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_debuff_np6030_ember"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_quench_count",
+        "name": "<color=#0C9F14>진화</color>",
+        "nameEn": "<color=#0C9F14>Quell</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Quench",
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 99,
+        "row": "np6030_quench_count_duration_01",
+        "rowMaxStack": 99,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_groggy_np6030"
+          }
+         ]
+        },
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_np6030_ignite",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_REPEAT_COOLTIME",
+      "check": null,
+      "cooldown": 1.0,
+      "limit": 1,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_phase_80",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_phase_80_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_HP",
+         "on": "SELF",
+         "state": "80",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "0"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "2060301": {
+   "name": null,
+   "nameEn": "Normal Attack",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 1,
+   "skillType": 1,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 7.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 2.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 11.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 4.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060302": {
+   "name": null,
+   "nameEn": "Skill 1",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 2,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 4.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060303": {
+   "name": null,
+   "nameEn": "Skill 2",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 3,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "CIRCLE",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 4.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.25,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 8.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.25,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060304": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 4,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "CIRCLE",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 4.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 8.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 12.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060305": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 5,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_phase_10"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_phase_40"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_phase_80"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_phase_40"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_phase_80"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_phase_80"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          1.0,
+          5.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "lifetime": 0.5,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          4.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          1.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_groggy_np6030",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          20.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_groggy",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#0C9F14>진화</color>",
+           "nameEn": "<color=#0C9F14>Quell</color>",
+           "id": "define_trigger_np6030_quench_count"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "op": "CC_GROGGY",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_groggy_np6030",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          1.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          20.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_groggy",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#0C9F14>진화</color>",
+           "nameEn": "<color=#0C9F14>Quell</color>",
+           "id": "define_trigger_np6030_quench_count"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "op": "DEBUFF_PHYSICS_DEFEND_DOWN",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_groggy_np6030",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_groggy_fail",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_groggy_np6030"
+          }
+         ]
+        },
+        "op": "CC_GROGGY",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_groggy_np6030",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          1.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6030_groggy_fail",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_groggy_np6030"
+          }
+         ]
+        },
+        "op": "DEBUFF_PHYSICS_DEFEND_DOWN",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": "<color=#0C9F14>진화</color>",
+           "nameEn": "<color=#0C9F14>Quell</color>",
+           "id": "define_trigger_np6030_quench_count"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060310": {
+   "name": null,
+   "nameEn": "Passive",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_Passive_01",
+   "openStar": 0,
+   "categorize": 4,
+   "skillType": 13,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "triggers": [
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": null,
+      "cooldown": 0.0,
+      "limit": 1,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_immune_cc",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Immune_CC",
+        "categorize": 1,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "passive_common_cc_immune",
+        "stacking": "STACK",
+        "op": "IMMUNE_DURATION_CATEGORIZE_TYPE",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "durationCategory",
+         "values": [
+          {
+           "name": "CATEGORIZE_CC",
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_immune_cc",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Immune_CC",
+        "categorize": 1,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "passive_common_cc_immune",
+        "stacking": "STACK",
+        "op": "IMMUNE_ONETIME_CATEGORIZE_TYPE",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "instantCategory",
+         "values": [
+          {
+           "name": "MOVE_CONTROL",
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_ATTACK_CRI",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "2",
+       "14"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6031_crit",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          3.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6031_passive_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_trigger_np6031_chain",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_DISPEL",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_trigger_np6031_crit"
+      ],
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "USE_TRIGGER_SKILL",
+        "applyTo": null,
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_SHIELD_BREAK",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6031_def_down",
+        "name": "<color=#FF5179>방어력 감소</color>",
+        "nameEn": "<color=#FF5179>Defense Decrease</color>",
+        "icon": "Icon_BattleDebuff_Defense",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.1,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 10,
+        "row": "np6031_passive_duration_02",
+        "rowMaxStack": 10,
+        "stacking": "STACK",
+        "op": "DEBUFF_PHYSICS_DEFEND_DOWN",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "2060311": {
+   "name": null,
+   "nameEn": "Normal Attack",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 1,
+   "skillType": 1,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 10.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 7.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.3,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 14.0,
+      "lifetime": 0.5,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.3,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          1.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060312": {
+   "name": null,
+   "nameEn": "Skill 1",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 2,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 9.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 3.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_FORCE_CRITICAL_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.8,
+          1.0
+         ],
+         "up": [
+          0.3,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6031_chain"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6031_crit"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060313": {
+   "name": null,
+   "nameEn": "Skill 2",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 3,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.3,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.3,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.3,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 2
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.3,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 3
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.3,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 4
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_shield_per_hp_rate_caster",
+        "name": "<color=#0C9F14>보호막</color>",
+        "nameEn": "<color=#0C9F14>Shield</color>",
+        "icon": "Icon_BattleBuff_Shield",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.01,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "np6031_skill02_duration_01",
+        "stacking": "STACK",
+        "op": "BUFF_TOTAL_DAMAGE_BARRIER",
+        "scale": "MAX_LIFE_RATE",
+        "scaleOf": "CASTER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060319": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 14,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 9.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 3.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_FORCE_CRITICAL_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.8,
+          1.0
+         ],
+         "up": [
+          0.3,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6031_crit"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6031_chain",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 2,
+        "row": "np6031_passive_duration_03",
+        "rowMaxStack": 2,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060320": {
+   "name": null,
+   "nameEn": "Passive",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_Passive_01",
+   "openStar": 0,
+   "categorize": 4,
+   "skillType": 13,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "triggers": [
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": null,
+      "cooldown": 0.0,
+      "limit": 1,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_immune_cc",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Immune_CC",
+        "categorize": 1,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "passive_common_cc_immune",
+        "stacking": "STACK",
+        "op": "IMMUNE_DURATION_CATEGORIZE_TYPE",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "durationCategory",
+         "values": [
+          {
+           "name": "CATEGORIZE_CC",
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_immune_cc",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Immune_CC",
+        "categorize": 1,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "passive_common_cc_immune",
+        "stacking": "STACK",
+        "op": "IMMUNE_ONETIME_CATEGORIZE_TYPE",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "instantCategory",
+         "values": [
+          {
+           "name": "MOVE_CONTROL",
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_SHIELD_BREAK",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_np6032_shield_break",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 5,
+        "row": "np6032_break_count_duration_01",
+        "rowMaxStack": 5,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6031_def_down",
+        "name": "<color=#FF5179>방어력 감소</color>",
+        "nameEn": "<color=#FF5179>Defense Decrease</color>",
+        "icon": "Icon_BattleDebuff_Defense",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.2,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 5,
+        "row": "np6032_defdown_duration_01",
+        "rowMaxStack": 5,
+        "stacking": "STACK",
+        "op": "DEBUFF_PHYSICS_DEFEND_DOWN",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_APPLY",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 1,
+      "value": [
+       "define_trigger_np6032_shield_break"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_np6032_shift_req",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_shift_req_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "CASTER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6032_form_02"
+          }
+         ]
+        },
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_trigger_np6032_shield_break",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "5"
+        },
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_np6032_form_02",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_form02_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_trigger_np6032_shield_break",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "5"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_REPEAT_COOLTIME",
+      "check": null,
+      "cooldown": 1.0,
+      "limit": 1,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_np6032_form_02",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_form02_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_HP",
+         "on": "SELF",
+         "state": "40",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "0"
+        },
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_np6032_form_03",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_form03_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_HP",
+         "on": "SELF",
+         "state": "40",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "0"
+        },
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_np6032_shift_req",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_shift_req_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_HP",
+         "on": "SELF",
+         "state": "40",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "0"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_ATTACK_CRI",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "2",
+       "14"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6031_crit",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          3.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_crit_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_trigger_np6031_chain",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_DISPEL",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_trigger_np6031_crit"
+      ],
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "USE_TRIGGER_SKILL",
+        "applyTo": null,
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HIT",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "1",
+       "4",
+       "5",
+       "6"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_ignite",
+        "name": "<color=#FF5179>화상</color>",
+        "nameEn": "<color=#FF5179>Burn</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ignite",
+        "categorize": 2,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.1
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ignite_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_ignite_cd"
+          }
+         ]
+        },
+        "op": "OVERTIME_DAMAGE",
+        "scale": "TOTAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "interval": 1,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_ignite",
+        "name": "<color=#FF5179>화상</color>",
+        "nameEn": "<color=#FF5179>Burn</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ignite",
+        "categorize": 2,
+        "dispellable": true,
+        "value": {
+         "base": [
+          -0.5
+         ],
+         "up": [
+          -0.025
+         ],
+         "extra": [
+          0.025
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ignite_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_ignite_cd"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": "<color=#FF5179>받는 치유량 감소</color>",
+           "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+           "id": "define_debuff_np6030_ember"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_EXPIRED",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_trigger_np6030_ignite"
+      ],
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_np6030_rage",
+        "name": "<color=#0C9F14>공격력 증가</color>",
+        "nameEn": "<color=#0C9F14>Attack Power Increase</color>",
+        "icon": "Icon_BattleBuff_Np6030_Rage",
+        "categorize": 1,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.06,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 10,
+        "row": "np6032_rage_duration_01",
+        "rowMaxStack": 10,
+        "stacking": "STACK",
+        "op": "BUFF_PHYSICS_ATTACK_UP",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_ignite_cd",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ignite_cd_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HEAL",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_quench",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 4,
+        "row": "np6032_quench_duration_01",
+        "rowMaxStack": 4,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_np6030_ignite",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "4"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_np6030_ignite",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "4"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_np6030_ignite",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HEAL",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_quench",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 4,
+        "row": "np6032_quench_duration_01",
+        "rowMaxStack": 4,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": "<color=#FF5179>받는 치유량 감소</color>",
+           "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+           "id": "define_debuff_np6030_ember"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "4"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6030_quench"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "4"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_debuff_np6030_ember",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_DISPEL",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_trigger_np6030_ignite"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6032_quench_count",
+        "name": "<color=#0C9F14>진화</color>",
+        "nameEn": "<color=#0C9F14>Quell</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Quench",
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 99,
+        "row": "np6032_quench_count_duration_01",
+        "rowMaxStack": 99,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6032_form_03"
+          }
+         ]
+        },
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6030_ignite_cd",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ignite_cd_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "via": "TRIGGER_TARGET"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_DISPEL",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_debuff_np6030_ember"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6032_quench_count",
+        "name": "<color=#0C9F14>진화</color>",
+        "nameEn": "<color=#0C9F14>Quell</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Quench",
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 99,
+        "row": "np6032_quench_count_duration_01",
+        "rowMaxStack": 99,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6032_form_03"
+          }
+         ]
+        },
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "CAST_TARGET",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_np6030_ignite",
+         "op": "COMPARISON_LESS_THAN",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_DURATION_DEFINE_EXPIRED",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "define_trigger_groggy_np6032"
+      ],
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": "<color=#0C9F14>진화</color>",
+           "nameEn": "<color=#0C9F14>Quell</color>",
+           "id": "define_trigger_np6032_quench_count"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "2060321": {
+   "name": null,
+   "nameEn": "Normal Attack",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 1,
+   "skillType": 1,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "lifetime": 0.5,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.0,
+          0.0
+         ],
+         "up": [
+          0.075,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "lifetime": 0.5,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.0,
+          0.0
+         ],
+         "up": [
+          0.075,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ember_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ],
+    "moves": [
+     "MOVE_TO_TARGET",
+     "MOVE_TO_SAVE_POSITION"
+    ],
+    "moveTargets": [
+     {
+      "type": "MOVE_TO_TARGET",
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_HIGHEST",
+       "count": 1
+      },
+      "offset": 4.0,
+      "seconds": 0.08
+     },
+     {
+      "type": "MOVE_TO_SAVE_POSITION",
+      "offset": 2.0,
+      "seconds": 0.08
+     }
+    ]
+   }
+  },
+  "2060322": {
+   "name": null,
+   "nameEn": "Skill 1",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 2,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 9.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 3.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_FORCE_CRITICAL_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.8,
+          1.0
+         ],
+         "up": [
+          0.25,
+          0.0
+         ],
+         "extra": [
+          0.25,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_HIT_REACTION",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6031_chain"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6031_crit"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060323": {
+   "name": null,
+   "nameEn": "Skill 2",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 3,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 2
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 3
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.2,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "arrive": true,
+      "flight": {
+       "speed": 20.0
+      },
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "NTH_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 4
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_shield_per_hp_rate_caster",
+        "name": "<color=#0C9F14>보호막</color>",
+        "nameEn": "<color=#0C9F14>Shield</color>",
+        "icon": "Icon_BattleBuff_Shield",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.01,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "np6032_skill02_duration_01",
+        "stacking": "STACK",
+        "op": "BUFF_TOTAL_DAMAGE_BARRIER",
+        "scale": "MAX_LIFE_RATE",
+        "scaleOf": "CASTER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060324": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 4,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 7.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 2.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.5,
+          0.0
+         ],
+         "extra": [
+          0.8,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 11.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 4.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.4,
+          0.0
+         ],
+         "up": [
+          0.4,
+          0.0
+         ],
+         "extra": [
+          0.5,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ember_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060325": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 5,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 4.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          1.0,
+          0.0
+         ],
+         "extra": [
+          1.2,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ember_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.5
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060326": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 6,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "CIRCLE",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 4.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ember_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 8.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ember_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 4.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 12.0,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ember_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          0.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060327": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 7,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6032_exclude_target",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          3.1
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_skill06_exclude_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "EXCLUDE_CASTING_TARGET",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6032_exclude_target",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          3.1
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_skill06_exclude_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "EXCLUDE_DETECTING_TARGET",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 12.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 5.0,
+      "fieldCenter": true,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.15,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0,
+        "once": true
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 3
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 12.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 5.0,
+      "fieldCenter": true,
+      "effect": true,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.15,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0,
+        "once": true
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          2.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0,
+        "once": true
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060328": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 8,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.5,
+          0.0
+         ],
+         "up": [
+          0.1,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060329": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 9,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          5.5,
+          0.0
+         ],
+         "up": [
+          1.0,
+          0.0
+         ],
+         "extra": [
+          -1.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          3.0,
+          2.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_np6032_s8_done",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_s8_done_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_groggy_np6032",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          20.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_groggy_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#0C9F14>진화</color>",
+           "nameEn": "<color=#0C9F14>Quell</color>",
+           "id": "define_trigger_np6032_quench_count"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "10"
+          }
+         ]
+        },
+        "op": "CC_GROGGY",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_groggy_np6032",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.05
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          20.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_groggy_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATION_STACK_MORE",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#0C9F14>진화</color>",
+           "nameEn": "<color=#0C9F14>Quell</color>",
+           "id": "define_trigger_np6032_quench_count"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "10"
+          }
+         ]
+        },
+        "op": "DAMAGE_REDUCE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_groggy_np6032",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_groggy_duration_02",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_groggy_np6032"
+          }
+         ]
+        },
+        "op": "CC_GROGGY",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_groggy_np6032",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.05
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_groggy_duration_02",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_groggy_np6032"
+          }
+         ]
+        },
+        "op": "DAMAGE_REDUCE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "2060330": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 10,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "SET_FORM_CHANGE",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          1.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6032_shift_req"
+          }
+         ]
+        },
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "CASTER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6032_form_03"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_np6032_form_02",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_form02_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_debuff_np6030_ember",
+        "name": "<color=#FF5179>받는 치유량 감소</color>",
+        "nameEn": "<color=#FF5179>Healing Received Decrease</color>",
+        "icon": "Icon_BattleDebuff_Np6030_Ember",
+        "categorize": 2,
+        "dispellable": false,
+        "value": {
+         "base": [
+          -0.5,
+          0.0,
+          0.0
+         ],
+         "up": [
+          -0.025,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.025,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_ember_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#FF5179>화상</color>",
+           "nameEn": "<color=#FF5179>Burn</color>",
+           "id": "define_trigger_np6030_ignite"
+          }
+         ]
+        },
+        "op": "BUFF_HEAL_RECEIVE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "CIRCLE",
+      "range": 2.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6032_exclude_target",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          1.5
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_shift_exclude_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "EXCLUDE_CASTING_TARGET",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6032_exclude_target",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          1.5
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "np6032_shift_exclude_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "EXCLUDE_DETECTING_TARGET",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     }
+    ]
+   },
+   "variant": {
+    "when": {
+     "check": "SELF",
+     "type": "CHECK_DURATION_DEFINE",
+     "define": "define_trigger_np6032_form_03",
+     "name": null,
+     "nameEn": null,
+     "value": 1,
+     "op": "COMPARISON_GREATER_OR_EQUAL"
+    },
+    "action": "00_change_02",
+    "behaviour": {
+     "attack": true,
+     "hits": [
+      {
+       "shape": "GLOBAL",
+       "range": 0.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "ops": [
+        {
+         "kind": "onetime",
+         "op": "SET_FORM_CHANGE",
+         "applyTo": "CASTER",
+         "scale": null,
+         "scaleOf": null,
+         "value": {
+          "base": [
+           2.0,
+           0.0
+          ],
+          "up": [
+           0.0,
+           0.0
+          ],
+          "extra": [
+           0.0,
+           0.0
+          ]
+         },
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "onetime",
+         "op": "CLEAR_DURATION_DEFINE_ID",
+         "applyTo": "HOLDER",
+         "scale": null,
+         "scaleOf": null,
+         "detail": {
+          "kind": "state",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_np6032_shift_req"
+           }
+          ]
+         },
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        }
+       ],
+       "cast": {
+        "team": "SELF",
+        "range": null,
+        "rangeValue": 0.0,
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       "count": 1
+      },
+      {
+       "shape": "CIRCLE",
+       "range": 2.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "offset": "FORWARD",
+       "offsetValue": 0.0,
+       "ops": [
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_np6032_exclude_target",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "seconds": {
+          "base": [
+           1.85
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "np6032_shift_exclude_duration_02",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "op": "EXCLUDE_CASTING_TARGET",
+         "scale": null,
+         "scaleOf": null,
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_np6032_exclude_target",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "seconds": {
+          "base": [
+           1.85
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "np6032_shift_exclude_duration_02",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "op": "EXCLUDE_DETECTING_TARGET",
+         "scale": null,
+         "scaleOf": null,
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        }
+       ],
+       "cast": {
+        "team": "SELF",
+        "range": null,
+        "rangeValue": 0.0,
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       "count": 1
+      }
+     ]
+    }
+   }
+  },
+  "2060331": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 0,
+   "categorize": 2,
+   "skillType": 14,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 9.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 3.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_FORCE_CRITICAL_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.8,
+          1.0
+         ],
+         "up": [
+          0.25,
+          0.0
+         ],
+         "extra": [
+          0.25,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_np6031_crit"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 0
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_np6031_chain",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 2,
+        "row": "np6032_chain_duration_01",
+        "rowMaxStack": 2,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
         "sort": null,
         "count": 0
        }

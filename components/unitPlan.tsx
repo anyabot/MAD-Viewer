@@ -182,7 +182,7 @@ export function PlanGrid({ entry, data, growth, icons, sides, draft, check }: {
   const slots = equipmentSlotsOf(entry, data.equipment);
 
   return (
-    <Box overflowX="auto">
+    <Box overflowX="auto" py="4px" my="-4px">
       <Box display="grid" minW={sides.length > 1 ? '520px' : '340px'} alignItems="center"
         gap={1.5} gridTemplateColumns={
           `minmax(0, 1fr)${' auto'.repeat(sides.length + (check ? 1 : 0))}`}>

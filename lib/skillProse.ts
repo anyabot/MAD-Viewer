@@ -46,8 +46,34 @@ function plain(text: string): string {
   return colorRuns(text).map((r) => (r.break ? ' ' : r.text)).join('').trim();
 }
 
+// States the game leaves unnamed; the three forms use the season's own effect titles.
+const STATE_NAME: Record<string, Localized> = {
+  define_trigger_np6032_form_02: { en: 'Daitouren-Shiki', ko: '다이토우렌식', ja: '大通連の型', zh: '大通连式' },
+  define_trigger_np6032_form_03: { en: 'Kenmyoren-Shiki', ko: '켄묘렌식', ja: '顕明連の型', zh: '显明连式' },
+  define_trigger_np6032_shift_req: { en: 'Form Change Ready', ko: '형태 변화 준비', ja: '形態変化の準備', zh: '形态变化准备' },
+  define_trigger_np6032_s8_done: { en: 'Skill 8 Used', ko: '스킬 8 사용함', ja: 'スキル8使用済み', zh: '技能8已使用' },
+  define_trigger_np6032_shield_break: { en: 'Shield Break Count', ko: '보호막 파괴 횟수', ja: 'シールド破壊回数', zh: '护盾击破次数' },
+  define_trigger_np6032_exclude_target: { en: 'Untargetable', ko: '대상 지정 불가', ja: '対象指定不可', zh: '无法被选中' },
+  define_trigger_groggy_np6032: { en: 'Groggy', ko: '그로기', ja: 'グロッキー', zh: '虚弱' },
+  define_trigger_groggy_np6030: { en: 'Groggy', ko: '그로기', ja: 'グロッキー', zh: '虚弱' },
+  define_trigger_np6030_phase_80: { en: 'HP 80% Phase', ko: '체력 80% 페이즈', ja: 'HP80%フェーズ', zh: '生命值80%阶段' },
+  define_trigger_np6030_phase_40: { en: 'HP 40% Phase', ko: '체력 40% 페이즈', ja: 'HP40%フェーズ', zh: '生命值40%阶段' },
+  define_trigger_np6030_phase_10: { en: 'HP 10% Phase', ko: '체력 10% 페이즈', ja: 'HP10%フェーズ', zh: '生命值10%阶段' },
+  define_trigger_np6030_quench: { en: 'Heal Count', ko: '회복 횟수', ja: '回復回数', zh: '治疗次数' },
+  define_trigger_np6030_ignite_cd: { en: 'Burn Cooldown', ko: '화상 대기시간', ja: '火傷クールタイム', zh: '灼烧冷却' },
+  define_trigger_np6031_crit: { en: 'Critical Follow-up', ko: '치명타 연계', ja: '会心連携', zh: '暴击连携' },
+  define_trigger_np6031_chain: { en: 'Follow-up Used', ko: '연계 사용함', ja: '連携使用済み', zh: '连携已使用' },
+};
+
 // Skills sharing a name are told apart by category, or by slot when that is shared too.
 export function skillLabel(s: SkillEntry, skills: SkillEntry[], lang: Lang): string {
+  // an unnamed kit is numbered as the game's ids are: slot 2 is skill 01, slot 14 the follow-up cast
+  if (!s.name && [1, 2, 4].includes(s.categorize)) {
+    const kind = pick(SKILL_CATEGORY_LABEL[s.categorize], lang);
+    if (s.categorize !== 2) return kind;
+    if (s.skillType === 14) return lang === 'ko' ? '발동 스킬' : lang === 'ja' ? '発動スキル' : lang === 'zh' ? '触发技能' : 'Trigger Skill';
+    return lang === 'en' || lang === 'ko' ? `${kind} ${s.skillType - 1}` : `${kind}${s.skillType - 1}`;
+  }
   const raw = plain(dataText(lang, s.name, s.nameEn));
   // a trigger skill with only the generic slot name is called what it is
   const name = s.categorize === 5 && /^(Skill|스킬)$/.test(raw) ? (lang === 'ko' ? '발동 스킬' : lang === 'ja' ? '発動スキル' : lang === 'zh' ? '触发技能' : 'Trigger Skill') : raw;
@@ -107,7 +133,8 @@ export function kitStates(skills: SkillEntry[], lang: Lang, data?: CharacterData
     if (!id || !id.startsWith('define_')) return;
     if (!order.includes(id)) order.push(id);
     const text = plain(dataText(lang, name, nameEn));
-    if (text && !named.has(id)) named.set(id, text);
+    const known = STATE_NAME[id] ? pick(STATE_NAME[id], lang) : text;
+    if (known && !named.has(id)) named.set(id, known);
   };
   for (const skill of skills) {
     for (const b of behavioursOf(skill)) {
@@ -514,9 +541,13 @@ export function opClause(
     case 'CC_KNOCKBACK':
       text = ko ? `${target} 넉백` : ja ? `${target}をノックバック` : zh ? `击退${target}` : `knocks ${target} back`;
       break;
+    case 'SET_FORM_CHANGE':
+      text = ko ? '형태 변화' : ja ? '形態を変化' : zh ? '改变形态' : 'changes form';
+      break;
     default: {
-      const label = op.name ? plain(dataText(lang, op.name, op.nameEn)) : labelOf(OP_LABEL, op.op, lang);
-      const size = amount ? (ko ? ` (${amount})` : ` (${amount})`) : '';
+      const weaker = op.op === 'DAMAGE_REDUCE' && !op.name && (op.value?.base[0] ?? 0) < 0;
+      const label = weaker ? (ko ? '받는 피해 증가' : ja ? '被ダメージ増加' : zh ? '受到伤害提高' : 'Damage taken up') : op.name ? plain(dataText(lang, op.name, op.nameEn)) : labelOf(OP_LABEL, op.op, lang);
+      const size = weaker ? ` (${Number((-op.value!.base[0] * 100).toPrecision(6))}%)` : amount ? (ko ? ` (${amount})` : ` (${amount})`) : '';
       const stack = (op.maxStack ?? 0) > 1 && (op.maxStack ?? 0) < 99
         ? (ko ? `, 최대 ${op.maxStack}중첩` : ja ? `、最大${op.maxStack}スタック` : zh ? `，最多${op.maxStack}层` : `, up to ${op.maxStack} stacks`) : '';
       text = op.kind === 'duration'

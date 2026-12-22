@@ -28,6 +28,21 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-23',
+    title: { en: 'Ootakehime skills', ko: '대악희 스킬', ja: '大嶽姫のスキル', zh: '大恶姬的技能' },
+    entries: [
+      {
+        kind: 'fix',
+        text: {
+          en: 'Skills of Ootakehime and her two gatekeepers added; their rotation conditions are named.',
+          ko: '대악희와 두 문지기의 스킬 추가, 로테이션 조건 이름 표시',
+          ja: '大嶽姫と門番2体のスキルを追加。ローテーション条件の名前を表示。',
+          zh: '新增大恶姬与两名守门人的技能，并显示循环条件的名称。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-17',
     title: { en: 'Victoria (Model)', ko: '빅토리아(모델)', ja: 'ヴィクトリア(モデル)', zh: '维多利亚(模特)' },
     entries: [
