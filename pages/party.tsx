@@ -537,7 +537,7 @@ function GearInfusion({ ctx, entry, plan }: { ctx: Ctx; entry: CharacterEntry; p
             <VStack key={slot.type} spacing={0} opacity={on ? 1 : 0.3}>
               <GameIcon manifest={ctx.icons} group="equip" size={5}
                 name={on ? (slot.tiers ?? []).find((r) => r.tier === gear!.tier)?.icon ?? slot.icon : slot.icon} />
-              <Text fontSize="0.55rem" color="gray.400" fontFamily="mono" lineHeight={1}>
+              <Text fontSize="0.65rem" color="gray.400" fontFamily="mono" lineHeight={1}>
                 {on ? gear!.level : '–'}
               </Text>
             </VStack>
@@ -548,7 +548,7 @@ function GearInfusion({ ctx, entry, plan }: { ctx: Ctx; entry: CharacterEntry; p
         {infused.map(({ path, n }) => {
           const name = ctx.chars.infusion?.paths[path];
           return (
-            <Text key={path} fontSize="0.6rem" fontFamily="mono" lineHeight={1}
+            <Text key={path} fontSize="0.65rem" fontFamily="mono" lineHeight={1}
               color={n ? 'purple.200' : 'whiteAlpha.400'}
               title={dataText(ctx.lang, name?.name, name?.nameEn) || path}>
               {(dataText(ctx.lang, name?.name, name?.nameEn) || path).charAt(0)}{n}

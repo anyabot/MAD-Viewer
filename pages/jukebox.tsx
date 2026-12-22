@@ -163,7 +163,7 @@ function JukeboxContent() {
                     {trackLabel(track)}
                   </Text>
                   {track.intro && (
-                    <Badge fontSize="0.55rem" textTransform="none">{t('jukeboxIntro')}</Badge>
+                    <Badge fontSize="0.65rem" textTransform="none">{t('jukeboxIntro')}</Badge>
                   )}
                   <Text fontSize="xs" color="gray.500" flexShrink={0}>{clock(track.seconds)}</Text>
                 </Flex>

@@ -57,7 +57,7 @@ function placeBoth(ally: Counts, enemy: Counts): { allies: Placed[]; enemies: Pl
 
 function Points({ items }: { items: ReactNode[] }) {
   return (
-    <Stack as="ul" spacing={1} fontSize="sm" color="gray.300" ml="1em" pl={1} listStyleType="disc">
+    <Stack as="ul" spacing={1} fontSize="sm" color="gray.300" pl={5} listStyleType="disc">
       {items.map((item, i) => <Box as="li" key={i}>{item}</Box>)}
     </Stack>
   );
@@ -65,8 +65,8 @@ function Points({ items }: { items: ReactNode[] }) {
 
 function Shot({ src, alt }: { src: string; alt: string }) {
   return (
-    <Box borderRadius="md" overflow="hidden" borderWidth="1px" borderColor="whiteAlpha.200">
-      <Image src={`${BASE}/guide/${src}`} alt={alt} w="100%" loading="lazy" />
+    <Box borderRadius="md" overflowX="auto" borderWidth="1px" borderColor="whiteAlpha.200">
+      <Image src={`${BASE}/guide/${src}`} alt={alt} w="100%" minW="44rem" loading="lazy" />
     </Box>
   );
 }

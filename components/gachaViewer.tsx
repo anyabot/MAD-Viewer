@@ -452,7 +452,7 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
           <Badge colorScheme="gray">{STATE_LABEL[state][lang]}</Badge>
           <Text fontSize="sm" color="gray.500">fx {style}</Text>
           {sfx.length > 0 && (
-            <Text fontSize="sm" color="gray.600" noOfLines={1}>sfx {sfx.join(' · ')}</Text>
+            <Text fontSize="sm" color="gray.500" noOfLines={1}>sfx {sfx.join(' · ')}</Text>
           )}
         </>}
       </Flex>}

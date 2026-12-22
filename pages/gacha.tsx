@@ -171,7 +171,8 @@ function GachaContent() {
               onClick={() => { setPicked(b.id); setResults(null); setShowing(null); }}>
               {name(b)}
               {live(b) && b.open && (
-                <Badge ml={2} colorScheme="pink" variant={banner?.id === b.id ? 'solid' : 'subtle'}>{t('stageLive')}</Badge>
+                <Badge ml={2} colorScheme="pink" variant={banner?.id === b.id ? 'solid' : 'subtle'}
+                  {...(banner?.id === b.id ? { bg: 'pink.700', color: 'white' } : {})}>{t('stageLive')}</Badge>
               )}
             </Button>
           </WrapItem>
@@ -321,7 +322,7 @@ function GachaContent() {
                 borderColor={p.pickup ? 'pink.400' : p.grade >= 3 ? 'accent.400' : 'whiteAlpha.200'}
                 bg="whiteAlpha.50" position="relative">
                 {fresh.has(i) && (
-                  <Badge position="absolute" top={1} left={1} colorScheme="green" fontSize="0.6rem">{t('gachaNew')}</Badge>
+                  <Badge position="absolute" top={1} left={1} colorScheme="green" fontSize="0.65rem">{t('gachaNew')}</Badge>
                 )}
                 <GameIcon manifest={icons} group="char" name={entry?.iconPath} size={16} />
                 <Text fontSize="xs" color={GRADE_COLOR[p.grade]}>{STARS(p.grade)}</Text>

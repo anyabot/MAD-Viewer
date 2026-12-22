@@ -325,7 +325,7 @@ export default function CharacterPage({ seo }: { seo: CharacterSeo | null }) {
         subtitle={(characterSubName(entry, lang) || altNameEn(entry)) && (
           <HStack spacing={3} wrap="wrap">
             {characterSubName(entry, lang) && <Text color="gray.500">{characterSubName(entry, lang)}</Text>}
-            {altNameEn(entry) && <Text fontSize="sm" color="gray.600">{altNameEn(entry)}</Text>}
+            {altNameEn(entry) && <Text fontSize="sm" color="gray.500">{altNameEn(entry)}</Text>}
           </HStack>
         )}
         badges={
@@ -401,7 +401,7 @@ function MemberPopover({ members, icons, current, more, children }: {
                   <GameIcon manifest={icons} group="char" name={m.iconPath}
                     names={[m.iconPath, `Icon_${m.code}`]} size="100%" w="100%" h="auto"
                     sx={{ aspectRatio: '1 / 1' }} borderRadius="sm" />
-                  <Text fontSize="0.6rem" noOfLines={1} textAlign="center" w="100%">
+                  <Text fontSize="0.65rem" noOfLines={1} textAlign="center" w="100%">
                     {characterName(m, lang)}
                   </Text>
                 </VStack>
@@ -564,7 +564,7 @@ function EquipmentSlots({ entry, data, icons }: {
               <GameIcon manifest={icons} group="equip" name={slot.icon} size={10} />
               <Text fontSize="xs" color="gray.300" noOfLines={1}>{label}</Text>
               {lang !== 'ja' && lang !== 'zh' && slot.name && slot.name !== label && (
-                <Text fontSize="0.6rem" color="gray.600" noOfLines={1}>{slot.name}</Text>
+                <Text fontSize="0.65rem" color="gray.500" noOfLines={1}>{slot.name}</Text>
               )}
             </VStack>
           );
@@ -657,7 +657,7 @@ function DateVenues({ entry, data, icons }: {
                             size="auto" w="68px" h="42px" borderRadius="sm" reserve={false} />
                         </Box>
                         {slot >= 0 && (
-                          <Badge position="absolute" top={0.5} left={0.5} colorScheme="pink" fontSize="0.6rem">{slot + 1}</Badge>
+                          <Badge position="absolute" top={0.5} left={0.5} colorScheme="pink" fontSize="0.65rem">{slot + 1}</Badge>
                         )}
                         <Text fontSize="0.65rem" color={slot >= 0 ? 'gray.100' : 'gray.400'} noOfLines={2}
                           textAlign="center">
@@ -692,7 +692,7 @@ function DialLabel({ label, note }: { label: string; note?: string | null }) {
     <Flex as="span" align="baseline" gap={2} wrap="wrap" whiteSpace="normal">
       <Text as="span" fontSize="xs" color="gray.500" textTransform="uppercase"
         letterSpacing="wide">{label}</Text>
-      {note && <Text as="span" fontSize="xs" color="gray.600">{note}</Text>}
+      {note && <Text as="span" fontSize="xs" color="gray.500">{note}</Text>}
     </Flex>
   );
 }
@@ -740,7 +740,7 @@ function GearSlot({ slot, icons, tier, level, onChange }: {
         <GameIcon manifest={icons} group="equip" name={slot.icon} size={7} />
         <Text fontSize="sm">{label}</Text>
         {lang !== 'ja' && lang !== 'zh' && slot.name && slot.name !== label && (
-          <Text fontSize="xs" color="gray.600">{slot.name}</Text>
+          <Text fontSize="xs" color="gray.500">{slot.name}</Text>
         )}
       </HStack>
       <Wrap spacing={1}>
@@ -942,22 +942,22 @@ function StatCalculator({ entry, data, icons }: {
                   <Box as="td">
                     <Text>{row.label}</Text>
                     {row.name && (
-                      <Text fontSize="0.6rem" color="gray.600">{row.name}</Text>
+                      <Text fontSize="0.65rem" color="gray.500">{row.name}</Text>
                     )}
                   </Box>
                   <Box as="td" color="gray.400" fontFamily="mono">
                     {statText(row.display, row.base)}
                   </Box>
-                  <Box as="td" color={row.equipment ? 'cyan.300' : 'gray.700'}
+                  <Box as="td" color={row.equipment ? 'cyan.300' : 'gray.500'}
                     fontFamily="mono">
                     {row.equipment ? `+${statText(row.display, row.equipment)}` : '—'}
                   </Box>
-                  <Box as="td" color={row.love ? 'pink.300' : 'gray.700'}
+                  <Box as="td" color={row.love ? 'pink.300' : 'gray.500'}
                     fontFamily="mono">
                     {row.love ? `+${statText(row.display, row.love)}` : '—'}
                   </Box>
                   {hasInfusion && (
-                    <Box as="td" color={row.infusion ? 'teal.300' : 'gray.700'}
+                    <Box as="td" color={row.infusion ? 'teal.300' : 'gray.500'}
                       fontFamily="mono">
                       {row.infusion ? `+${statText(row.display, row.infusion)}` : '—'}
                     </Box>
@@ -975,7 +975,7 @@ function StatCalculator({ entry, data, icons }: {
           <Wrap spacing={2} mt={3} pt={2} borderTopWidth="1px" borderColor="whiteAlpha.100">
             {infused.flatMap((node) => node.bonuses.map((bonus, i) => (
               <WrapItem key={`${node.path}-${node.step}-${i}`}>
-                <Badge fontSize="0.6rem" variant="subtle"
+                <Badge fontSize="0.65rem" variant="subtle"
                   colorScheme={bonus.special ? 'purple' : 'teal'}
                   title={bonus.special ? infusionLabel(data, 'special', lang) : undefined}>
                   {bonusText(data, bonus, lang)}
@@ -999,7 +999,7 @@ function GearGrants({ data, equipment }: {
     <Wrap spacing={2} mt={3} pt={2} borderTopWidth="1px" borderColor="whiteAlpha.100">
       {equipment.flatMap((slot) => equipmentGrants(data, slot).map((grant, i) => (
         <WrapItem key={`${slot.type}-${i}`}>
-          <Badge fontSize="0.6rem" colorScheme="cyan" variant="subtle">
+          <Badge fontSize="0.65rem" colorScheme="cyan" variant="subtle">
             {labelOf(STAT_LABEL, grant.stat, lang)}{' '}
             {grant.calc === 'MULTIPLICATION'
               ? `+${Number((grant.value * 100).toFixed(2))}%`
@@ -1039,10 +1039,10 @@ function SkinStrip({ skins, entry, icons, selected, onSelect }: {
                 </Box>
                 {s.stores.length > 1 && (
                   <Badge position="absolute" top={0.5} right={0.5} colorScheme="accent"
-                    fontSize="0.55rem">{t('badgeDiff')}</Badge>
+                    fontSize="0.65rem">{t('badgeDiff')}</Badge>
                 )}
               </Box>
-              <Text fontSize="0.6rem" fontFamily="mono" px={1} py={0.5} noOfLines={1}
+              <Text fontSize="0.65rem" fontFamily="mono" px={1} py={0.5} noOfLines={1}
                 color={active ? 'gray.100' : 'gray.500'}>{s.key}</Text>
             </Box>
           );

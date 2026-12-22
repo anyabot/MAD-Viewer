@@ -345,7 +345,7 @@ const CharacterCard = memo(function CharacterCard({
       ))}
       end={(
         <>
-          {favorite && <Badge colorScheme="pink" fontSize="0.55rem">♥</Badge>}
+          {favorite && <Badge colorScheme="pink" fontSize="0.65rem">♥</Badge>}
           {isPlayable(entry) && (
             // The card is a link, so the toggle has to keep the click.
             <Box as="button" w="20px" h="20px" display="inline-flex" alignItems="center" justifyContent="center"
@@ -365,6 +365,6 @@ const CharacterCard = memo(function CharacterCard({
           )}
         </>
       )}
-      badges={roster ? <Badge colorScheme={roster.scheme} fontSize="0.55rem">{roster.label}</Badge> : undefined} />
+      badges={roster ? <Badge colorScheme={roster.scheme} fontSize="0.65rem">{roster.label}</Badge> : undefined} />
   );
 });

@@ -41,7 +41,7 @@ export function MaterialNeeds({ bill, growth, icons, lang, inventory, size = 7, 
                     color={need.short ? 'accent.200' : 'green.300'}>
                     {need.required.toLocaleString()}
                   </Text>
-                  <Text fontSize="0.6rem" color="gray.600">
+                  <Text fontSize="0.65rem" color="gray.500">
                     / {need.have.toLocaleString()}
                   </Text>
                 </HStack>

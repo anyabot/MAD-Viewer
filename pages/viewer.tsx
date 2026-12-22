@@ -42,7 +42,7 @@ function ViewerContent() {
   const t = useT();
   return (
     <Tabs variant="line" colorScheme="accent" isLazy>
-      <TabList borderColor="whiteAlpha.200" overflowX="auto">
+      <TabList borderColor="whiteAlpha.200" overflowX="auto" pb="2px">
         <Tab fontSize="sm" whiteSpace="nowrap">{t('tabSkins')}</Tab>
         <Tab fontSize="sm" whiteSpace="nowrap">{t('tabGacha')}</Tab>
         <Tab fontSize="sm" whiteSpace="nowrap">{t('tabChibi')}</Tab>
@@ -212,16 +212,16 @@ function SkinGallery() {
                             {subNameOf(s)}
                           </Text>
                         )}
-                        <Badge colorScheme={KIND_COLOR[s.kind]} fontSize="0.55rem">
+                        <Badge colorScheme={KIND_COLOR[s.kind]} fontSize="0.65rem">
                           {KIND_LABEL[s.kind][lang]}
                         </Badge>
                         {roster && (
-                          <Badge colorScheme={roster.scheme} fontSize="0.55rem">
+                          <Badge colorScheme={roster.scheme} fontSize="0.65rem">
                             {roster.label}
                           </Badge>
                         )}
                         {s.stores.length > 1 && (
-                          <Badge colorScheme="accent" fontSize="0.55rem">{t('badgeDiff')}</Badge>
+                          <Badge colorScheme="accent" fontSize="0.65rem">{t('badgeDiff')}</Badge>
                         )}
                       </Flex>
                       <Text fontSize="xs" color="gray.500" noOfLines={1}>

@@ -358,7 +358,7 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
             {t('sdPlayCutin')}
           </Button>
         )}
-        <Text fontSize="xs" color="gray.600">
+        <Text fontSize="xs" color="gray.500">
           {t('animCount', { n: character.animations.length })}
         </Text>
       </Flex>

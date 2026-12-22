@@ -188,7 +188,7 @@ export function PlanGrid({ entry, data, growth, icons, sides, draft, check }: {
           `minmax(0, 1fr)${' auto'.repeat(sides.length + (check ? 1 : 0))}`}>
         <Box />
         {sides.map((side) => (
-          <Text key={side} fontSize="0.6rem" color="gray.500" textAlign="right">
+          <Text key={side} fontSize="0.65rem" color="gray.500" textAlign="right">
             {t(SIDE_LABEL[side])}
           </Text>
         ))}
@@ -227,7 +227,7 @@ export function PlanGrid({ entry, data, growth, icons, sides, draft, check }: {
                 <Text fontSize="sm" noOfLines={1}>
                   {dataText(lang, skill.name, skill.nameEn) || id}
                 </Text>
-                <Badge fontSize="0.55rem" colorScheme="gray">
+                <Badge fontSize="0.65rem" colorScheme="gray">
                   {pick(SKILL_CATEGORY_LABEL[skill.categorize], lang)}
                 </Badge>
               </HStack>

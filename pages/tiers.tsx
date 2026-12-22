@@ -237,7 +237,7 @@ function Board({ chars, icons, lang, list, roster, shownIds }: {
       renderItem={(c) => {
         const src = portraitIcon(icons, chars.characters[c]);
         if (src) return <img src={thumbUrl(src)} alt="" loading="lazy" />;
-        return names ? null : <Box as="span" fontSize="0.6rem" p={1} noOfLines={3}>{characterName(chars.characters[c], lang) || c}</Box>;
+        return names ? null : <Box as="span" fontSize="0.65rem" p={1} noOfLines={3}>{characterName(chars.characters[c], lang) || c}</Box>;
       }}
       onMove={onMove}
       onRowsChange={onRowsChange}

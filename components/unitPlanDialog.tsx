@@ -64,13 +64,13 @@ function MemoryPanel({
                 name={material?.icon} grade={material?.grade} size={8}
                 title={dataText(lang, material?.name, material?.nameEn) || undefined} />
               <Box>
-                <Text fontSize="0.6rem" color="gray.500" textTransform="uppercase"
+                <Text fontSize="0.65rem" color="gray.500" textTransform="uppercase"
                   letterSpacing="0.08em">{t('rankToTarget')}</Text>
                 <Text fontSize="sm" fontFamily="mono" fontWeight="700"
                   color={plan.short ? 'accent.200' : 'green.300'}>
                   {plan.short.toLocaleString()}
                   {plan.held > 0 && (
-                    <Text as="span" color="gray.600" fontSize="0.7rem">
+                    <Text as="span" color="gray.500" fontSize="0.7rem">
                       {' '}/ {plan.required.toLocaleString()}
                     </Text>
                   )}
@@ -85,7 +85,7 @@ function MemoryPanel({
                 title={dataText(lang, material?.name, material?.nameEn) || undefined}
                 href={ref ? itemHref(ref) : undefined} />
               <Box>
-                <Text fontSize="0.6rem" color="gray.500" textTransform="uppercase"
+                <Text fontSize="0.65rem" color="gray.500" textTransform="uppercase"
                   letterSpacing="0.08em">{t('planHeld')}</Text>
                 <Stepper value={held} min={0} max={999999} onChange={setHeld}>
                   <AmountField value={held} min={0} max={999999} width="4.5rem" big
@@ -100,11 +100,11 @@ function MemoryPanel({
                 name={currency?.icon} size={8}
                 title={dataText(lang, currency?.name, currency?.nameEn) || undefined} />
               <Box>
-                <Text fontSize="0.6rem" color="gray.500" textTransform="uppercase"
+                <Text fontSize="0.65rem" color="gray.500" textTransform="uppercase"
                   letterSpacing="0.08em">{t('rankBuy')}</Text>
                 <Text fontSize="sm" fontFamily="mono" fontWeight="700">
                   {plan.buy == null
-                    ? <Text as="span" color="gray.600" fontSize="xs">{t('rankNotSold')}</Text>
+                    ? <Text as="span" color="gray.500" fontSize="xs">{t('rankNotSold')}</Text>
                     : plan.buy.toLocaleString()}
                 </Text>
               </Box>
@@ -112,7 +112,7 @@ function MemoryPanel({
           </WrapItem>
           <WrapItem>
             <Box>
-              <Text fontSize="0.6rem" color="gray.500" textTransform="uppercase"
+              <Text fontSize="0.65rem" color="gray.500" textTransform="uppercase"
                 letterSpacing="0.08em">{t('rankBought')}</Text>
               <Stepper value={bought} min={0} max={9999} disabled={!sellsMemory(star, entry.code)}
                 onChange={setBought}>
@@ -123,18 +123,18 @@ function MemoryPanel({
           </WrapItem>
           <WrapItem>
             <Box>
-              <Text fontSize="0.6rem" color="gray.500" textTransform="uppercase"
+              <Text fontSize="0.65rem" color="gray.500" textTransform="uppercase"
                 letterSpacing="0.08em">{t('rankDays')}</Text>
               <Text fontSize="sm" fontFamily="mono" fontWeight="700">
                 {plan.days == null
-                  ? <Text as="span" color="gray.600" fontSize="xs">{t('rankNoRoute')}</Text>
+                  ? <Text as="span" color="gray.500" fontSize="xs">{t('rankNoRoute')}</Text>
                   : plan.days.toLocaleString()}
               </Text>
             </Box>
           </WrapItem>
         </Wrap>
 
-        <Text fontSize="xs" color="gray.600">{t('rankBoughtHint')}</Text>
+        <Text fontSize="xs" color="gray.500">{t('rankBoughtHint')}</Text>
 
         {plan.sources.length > 0 && (
           <VStack align="stretch" spacing={1} pt={1} borderTopWidth="1px"
@@ -145,7 +145,7 @@ function MemoryPanel({
                   href={`/stage?id=${stage.id}`}>
                   {stageName(stages, stage, lang)}
                 </Text>
-                <Text color="gray.600">{t('rankPerRun', { n: perRun.toFixed(2) })}</Text>
+                <Text color="gray.500">{t('rankPerRun', { n: perRun.toFixed(2) })}</Text>
               </HStack>
             ))}
             <Text fontSize="xs" color="gray.500">
@@ -265,7 +265,7 @@ export function UnitPlanDialog({
               href={characterHref(entry.code)}>
               {characterName(entry, lang)}
             </Text>
-            <Badge fontSize="0.55rem" colorScheme={collected ? 'green' : 'gray'}>
+            <Badge fontSize="0.65rem" colorScheme={collected ? 'green' : 'gray'}>
               {collected ? t('planOwned') : t('rankUnowned')}
             </Badge>
           </Flex>
@@ -289,7 +289,7 @@ export function UnitPlanDialog({
                 <MaterialNeeds bill={bill} growth={growth} icons={icons} lang={lang}
                   inventory={priority ? spendable : previewed} />
               ) : (
-                <Text fontSize="sm" color="gray.600">{t('planNothingOwed')}</Text>
+                <Text fontSize="sm" color="gray.500">{t('planNothingOwed')}</Text>
               )}
             </Panel>
 
@@ -298,14 +298,14 @@ export function UnitPlanDialog({
               <Box as="button" {...action} color={priority ? 'accent.300' : 'gray.400'}
                 title={t('farmPriorityHint')}
                 onClick={() => setPriority(entry.code, !priority)}>{t('farmPriority')}</Box>
-              <Box as="button" {...action} color={hidden ? 'gray.600' : 'gray.400'}
+              <Box as="button" {...action} color={hidden ? 'gray.500' : 'gray.400'}
                 onClick={() => setHidden(entry.code, !hidden)}>
                 {hidden ? t('farmShow') : t('farmHide')}
               </Box>
               {owing && (
                 // completing spends the saved bill, so a pending edit has to land first
                 <Box as="button" {...action} disabled={!covered || dirty}
-                  color={covered && !dirty ? 'green.300' : 'gray.600'}
+                  color={covered && !dirty ? 'green.300' : 'gray.500'}
                   cursor={covered && !dirty ? 'pointer' : 'not-allowed'}
                   title={dirty ? t('planSaveFirst')
                     : covered ? t('farmCompleteHint') : t('farmCompleteShort')}

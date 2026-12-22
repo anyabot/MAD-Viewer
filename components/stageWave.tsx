@@ -45,7 +45,7 @@ export function BodyChips({ entry }: { entry: CharacterEntry | null | undefined 
     <>
       {big && (
         <WrapItem>
-          <Badge fontSize="0.6rem" colorScheme="purple" variant="outline" textTransform="none"
+          <Badge fontSize="0.65rem" colorScheme="purple" variant="outline" textTransform="none"
             title={t('enemySizeHint', { n: radius })}>
             {t('enemySize', { n: radius })}
           </Badge>
@@ -53,7 +53,7 @@ export function BodyChips({ entry }: { entry: CharacterEntry | null | undefined 
       )}
       {still && (
         <WrapItem>
-          <Badge fontSize="0.6rem" colorScheme="gray" variant="outline" textTransform="none"
+          <Badge fontSize="0.65rem" colorScheme="gray" variant="outline" textTransform="none"
             title={t('enemyStationaryHint')}>
             {t('enemyStationary')}
           </Badge>
@@ -260,16 +260,16 @@ function EnemyRow({ group, data, chars, icons, lang, isBoss }: {
             </WrapItem>
             {group.code && (
               <WrapItem>
-                <Text fontFamily="mono" fontSize="0.6rem" color="gray.600">
+                <Text fontFamily="mono" fontSize="0.65rem" color="gray.500">
                   {group.code}
                 </Text>
               </WrapItem>
             )}
             {isBoss && (
-              <WrapItem><Badge colorScheme="red" fontSize="0.6rem">{t('stageBoss')}</Badge></WrapItem>
+              <WrapItem><Badge colorScheme="red" fontSize="0.65rem">{t('stageBoss')}</Badge></WrapItem>
             )}
             {group.count > 1 && (
-              <WrapItem><Badge fontSize="0.6rem">×{group.count}</Badge></WrapItem>
+              <WrapItem><Badge fontSize="0.65rem">×{group.count}</Badge></WrapItem>
             )}
             {group.level != null && (
               <WrapItem>
@@ -338,7 +338,7 @@ function EnemyRow({ group, data, chars, icons, lang, isBoss }: {
               {group.code && (
                 <Text fontFamily="mono" fontSize="xs" color="gray.500">{group.code}</Text>
               )}
-              {isBoss && <Badge colorScheme="red" fontSize="0.6rem">{t('stageBoss')}</Badge>}
+              {isBoss && <Badge colorScheme="red" fontSize="0.65rem">{t('stageBoss')}</Badge>}
             </Flex>
           </ModalHeader>
           <ModalCloseButton />
@@ -479,13 +479,13 @@ function EventRow({ event, icons, lang }: {
           </WrapItem>
         )}
         <WrapItem>
-          <Badge fontSize="0.55rem">
+          <Badge fontSize="0.65rem">
             {pick(EVENT_LABEL[event.kind], lang) || event.kind}
           </Badge>
         </WrapItem>
         {event.value && !event.lines && (
           <WrapItem>
-            <Text fontFamily="mono" fontSize="0.6rem" color="gray.600">{event.value}</Text>
+            <Text fontFamily="mono" fontSize="0.65rem" color="gray.500">{event.value}</Text>
           </WrapItem>
         )}
       </Wrap>

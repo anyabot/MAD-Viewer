@@ -35,7 +35,7 @@ export default function CharacterEquipmentTab({ list, chars, icons }: {
                 <Wrap spacing={1} mb={2}>
                   {equipmentGrants(chars, { type, tier: top, level: cap }).map((grant, i) => (
                     <WrapItem key={i}>
-                      <Badge fontSize="0.55rem" colorScheme="cyan" variant="subtle">
+                      <Badge fontSize="0.65rem" colorScheme="cyan" variant="subtle">
                         {labelOf(STAT_LABEL, grant.stat, lang)}
                       </Badge>
                     </WrapItem>

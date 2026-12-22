@@ -61,7 +61,7 @@ export default function InfusionTree({ entry, data, icons, active }: {
                           {dataText(lang, node.name, node.nameEn)}
                         </Text>
                         {node.core && (
-                          <Badge colorScheme="accent" fontSize="0.6rem">
+                          <Badge colorScheme="accent" fontSize="0.65rem">
                             {infusionLabel(data, 'core', lang)}
                           </Badge>
                         )}
@@ -70,7 +70,7 @@ export default function InfusionTree({ entry, data, icons, active }: {
                       <Wrap spacing={1} mt={1}>
                         {node.bonuses.map((bonus, b) => (
                           <WrapItem key={b}>
-                            <Badge fontSize="0.6rem" variant="subtle"
+                            <Badge fontSize="0.65rem" variant="subtle"
                               colorScheme={bonus.special ? 'purple' : 'teal'}
                               title={bonus.special ? infusionLabel(data, 'special', lang) : undefined}>
                               {bonusText(data, bonus, lang)}

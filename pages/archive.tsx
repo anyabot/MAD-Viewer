@@ -16,13 +16,29 @@ import {
 } from '@/lib/data';
 import { formatMoment, remaining, zoneLabel } from '@/lib/events';
 import { gameName, gameText, useGameLang } from '@/lib/gameText';
-import { useLang, useT } from '@/lib/i18n';
+import { pick, useLang, useT, type Localized } from '@/lib/i18n';
 import { isFuture, useHideSpoilers } from '@/lib/spoilers';
 import { useSpoilerGate } from '@/components/spoilers';
 import { hasIcon } from '@/lib/icons';
 import { itemHref } from '@/lib/items';
 import { DROP_ICON_GROUPS, enemyCodes, levelRange } from '@/lib/stages';
 import { characterHref } from '@/lib/routes';
+
+const TAG_LABEL: Record<string, Localized> = {
+  BURST: { en: 'Burst', ko: '버스트', ja: 'バースト', zh: '爆发' },
+  SHIELD: { en: 'Shield', ko: '보호막', ja: 'シールド', zh: '护盾' },
+  HEAL: { en: 'Heal', ko: '회복', ja: '回復', zh: '治疗' },
+  NORMAL_ATTACK: { en: 'Normal attack', ko: '일반 공격', ja: '通常攻撃', zh: '普通攻击' },
+  SKILL_2: { en: 'Skill 2', ko: '스킬 2', ja: 'スキル2', zh: '技能2' },
+  DEFENSE: { en: 'Defense', ko: '방어', ja: '防御', zh: '防御' },
+  BURN: { en: 'Burn', ko: '화상', ja: '火傷', zh: '灼烧' },
+  CRITICAL: { en: 'Critical', ko: '치명타', ja: '会心', zh: '暴击' },
+  STUN: { en: 'Stun', ko: '기절', ja: 'スタン', zh: '眩晕' },
+  POISON: { en: 'Poison', ko: '중독', ja: '毒', zh: '中毒' },
+  CHARM: { en: 'Charm', ko: '매혹', ja: '魅了', zh: '魅惑' },
+  SILENCE: { en: 'Silence', ko: '침묵', ja: '沈黙', zh: '沉默' },
+  ATTACK: { en: 'Attack', ko: '공격', ja: '攻撃', zh: '攻击' },
+};
 
 export default function ArchivePage() {
   const t = useT();
@@ -79,7 +95,7 @@ function ArchiveContent() {
       <Seo title={title} description={t('seoDescArchive')} />
       <Flex align="center" gap={2} wrap="wrap" fontSize="sm">
         <Text as={NextLink} href="/stages?mode=ascent" color="accent.300">{t('navStages')}</Text>
-        <Text color="gray.600">/</Text>
+        <Text color="gray.500">/</Text>
         <Text color="gray.400">{title}</Text>
         <Box flex="1" />
         <TimeControls serverTime={serverTime} onChange={setServerTime} />
@@ -230,16 +246,17 @@ function ArchiveContent() {
                       <Box minW={0}>
                         <HStack spacing={1.5} wrap="wrap">
                           <Text fontSize="sm" fontWeight="bold">{gameText(a.name, gameLang)}</Text>
-                          {a.rarity === 'rare' && <Badge colorScheme="accent" fontSize="0.55rem">{t('gradeRare')}</Badge>}
+                          {a.rarity === 'rare' && <Badge colorScheme="accent" fontSize="0.65rem">{t('gradeRare')}</Badge>}
                           {a.joinCode && (
-                            <Badge as={NextLink} href={characterHref(a.joinCode)} textTransform="none" fontSize="0.6rem">
+                            <Badge as={NextLink} href={characterHref(a.joinCode)} textTransform="none" fontSize="0.65rem">
                               {gameName(chars?.characters[a.joinCode]?.name, chars?.characters[a.joinCode]?.nameEn, gameLang) || a.joinCode}
                             </Badge>
                           )}
                         </HStack>
                         <Text fontSize="xs" color="gray.300" whiteSpace="pre-wrap">{gameText(a.desc, gameLang)}</Text>
                         {a.tags && (
-                          <Text fontSize="2xs" color="gray.500" mt={0.5}>{a.tags.join(' · ')}</Text>
+                          <Text fontSize="2xs" color="gray.500" mt={0.5}>{a.tags.map((tag) => (TAG_LABEL[tag] ? pick(TAG_LABEL[tag], lang)
+                            : gameName(chars?.characters[tag]?.name, chars?.characters[tag]?.nameEn, gameLang) || tag)).join(' · ')}</Text>
                         )}
                       </Box>
                     </Flex>
