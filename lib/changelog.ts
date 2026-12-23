@@ -32,6 +32,24 @@ export const RELEASES: Release[] = [
     title: { en: 'Ootakehime: skills and boss intro', ko: '대악희: 스킬과 등장 연출', ja: '大嶽姫：スキルと登場演出', zh: '大恶姬：技能与登场演出' },
     entries: [
       {
+        kind: 'feature',
+        text: {
+          en: 'The skin, gacha and chibi viewers can copy the image to the clipboard.',
+          ko: '스킨·가챠·SD 뷰어에서 이미지를 클립보드로 복사 가능',
+          ja: 'スキン・ガチャ・SDビューアーで画像をクリップボードにコピー可能に。',
+          zh: '皮肤、抽卡和Q版查看器可将图片复制到剪贴板。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'The highlight around selected search boxes, buttons and tabs is no longer cut off.',
+          ko: '선택한 검색창, 버튼, 탭의 강조 테두리가 잘리던 문제 수정',
+          ja: '選択中の検索欄・ボタン・タブの強調枠が途切れる問題を修正。',
+          zh: '修复选中的搜索框、按钮和标签页高亮边框被截断的问题。',
+        },
+      },
+      {
         kind: 'fix',
         text: {
           en: 'Skills of Ootakehime and her two gatekeepers added; their rotation conditions are named.',

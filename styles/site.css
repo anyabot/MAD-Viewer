@@ -52,3 +52,20 @@ body {
 .ui-wrap__item { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .ui-wrap__item > .ui-badge { white-space: normal; }
 p[style*="font-size: 0.6rem"] { font-size: 0.65rem !important; }
+
+/* a clipped row cuts the focus ring, so rows space with gap instead of negative margins behind a clip */
+.ui-wrap { overflow: visible; min-width: 0; }
+.ui-wrap__list { margin: 0; gap: var(--wrap-y, 0.5rem) var(--wrap-x, 0.5rem); }
+.ui-wrap__list > *:not(style) { margin: 0 !important; }
+
+/* flush against a clipping edge: the ring is drawn inside */
+.ui-tabs__tab:focus-visible, .ui-accordion__button:focus-visible, .hub-drawer__link:focus-visible, .mad-ring-inside:focus-visible, .mad-ring-inside :focus-visible { outline: 2px solid var(--hub-accent); outline-offset: -2px; box-shadow: none; }
+
+.ui-slider__container:has(input:focus-visible) .ui-slider__thumb { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
+
+:where(a, button, input, select, textarea, summary, [tabindex]) { scroll-margin: 6px; }
+/* on the page's own controls, not on html: there it scrolls the page when a header button takes focus */
+:where(main) :where(a, button, input, select, textarea, summary, [tabindex], [id]) { scroll-margin-top: calc(var(--hub-bar-height) + 6px); }
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  :where(main) :where(a, button, input, select, textarea, summary, [tabindex], [id]) { scroll-margin-top: calc(2 * var(--hub-bar-height) + 6px); }
+}

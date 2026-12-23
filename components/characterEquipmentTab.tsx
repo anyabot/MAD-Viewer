@@ -58,7 +58,7 @@ export default function CharacterEquipmentTab({ list, chars, icons }: {
 
       <Panel title={t('equipmentByCharacter')}>
         {list.length === 0 ? <EmptyState title={t('noMatch')} /> : (
-          <Box overflowX="auto">
+          <Box overflowX="auto" p="4px" m="-4px">
             <VStack align="stretch" spacing={0} minW="34rem">
               {list.map((c) => (
                 <HStack key={c.code} spacing={3} py={1} borderBottomWidth="1px" borderColor="whiteAlpha.100">

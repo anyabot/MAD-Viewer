@@ -19,7 +19,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 5'] }, testMatch: /(pages|navigation)\.spec\.ts/ },
+    { name: 'mobile', use: { ...devices['Pixel 5'] }, testMatch: /(pages|navigation|focus)\.spec\.ts/ },
   ],
   webServer: external ? undefined : {
     command: 'node e2e/serve.mjs out 3100',

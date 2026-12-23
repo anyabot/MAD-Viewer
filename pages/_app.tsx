@@ -33,6 +33,12 @@ setTextResolver(dataText);
 
 const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
+// Firefox leaves a half-visible control where it is on focus, and Chromium does the same sideways.
+function revealFocused({ target }: FocusEvent) {
+  if (!(target instanceof Element) || target.closest('.hub-bar') || !target.matches(':is(a, button, input, select, textarea, summary):focus-visible')) return;
+  target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
 const KOREAN_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=optional';
 const JAPANESE_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=optional';
 const CHINESE_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=optional';
@@ -63,6 +69,10 @@ export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => setRestored(true), []);
   useClientLayoutEffect(() => { if (restored) document.documentElement.removeAttribute('data-restoring'); }, [restored]);
   useEffect(startSync, []);
+  useEffect(() => {
+    document.addEventListener('focusin', revealFocused);
+    return () => document.removeEventListener('focusin', revealFocused);
+  }, []);
   const lang = langOfPath(useRouter().pathname);
   const gameLang = useGameLang();
   useFont(KOREAN_FONT, lang === 'ko' || gameLang === 'ko');
