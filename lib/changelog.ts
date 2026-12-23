@@ -29,7 +29,7 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 export const RELEASES: Release[] = [
   {
     date: '2026-12-23',
-    title: { en: 'Ootakehime skills', ko: '대악희 스킬', ja: '大嶽姫のスキル', zh: '大恶姬的技能' },
+    title: { en: 'Ootakehime: skills and boss intro', ko: '대악희: 스킬과 등장 연출', ja: '大嶽姫：スキルと登場演出', zh: '大恶姬：技能与登场演出' },
     entries: [
       {
         kind: 'fix',
@@ -38,6 +38,33 @@ export const RELEASES: Release[] = [
           ko: '대악희와 두 문지기의 스킬 추가, 로테이션 조건 이름 표시',
           ja: '大嶽姫と門番2体のスキルを追加。ローテーション条件の名前を表示。',
           zh: '新增大恶姬与两名守门人的技能，并显示循环条件的名称。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Boss intro video of Ootakehime added to her Nemesis season; the older boss intros are now also in Japanese and Chinese.',
+          ko: '네메시스 시즌에 대악희 등장 연출 영상 추가, 이전 보스 등장 연출도 일본어·중국어 지원',
+          ja: 'ネメシスシーズンに大嶽姫の登場演出動画を追加。過去のボスの登場演出も日本語・中国語に対応。',
+          zh: '涅墨西斯赛季新增大恶姬登场演出视频，旧首领的登场演出也支持日语和中文。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Chibis of Ootakehime, her two gatekeepers and the Godmother added.',
+          ko: '대악희, 두 문지기, 갓마더의 SD 추가',
+          ja: '大嶽姫、門番2体、ゴッドマザーのSDを追加。',
+          zh: '新增大恶姬、两名守门人和教母的Q版模型。',
+        },
+      },
+      {
+        kind: 'scene',
+        text: {
+          en: 'CODE: Velvet Royale: the epilogue can be read, and the event chibis and lobby pieces are added.',
+          ko: 'CODE: Velvet Royale: 에필로그를 읽을 수 있고, 이벤트 SD와 로비 소품 추가',
+          ja: 'CODE: Velvet Royale：エピローグを読めるようにし、イベントSDとロビーの小物を追加。',
+          zh: '代号：皇家丝绒：可以阅读尾声，并新增活动Q版模型和大厅物件。',
         },
       },
     ],
