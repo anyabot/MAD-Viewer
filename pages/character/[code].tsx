@@ -1018,7 +1018,7 @@ function SkinStrip({ skins, entry, icons, selected, onSelect }: {
 }) {
   const t = useT();
   return (
-    <Box overflowX="auto" pb={1}>
+    <Box overflowX="auto" p="4px" m="-4px">
       <HStack spacing={2} minW="max-content" align="stretch">
         {skins.map((s) => {
           const src = skinIcon(icons, s, entry);

@@ -25,6 +25,7 @@ import {
   attachmentScales, renderFigure, sourcePixelScale,
 } from '@/components/skinViewer/exportPng';
 import { captureLabels } from '@/components/skinViewer/exportLabels';
+import { copyStill, saveStill, type RenderStill } from '@/components/skinViewer/stillExport';
 import { captureAudioTracks } from '@/lib/audioBus';
 import { createBlinkCover, createFadeCover, createSceneClock } from '@/components/skinViewer/sceneClock';
 import { JiggleField } from '@/components/skinViewer/jiggle';
@@ -60,7 +61,7 @@ import {
   type SceneAudioIndex,
 } from '@/lib/sceneAudio';
 import {
-  ActionButton, ControlRow, ControlSection, LayerPanel, LayerTooltip, OverlaySelect, SegmentedControl,
+  ActionButton, ControlRow, ControlSection, CopyImageButton, LayerPanel, LayerTooltip, OverlaySelect, SegmentedControl,
   StoreStrip, ToggleRow, type LayerItem, type SelectOption,
 } from '@/components/skinViewer/chrome';
 import { copyText } from '@altterisk/game-hub';
@@ -68,7 +69,7 @@ import { saveBlob } from '@altterisk/game-hub/persist';
 import { ViewerShell } from '@altterisk/game-hub/viewer';
 import { createPixiApp, loadSkeletonData, type PixiAppHandle } from '@altterisk/game-hub/spine';
 import {
-  ANIM_EXT, ANIM_FPS, ANIM_MAX_DIM, STILL_FORMATS, VIDEO_FORMATS, encodeAnimation, steppedClock, stillBlob,
+  ANIM_EXT, ANIM_FPS, ANIM_MAX_DIM, STILL_FORMATS, VIDEO_FORMATS, encodeAnimation, steppedClock,
   useCanvasCapture, type AnimFormat, type CanvasCapture, type CaptureProgress, type StillCrop, type StillFormat,
   type VideoFormat, type VideoLength,
 } from '@altterisk/game-hub/capture';
@@ -1880,23 +1881,19 @@ export default function SkinViewer({
     recording, exporting, status: videoStatus,
   } = capture;
 
-  const handleStill = () => capture.run(async () => {
+  const renderStill: RenderStill = (crop) => {
     const app = appRef.current;
     const host = hostRef.current;
     const root = rootRef.current;
     const PIXI = pixiRef.current;
-    if (!app || !host || !root || !PIXI) return;
-    if (stillCrop === 'view') {
+    if (!app || !host || !root || !PIXI) return null;
+    if (crop === 'view') {
       const canvas = renderView(recordScale(host));
-      if (canvas) saveBlob(await stillBlob(canvas, stillFormat), `${archive}_view.${stillFormat}`);
-      return;
+      return canvas && { canvas, name: `${archive}_view` };
     }
     const canvas = renderFigure({ PIXI, app, root, pixelScale: spinePixelScaleRef.current() });
-    if (canvas) {
-      saveBlob(await stillBlob(canvas, stillFormat),
-        `${archive}${faceAnim ? `_${animLabel(faceAnim)}` : ''}.${stillFormat}`);
-    }
-  });
+    return canvas && { canvas, name: `${archive}${faceAnim ? `_${animLabel(faceAnim)}` : ''}` };
+  };
 
   // Animated formats step the whole viewer on a fixed clock for one cycle of the body track.
   const exportAnim = async (format: AnimFormat, progress: CaptureProgress) => {
@@ -2265,7 +2262,11 @@ export default function SkinViewer({
                   onChange={(value) => setStillCrop(value as StillCrop)} label={t('ariaStillCrop')} />
               </WrapItem>
               <WrapItem>
-                <ActionButton icon="save" label={t('btnSave')} onClick={() => { void handleStill(); }}
+                <ActionButton icon="save" label={t('btnSave')} onClick={() => { void saveStill(capture, renderStill); }}
+                  disabled={!rigReady || recording || exporting} />
+              </WrapItem>
+              <WrapItem>
+                <CopyImageButton onClick={() => { void copyStill(capture, renderStill, t); }}
                   disabled={!rigReady || recording || exporting} />
               </WrapItem>
             </Wrap>

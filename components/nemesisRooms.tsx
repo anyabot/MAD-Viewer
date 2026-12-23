@@ -56,7 +56,7 @@ export function NemesisRooms({ grouping, data, chars, icons, lang }: {
 
   return (
     <VStack align="stretch" spacing={3}>
-      <Box overflowX="auto" minW={0} maxW="100%">
+      <Box overflowX="auto" minW={0} maxW="calc(100% + 8px)" p="4px" m="-4px">
         <HStack spacing={2} minW="max-content" role="tablist" aria-label={t('nemesisRooms')}>
           {zoneIds.map((id) => {
             const zone = data.zones[String(id)];

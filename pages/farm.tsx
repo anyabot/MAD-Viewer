@@ -424,7 +424,7 @@ function Units({ data, growth, stages, pool, icons, leftover }: {
           {open && matches.length > 0 && (
             // Without this the blur closes the list before the click lands.
             <VStack align="stretch" spacing={0} position="absolute" top="100%" left={0}
-              right={0} mt={1} maxH="18rem" overflowY="auto" borderWidth="1px"
+              right={0} mt={1} maxH="18rem" overflowY="auto" className="mad-ring-inside" borderWidth="1px"
               borderColor="whiteAlpha.300" borderRadius="md" bg="gray.800"
               boxShadow="lg" onMouseDown={(e) => e.preventDefault()}>
               {matches.map((entry) => (
@@ -741,7 +741,7 @@ function Clears({ data, pool }: { data: StageData; pool: StageEntry[] }) {
                       </WrapItem>
                     ))}
                   </Wrap>
-                  <Box overflowX="auto">
+                  <Box overflowX="auto" p="4px" m="-4px">
                     <VStack align="stretch" spacing={0.5} minW="300px">
                       {stages.map((stage) => {
                         const stars = clears[String(stage.id)] ?? 0;

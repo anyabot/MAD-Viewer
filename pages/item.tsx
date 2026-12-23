@@ -228,7 +228,7 @@ function ItemContent() {
               </Wrap>
             )}
             {fromStages.length > 0 && stages && (
-              <Box overflowX="auto">
+              <Box overflowX="auto" p="4px" m="-4px">
                 <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={1.5} minW="16rem">
                   {fromStages.slice(0, 120).map((row, i) => {
                     const group2 = stages.groups[row.stage.group];

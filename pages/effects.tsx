@@ -195,7 +195,7 @@ function ResultRow({ kit, skills, data, icons, skins, selection, lang }: {
   return (
     <Flex borderWidth="1px" borderColor="whiteAlpha.200" borderRadius="md"
       bg="whiteAlpha.50" overflow="hidden" direction={{ base: 'column', sm: 'row' }}>
-      <Flex as={NextLink} href={characterHref(entry.code)}
+      <Flex as={NextLink} href={characterHref(entry.code)} className="mad-ring-inside"
         direction={{ base: 'row', sm: 'column' }} align="center" gap={2} p={2}
         minW={{ sm: '132px' }} bg="blackAlpha.300"
         _hover={{ bg: 'blackAlpha.500' }}>

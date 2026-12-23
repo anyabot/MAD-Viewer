@@ -1,7 +1,7 @@
 // Every control carries a visible name. A fixed set of choices is a segmented
 // control or an on/off row; only an open-ended, rig-dependent list is a
 // dropdown.
-import { Box } from '@altterisk/game-hub/ui';
+import { Box, CopyIcon, Text } from '@altterisk/game-hub/ui';
 import {
   LayerPanel as HubLayerPanel, OverlaySelect as HubOverlaySelect, SegmentedControl,
   ToggleRow as HubToggleRow, type LayerItem, type ViewerIconName,
@@ -15,6 +15,19 @@ export {
   ActionButton, ControlRow, ControlSection, SegmentedControl,
   type LayerItem, type SegmentOption, type SelectOption,
 } from '@altterisk/game-hub/viewer';
+
+export function CopyImageButton({ onClick, disabled }: { onClick: () => void; disabled: boolean }) {
+  const t = useT();
+  return (
+    <Box as="button" onClick={onClick} disabled={disabled} display="flex" alignItems="center" gap={1.5} px={2} py={1.5}
+      borderRadius="md" bg="blackAlpha.600" border="1px solid" borderColor="whiteAlpha.200"
+      color={disabled ? 'gray.600' : 'gray.100'} opacity={disabled ? 0.5 : 1} cursor={disabled ? 'not-allowed' : 'pointer'}
+      transition="all 0.15s" _hover={disabled ? {} : { bg: 'blackAlpha.800', borderColor: 'whiteAlpha.400' }}>
+      <CopyIcon boxSize="14px" />
+      <Text fontSize="xs" whiteSpace="nowrap">{t('btnCopyImage')}</Text>
+    </Box>
+  );
+}
 
 export function ToggleRow(props: {
   label: string; value: boolean; onChange: (value: boolean) => void;

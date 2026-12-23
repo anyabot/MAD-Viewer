@@ -60,3 +60,24 @@ test('the gacha scene hides and restores layers', { tag: '@smoke' }, async ({ pa
   await page.getByRole('button', { name: 'Show all layers' }).click();
   await expect(page.getByText(/Layers — \d+ hidden/)).toBeHidden();
 });
+
+test.describe('copying the image', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+
+  for (const tab of ['Skins', 'Gacha', 'Chibi']) {
+    test(`the ${tab} viewer copies a PNG`, async ({ page }) => {
+      await page.goto('/viewer/');
+      await page.getByRole('tab', { name: tab, exact: true }).click();
+      const copy = page.getByRole('button', { name: 'Copy image', exact: true });
+      await expect(copy).toBeEnabled({ timeout: 45_000 });
+      await copy.click();
+      await expect(page.getByText('Image copied', { exact: true })).toBeVisible();
+      const size = await page.evaluate(async () => {
+        const [item] = await navigator.clipboard.read();
+        const bitmap = await createImageBitmap(await item.getType('image/png'));
+        return Math.min(bitmap.width, bitmap.height);
+      });
+      expect(size).toBeGreaterThan(50);
+    });
+  }
+});

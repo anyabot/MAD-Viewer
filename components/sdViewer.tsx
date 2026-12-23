@@ -1,8 +1,8 @@
 import { Box, Button, Flex, Select, Text } from '@altterisk/game-hub/ui';
 import { useEffect, useRef, useState } from 'react';
 import {
-  ANIM_EXT, ANIM_FPS, ANIM_MAX_DIM, ExportControls, encodeAnimation, stillBlob, useCanvasCapture,
-  type AnimFormat, type StillCrop, type StillFormat,
+  ANIM_EXT, ANIM_FPS, ANIM_MAX_DIM, encodeAnimation, useCanvasCapture,
+  type AnimFormat,
 } from '@altterisk/game-hub/capture';
 import { saveBlob } from '@altterisk/game-hub/persist';
 import {
@@ -20,11 +20,12 @@ import { MAX_RECORD_DIM, speedOptions } from '@/components/skinViewer/constants'
 import { attachmentScales, maxExportDim, sourcePixelScale } from '@/components/skinViewer/exportPng';
 import { LayerTooltip } from '@/components/skinViewer/chrome';
 import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
-import { captureLabels, exportLabels } from '@/components/skinViewer/exportLabels';
+import { captureLabels } from '@/components/skinViewer/exportLabels';
+import { StillExportControls, type RenderStill } from '@/components/skinViewer/stillExport';
 
 type Controls = {
   nativeScale: () => number;
-  exportStill: (format: StillFormat, crop: StillCrop) => Promise<void>;
+  renderStill: RenderStill;
   exportAnim: (format: AnimFormat, progress: (done: number, total: number) => void) => Promise<void>;
 };
 
@@ -211,23 +212,21 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
       const render = (
         region: { x: number; y: number; width: number; height: number }, scale: number, width: number, height: number,
       ) => renderRegion({ PIXI, app, region, scale, width, height });
-      const exportStill = async (format: StillFormat, crop: StillCrop) => {
+      const renderStill: RenderStill = (crop) => {
         const stem = `${character.archive}_${spine.state.getCurrent(0)?.animation?.name ?? 'frame'}`;
         if (crop === 'view') {
           const { width, height } = app.screen;
           const scale = Math.min(nativeScale(), MAX_RECORD_DIM / Math.max(width, height, 1));
           const canvas = render({ x: 0, y: 0, width, height }, scale,
             Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
-          saveBlob(await stillBlob(canvas, format), `${stem}_view.${format}`);
-          return;
+          return { canvas, name: `${stem}_view` };
         }
         const bounds = app.stage.getBounds();
-        if (!(bounds.width > 0 && bounds.height > 0)) return;
+        if (!(bounds.width > 0 && bounds.height > 0)) return null;
         const scale = Math.min(nativeScale(), maxExportDim(app) / Math.max(bounds.width, bounds.height));
         const canvas = tightCrop(render(bounds, scale,
           Math.max(1, Math.ceil(bounds.width * scale)), Math.max(1, Math.ceil(bounds.height * scale))));
-        if (!canvas) return;
-        saveBlob(await stillBlob(canvas, format), `${stem}.${format}`);
+        return canvas && { canvas, name: stem };
       };
       const exportAnim = async (format: AnimFormat, progress: (done: number, total: number) => void) => {
         const name = spine.state.getCurrent(0)?.animation?.name ?? animationRef.current;
@@ -290,7 +289,7 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
           }
         }
       };
-      ctrlRef.current = { nativeScale, exportStill, exportAnim };
+      ctrlRef.current = { nativeScale, renderStill, exportAnim };
       setReady(true);
     })().catch((reason) => {
       if (!destroyed) setError(String(reason?.message ?? reason));
@@ -389,8 +388,7 @@ export default function SdViewer({ character }: { character: SdCharacter }) {
         </Select>
         <LayersButton layers={layers} />
       </Flex>
-      <ExportControls capture={capture} ready={ready} labels={exportLabels(t)}
-        onSave={() => { void capture.run(async () => { await ctrlRef.current?.exportStill(capture.stillFormat, capture.stillCrop); }); }} />
+      <StillExportControls capture={capture} ready={ready} render={(crop) => ctrlRef.current?.renderStill(crop)} />
       <Flex direction={{ base: 'column', lg: 'row' }} gap={2}>
         <CanvasStage hostRef={hostRef} ready={ready} error={error} flex={{ base: '0 0 auto', lg: '1' }}
           h={{ base: '440px', md: 'min(72vh, 720px)' }} borderWidth="1px" borderColor="whiteAlpha.200"

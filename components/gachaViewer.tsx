@@ -1,7 +1,6 @@
 // A tap on the surface advances the phase the machine is parked on.
 import { Badge, Box, Button, Flex, HStack, Select, Text } from '@altterisk/game-hub/ui';
-import { ExportControls, stillBlob, useCanvasCapture, type StillCrop, type StillFormat } from '@altterisk/game-hub/capture';
-import { saveBlob } from '@altterisk/game-hub/persist';
+import { useCanvasCapture } from '@altterisk/game-hub/capture';
 import { attachmentBounds, createPixiApp, loadSkeletonData, type PixiAppHandle } from '@altterisk/game-hub/spine';
 import { CanvasStage } from '@altterisk/game-hub/viewer';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -13,7 +12,8 @@ import {
 import { MAX_RECORD_DIM, REFERENCE_VIEW_WIDTH, speedOptions } from '@/components/skinViewer/constants';
 import { attachmentScales, renderFigure, sourcePixelScale } from '@/components/skinViewer/exportPng';
 import { LayerTooltip } from '@/components/skinViewer/chrome';
-import { captureLabels, exportLabels } from '@/components/skinViewer/exportLabels';
+import { captureLabels } from '@/components/skinViewer/exportLabels';
+import { StillExportControls, type RenderStill } from '@/components/skinViewer/stillExport';
 import { captureAudioTracks } from '@/lib/audioBus';
 import { rigCameraTransform } from '@/components/skinViewer/scenes';
 import { LayersButton, LayersPanel, useLayers } from '@/components/skinViewer/useLayers';
@@ -35,7 +35,7 @@ type Controller = {
   runScene(): void;
   playClip(rig: RigKey, clip: string, loop: boolean): void;
   viewResolution(): number;
-  exportStill(format: StillFormat, crop: StillCrop): Promise<void>;
+  renderStill: RenderStill;
   app: any;
   fileStem(): string;
 };
@@ -346,18 +346,15 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
         clearColor: app.renderer.background.color,
       }) as HTMLCanvasElement;
 
-      const exportStill = async (format: StillFormat, crop: StillCrop) => {
-        if (crop === 'view') {
-          saveBlob(await stillBlob(renderView(viewResolution()), format), `${fileStem()}_view.${format}`);
-          return;
-        }
+      const renderStill: RenderStill = (crop) => {
+        if (crop === 'view') return { canvas: renderView(viewResolution()), name: `${fileStem()}_view` };
         const canvas = renderFull();
-        if (canvas) saveBlob(await stillBlob(canvas, format), `${fileStem()}.${format}`);
+        return canvas && { canvas, name: fileStem() };
       };
 
       teardown.push(() => { token += 1; });
       ctrlRef.current = {
-        runScene: () => { void runScene(); }, playClip, viewResolution, exportStill, app, fileStem,
+        runScene: () => { void runScene(); }, playClip, viewResolution, renderStill, app, fileStem,
       };
       setReady(true);
     })().catch((e) => {
@@ -446,8 +443,7 @@ export default function GachaViewer({ index, grade: forced, play = 0, onDone, co
           <Button size="sm" isDisabled={!parked} onClick={onTap}>{t('btnAdvance')}</Button>
         )}
         <LayersButton layers={layers} />
-        <ExportControls capture={capture} ready={ready} labels={exportLabels(t)}
-          onSave={() => { const ctrl = ctrlRef.current; if (ctrl) void capture.run(() => ctrl.exportStill(capture.stillFormat, capture.stillCrop)); }} />
+        <StillExportControls capture={capture} ready={ready} render={(crop) => ctrlRef.current?.renderStill(crop)} />
         {mode === 'scene' && <>
           <Badge colorScheme="gray">{STATE_LABEL[state][lang]}</Badge>
           <Text fontSize="sm" color="gray.500">fx {style}</Text>

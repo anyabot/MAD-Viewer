@@ -199,7 +199,7 @@ export default function CharacterStatsTab({ list, chars, icons }: {
       </Panel>
 
       {rows.length === 0 ? <EmptyState title={t('noMatch')} /> : (
-        <Box overflowX="auto">
+        <Box overflowX="auto" style={{ scrollPaddingLeft: '10rem' }}>
           <Box as="table" minW="max-content" w="100%" style={{ borderCollapse: 'collapse' }}>
             <Box as="thead">
               <Box as="tr" borderBottomWidth="1px" borderColor="whiteAlpha.200">
