@@ -803,7 +803,7 @@ function StatCalculator({ entry, data, icons }: {
   const caps = data.statCaps;
   const grades = statGrades(entry, data);
   const slots = equipmentSlotsOf(entry, data.equipment);
-  const [initial] = useState(storedPreset.load);
+  const [initial] = useState<Preset>(() => storedPreset.load() ?? 'max');
   const unitFor = (preset: Preset) => (preset === 'max'
     ? { star: grades[grades.length - 1] ?? null, level: caps.level, love: caps.love }
     : { star: grades[0] ?? null, level: 1, love: 1 });
@@ -817,12 +817,11 @@ function StatCalculator({ entry, data, icons }: {
   const infuseFor = (preset: Preset): Record<string, number> => (preset === 'max'
     ? Object.fromEntries(INFUSION_PATHS.map((path) => [path, infusionNodes(entry, path).length]))
     : {});
-  const [star, setStar] = useState<number | null>(initial ? unitFor(initial).star : null);
-  const [level, setLevel] = useState(initial ? unitFor(initial).level : caps.level);
-  // every character starts at affection rank 1
-  const [love, setLove] = useState(initial ? unitFor(initial).love : 1);
-  const [gear, setGear] = useState(() => (initial ? gearFor(initial) : {}));
-  const [infuse, setInfuse] = useState(() => (initial ? infuseFor(initial) : {}));
+  const [star, setStar] = useState<number | null>(unitFor(initial).star);
+  const [level, setLevel] = useState(unitFor(initial).level);
+  const [love, setLove] = useState(unitFor(initial).love);
+  const [gear, setGear] = useState(() => gearFor(initial));
+  const [infuse, setInfuse] = useState(() => infuseFor(initial));
   const applyUnit = (preset: Preset) => {
     const unit = unitFor(preset);
     setStar(unit.star);
