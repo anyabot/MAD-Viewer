@@ -111,7 +111,7 @@ function ItemsContent() {
               <Text fontSize="sm" fontWeight="bold" color="gray.400" textTransform="uppercase" letterSpacing="wide">
                 {pick(CATEGORY_LABEL[c], lang)}
               </Text>
-              <Text fontSize="xs" color="gray.600">{section.length}</Text>
+              <Text fontSize="xs" color="gray.500">{section.length}</Text>
             </HStack>
             <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 4 }} spacing={2}>
               {section.map(([ref, entry]) => (

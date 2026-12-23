@@ -113,7 +113,7 @@ export default function EventPage({ seo }: { seo: EventSeo | null }) {
       {head}
       <Flex align="center" gap={2} wrap="wrap" fontSize="sm">
         <Text as={NextLink} href="/stages?mode=event" color="accent.300">{t('navStages')}</Text>
-        <Text color="gray.600">/</Text>
+        <Text color="gray.500">/</Text>
         <Text color="gray.400">{name}</Text>
         <Box flex="1" />
         <TimeControls serverTime={serverTime} onChange={setServerTime} />

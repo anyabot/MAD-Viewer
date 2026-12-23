@@ -77,7 +77,7 @@ export function Row({ label, children, removed }: { label: ReactNode; children: 
       className="mad-rule-last">
       <Box w={{ base: '40%', sm: '14rem' }} flexShrink={0} fontSize="sm" minW={0}
         textDecoration={removed ? 'line-through' : undefined} opacity={removed ? 0.5 : 1}>{label}</Box>
-      <Box minW={0} flex="1">{removed ? <Text color="gray.600">—</Text> : children}</Box>
+      <Box minW={0} flex="1">{removed ? <Text color="gray.500">—</Text> : children}</Box>
     </Flex>
   );
 }
@@ -94,7 +94,7 @@ export function WindowBadges({ items, ctx }: {
         return (
           <WrapItem key={i}>
             <Badge colorScheme={p === 'running' ? 'pink' : p === 'upcoming' ? 'blue' : 'gray'}
-              textTransform="none" fontWeight="normal">
+              textTransform="none" fontWeight="normal" whiteSpace="normal">
               {key ? `${t(key)} · ` : ''}
               {formatMoment(w!.start, lang, ctx.serverTime)} – {formatMoment(w!.end, lang, ctx.serverTime)} {zoneLabel(ctx.serverTime)}
             </Badge>
@@ -143,7 +143,7 @@ function EffectRows({ keys, ctx, from }: { keys: string[]; ctx: RewardCtx; from?
               <HStack spacing={2} wrap="wrap">
                 <Text fontSize="sm" fontWeight="bold">{gameText(e.title, ctx.gameLang)}</Text>
                 {from && from[key] > 1 && (
-                  <Badge textTransform="none" fontSize="0.6rem">{t('seasonEffectFrom', { n: from[key] })}</Badge>
+                  <Badge textTransform="none" fontSize="0.65rem">{t('seasonEffectFrom', { n: from[key] })}</Badge>
                 )}
               </HStack>
               <Text fontSize="xs" color="gray.400" whiteSpace="pre-wrap">{gameText(e.desc, ctx.gameLang)}</Text>

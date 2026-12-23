@@ -46,7 +46,7 @@ export default function CharacterLineOrderTab({ list, chars, icons, focus }: {
                   {i + 1}
                 </Text>
                 <GameIcon manifest={icons} group="char" names={[c.iconPath, `Icon_${c.code}`]} size={7} />
-                <Text fontSize="sm" flex="1" minW={0} noOfLines={1}>{characterName(c, lang)}</Text>
+                <Text fontSize="sm" flex="1" minW={0} overflowWrap="anywhere">{characterName(c, lang)}</Text>
                 <Box textAlign="right" flexShrink={0}>
                   <Text fontFamily="mono" fontSize="sm" color="gray.300">{c.approach}</Text>
                 </Box>

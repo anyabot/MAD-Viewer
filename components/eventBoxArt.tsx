@@ -74,7 +74,26 @@ export default function EventBoxArt({ art, maxDraws }: { art: EventArt; maxDraws
       if (!pixi) return;
       app = pixi.app;
 
-      const bounds = players.map(({ spine }) => spine.getBounds());
+      // a lobby piece may start off screen, so it is framed over its whole animation
+      const framed = ({ rig, spine }: Player) => {
+        const { x, y, width, height } = spine.getBounds();
+        const box = { x, y, right: x + width, bottom: y + height };
+        if (rig.role === 'unit' && !rig.code) {
+          const { duration } = spine.skeleton.data.findAnimation(rig.start);
+          for (let i = 1; i <= 12; i++) {
+            spine.update(duration / 13);
+            const b = spine.getBounds();
+            box.x = Math.min(box.x, b.x);
+            box.y = Math.min(box.y, b.y);
+            box.right = Math.max(box.right, b.x + b.width);
+            box.bottom = Math.max(box.bottom, b.y + b.height);
+          }
+          spine.state.setAnimation(0, rig.start, true);
+          spine.update(0);
+        }
+        return { x: box.x, y: box.y, width: box.right - box.x, height: box.bottom - box.y };
+      };
+      const bounds = players.map(framed);
       players.forEach(({ spine }) => app.stage.addChild(spine));
       const layout = () => {
         const w = surface!.clientWidth;

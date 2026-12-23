@@ -90,7 +90,7 @@ export function ItemIcon({
       ) : null}
       {count ? (
         <Text position="absolute" right="5%" bottom="1%" lineHeight={1} fontWeight="bold"
-          fontSize="30cqh" color="white" textShadow="0 1px 2px rgba(0,0,0,0.6)"
+          fontSize="clamp(30cqh, 10.4px, 38cqh)" color="white" textShadow="0 1px 2px rgba(0,0,0,0.6)"
           whiteSpace="nowrap">
           {compactCount(count)}
         </Text>

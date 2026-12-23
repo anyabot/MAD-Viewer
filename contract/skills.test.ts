@@ -39,6 +39,24 @@ describe('humanized skills', () => {
     }
   });
 
+  it('no kit shows an unnamed state or a raw code, bosses included', () => {
+    const vague = /internal state|\bMark [A-Z0-9]\b|내부 상태|内部状態|内部状态|define_|[a-z]_[a-z]|\b(?:np|ch|sm)\d{4}/i;
+    const found: string[] = [];
+    for (const [code, c] of Object.entries(data.characters)) {
+      if (c.skillSetGroup == null) continue;
+      const kit = kitSkills(c.skillSetGroup, data);
+      const facts = kitFacts(kit, kit, data);
+      for (const lang of ['en', 'ko', 'ja', 'zh'] as const) {
+        const states = kitStates(kit, lang, data);
+        const conditions = [...new Set(JSON.stringify(kit).match(/define_trigger_\w+/g))].map((id) => states(id));
+        const lines = kit.flatMap((s) => [s.behaviour, s.variant?.behaviour].flatMap((b) =>
+          (b ? behaviourSentences(resolveBehaviour(b, facts), 1, s.levelPeriod, data, lang, states) : [])));
+        for (const text of new Set([...conditions, ...lines])) if (vague.test(text)) found.push(`${code} ${lang}: ${text}`);
+      }
+    }
+    expect(found).toEqual([]);
+  });
+
   it('no two states in a kit share a name', () => {
     const clashes: string[] = [];
     for (const [code, c] of Object.entries(data.characters)) {

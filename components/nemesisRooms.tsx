@@ -10,6 +10,7 @@ import { BodyChips, enemyPatterns } from '@/components/stageWave';
 import { patternConditionText, roundStat, shadowedPatterns, statText } from '@/lib/characters';
 import { GROUP_ICON_GROUPS, levelRange, type StageGrouping } from '@/lib/stages';
 import { hasIcon } from '@/lib/icons';
+import { kitSkills, kitStates } from '@/lib/skillProse';
 import { dataText, useT, type Lang } from '@/lib/i18n';
 import type { CharacterData, IconManifest, StageData, StageEntry } from '@/lib/data';
 
@@ -107,6 +108,7 @@ export function NemesisRooms({ grouping, data, chars, icons, lang }: {
               const loops = [...(enemyPatterns(data, boss?.baseStat)?.repeat ?? [])].sort((a, b) => a.order - b.order);
               const never = shadowedPatterns(loops);
               const range = levelRange(stage);
+              const states = chars ? kitStates(kitSkills(enemy?.skillSetGroup, chars), lang, chars) : undefined;
               return (
                 <Tr key={stage.id}>
                   <Td>
@@ -116,15 +118,15 @@ export function NemesisRooms({ grouping, data, chars, icons, lang }: {
                     </Text>
                   </Td>
                   <Td>
-                    <HStack spacing={2}>
+                    <HStack spacing={2} minW="max-content">
                       <GameIcon manifest={icons} group="char" size={7} borderRadius="sm"
                         names={[enemy?.iconPath, boss?.code ? `Icon_${boss.code}` : null]} />
                       <Text fontSize="sm" whiteSpace="nowrap">
                         {dataText(lang, enemy?.name, enemy?.nameEn) || boss?.code}
                       </Text>
-                      <Wrap spacing={1}>
+                      <HStack as="ul" spacing={1} flexShrink={0} listStyleType="none">
                         <BodyChips entry={boss?.code ? chars?.characters[boss.code] : null} />
-                      </Wrap>
+                      </HStack>
                     </HStack>
                   </Td>
                   {SUMMARY_STATS.map((stat) => (
@@ -132,22 +134,22 @@ export function NemesisRooms({ grouping, data, chars, icons, lang }: {
                       {boss ? statAt(data, chars, boss, stat) : '—'}
                     </Td>
                   ))}
-                  <Td>
+                  <Td minW="24rem">
                     <Wrap spacing={1} align="center">
                       {changed && (
                         <WrapItem>
-                          <Badge fontSize="0.55rem" colorScheme="orange" title={t('nemesisPatternChangedHint')}>
+                          <Badge fontSize="0.65rem" colorScheme="orange" title={t('nemesisPatternChangedHint')}>
                             {t('nemesisPatternChanged')}
                           </Badge>
                         </WrapItem>
                       )}
                       {loops.map((loop) => {
                         const dead = never.has(loop.order);
-                        const when = patternConditionText(loop.condition, loop.conditionValue, lang)
+                        const when = patternConditionText(loop.condition, loop.conditionValue, lang, states)
                           || (loops.length > 1 ? t('rotationOtherwise') : t('rotationAlways'));
                         return (
                           <WrapItem key={loop.order}>
-                            <Badge fontSize="0.55rem" variant="outline" textTransform="none"
+                            <Badge fontSize="0.65rem" variant="outline" textTransform="none"
                               colorScheme={dead ? 'red' : 'cyan'} opacity={dead ? 0.6 : 1}
                               textDecoration={dead ? 'line-through' : undefined}
                               title={dead ? t('rotationNeverHint') : undefined}>

@@ -117,6 +117,18 @@ describe('event map ghosts', () => {
   });
 });
 
+describe('boss intros', () => {
+  it('every listed video is a file, in every site language', () => {
+    const intros = read('nemesis_intro.json', z.record(z.string(), z.array(z.string())));
+    expect(Object.keys(intros)).not.toEqual([]);
+    const missing = Object.entries(intros).flatMap(([boss, langs]) => [
+      ...['en', 'ko', 'ja', 'zh'].filter((l) => !langs.includes(l)).map((l) => `${boss} ${l} not listed`),
+      ...langs.filter((l) => !existsSync(path.join(process.cwd(), 'public', 'nemesis', `${boss}_${l}.mp4`))).map((l) => `${boss} ${l} no file`),
+    ]);
+    expect(missing).toEqual([]);
+  });
+});
+
 describe('icons', () => {
   it('every listed icon is a file', () => {
     const { groups } = read('icons.json', S.icons);

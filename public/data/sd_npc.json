@@ -3475,6 +3475,109 @@
    "defaultAnimation": "00_common",
    "loop": false
   },
+  "NP6030": {
+   "code": "NP6030",
+   "archive": "sd_np6030",
+   "skel": "SD_NP6030.skel",
+   "atlas": "SD_NP6030.atlas",
+   "textures": [
+    "SD_NP6030.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_groggy_in",
+    "00_groggy_loop",
+    "00_groggy_out",
+    "00_idle",
+    "00_prepare",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04"
+   ],
+   "bounds": {
+    "x": -290.3289,
+    "y": -104.5,
+    "width": 1235.9128,
+    "height": 955.4493
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP6031": {
+   "code": "NP6031",
+   "archive": "sd_np6031",
+   "skel": "SD_NP6031.skel",
+   "atlas": "SD_NP6031.atlas",
+   "textures": [
+    "SD_NP6031.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_idle",
+    "00_prepare",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_09"
+   ],
+   "bounds": {
+    "x": -290.3289,
+    "y": -104.5,
+    "width": 1235.9128,
+    "height": 955.4493
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
+   "loop": false
+  },
+  "NP6032": {
+   "code": "NP6032",
+   "archive": "sd_np6032",
+   "skel": "SD_NP6032.skel",
+   "atlas": "SD_NP6032.atlas",
+   "textures": [
+    "SD_NP6032.png"
+   ],
+   "animations": [
+    "00_change_01",
+    "00_change_02",
+    "00_common",
+    "00_death",
+    "00_groggy_in",
+    "00_groggy_loop",
+    "00_groggy_out",
+    "00_idle",
+    "00_idle_02",
+    "00_idle_03",
+    "00_prepare",
+    "00_run",
+    "00_run_01",
+    "00_run_02",
+    "00_skill_01",
+    "00_skill_01_Trigger",
+    "00_skill_02",
+    "00_skill_03",
+    "00_skill_04",
+    "00_skill_05",
+    "00_skill_06",
+    "00_skill_07",
+    "00_skill_08"
+   ],
+   "bounds": {
+    "x": -290.3289,
+    "y": -104.5,
+    "width": 1235.9128,
+    "height": 955.4493
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_idle_03",
+   "loop": false
+  },
   "NP8004": {
    "code": "NP8004",
    "archive": "sd_np8004",
@@ -4108,6 +4211,36 @@
    },
    "dataScale": 0.009999999776482582,
    "defaultAnimation": "00_death",
+   "loop": false
+  },
+  "NP8203": {
+   "code": "NP8203",
+   "archive": "sd_np8203",
+   "skel": "SD_NP8203.skel",
+   "atlas": "SD_NP8203.atlas",
+   "textures": [
+    "SD_NP8203.png"
+   ],
+   "animations": [
+    "00_common",
+    "00_death",
+    "00_groggy_in",
+    "00_groggy_loop",
+    "00_groggy_out",
+    "00_idle",
+    "00_run",
+    "00_skill_01",
+    "00_skill_02",
+    "00_skill_03"
+   ],
+   "bounds": {
+    "x": -496.8366,
+    "y": -103.9524,
+    "width": 731.4844,
+    "height": 844.7314
+   },
+   "dataScale": 0.009999999776482582,
+   "defaultAnimation": "00_common",
    "loop": false
   },
   "SM0001": {

@@ -4706,6 +4706,169 @@
    "chibis": [],
    "stickers": [],
    "key": "event_1013"
+  },
+  "1014": {
+   "rigs": [],
+   "units": [
+    {
+     "asset": "EV1014_LOBBY_BOOK",
+     "skel": "EV1014_LOBBY_BOOK.skel",
+     "atlas": "EV1014_LOBBY_BOOK.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_imagazine_in",
+      "00_imagazine_loop"
+     ],
+     "role": "unit",
+     "start": "00_imagazine_in"
+    },
+    {
+     "asset": "EV1014_LOBBY_CH0071",
+     "code": "CH0071",
+     "skel": "EV1014_LOBBY_CH0071.skel",
+     "atlas": "EV1014_LOBBY_CH0071.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_cardkey",
+      "00_cover",
+      "00_idle1",
+      "00_idle2",
+      "00_idle3",
+      "00_idle_box",
+      "00_run",
+      "00_steal",
+      "00_walk",
+      "00_walk_box"
+     ],
+     "role": "unit",
+     "start": "00_idle1"
+    },
+    {
+     "asset": "EV1014_LOBBY_CH0072",
+     "code": "CH0072",
+     "skel": "EV1014_LOBBY_CH0072.skel",
+     "atlas": "EV1014_LOBBY_CH0072.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_cover",
+      "00_idle1",
+      "00_idle2",
+      "00_idle3",
+      "00_idle_box",
+      "00_run",
+      "00_steal",
+      "00_walk",
+      "00_walk_box"
+     ],
+     "role": "unit",
+     "start": "00_idle1"
+    },
+    {
+     "asset": "EV1014_LOBBY_COMPUTER",
+     "skel": "EV1014_LOBBY_COMPUTER.skel",
+     "atlas": "EV1014_LOBBY_COMPUTER.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_computer_hacking",
+      "00_computer_lock",
+      "00_computer_unlock"
+     ],
+     "role": "unit",
+     "start": "00_computer_hacking"
+    },
+    {
+     "asset": "EV1014_LOBBY_EV",
+     "skel": "EV1014_LOBBY_EV.skel",
+     "atlas": "EV1014_LOBBY_EV.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_door_close",
+      "00_door_opne",
+      "00_light_off",
+      "00_light_on"
+     ],
+     "role": "unit",
+     "start": "00_door_close"
+    },
+    {
+     "asset": "EV1014_LOBBY_EV_OLD",
+     "skel": "EV1014_LOBBY_EV_OLD.skel",
+     "atlas": "EV1014_LOBBY_EV_OLD.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_close",
+      "00_idle_close",
+      "00_idle_opne",
+      "00_open"
+     ],
+     "role": "unit",
+     "start": "00_idle_close"
+    },
+    {
+     "asset": "EV1014_LOBBY_NP8006",
+     "code": "NP8006",
+     "skel": "EV1014_LOBBY_NP8006.skel",
+     "atlas": "EV1014_LOBBY_NP8006.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_idle1",
+      "00_idle2",
+      "00_idle3",
+      "00_idle4",
+      "00_knockdown",
+      "00_knockdown_in",
+      "00_knockdown_loop",
+      "00_knockdown_out",
+      "00_run1",
+      "00_run2",
+      "00_sleep",
+      "00_walk1",
+      "00_walk2"
+     ],
+     "role": "unit",
+     "start": "00_idle1"
+    },
+    {
+     "asset": "EV1014_LOBBY_NP8009",
+     "code": "NP8009",
+     "skel": "EV1014_LOBBY_NP8009.skel",
+     "atlas": "EV1014_LOBBY_NP8009.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_idle"
+    },
+    {
+     "asset": "EV1014_LOBBY_NP8203",
+     "code": "NP8203",
+     "skel": "EV1014_LOBBY_NP8203.skel",
+     "atlas": "EV1014_LOBBY_NP8203.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_idle"
+     ],
+     "role": "unit",
+     "start": "00_idle"
+    },
+    {
+     "asset": "EV1014__NP8009",
+     "code": "NP8009",
+     "skel": "EV1014__NP8009.skel",
+     "atlas": "EV1014__NP8009.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_fall",
+      "00_sleep"
+     ],
+     "role": "unit",
+     "start": "00_fall"
+    }
+   ],
+   "chibis": [],
+   "stickers": [],
+   "key": "event_1014"
   }
  },
  "hub": {

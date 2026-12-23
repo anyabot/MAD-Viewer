@@ -328,7 +328,7 @@ function SeasonCard({ season, data, icons, lang, ctx }: {
           {stage && gameText(stage.name, ctx.gameLang)}
           {effects.length > 0 && ` · ${effects.join(', ')}`}
           {bosses.length > 0 && (
-            <HStack as="span" spacing={-1.5} pt={1.5}>
+            <HStack as="span" className="mad-face-row" spacing={-1.5} pt={1.5}>
               {bosses.map((code) => (
                 <GameIcon key={code} manifest={icons} group="char"
                   names={[data.enemies[code]?.iconPath, `Icon_${code}`]} size={8} borderRadius="full"
@@ -581,7 +581,7 @@ function GroupCard({ grouping, data, icons, lang, ended: superseded = false }: {
           {t('stageCount', { n: stages.length })}
           {low != null && high != null && ` · ${t('stageLevelRange', { from: low, to: high })}`}
           {shown.length > 0 && (
-            <HStack as="span" spacing={-1.5} pt={1.5}>
+            <HStack as="span" className="mad-face-row" spacing={-1.5} pt={1.5}>
               {shown.map((code) => (
                 <GameIcon key={code} manifest={icons} group="char"
                   names={[data.enemies[code]?.iconPath, `Icon_${code}`]} size={8} borderRadius="full"
@@ -685,10 +685,10 @@ function GroupHeader({ grouping, data, icons, lang }: {
         </>
       )}
       {groupIsLive(group) && (
-        <Badge fontSize="0.6rem" colorScheme="green">{t('stageLive')}</Badge>
+        <Badge fontSize="0.65rem" colorScheme="green">{t('stageLive')}</Badge>
       )}
       {groupWindow(group) && (
-        <Text fontSize="xs" color="gray.600">{groupWindow(group)}</Text>
+        <Text fontSize="xs" color="gray.500">{groupWindow(group)}</Text>
       )}
     </Flex>
   );

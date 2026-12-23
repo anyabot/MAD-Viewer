@@ -161,7 +161,7 @@ function Reader({ chapter, scene, chars, icons }: {
       <Seo title={gameText(chapter.name, lang)} description={t('seoDescStory')} />
       <Flex align="center" gap={3} wrap="wrap">
         <Text as={NextLink} href="/story" color="accent.300" fontSize="sm">{t('navStory')}</Text>
-        <Text color="gray.600">/</Text>
+        <Text color="gray.500">/</Text>
         <Text as="h1" fontSize="xl" fontWeight="bold">{gameText(chapter.name, lang)}</Text>
         <Box flex="1" />
       </Flex>
@@ -174,10 +174,10 @@ function Reader({ chapter, scene, chars, icons }: {
                 <HStack spacing={2} wrap="wrap">
                   <Text fontSize="xs" color="gray.500">{i + 1}</Text>
                   <Text fontWeight="bold" fontSize="sm">{gameText(s.name, lang)}</Text>
-                  {s.route !== 'main' && <Badge fontSize="0.6rem">{t('storySide')}</Badge>}
-                  {s.battle && <Badge fontSize="0.6rem" colorScheme="red">{t('storyBattle')}</Badge>}
+                  {s.route !== 'main' && <Badge fontSize="0.65rem">{t('storySide')}</Badge>}
+                  {s.battle && <Badge fontSize="0.65rem" colorScheme="red">{t('storyBattle')}</Badge>}
                   {!!s.voiced && (
-                    <Badge fontSize="0.6rem" colorScheme="purple">{t('storyVoiced', { n: s.voiced })}</Badge>
+                    <Badge fontSize="0.65rem" colorScheme="purple">{t('storyVoiced', { n: s.voiced })}</Badge>
                   )}
                 </HStack>
                 {s.desc && (

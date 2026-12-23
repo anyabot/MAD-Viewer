@@ -48,9 +48,9 @@ export function StateBadges({ categorize, dispellable }: {
   if (!cat) return null;
   return (
     <HStack spacing={1} display="inline-flex">
-      <Badge fontSize="0.55rem" colorScheme={cat.scheme}>{cat.label[lang]}</Badge>
+      <Badge fontSize="0.65rem" colorScheme={cat.scheme}>{cat.label[lang]}</Badge>
       {dispellable !== undefined && (
-        <Badge fontSize="0.55rem" variant="outline" colorScheme={dispellable ? 'accent' : 'gray'}>
+        <Badge fontSize="0.65rem" variant="outline" colorScheme={dispellable ? 'accent' : 'gray'}>
           {DISPEL_LABEL[dispellable ? 'yes' : 'no'][lang]}
         </Badge>
       )}
@@ -84,14 +84,14 @@ export function BuffList({ buffs, icons }: {
                 </WrapItem>
                 {buff.seconds > 0 && buff.seconds < 9999 && (
                   <WrapItem>
-                    <Text fontSize="0.6rem" color="gray.600">
+                    <Text fontSize="0.65rem" color="gray.500">
                       {secondsText(buff.seconds, lang)}
                     </Text>
                   </WrapItem>
                 )}
                 {buff.maxStack > 1 && buff.maxStack < 99 && (
                   <WrapItem>
-                    <Text fontSize="0.6rem" color="gray.600">
+                    <Text fontSize="0.65rem" color="gray.500">
                       {t('maxStack', { n: buff.maxStack })}
                     </Text>
                   </WrapItem>
@@ -141,11 +141,11 @@ function OpRow({ op, level, period, data, icons, landings = 1, states }: {
   const shown = detail.slice(0, 3);
   return (
     <Flex gap={2} align="start" wrap="wrap">
-      {op.then && <Text fontSize="0.6rem" color="gray.500" mt={0.5}>{t('thenStep')}</Text>}
+      {op.then && <Text fontSize="0.65rem" color="gray.500" mt={0.5}>{t('thenStep')}</Text>}
       {op.icon
         ? <GameIcon manifest={icons} group="buff" name={op.icon} size={4} mt={0.5} />
         : <Box w={4} />}
-      <Badge fontSize="0.55rem" colorScheme={scheme} mt={0.5}>
+      <Badge fontSize="0.65rem" colorScheme={scheme} mt={0.5}>
         {labelOf(OP_LABEL, op.op, lang)}
       </Badge>
       {op.op === 'USE_TRIGGER_SKILL' && states?.trigger && (
@@ -197,8 +197,8 @@ function OpRow({ op, level, period, data, icons, landings = 1, states }: {
         </Text>
       ) : null}
       {stacking && <Text fontSize="0.65rem" color="purple.200">{stacking}</Text>}
-      {where && <Text fontSize="0.65rem" color="gray.600">{where}</Text>}
-      {op.perBattle ? <Text fontSize="0.6rem" color="gray.600">{t('perBattle', { n: op.perBattle })}</Text> : null}
+      {where && <Text fontSize="0.65rem" color="gray.500">{where}</Text>}
+      {op.perBattle ? <Text fontSize="0.65rem" color="gray.500">{t('perBattle', { n: op.perBattle })}</Text> : null}
     </Flex>
   );
 }
@@ -243,11 +243,11 @@ function Behaviour({ behaviour, level, period, data, icons, states }: {
       {(stats ?? []).map((stat, i) => (
         <Flex key={i} gap={2} align="baseline" wrap="wrap">
           <Box w={4} />
-          <Badge fontSize="0.55rem" colorScheme="green">
+          <Badge fontSize="0.65rem" colorScheme="green">
             {labelOf(STAT_LABEL, stat.stat, lang)} {statAmount(stat)}
           </Badge>
           {stat.condition && (
-            <Text fontSize="0.65rem" color="gray.600">
+            <Text fontSize="0.65rem" color="gray.500">
               {labelOf(SETUP_CONDITION_LABEL, stat.condition, lang)}
             </Text>
           )}
@@ -281,21 +281,21 @@ function Behaviour({ behaviour, level, period, data, icons, states }: {
             )}
             {trigger.check && (
               <WrapItem>
-                <Text fontSize="0.6rem" color="gray.600">
+                <Text fontSize="0.65rem" color="gray.500">
                   {labelOf(TARGET_LABEL, trigger.check, lang)}
                 </Text>
               </WrapItem>
             )}
             {trigger.cooldown > 0 && (
               <WrapItem>
-                <Text fontSize="0.6rem" color="gray.600">
+                <Text fontSize="0.65rem" color="gray.500">
                   {t('cooldown', { n: trigger.cooldown })}
                 </Text>
               </WrapItem>
             )}
             {trigger.limit > 0 && (
               <WrapItem>
-                <Text fontSize="0.6rem" color="gray.600">
+                <Text fontSize="0.65rem" color="gray.500">
                   {t('perBattle', { n: trigger.limit })}
                 </Text>
               </WrapItem>
@@ -351,39 +351,39 @@ export function SkillRow({ skill, data, icons, label, owner, states, facts }: {
           </WrapItem>
           {label && !label.startsWith(dataText(lang, skill.name, skill.nameEn)) && (
             <WrapItem>
-              <Text fontSize="0.6rem" color="gray.600">{dataText(lang, skill.name, skill.nameEn)}</Text>
+              <Text fontSize="0.65rem" color="gray.500">{dataText(lang, skill.name, skill.nameEn)}</Text>
             </WrapItem>
           )}
           <WrapItem>
-            <Badge fontSize="0.6rem">{SKILL_CATEGORY_LABEL[skill.categorize]?.[lang]}</Badge>
+            <Badge fontSize="0.65rem">{SKILL_CATEGORY_LABEL[skill.categorize]?.[lang]}</Badge>
           </WrapItem>
           {deliveries(skill).map((d) => (
             <WrapItem key={d}><DeliveryBadge delivery={d} /></WrapItem>
           ))}
           {timing?.seconds != null && (
             <WrapItem>
-              <Badge fontSize="0.6rem" colorScheme="blue" textTransform="none" title={t('timingUseHint')}>
+              <Badge fontSize="0.65rem" colorScheme="blue" textTransform="none" title={t('timingUseHint')}>
                 {t('timingUse', { s: timing.seconds })}
               </Badge>
             </WrapItem>
           )}
           {timing?.hits?.length ? (
             <WrapItem>
-              <Badge fontSize="0.6rem" colorScheme="teal" textTransform="none" title={t('timingHitHint')}>
+              <Badge fontSize="0.65rem" colorScheme="teal" textTransform="none" whiteSpace="normal" title={t('timingHitHint')}>
                 {t('timingHit', { s: hitText(timing.hits) })}
               </Badge>
             </WrapItem>
           ) : null}
           {timing?.cooldown != null && (
             <WrapItem>
-              <Badge fontSize="0.6rem" colorScheme="purple" textTransform="none">
+              <Badge fontSize="0.65rem" colorScheme="purple" textTransform="none">
                 {t('timingDelay', { s: timing.cooldown })}
               </Badge>
             </WrapItem>
           )}
           {owner && hasArea(skill.behaviour) && (
             <WrapItem>
-              <Badge as={NextLink} href={`/field?unit=${owner}&skill=${skill.id}#aoe`} fontSize="0.6rem"
+              <Badge as={NextLink} href={`/field?unit=${owner}&skill=${skill.id}#aoe`} fontSize="0.65rem"
                 colorScheme="red" textTransform="none" title={t('aoeLinkHint')}>
                 {t('aoeLink')}
               </Badge>
@@ -391,13 +391,13 @@ export function SkillRow({ skill, data, icons, label, owner, states, facts }: {
           )}
           {skill.openStar > 1 && (
             <WrapItem>
-              <Badge fontSize="0.6rem" colorScheme="accent">{skill.openStar}★</Badge>
+              <Badge fontSize="0.65rem" colorScheme="accent">{skill.openStar}★</Badge>
             </WrapItem>
           )}
           {skill.levelable && (
             <WrapItem maxW="100%">
               <Flex gap={1} wrap="wrap" align="center">
-                <Text fontSize="0.65rem" color="gray.600">{t('skillLevel')}</Text>
+                <Text fontSize="0.65rem" color="gray.500">{t('skillLevel')}</Text>
                 {descs.map((_d, i) => (
                   <Box key={i} as="button" onClick={() => setLevel(i + 1)} px={1.5}
                     fontSize="0.65rem" borderWidth="1px" borderRadius="sm"
@@ -456,7 +456,7 @@ function DeliveryBadge({ delivery }: { delivery: Delivery }) {
   const t = useT();
   const d = DELIVERY[delivery];
   return (
-    <Badge fontSize="0.55rem" variant="outline" colorScheme={d.scheme} textTransform="none"
+    <Badge fontSize="0.65rem" variant="outline" colorScheme={d.scheme} textTransform="none"
       title={t(d.hint)} mr={1.5} verticalAlign="baseline">
       {t(d.label)}
     </Badge>
@@ -604,7 +604,7 @@ export function PatternRotation({ patterns, skillOf, data, icons, title, states 
           return (
             <Box key={`${key}-${i}`} opacity={dead ? 0.45 : 1}>
               <Wrap spacing={2} align="baseline" mb={1}>
-                <WrapItem><Badge fontSize="0.6rem">{t(ROTATION_LABEL[key])}</Badge></WrapItem>
+                <WrapItem><Badge fontSize="0.65rem">{t(ROTATION_LABEL[key])}</Badge></WrapItem>
                 {key === 'start' && (
                   <WrapItem><Text fontSize="xs" color="gray.500">{t('rotationOnce')}</Text></WrapItem>
                 )}
@@ -617,7 +617,7 @@ export function PatternRotation({ patterns, skillOf, data, icons, title, states 
                 )}
                 {dead && (
                   <WrapItem>
-                    <Badge fontSize="0.55rem" colorScheme="red" title={t('rotationNeverHint')}>
+                    <Badge fontSize="0.65rem" colorScheme="red" title={t('rotationNeverHint')}>
                       {t('rotationNever')}
                     </Badge>
                   </WrapItem>
@@ -628,8 +628,8 @@ export function PatternRotation({ patterns, skillOf, data, icons, title, states 
                   </WrapItem>
                 )}
               </Wrap>
-              <Box overflowX="auto">
-                <HStack spacing={1} minW="max-content">
+              <Box>
+                <Flex gap={1} wrap="wrap" align="center">
                   {rot.steps.map((step, n) => {
                     const hit = skillOf(step);
                     const skill = hit?.skill;
@@ -650,7 +650,7 @@ export function PatternRotation({ patterns, skillOf, data, icons, title, states 
                     );
                     return (
                       <HStack key={n} spacing={1}>
-                        {n > 0 && <Text fontSize="xs" color="gray.600">→</Text>}
+                        {n > 0 && <Text fontSize="xs" color="gray.500">→</Text>}
                         {hit ? (
                           <Popover trigger="click" isLazy placement="bottom-start">
                             <PopoverTrigger>{chip}</PopoverTrigger>
@@ -668,7 +668,7 @@ export function PatternRotation({ patterns, skillOf, data, icons, title, states 
                       </HStack>
                     );
                   })}
-                </HStack>
+                </Flex>
               </Box>
             </Box>
           );
@@ -694,7 +694,7 @@ function hitText(hits: number[]): string {
 function TimingText({ timing }: { timing: SkillTiming }) {
   const t = useT();
   return (
-    <Text fontSize="0.6rem" color="blue.200" whiteSpace="nowrap">
+    <Text fontSize="0.65rem" color="blue.200" whiteSpace="nowrap">
       {timing.seconds != null && t('timingUse', { s: timing.seconds })}
       {timing.cooldown != null && ` · ${t('timingDelay', { s: timing.cooldown })}`}
     </Text>

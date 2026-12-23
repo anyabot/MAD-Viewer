@@ -219,11 +219,11 @@ function FarmContent() {
 
       <PlanInventory.Provider value={plans.have}>
       <Tabs variant="line" colorScheme="accent" isLazy>
-        <TabList borderColor="whiteAlpha.200" overflowX="auto">
+        <TabList borderColor="whiteAlpha.200" overflowX="auto" pb="2px">
           <Tab fontSize="sm" whiteSpace="nowrap">
             <HStack spacing={2}>
               <Text>{t('farmTabUnits')}</Text>
-              <Badge fontSize="0.6rem">
+              <Badge fontSize="0.65rem">
                 {Object.values(units).filter((u) => u.listed && !u.hidden).length}
                 {Object.values(units).some((u) => u.listed && u.hidden)
                   ? `/${Object.values(units).filter((u) => u.listed).length}` : ''}
@@ -234,7 +234,7 @@ function FarmContent() {
           <Tab fontSize="sm" whiteSpace="nowrap">
             <HStack spacing={2}>
               <Text>{t('farmTabClears')}</Text>
-              <Badge fontSize="0.6rem">{recorded}/{pool.length}</Badge>
+              <Badge fontSize="0.65rem">{recorded}/{pool.length}</Badge>
             </HStack>
           </Tab>
         </TabList>
@@ -603,11 +603,11 @@ function UnitRow({ row, growth, icons, leftover, lang, onOpen, open, onExpand }:
               {characterName(entry, lang)}
             </Text>
             {priority && (
-              <Badge fontSize="0.5rem" colorScheme="accent">{t('farmPriority')}</Badge>
+              <Badge fontSize="0.65rem" colorScheme="accent">{t('farmPriority')}</Badge>
             )}
           </HStack>
           <HStack spacing={2} fontSize="0.65rem" color="gray.500">
-            <Text fontFamily="mono" color={to > from ? 'accent.300' : 'gray.600'}>
+            <Text fontFamily="mono" color={to > from ? 'accent.300' : 'gray.500'}>
               {from === to ? `${from}★` : `${from}★→${to}★`}
             </Text>
             <Text fontFamily="mono">
@@ -630,7 +630,7 @@ function UnitRow({ row, growth, icons, leftover, lang, onOpen, open, onExpand }:
         )}
 
         <Box textAlign="right" flexShrink={0} minW="3.5rem">
-          <Text fontSize="0.6rem" color="gray.500" textTransform="uppercase"
+          <Text fontSize="0.65rem" color="gray.500" textTransform="uppercase"
             letterSpacing="0.08em">{t('planShort')}</Text>
           <Text fontSize="sm" fontFamily="mono"
             color={materials ? 'gray.200' : 'green.300'}>
@@ -672,7 +672,7 @@ function UnitRow({ row, growth, icons, leftover, lang, onOpen, open, onExpand }:
             <MaterialNeeds bill={bill} growth={growth} icons={icons} lang={lang}
               inventory={priority ? inventory : leftover} size={6} />
           ) : (
-            <Text fontSize="xs" color="gray.600">{t('planNothingOwed')}</Text>
+            <Text fontSize="xs" color="gray.500">{t('planNothingOwed')}</Text>
           )}
         </Box>
       )}
@@ -722,7 +722,7 @@ function Clears({ data, pool }: { data: StageData; pool: StageEntry[] }) {
                     </Text>
                     <Text fontSize="xs" fontFamily="mono"
                       color={done === stages.length ? 'green.300'
-                        : done ? 'accent.200' : 'gray.600'}>
+                        : done ? 'accent.200' : 'gray.500'}>
                       {done}/{stages.length}
                     </Text>
                   </Flex>
@@ -754,7 +754,7 @@ function Clears({ data, pool }: { data: StageData; pool: StageEntry[] }) {
                               {stageName(data, stage, lang)}
                             </Text>
                             {stage.stamina != null && (
-                              <Text fontSize="0.6rem" color="gray.600" whiteSpace="nowrap">
+                              <Text fontSize="0.65rem" color="gray.500" whiteSpace="nowrap">
                                 {t('farmStamina', { n: stage.stamina })}
                               </Text>
                             )}
@@ -1079,13 +1079,13 @@ function NeedRow({ row, growth, stages, icons, lang }: {
         <Stat label={t('farmNeed')} value={need.required} />
         {held ? (
           <Box textAlign="right">
-            <Text fontSize="0.6rem" color="gray.600">{t('farmHave')}</Text>
+            <Text fontSize="0.65rem" color="gray.500">{t('farmHave')}</Text>
             <Stepper value={inventory[held] ?? 0} onChange={(v) => setInventory(held, v)}>
               <AmountField value={inventory[held] ?? 0} min={0} max={999_999_999}
                 width="5rem" onChange={(v) => setInventory(held, v)} />
             </Stepper>
             {fromBoxes > 0 && (
-              <Text fontSize="0.6rem" color="purple.300">{t('farmFromBoxes', { n: fromBoxes.toLocaleString() })}</Text>
+              <Text fontSize="0.65rem" color="purple.300">{t('farmFromBoxes', { n: fromBoxes.toLocaleString() })}</Text>
             )}
           </Box>
         ) : (
@@ -1096,7 +1096,7 @@ function NeedRow({ row, growth, stages, icons, lang }: {
       </Flex>
 
       {missing ? (
-        <Text fontSize="xs" color="gray.600" mt={1}>{t('farmNoItemRow')}</Text>
+        <Text fontSize="xs" color="gray.500" mt={1}>{t('farmNoItemRow')}</Text>
       ) : need.short > 0 && (
         <Box mt={1.5} pt={1.5} borderTopWidth="1px" borderColor="whiteAlpha.100">
           {row.best ? (
@@ -1111,7 +1111,7 @@ function NeedRow({ row, growth, stages, icons, lang }: {
                 {t('farmShowAllSources')} ({row.sources.length})
               </Box>
               {row.locked > 0 && (
-                <Text fontSize="0.65rem" color="gray.600">
+                <Text fontSize="0.65rem" color="gray.500">
                   {t('farmLocked', { n: row.locked })}
                 </Text>
               )}
@@ -1136,7 +1136,7 @@ function Stat({ label, value, muted, color }: {
 }) {
   return (
     <Box textAlign="right" minW="4.5rem">
-      <Text fontSize="0.6rem" color="gray.600">{label}</Text>
+      <Text fontSize="0.65rem" color="gray.500">{label}</Text>
       <Text fontFamily="mono" fontSize="sm"
         color={color ?? (muted ? 'gray.400' : 'gray.100')}>
         {value.toLocaleString()}
@@ -1157,7 +1157,7 @@ function SourceLine({ source, stages, icons, lang, best }: {
   const spend = source.entry ? stages.drops[source.entry.ref] : null;
   return (
     <Flex align="center" gap={2} wrap="wrap" opacity={source.open ? 1 : 0.45}>
-      {best && <Badge fontSize="0.55rem" colorScheme="accent">{t('farmBestRoute')}</Badge>}
+      {best && <Badge fontSize="0.65rem" colorScheme="accent">{t('farmBestRoute')}</Badge>}
       <Text as={NextLink} fontSize="xs" _hover={{ color: 'accent.300' }}
         href={`/stage?id=${source.stage.id}`}>
         {stageName(stages, source.stage, lang)}

@@ -32,7 +32,7 @@ export function PlannerTutorial() {
       <ModalContent bg="gray.900" borderWidth="1px" borderColor="accent.500"
         mx={{ base: 3, md: 6 }}>
         <ModalHeader pb={1}>
-          <Text fontSize="0.6rem" color="accent.400" textTransform="uppercase"
+          <Text fontSize="0.65rem" color="accent.400" textTransform="uppercase"
             letterSpacing="0.14em" fontWeight="800">
             {t('tutStep', { n: step + 1, total: STEPS.length })}
           </Text>

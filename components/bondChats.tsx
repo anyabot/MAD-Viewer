@@ -44,10 +44,10 @@ export function BondChats({ code, chats, refs, chars, icons, skinKeys }: {
           <AccordionItem key={chat.id} borderColor="whiteAlpha.200">
             <AccordionButton px={2} py={3} _hover={{ bg: 'whiteAlpha.50' }}>
               <HStack flex="1" spacing={2} wrap="wrap" textAlign="left" minW={0}>
-                <Badge colorScheme="pink" fontSize="0.6rem">{t('bondLevel', { n: chat.level })}</Badge>
+                <Badge colorScheme="pink" fontSize="0.65rem">{t('bondLevel', { n: chat.level })}</Badge>
                 <Text fontWeight="bold" fontSize="sm">{gameText(chat.name, gameLang)}</Text>
                 {chat.scene && (
-                  <Badge colorScheme={KIND_COLOR[chat.scene.kind]} fontSize="0.6rem">
+                  <Badge colorScheme={KIND_COLOR[chat.scene.kind]} fontSize="0.65rem">
                     {KIND_LABEL[chat.scene.kind][lang]}
                   </Badge>
                 )}
@@ -250,7 +250,7 @@ function SceneCard({ code, scene, icons, skinKeys }: {
       } : {})}>
       <GameIcon manifest={icons} group="skin" name={scene.thumb} size={12} borderRadius="sm" />
       <Box minW={0}>
-        <Badge colorScheme={KIND_COLOR[scene.kind]} fontSize="0.55rem">{KIND_LABEL[scene.kind][lang]}</Badge>
+        <Badge colorScheme={KIND_COLOR[scene.kind]} fontSize="0.65rem">{KIND_LABEL[scene.kind][lang]}</Badge>
         <Text fontSize="sm" fontWeight="semibold" noOfLines={1}>{gameText(scene.name, gameLang)}</Text>
         {playable && <Text fontSize="2xs" color="accent.300">{t('bondOpenScene')} →</Text>}
       </Box>

@@ -212,7 +212,7 @@ function ResultRow({ kit, skills, data, icons, skins, selection, lang }: {
             <GameIcon manifest={icons} group="ui" names={typeIcons(role)} size={4}
               title={typeLabel(role, lang)} reserve={false} />
             {roster
-              ? <Badge colorScheme={roster.scheme} fontSize="0.55rem">{roster.label}</Badge>
+              ? <Badge colorScheme={roster.scheme} fontSize="0.65rem">{roster.label}</Badge>
               : <StarRating manifest={icons} star={entry.defaultStar ?? 0} size={3} />}
           </HStack>
         </VStack>
@@ -253,17 +253,17 @@ function SkillResult({ kitSkill, ctx, data, icons, selection, showSlot, lang }: 
         </WrapItem>
         {showSlot && (
           <WrapItem>
-            <Text fontFamily="mono" fontSize="0.6rem" color="gray.600">
+            <Text fontFamily="mono" fontSize="0.65rem" color="gray.500">
               {text(lang, 'skillSlot', { n: skill.skillType })}
             </Text>
           </WrapItem>
         )}
         <WrapItem>
-          <Badge fontSize="0.55rem">{SKILL_CATEGORY_LABEL[skill.categorize]?.[lang]}</Badge>
+          <Badge fontSize="0.65rem">{SKILL_CATEGORY_LABEL[skill.categorize]?.[lang]}</Badge>
         </WrapItem>
         {skill.openStar > 1 && (
           <WrapItem>
-            <Badge fontSize="0.55rem" colorScheme="accent">{skill.openStar}★</Badge>
+            <Badge fontSize="0.65rem" colorScheme="accent">{skill.openStar}★</Badge>
           </WrapItem>
         )}
       </Wrap>
@@ -273,7 +273,7 @@ function SkillResult({ kitSkill, ctx, data, icons, selection, showSlot, lang }: 
           <Text fontSize="0.65rem" color="gray.500">{groupSummary(group, lang)}</Text>
           <Wrap spacing={2} mt={0.5}>
             {group.ops.map((op, j) => (
-              <WrapItem key={j}>
+              <WrapItem key={j} maxW="100%">
                 <OpChip op={op} ctx={ctx} data={data} icons={icons} lang={lang} />
               </WrapItem>
             ))}
@@ -285,7 +285,7 @@ function SkillResult({ kitSkill, ctx, data, icons, selection, showSlot, lang }: 
         <Wrap spacing={2} mt={1}>
           {grants.map((grant, i) => (
             <WrapItem key={i}>
-              <Badge fontSize="0.55rem" colorScheme="green">
+              <Badge fontSize="0.65rem" colorScheme="green">
                 {labelOf(STAT_LABEL, grant.stat, lang)} {statAmount(grant)}
               </Badge>
             </WrapItem>
@@ -332,9 +332,9 @@ function OpChip({ op, ctx, data, icons, lang }: {
       ? text(lang, 'onSide', { side: labelOf(SIDE_LABEL, op.applyTo, lang) }) : '',
   ].filter(Boolean).join(' · ');
   return (
-    <HStack spacing={1.5} align="center">
+    <Flex wrap="wrap" columnGap={1.5} rowGap={0.5} align="center" minW={0}>
       {op.icon && <GameIcon manifest={icons} group="buff" name={op.icon} size={4} />}
-      <Badge fontSize="0.55rem" colorScheme={scheme}>{opLabel(op, ctx, lang)}</Badge>
+      <Badge fontSize="0.65rem" colorScheme={scheme}>{opLabel(op, ctx, lang)}</Badge>
       {op.name && <GameText text={lang === 'ja' ? dataText(lang, op.name, op.nameEn) : lang === 'zh' ? dataText(lang, op.name, op.nameEn) : op.name} bold />}
       <StateBadges categorize={op.categorize} dispellable={op.dispellable} />
       {scale && <Text fontSize="0.65rem" color="gray.400">{scale}</Text>}
@@ -343,8 +343,8 @@ function OpChip({ op, ctx, data, icons, lang }: {
           <GameText text={gateSummary(op.gate, data, lang)} />
         </Text>
       )}
-      {where && <Text fontSize="0.65rem" color="gray.600">{where}</Text>}
-    </HStack>
+      {where && <Text fontSize="0.65rem" color="gray.500">{where}</Text>}
+    </Flex>
   );
 }
 

@@ -16,7 +16,7 @@ import {
 } from '@/lib/timeline';
 
 const PX = 64;
-const GUTTER = 128;
+const MIN_GUTTER = 128;
 const LANE = 52;
 const TOP = 22;
 const SECONDS = [10, 20, 30, 45, 60, 90];
@@ -230,9 +230,12 @@ function castTitle(c: TimelineCast, skillName: (id: string) => string, L: Say): 
 function Chart({ lanes, seconds, name, skillName, L }: {
   lanes: TimelineLane[]; seconds: number; name: (code: string) => string; skillName: (id: string) => string; L: Say;
 }) {
-  const width = GUTTER + seconds * PX + 16;
+  // a CJK glyph is about as wide as the font size, a Latin one just over half
+  const textWidth = (s: string) => [...s].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 12 : 7), 0);
+  const gutter = Math.max(MIN_GUTTER, ...lanes.map((lane) => textWidth(name(lane.code)) + 12));
+  const width = gutter + seconds * PX + 16;
   const height = TOP + lanes.length * LANE + 4;
-  const x = (s: number) => GUTTER + s * PX;
+  const x = (s: number) => gutter + s * PX;
   const ticks = Array.from({ length: seconds + 1 }, (_, i) => i);
   return (
     <svg width={width} height={height} role="img" aria-label={L('Skill timeline', '스킬 타임라인', 'スキルタイムライン', '技能时间轴')}
@@ -249,7 +252,7 @@ function Chart({ lanes, seconds, name, skillName, L }: {
         const summons = lane.casts.filter((c) => c.summon);
         return (
           <g key={lane.code}>
-            <text x={4} y={y + 20} fill="#e6e9f0" fontSize={12}>{name(lane.code).slice(0, 16)}</text>
+            <text x={4} y={y + 20} fill="#e6e9f0" fontSize={12}>{name(lane.code)}</text>
             {own.map((c, k) => <CastBar key={k} c={c} x={x} y={y + 6} h={22} skillName={skillName} L={L} seconds={seconds} />)}
             {summons.map((c, k) => <CastBar key={`s${k}`} c={c} x={x} y={y + 32} h={10} skillName={skillName} L={L} seconds={seconds} />)}
           </g>

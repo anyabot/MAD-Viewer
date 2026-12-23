@@ -21,7 +21,7 @@ function useLineRules(): MarkupRule[] {
     )),
     replaceTag(/<bouten>([\s\S]*?)<\/bouten>/, (m, inner) => <Box as="span" style={EMPHASIS}>{inner(m[1])}</Box>),
     replaceTag(/<ruby=(?:"([^"]*)"|([^>]*))>([\s\S]*?)<\/ruby>/, (m, inner) => (
-      <ruby>{inner(m[3])}<Box as="rt" fontSize="0.6em" color="gray.400">{m[1] ?? m[2]}</Box></ruby>
+      <ruby>{inner(m[3])}<Box as="rt" fontSize="max(0.6em, 10.4px)" color="gray.400">{m[1] ?? m[2]}</Box></ruby>
     )),
   ], [lang]);
 }

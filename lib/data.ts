@@ -731,6 +731,12 @@ export function loadSdNpcIndex(): Promise<{ characters: Record<string, SdNpc> }>
   return fetchJson<{ characters: Record<string, SdNpc> }>('sd_npc.json');
 }
 
+export type NemesisIntroIndex = Record<string, string[]>;
+
+export function loadNemesisIntros(): Promise<NemesisIntroIndex> {
+  return fetchJson<NemesisIntroIndex>('nemesis_intro.json');
+}
+
 export function loadSdIndex(): Promise<SdIndex> {
   return fetchJson<SdIndex>('sd.json');
 }

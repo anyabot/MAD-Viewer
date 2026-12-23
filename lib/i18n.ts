@@ -698,7 +698,7 @@ export const UI = {
   hintNoTouchRegions: { en: 'no touch regions', ko: '터치 영역 없음', ja: 'タッチ範囲なし', zh: '无触摸区域' },
   sceneStart: { en: 'start', ko: '시작', ja: '開始', zh: '开始' },
 
-  optAnimationDefault: { en: '(animation default)', ko: '(애니메이션 기본값)', ja: '（アニメーションのデフォルト）', zh: '（动画默认）' },
+  optAnimationDefault: { en: '(animation default)', ko: '(애니메이션 기본값)', ja: '（アニメ既定）', zh: '（动画默认）' },
   optNone: { en: '(none)', ko: '(없음)', ja: '（なし）', zh: '（无）' },
   optVariation: { en: 'variation {n}', ko: '변형 {n}', ja: 'バリエーション {n}', zh: '变体 {n}' },
   optPlayOneOf: { en: 'play one of {n}', ko: '{n}개 중 재생', ja: '{n}個から1つ再生', zh: '从{n}个中播放一个' },

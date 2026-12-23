@@ -256,8 +256,8 @@ export function PartnerChip({ code, chars, icons, gameLang, pickup = false, rate
       <GameIcon manifest={icons} group="char" names={[entry?.iconPath, `Icon_${code}`]}
         size={pickup ? 7 : 6} borderRadius="full" />
       <Text fontSize="xs" fontWeight={pickup ? 'bold' : 'normal'}>{name}</Text>
-      {pickup && <Badge fontSize="0.55rem" colorScheme="accent">{t('eventsPickup')}</Badge>}
-      {rate != null && <Badge fontSize="0.6rem" colorScheme="green">+{rate}%</Badge>}
+      {pickup && <Badge fontSize="0.65rem" colorScheme="accent">{t('eventsPickup')}</Badge>}
+      {rate != null && <Badge fontSize="0.65rem" colorScheme="green">+{rate}%</Badge>}
     </HStack>
   );
 }
@@ -289,7 +289,7 @@ export function RewardSlot({ reward, refs, icons, gameLang, link = false }: {
   if (!entry) {
     return (
       <Center boxSize={10} borderRadius="md" bg="whiteAlpha.200" title={name} p={0.5}>
-        <Text fontSize="0.5rem" textAlign="center" lineHeight="1.1" noOfLines={3}>{name}</Text>
+        <Text fontSize="0.65rem" textAlign="center" lineHeight="1.1" noOfLines={3}>{name}</Text>
       </Center>
     );
   }
@@ -422,7 +422,7 @@ export function ExchangePanel({ exchange, refs, icons, gameLang, boxArt }: {
                               <RewardSlot key={k} reward={r} refs={refs} icons={icons} gameLang={gameLang} />
                             ))}
                           </HStack>
-                          <Badge fontSize="0.55rem" colorScheme={BOX_GRADE_COLOR[item.grade ?? ''] ?? 'gray'}>
+                          <Badge fontSize="0.65rem" colorScheme={BOX_GRADE_COLOR[item.grade ?? ''] ?? 'gray'}>
                             ×{item.count}
                           </Badge>
                         </VStack>

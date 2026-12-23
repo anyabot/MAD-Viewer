@@ -21,6 +21,19 @@ test.describe('/stages', () => {
   });
 });
 
+test('every Nemesis season page plays its boss intro', async ({ page, request }) => {
+  const stages: { group: string }[] = readData('stages.json').stages;
+  const seasons = [...new Set(stages.map((s) => s.group).filter((g) => g.startsWith('nemesis:')))];
+  expect(seasons).not.toEqual([]);
+  for (const season of seasons) {
+    await page.goto(`/stages/?group=${season}`);
+    const video = page.locator('video.mad-intro-video');
+    await expect(video, season).toBeVisible();
+    const file = await request.head((await video.getAttribute('src'))!);
+    expect(file.status(), season).toBe(200);
+  }
+});
+
 test.describe('/stage', () => {
   test('shows missions, drops and waves', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(`/stage/?id=${SAMPLE.stage.id}`);

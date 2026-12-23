@@ -108,7 +108,7 @@ function ItemContent() {
       <Seo title={name} noindex />
       <Flex align="center" gap={2} wrap="wrap" fontSize="sm">
         <Text as={NextLink} href="/items" color="accent.300">{t('navItems')}</Text>
-        <Text color="gray.600">/</Text>
+        <Text color="gray.500">/</Text>
         <Text color="gray.400">{name}</Text>
         <Box flex="1" />
       </Flex>
@@ -238,7 +238,7 @@ function ItemContent() {
                         <Text flex="1" noOfLines={1}>
                           {group2 ? `${groupLabel(stages, group2, lang)} · ` : ''}{stageName(stages, row.stage, lang)}
                         </Text>
-                        <Badge fontSize="0.55rem">{pick(CHANNEL_LABEL[row.channel], lang)}</Badge>
+                        <Badge fontSize="0.65rem">{pick(CHANNEL_LABEL[row.channel], lang)}</Badge>
                         <Text color="gray.400">
                           ×{amountText(row.amount)}{row.chance != null ? ` · ${(row.chance * 100).toFixed(1)}%` : ''}
                         </Text>
