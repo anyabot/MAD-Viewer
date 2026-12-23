@@ -222,6 +222,7 @@ export class SceneController {
       const tracks: any[] = state.tracks ?? [];
       for (let i = tracks.length - 1; i >= 1; i--) state.clearTrack(i);
       this.rig.skeleton.setToSetupPose();
+      this.rig.refresh();
     }
     this.reserved.clear();
   }

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { DesireCamera, flightOffset } from '@/components/skinViewer/desireCamera';
 import { createSceneClock } from '@/components/skinViewer/sceneClock';
-import { applyExpression, createScenePlayer, type Command } from '@/components/skinViewer/sceneRuntime';
+import { applyExpression, createScenePlayer, SceneController, type Command } from '@/components/skinViewer/sceneRuntime';
 
 const cmd = (cls: string, indent: number, fields: Record<string, string> = {}, extra: Partial<Command> = {}): Command =>
   ({ class: cls, line: null, inline: null, indent, fields, ...extra });
@@ -167,5 +167,14 @@ describe('photo camera', () => {
   it('flies from the middle to the target', () => {
     expect(flightOffset(0, [10, 20], 100)).toEqual([0, 0]);
     expect(flightOffset(1, [10, 20], 100)).toEqual([10, 20]);
+  });
+});
+
+describe('scene rig', () => {
+  it('redraws the rig after a pose reset', () => {
+    const calls: string[] = [];
+    const rig = { state: { tracks: [] }, skeleton: { setToSetupPose: () => calls.push('reset') }, refresh: () => calls.push('refresh') };
+    new SceneController(rig as any, createSceneClock(() => 1)).clearTrack(null, 0);
+    expect(calls).toEqual(['reset', 'refresh']);
   });
 });

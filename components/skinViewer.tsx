@@ -1712,6 +1712,8 @@ export default function SkinViewer({
     // Clear the previous clip's pose from bones this one does not key.
     spine.skeleton.setToSetupPose();
     spine.state.setAnimation(TRACK_BODY, bodyAnim, loop);
+    // A frame drawn between a pose reset and the next update crashes the renderer.
+    spine.update(0);
   }, [bodyAnim, loop, autoMode]);
 
   useEffect(() => {
@@ -1755,6 +1757,7 @@ export default function SkinViewer({
       if (faceAnim) spine.state.setAnimation(TRACK_FACE, faceAnim, true);
       if (overlayAnim) spine.state.setAnimation(TRACK_OVERLAY, overlayAnim, true);
     }
+    spine.update(0);
     fitCameraRef.current();
   }, [mode, phaseIdx]); // eslint-disable-line react-hooks/exhaustive-deps
 
