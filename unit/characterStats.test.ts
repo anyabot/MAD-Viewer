@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import type { CharacterData } from '@/lib/data';
+import { dropPlaceholderTiers, type CharacterData } from '@/lib/data';
 import {
   activeInfusion, colorRuns, computeStats, detailSummary, gateSummary, infusionNodes, infusionReach, opAmounts,
   rosterNote, roundStat, skillsAtGrade, statText,
@@ -24,6 +24,15 @@ describe('stat calculator', () => {
     const equipment = unit('CH0002').equipmentSlots!.map((type) => ({ type, tier: 1, level: 1 }));
     const rows = computeStats(unit('CH0002'), data, { level: 30, star: 2, love: 1, equipment });
     expect(rows.find((r) => r.stat === stat)!.total).toBe(want);
+  });
+
+  it('drops a gear tier only when it repeats the tier below on every slot', () => {
+    const tier = (n: number, value: number) => ({ tier: n, maxLevel: 10, options: [{ value }] });
+    const left = (a: number, b: number) => Object.values(dropPlaceholderTiers({ equipment: {
+      1: { tiers: [tier(1, 1), tier(2, a)] }, 2: { tiers: [tier(1, 1), tier(2, b)] },
+    } } as any).equipment).map((slot) => slot.tiers!.length);
+    expect(left(1, 1)).toEqual([1, 1]);
+    expect(left(2, 1)).toEqual([2, 2]);
   });
 
   it('a deep infusion node waits for its star and adds a rounded fraction of the base', () => {

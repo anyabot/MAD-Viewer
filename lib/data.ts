@@ -758,11 +758,14 @@ export function loadCharacters(): Promise<CharacterData> {
   return fetchJson<CharacterData>('characters.json').then(dropPlaceholderTiers);
 }
 
-// A tier whose options repeat the tier below is an unreleased placeholder (T6 in 1.11.6).
+// A tier that repeats the tier below on every slot is unreleased; an open tier can still repeat it on some slots.
 export function dropPlaceholderTiers(data: CharacterData): CharacterData {
-  for (const slot of Object.values(data.equipment ?? {})) {
-    if (!slot.tiers) continue;
-    slot.tiers = slot.tiers.filter((row, i, all) => !i || JSON.stringify(row.options) !== JSON.stringify(all[i - 1].options));
+  const slots = Object.values(data.equipment ?? {});
+  const open = new Set(slots.flatMap((slot) => (slot.tiers ?? [])
+    .filter((row, i, all) => !i || JSON.stringify(row.options) !== JSON.stringify(all[i - 1].options))
+    .map((row) => row.tier)));
+  for (const slot of slots) {
+    if (slot.tiers) slot.tiers = slot.tiers.filter((row) => open.has(row.tier));
   }
   return data;
 }
