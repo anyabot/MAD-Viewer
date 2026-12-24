@@ -28,6 +28,21 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-24',
+    title: { en: 'Story player: missing lines', ko: '스토리 플레이어: 누락된 대사', ja: 'ストーリープレイヤー：抜けていたセリフ', zh: '剧情播放器：缺失的台词' },
+    entries: [
+      {
+        kind: 'fix',
+        text: {
+          en: 'Stories play every line and movement: more than 500 lines, often the first one of a scene, were skipped.',
+          ko: '스토리의 모든 대사와 연출을 재생: 장면 첫 대사 등 500개 이상의 대사가 건너뛰어지던 문제 수정',
+          ja: 'ストーリーの全セリフと演出を再生：シーン冒頭など500以上のセリフが飛ばされていた問題を修正。',
+          zh: '剧情现可播放全部台词与演出：此前有500多句台词（常为场景首句）被跳过。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-23',
     title: { en: 'Ootakehime: skills and boss intro', ko: '대악희: 스킬과 등장 연출', ja: '大嶽姫：スキルと登場演出', zh: '大恶姬：技能与登场演出' },
     entries: [

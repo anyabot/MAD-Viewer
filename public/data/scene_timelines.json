@@ -21885,7 +21885,10 @@
       "mix": {
         "default": 0.2,
         "pairs": []
-      }
+      },
+      "bases": [
+        "lobby/00_base"
+      ]
     },
     "af_ch0035": {
       "story": {
@@ -41218,7 +41221,11 @@
       "mix": {
         "default": 0.2,
         "pairs": []
-      }
+      },
+      "bases": [
+        "basic/basic",
+        "basic/basic"
+      ]
     },
     "af_ch0071": {
       "story": {
@@ -68766,7 +68773,11 @@
             0.0
           ]
         ]
-      }
+      },
+      "bases": [
+        "lobby/00_base",
+        "lobby/00_after_base"
+      ]
     },
     "ds_ch0035": {
       "story": {
@@ -74930,7 +74941,11 @@
             0.1
           ]
         ]
-      }
+      },
+      "bases": [
+        "lobby/00_base",
+        "lobby/00_after_base"
+      ]
     },
     "ds_ch0042": {
       "story": {
@@ -96774,7 +96789,11 @@
       "mix": {
         "default": 0.2,
         "pairs": []
-      }
+      },
+      "bases": [
+        "30_overlay/30_dust",
+        "30_overlay/30_dust"
+      ]
     },
     "ds_ch0072": {
       "story": {

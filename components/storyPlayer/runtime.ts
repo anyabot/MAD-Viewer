@@ -1,6 +1,6 @@
 import type { StoryCommand, StoryScript, StoryScriptIndex } from '@/lib/data';
 import { gameText, type GameLang } from '@/lib/gameText';
-import { pauseBgm, playBgm, playSfx, stopBgm, stopSfx, type SceneAudioIndex } from '@/lib/sceneAudio';
+import { filterBgm, pauseBgm, playBgm, playSfx, stopBgm, stopSfx, type SceneAudioIndex } from '@/lib/sceneAudio';
 import { holds, type Vars } from '@/components/skinViewer/interactions';
 import { applyExpression } from '@/components/skinViewer/sceneRuntime';
 import { depthScale, sceneToWorld, worldToScene, type DrawShape, type StoryActor, type StoryStage, type Transition } from './stage';
@@ -37,10 +37,10 @@ const PING_PONG: Record<string, { power: number; count: number; duration: number
   CharacterJumpCommand: { power: 5, count: 1, duration: 0.3 },
   CharacterGreetingCommand: { power: -6, count: 1, duration: 0.7 },
 };
-// Game UI and flow switches with nothing to draw: the skip button, input lock, chapter-end prompt, UI panels.
+// Nothing to draw: the skip button, input lock, chapter-end prompt, UI panels, and `SpawnBokeh`, whose built-in-pipeline image effect never runs in the game's URP.
 const SILENT = new Set(['Label', 'NaniSummary', 'TitleCommand', 'Skip', 'ProcessInput', 'Group',
   'ParametrizeGeneric', 'CharacterStyleOnCommand', 'CharacterStyleOffCommand',
-  'ContinueCommand', 'HideUI', 'ShowUI', 'UsingScopeCommand']);
+  'ContinueCommand', 'SpawnBokeh', 'HideUI', 'ShowUI', 'UsingScopeCommand']);
 const COLORS: Record<string, number> = { white: 0xffffff, black: 0x000000, red: 0xff0000, gray: 0x808080, grey: 0x808080 };
 
 const flag = (value: string | undefined, fallback: boolean): boolean =>
@@ -96,6 +96,8 @@ export class StoryRuntime {
   private choices: { text: string; goto?: string; body?: [number, number] }[] = [];
   readonly unsupported = new Map<string, number>();
   private stopped = false;
+  private finished = false;
+  private returns: number[] = [];
   private track: string | null = null;
   private trackVolume = 1;
   private vars: Vars = {};
@@ -116,6 +118,7 @@ export class StoryRuntime {
 
   stop(): void {
     this.stopped = true;
+    filterBgm(0);
     stopBgm(0);
     stopSfx(null);
   }
@@ -131,6 +134,8 @@ export class StoryRuntime {
       await this.walk(at + 1, end);
     }
     await Promise.all(this.pending);
+    this.finished = true;
+    filterBgm(0, 1);
     for (const loop of this.loops.values()) loop.active = false;
     this.ui.hidePrinter();
     if (!this.keepMusic) stopBgm(1);
@@ -146,7 +151,11 @@ export class StoryRuntime {
     const { commands } = this.script;
     const base = commands[at].indent ?? 0;
     let end = at + 1;
-    while (end < commands.length && (commands[end].indent ?? 0) > base) end += 1;
+    // A label is a line, not a command, so it never ends a block: indented lines under it still belong to the block above.
+    for (let i = end; i < commands.length; i += 1) {
+      if ((commands[i].indent ?? 0) > base) end = i + 1;
+      else if (commands[i].class !== 'Label') break;
+    }
     return end;
   }
 
@@ -164,7 +173,7 @@ export class StoryRuntime {
   private async walk(from: number, to: number): Promise<number | null> {
     const { commands } = this.script;
     let i = from;
-    while (i < to && !this.stopped) {
+    while (i < to && !this.stopped && !this.finished) {
       const c = commands[i];
       const end = this.bodyEnd(i);
       let next: number;
@@ -187,13 +196,32 @@ export class StoryRuntime {
         next = end;
       } else if (c.class === 'LoopCommand') {
         next = (await this.loop(c, i, end)) ?? end;
+      } else if (c.class === 'Await') {
+        next = (await this.together(i, end)) ?? end;
+      } else if (c.class === 'Delay') {
+        void this.delayed(num(c.fields.Seconds, 0), i + 1, end);
+        next = end;
       } else {
-        next = (await this.step(c, i)) ?? end;
+        next = (await this.step(c, i)) ?? i + 1;
       }
       if (next < from || next > to) return next;
       i = next;
     }
     return null;
+  }
+
+  // `Await` starts every direct child at once and goes on when all have finished; a child's own `Wait:false` work is not waited for.
+  private async together(at: number, end: number): Promise<number | null> {
+    const children: Promise<number | null>[] = [];
+    for (let i = at + 1; i < end; i = this.bodyEnd(i)) children.push(this.walk(i, this.bodyEnd(i)));
+    const jumps = await Promise.all(children);
+    return jumps.find((jump) => jump != null && (jump < at || jump > end)) ?? null;
+  }
+
+  // `Delay` lets the script go on and plays its body later; the end of the script drops what has not started.
+  private async delayed(seconds: number, from: number, to: number): Promise<void> {
+    await this.stage.tween(seconds, undefined, () => {});
+    await this.walk(from, to);
   }
 
   // LoopCommand: `Wait` runs the body Count times in place; otherwise it repeats in the background until `Active:false` with its Id.
@@ -246,6 +274,12 @@ export class StoryRuntime {
         const target = this.labelIndex(f.Path ?? '');
         return target ?? this.script.commands.length;
       }
+      case 'Gosub': {
+        const target = this.labelIndex(f.Path ?? '');
+        if (target == null) { this.miss(`label ${f.Path}`); return null; }
+        this.returns.push(at + 1);
+        return target;
+      }
       case 'Stop': {
         if (!this.choices.length) return null;
         const options = this.choices;
@@ -259,8 +293,9 @@ export class StoryRuntime {
         }
         return at + 1;
       }
-      case 'End':
       case 'Return':
+        return this.returns.pop() ?? this.script.commands.length;
+      case 'End':
         return this.script.commands.length;
       case 'ClearChoiceHandler':
         this.choices = [];
@@ -281,10 +316,6 @@ export class StoryRuntime {
       case 'DesireWaitCommand':
         if (f.Animation || f.Track || !f.WaitMode) this.miss('DesireWaitCommand animation cycle');
         await this.stage.tween(num(f.WaitMode, 0), undefined, () => {});
-        return null;
-      case 'Await':
-        await Promise.all(this.pending);
-        this.pending = [];
         return null;
       case 'PrintText':
         await this.print(c, at);
@@ -395,6 +426,9 @@ export class StoryRuntime {
       case 'CharacterAppearDestinationCommand':
         await this.hold(this.move(c), wait);
         return null;
+      case 'CharacterPathMoveCommand':
+        await this.hold(this.pathMove(c), wait);
+        return null;
       case 'CharacterAppearToLeftCommand':
       case 'CharacterAppearToRightCommand':
         await this.hold(this.appear(c, c.class.includes('Left') ? 1 : -1), wait);
@@ -484,6 +518,12 @@ export class StoryRuntime {
         this.track = null;
         stopBgm(fade);
         await this.hold(this.stage.tween(fade, undefined, () => {}), wait);
+        return null;
+      }
+      case 'BgmFilterCommand': {
+        const duration = num(f.Duration, 0);
+        filterBgm(f.FilterTypeName === 'Clear' ? 0 : num(f.To, 0), duration, f.From ? num(f.From, 0) : undefined);
+        await this.hold(this.stage.tween(duration, undefined, () => {}), wait);
         return null;
       }
       case 'PlaySfx': {
@@ -748,6 +788,33 @@ export class StoryRuntime {
     const restore = appearing || (flag(f.Visible, false) && actor.alpha < 1);
     const owned = await this.tweenActor(actor, { pos: to, alpha: !show ? 0 : restore ? 1 : undefined }, num(f.Duration, DEFAULT_DURATION), f.EasingTypeName);
     if (!show && owned.alpha) { actor.visible = false; actor.apply(); }
+  }
+
+  // `Points` are x,y (scene percent) and z triples; the actor runs through all of them at an even rate per segment.
+  private async pathMove(c: StoryCommand): Promise<void> {
+    const f = c.fields;
+    const [id, appearance] = actorId(f.IdAndAppearance);
+    const actor = this.actor(id);
+    await actor.ready;
+    if (appearance) actor.setFace(appearance);
+    if (f.LookDirection) actor.look = lookOf(f.LookDirection);
+    actor.apply();
+    const values = parts(f.Points);
+    const path = [{ ...actor.pos }];
+    for (let i = 0; i + 2 < values.length; i += 3) {
+      const now = worldToScene(path[path.length - 1].x, path[path.length - 1].y);
+      path.push({ ...sceneToWorld(values[i] ?? now.x, values[i + 1] ?? now.y), z: values[i + 2] ?? path[path.length - 1].z });
+    }
+    if (path.length < 2) return;
+    const owners = this.owners.get(actor) ?? { pos: 0, alpha: 0, rotation: 0, tint: 0 };
+    this.owners.set(actor, owners);
+    const mine = ++owners.pos;
+    await this.stage.tween(num(f.Duration, DEFAULT_DURATION), 'Linear', (t) => {
+      if (owners.pos !== mine) return;
+      const at = (axis: 'x' | 'y' | 'z') => pathValue(path.map((p) => p[axis]), t * (path.length - 1));
+      actor.pos = { x: at('x'), y: at('y'), z: at('z') };
+      actor.apply();
+    });
   }
 
   // CharacterMoveSequenceCommand: each step tweens the named scene-percent components from the base position, in order.
@@ -1185,6 +1252,21 @@ export class StoryRuntime {
       stage.applyCamera();
     });
   }
+}
+
+// `CharacterPathMoveCommand.Sample`: a monotone cubic through the points, straight at both ends, never past a segment's own ends.
+export function pathValue(points: number[], progress: number): number {
+  const last = points.length - 2;
+  const i = Math.min(Math.max(Math.floor(progress), 0), last);
+  const t = progress - i;
+  const slope = (k: number) => points[k + 1] - points[k];
+  const tangent = (l: number, r: number) => (l * r > 0 ? (2 * l * r) / (l + r) : 0);
+  const [a, b, d] = [points[i], points[i + 1], slope(i)];
+  const start = i === 0 ? d : tangent(slope(i - 1), d);
+  const finish = i === last ? d : tangent(d, slope(i + 1));
+  const [t2, t3] = [t * t, t * t * t];
+  const value = (2 * t3 - 3 * t2 + 1) * a + (t3 - 2 * t2 + t) * start + (3 * t2 - 2 * t3) * b + (t3 - t2) * finish;
+  return Math.min(Math.max(value, Math.min(a, b)), Math.max(a, b));
 }
 
 // Resource names resolve without case (`shock` is the `Shock` effect).

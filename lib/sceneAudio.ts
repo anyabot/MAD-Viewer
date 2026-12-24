@@ -1,7 +1,7 @@
 // Character dialogue stays independent in `voice.ts`, so muting one channel
 // does not mute the other.
 import { fetchFirst, playFrom, sceneAudioClipUrls } from '@/lib/cdn';
-import { busAudio, levelOf, setLevel } from '@/lib/audioBus';
+import { OPEN_HZ, busAudio, levelOf, setLevel, setLowpass } from '@/lib/audioBus';
 
 export type BgmTrack = {
   id: string;
@@ -220,6 +220,15 @@ function detach(player: HTMLAudioElement) {
   player.pause();
   player.removeAttribute('src');
   player.load();
+}
+
+// `BgmFilterCommand` strength, 0 (open) to 1 (10 Hz), falls evenly in pitch.
+const cutoff = (strength: number) => OPEN_HZ * (10 / OPEN_HZ) ** Math.min(1, Math.max(0, strength));
+
+export function filterBgm(strength: number, seconds = 0, from?: number): void {
+  if (!music && strength <= 0) return;
+  music ??= busAudio('music');
+  void setLowpass(music, cutoff(strength), seconds / effectRate, from == null ? undefined : cutoff(from));
 }
 
 // `PlayBgm Pause:true`: the track fades out and holds its position.

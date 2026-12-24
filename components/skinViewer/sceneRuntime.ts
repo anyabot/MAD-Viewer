@@ -99,6 +99,8 @@ export type SceneRig = {
   show(): void;
   // `AnimationState.TimeScale`, on top of the viewer's own speed.
   timeScale?(scale: number): void;
+  // The prefab's first-phase base clip.
+  base?(): string | null;
 };
 
 // `SkeletonCharacterAnimation`: scene source tracks sit one above Spine track 0.
@@ -139,6 +141,18 @@ export class SceneController {
       entry.listener = { interrupt: fire, end: fire };
     }
     set.add(run);
+  }
+
+  // `Initialize`: `ApplyBase` loops the base clip on Spine track 0, `ClearAll` empties only the tracks above it.
+  reset(): void {
+    const { state, skeleton } = this.rig;
+    const tracks: any[] = state.tracks ?? [];
+    for (let i = tracks.length - 1; i >= 0; i--) state.clearTrack(i);
+    skeleton.setToSetupPose();
+    const base = this.rig.base?.() ?? null;
+    if (base && this.rig.has(base)) state.setAnimation(0, base, true).mixDuration = 0;
+    this.reserved.clear();
+    this.rig.refresh();
   }
 
   private setSourceTrack(source: number, clip: string, loop: boolean, mix: number | null): any {
@@ -222,6 +236,7 @@ export class SceneController {
       const tracks: any[] = state.tracks ?? [];
       for (let i = tracks.length - 1; i >= 1; i--) state.clearTrack(i);
       this.rig.skeleton.setToSetupPose();
+      this.rig.refresh();
     }
     this.reserved.clear();
   }
@@ -743,7 +758,7 @@ type TriggerStateValue = typeof TriggerState[keyof typeof TriggerState];
 class TriggerCommand implements Impl {
   state: TriggerStateValue = TriggerState.NonRegistered;
 
-  private returningToSelf = false;
+  returningToSelf = false;
 
   private version = 0;
 
@@ -787,12 +802,15 @@ class TriggerCommand implements Impl {
     return new TouchTrigger(this.index, like, this.c.box ?? '');
   }
 
+  // `CancelReaction` also puts the trigger back to unregistered.
   cancelReaction(): void {
     this.version += 1;
     this.reaction?.cancel();
     this.reaction = null;
     this.completion?.resolve();
     this.completion = null;
+    this.state = TriggerState.NonRegistered;
+    this.returningToSelf = false;
   }
 
   private async runReaction(ctx: Ctx, token: Token): Promise<void> {
@@ -1256,10 +1274,12 @@ export class Scene {
     return impl?.next ? impl.next(this.main, i) : i + 1;
   }
 
+  // `ReturnToNestedHost`: the host itself plays next, and a trigger host resumes its own reaction.
   returnToNestedHost(played: number, indent: number): number {
     const host = this.nestedHostIndex(played, indent - 1);
     const impl = host >= 0 ? this.impls[host] : null;
-    return impl?.next ? impl.next(this.main, played) : played + 1;
+    if (impl instanceof TriggerCommand) impl.returningToSelf = true;
+    return host >= 0 ? host : played + 1;
   }
 
   moveAt(i: number, cursor: Cursor): number {
@@ -1693,6 +1713,14 @@ export class Scene {
           await timed(seconds)(ctx);
         });
       }
+      case 'ShowPrinter': {
+        const seconds = num(f.Duration, PRINTER_FADE);
+        return basic(async (ctx) => {
+          this.printerVisible = true;
+          host.subtitle(true);
+          await timed(seconds)(ctx);
+        });
+      }
       case 'ModifyTextPrinter': {
         const timedChange = ['Visible', 'ScenePosition', 'Position', 'Rotation', 'Scale', 'Tint'].some((k) => f[k] !== undefined);
         return basic(async (ctx) => {
@@ -1850,6 +1878,7 @@ export function createScenePlayer(program: Command[], host: SceneHost, vars: Var
     resetDestination: (): string | null => scene.resetDestination,
 
     start(skipEntry: boolean): void {
+      scene.actor.controller.reset();
       play(skipEntry ? scene.firstLabelIndex() : 0);
     },
 
