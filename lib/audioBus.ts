@@ -5,6 +5,7 @@ export type AudioKind = 'voice' | 'music' | 'sfx';
 // Every viewer player is created here so a recording can tap all of them at once.
 const players = new Set<HTMLAudioElement>();
 const sources = new Map<HTMLAudioElement, MediaElementAudioSourceNode>();
+const filters = new Map<HTMLAudioElement, BiquadFilterNode>();
 const kinds = new Map<HTMLAudioElement, AudioKind>();
 const bases = new Map<HTMLAudioElement, number>();
 let context: AudioContext | null = null;
@@ -45,15 +46,49 @@ export function levelOf(player: HTMLAudioElement): number {
   return bases.get(player) ?? 1;
 }
 
-function route(player: HTMLAudioElement) {
-  if (!context || !capture) return;
+function sourceOf(ctx: AudioContext, player: HTMLAudioElement): MediaElementAudioSourceNode {
   let source = sources.get(player);
   if (!source) {
-    source = context.createMediaElementSource(player);
-    source.connect(context.destination);
+    source = ctx.createMediaElementSource(player);
+    source.connect(ctx.destination);
     sources.set(player, source);
   }
-  source.connect(capture);
+  return source;
+}
+
+function route(player: HTMLAudioElement) {
+  if (!context || !capture) return;
+  const source = sourceOf(context, player);
+  (filters.get(player) ?? source).connect(capture);
+}
+
+export const OPEN_HZ = 22000;
+
+// Routed only once the context runs: an element fed into a suspended one goes silent.
+export async function setLowpass(player: HTMLAudioElement, hz: number, seconds: number, fromHz?: number): Promise<void> {
+  if (typeof AudioContext === 'undefined' || (hz >= OPEN_HZ && !filters.has(player))) return;
+  try {
+    context ??= new AudioContext();
+    if (context.state !== 'running') await context.resume();
+    let filter = filters.get(player);
+    if (!filter) {
+      const source = sourceOf(context, player);
+      filter = context.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = OPEN_HZ;
+      source.disconnect();
+      source.connect(filter);
+      filter.connect(context.destination);
+      if (capture) filter.connect(capture);
+      filters.set(player, filter);
+    }
+    const { frequency } = filter;
+    const now = context.currentTime;
+    const start = fromHz ?? frequency.value;
+    frequency.cancelScheduledValues(now);
+    frequency.setValueAtTime(seconds > 0 ? start : hz, now);
+    if (seconds > 0) frequency.exponentialRampToValueAtTime(hz, now + seconds);
+  } catch { /* the music stays unfiltered */ }
 }
 
 /** Call from a user gesture: routing starts the context the players now feed. */

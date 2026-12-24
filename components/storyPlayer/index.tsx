@@ -140,7 +140,11 @@ export default function StoryPlayer({ parts }: { parts: StoryPart[] }) {
           return revealed;
         },
         hidePrinter: () => { revealedRef.current?.(); revealedRef.current = null; setLine(null); },
-        waitInput: () => new Promise((resolve) => { inputRef.current = resolve; }),
+        waitInput: () => new Promise((resolve) => {
+          // Commands run side by side can each wait: one press answers them all.
+          const earlier = inputRef.current;
+          inputRef.current = () => { earlier?.(); resolve(); };
+        }),
         choose: (options) => new Promise((resolve) => {
           setChoices({ options, pick: (i) => { setChoices(null); resolve(i); } });
         }),

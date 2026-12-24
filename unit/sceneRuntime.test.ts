@@ -8,14 +8,19 @@ const cmd = (cls: string, indent: number, fields: Record<string, string> = {}, e
 const set = (indent: number, Expression: string) => cmd('SetCustomVariable', indent, { Expression });
 const wait = (indent: number, seconds: number) => cmd('DesireWaitCommand', indent, { WaitMode: String(seconds) });
 
-function open(program: Command[]) {
+function open(program: Command[], base: string | null = null) {
   const clock = createSceneClock(() => 1);
   const scales: number[] = [];
   const actions: string[] = [];
-  const state = { tracks: [], getCurrent: () => null, setAnimation: () => null };
+  const plays: { track: number; clip: string; loop: boolean }[] = [];
+  const subtitles: boolean[] = [];
+  const state = {
+    tracks: [], getCurrent: () => null, clearTrack() {},
+    setAnimation: (track: number, clip: string, loop: boolean) => { plays.push({ track, clip, loop }); return {}; },
+  };
   const host = {
-    clock, rig: { state, skeleton: {}, has: () => false, mix: () => 0, refresh() {}, sfx() {}, show() {}, timeScale: (s: number) => scales.push(s) },
-    say() {}, voice() {}, voiceBusy: () => false, subtitle() {}, background() {}, fade() {}, camera() {}, bgm() {}, stopBgm() {}, ending() {}, onState() {},
+    clock, rig: { state, skeleton: { setToSetupPose() {} }, has: (clip: string) => clip === base, base: () => base, mix: () => 0, refresh() {}, sfx() {}, show() {}, timeScale: (s: number) => scales.push(s) },
+    say() {}, voice() {}, voiceBusy: () => false, subtitle: (on: boolean) => { subtitles.push(on); }, background() {}, fade() {}, camera() {}, bgm() {}, stopBgm() {}, ending() {}, onState() {},
     uiAction: (ui: string, action: string, params: Record<string, string>) => { actions.push(`${ui}.${action} ${JSON.stringify(params)}`); },
   };
   const player = createScenePlayer(program, host as any);
@@ -25,7 +30,7 @@ function open(program: Command[]) {
       for (let k = 0; k < 4; k++) await new Promise((r) => setImmediate(r));
     }
   };
-  return { player, run, scales, actions, get vars() { return player.scene.vars; } };
+  return { player, run, scales, actions, plays, subtitles, get vars() { return player.scene.vars; } };
 }
 
 describe('script assignments', () => {
@@ -81,6 +86,69 @@ describe('script flow', () => {
     s.player.start(false);
     await s.run(0.1);
     expect(s.actions).toEqual(['Panel.Set {"level":"2"}']);
+  });
+});
+
+describe('scene start', () => {
+  it('loops the base clip on track 0', () => {
+    const s = open([cmd('Stop', 0)], 'base');
+    s.player.start(false);
+    expect(s.plays).toEqual([{ track: 0, clip: 'base', loop: true }]);
+  });
+
+  it('plays nothing on a rig without a base clip', () => {
+    const s = open([cmd('Stop', 0)]);
+    s.player.start(false);
+    expect(s.plays).toEqual([]);
+  });
+});
+
+it('ShowPrinter brings back the subtitle HidePrinter took away', async () => {
+  const s = open([cmd('HidePrinter', 0, { Wait: 'false' }), cmd('ShowPrinter', 0, { Wait: 'false' }), cmd('Stop', 0)]);
+  s.player.start(false);
+  await s.run(0.2);
+  expect(s.subtitles.slice(-2)).toEqual([false, true]);
+});
+
+describe('a trigger nested in a command', () => {
+  const label = (name: string) => cmd('Label', 0, {}, { label: name });
+  const program = [
+    set(0, 'hits=0'),
+    label('pick'), cmd('DesireIdleCommand', 0), cmd('DesireTouchTriggerCommand', 0, {}, { box: 'bd_pick' }), cmd('Goto', 1, { Path: '.hold' }), cmd('Stop', 0),
+    label('hold'), cmd('DesireCommand', 0), cmd('DesireOnlookTriggerCommand', 1, { Threshold: '1' }), set(2, 'hits+=1'), cmd('Gosub', 2, { Path: '.back' }), set(2, 'past=1'),
+    cmd('DesireTouchTriggerCommand', 0, {}, { box: 'bd_use' }), cmd('Gosub', 1, { Path: '.back' }), set(1, 'past=1'), cmd('Stop', 0),
+    label('back'), cmd('Goto', 0, { Path: '.pick' }),
+  ];
+  const ticked = (s: ReturnType<typeof open>) => async (seconds: number) => {
+    for (let i = 0; i < seconds * 60; i++) { await s.run(1 / 60); s.player.tick(); }
+  };
+
+  it('waits its full threshold every time the section is played', async () => {
+    const s = open(program);
+    const run = ticked(s);
+    s.player.start(false);
+    await run(0.3);
+    for (let round = 1; round <= 3; round++) {
+      expect(s.player.touch('bd_pick')).toBe(true);
+      await run(0.7);
+      expect(s.vars.hits).toBe(round - 1);
+      await run(0.8);
+      expect(s.vars.hits).toBe(round);
+    }
+  });
+
+  it('leaves the touches after it armed every time', async () => {
+    const s = open(program);
+    const run = ticked(s);
+    s.player.start(false);
+    await run(0.3);
+    for (let round = 1; round <= 3; round++) {
+      expect(s.player.touch('bd_pick')).toBe(true);
+      await run(0.3);
+      expect(s.player.touch('bd_use')).toBe(true);
+      await run(0.3);
+    }
+    expect(s.vars.hits).toBe(0);
   });
 });
 

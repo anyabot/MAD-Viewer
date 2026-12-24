@@ -14,6 +14,8 @@ export type SceneTimelineRig = {
   story?: SceneScript;
   // the rig's `SkeletonDataAsset` mixes: `defaultMix` and its [from, to, seconds] pairs
   mix?: { default: number; pairs: [string, string, number][] };
+  // per actor phase, the clip looping under every other one
+  bases?: (string | null)[];
 };
 
 export type SceneTimelineData = {

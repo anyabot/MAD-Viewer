@@ -156,6 +156,8 @@ export default function SkinViewer({
   const [timelineRig, setTimelineRig] = useState<SceneTimelineRig | null>(null);
   const rigMixRef = useRef<SceneTimelineRig['mix']>(undefined);
   rigMixRef.current = timelineRig?.mix;
+  const rigBasesRef = useRef<SceneTimelineRig['bases']>(undefined);
+  rigBasesRef.current = timelineRig?.bases;
   const [sceneRunKey, setSceneRunKey] = useState(0);
   // Drawn in Pixi so its alpha runs on the scene clock.
   const fadeRef = useRef<SceneFadeState>({ color: 'black', opacity: 0, duration: 0 });
@@ -969,6 +971,7 @@ export default function SkinViewer({
           const pair = rig?.pairs.find(([a, b]) => a === from && b === to);
           return pair ? pair[2] : rig?.default ?? 0.2;
         },
+        base: () => rigBasesRef.current?.[0] ?? null,
         refresh: () => spine.update(0),
         sfx: (clip, loop) => {
           dbg('play', { clip, loop });
@@ -1760,6 +1763,15 @@ export default function SkinViewer({
     spine.update(0);
     fitCameraRef.current();
   }, [mode, phaseIdx]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Declared after the mode effect, which clears the tracks.
+  useEffect(() => {
+    const spine = spineRef.current;
+    const base = timelineRig?.bases?.[mode === 'scene' ? 0 : phaseIdx];
+    if (!spine || !rigBuilt || mode === 'manual' || !base || !spine.skeleton.data.findAnimation(base)) return;
+    spine.state.setAnimation(TRACK_BODY, base, true).mixDuration = 0;
+    spine.update(0);
+  }, [mode, phaseIdx, rigBuilt, timelineRig]);
 
   // The toggle moves the base framing from composition bounds to the camera viewport, so it has to re-fit.
   useEffect(() => {
