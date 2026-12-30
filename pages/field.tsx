@@ -7,7 +7,7 @@ import {
 } from '@altterisk/game-hub/ui';
 import { PageHeader, Panel } from '@altterisk/game-hub';
 import {
-  ALLY_SLOTS, DEFAULT_APPROACH, ENEMY_SLOTS, FIELD, FIELD_GAME_VERSION, RUN_IN_GAP, settle, type Slot, type SlotTable,
+  ALLY_SLOTS, DEFAULT_APPROACH, ENEMY_SLOTS, FIELD, FIELD_GAME_VERSION, RUN_IN_GAP, SLOTS_GAME_VERSION, settle, type Slot, type SlotTable,
 } from '@/lib/battleField';
 import { loadCharacters, loadIcons, type CharacterData, type IconManifest } from '@/lib/data';
 import { useSpoilerFacts } from '@/lib/spoilers';
@@ -249,7 +249,7 @@ export default function FieldPage() {
         </Panel>
       </Box>
 
-      <Panel title={L('Start slots', '시작 위치', '開始位置', '起始位置')}>
+      <Panel title={L('Start slots', '시작 위치', '開始位置', '起始位置')} note={SLOTS_GAME_VERSION}>
         <VStack align="stretch" spacing={3}>
           <Text fontSize="sm" color="gray.300">
             {L('x offset from the team origin, by line and by how many units share that line.',

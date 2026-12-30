@@ -735,6 +735,12 @@
    "icon": "Icon_Character_Piece_CH0075",
    "kind": "piece"
   },
+  "item:8": {
+   "name": "뮤의 메모리",
+   "nameEn": "Mu's Memory",
+   "icon": "Icon_Character_Piece_CH0008",
+   "kind": "piece"
+  },
   "item:80201": {
    "name": "T2 귀걸이 바우처",
    "nameEn": "T2 Earrings Voucher",
@@ -1071,18 +1077,90 @@
    "kind": "equipPiece",
    "grade": 5
   },
-  "item:80601": {},
-  "item:80602": {},
-  "item:80603": {},
-  "item:80604": {},
-  "item:80605": {},
-  "item:80606": {},
-  "item:80607": {},
-  "item:80608": {},
-  "item:80609": {},
-  "item:80610": {},
-  "item:80611": {},
-  "item:80612": {},
+  "item:80601": {
+   "name": "T6 귀걸이 바우처",
+   "nameEn": "T6 Earrings Voucher",
+   "icon": "Icon_Equipment_Piece_Earring_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80602": {
+   "name": "T6 목걸이 바우처",
+   "nameEn": "T6 Necklace Voucher",
+   "icon": "Icon_Equipment_Piece_Necklace_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80603": {
+   "name": "T6 팔찌 바우처",
+   "nameEn": "T6 Bracelet Voucher",
+   "icon": "Icon_Equipment_Piece_Bracelet_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80604": {
+   "name": "T6 반지 바우처",
+   "nameEn": "T6 Ring Voucher",
+   "icon": "Icon_Equipment_Piece_Ring_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80605": {
+   "name": "T6 모자 바우처",
+   "nameEn": "T6 Hat Voucher",
+   "icon": "Icon_Equipment_Piece_Hat_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80606": {
+   "name": "T6 신발 바우처",
+   "nameEn": "T6 Shoes Voucher",
+   "icon": "Icon_Equipment_Piece_Shoes_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80607": {
+   "name": "T6 가방 바우처",
+   "nameEn": "T6 Bag Voucher",
+   "icon": "Icon_Equipment_Piece_Bag_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80608": {
+   "name": "T6 장갑 바우처",
+   "nameEn": "T6 Gloves Voucher",
+   "icon": "Icon_Equipment_Piece_Gloves_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80609": {
+   "name": "T6 키링 바우처",
+   "nameEn": "T6 Keyring Voucher",
+   "icon": "Icon_Equipment_Piece_Key_ring_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80610": {
+   "name": "T6 배지 바우처",
+   "nameEn": "T6 Badge Voucher",
+   "icon": "Icon_Equipment_Piece_Badge_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80611": {
+   "name": "T6 브라 바우처",
+   "nameEn": "T6 Bra Voucher",
+   "icon": "Icon_Equipment_Piece_Bra_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
+  "item:80612": {
+   "name": "T6 팬티 바우처",
+   "nameEn": "T6 Panties Voucher",
+   "icon": "Icon_Equipment_Piece_Panties_Tier6",
+   "kind": "equipPiece",
+   "grade": 5
+  },
   "item:9": {
    "name": "엘리시아의 메모리",
    "nameEn": "Elisia's Memory",
@@ -1174,20 +1252,7 @@
    "grade": 1
   }
  },
- "_noItemRow": [
-  "item:80601",
-  "item:80602",
-  "item:80603",
-  "item:80604",
-  "item:80605",
-  "item:80606",
-  "item:80607",
-  "item:80608",
-  "item:80609",
-  "item:80610",
-  "item:80611",
-  "item:80612"
- ],
+ "_noItemRow": [],
  "skill": {
   "maxLevel": {
    "2": 10,
@@ -5334,7 +5399,12 @@
    "42": 131598,
    "43": 142590,
    "44": 154279,
-   "45": 166696
+   "45": 166696,
+   "46": 180110,
+   "47": 194579,
+   "48": 210164,
+   "49": 226927,
+   "50": 244934
   },
   "pool": "goods:10001",
   "expItems": {
@@ -5889,169 +5959,169 @@
     "1": [
      {
       "ref": "item:80601",
-      "amount": 35
-     },
-     {
-      "ref": "item:80201",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80301",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80401",
+      "amount": 15
      }
     ],
     "2": [
      {
       "ref": "item:80602",
-      "amount": 35
-     },
-     {
-      "ref": "item:80202",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80302",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80402",
+      "amount": 15
      }
     ],
     "3": [
      {
       "ref": "item:80603",
-      "amount": 35
-     },
-     {
-      "ref": "item:80203",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80303",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80403",
+      "amount": 15
      }
     ],
     "4": [
      {
       "ref": "item:80604",
-      "amount": 35
-     },
-     {
-      "ref": "item:80204",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80304",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80404",
+      "amount": 15
      }
     ],
     "5": [
      {
       "ref": "item:80605",
-      "amount": 35
-     },
-     {
-      "ref": "item:80205",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80305",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80405",
+      "amount": 15
      }
     ],
     "6": [
      {
       "ref": "item:80606",
-      "amount": 35
-     },
-     {
-      "ref": "item:80206",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80306",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80406",
+      "amount": 15
      }
     ],
     "7": [
      {
       "ref": "item:80607",
-      "amount": 35
-     },
-     {
-      "ref": "item:80207",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80307",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80407",
+      "amount": 15
      }
     ],
     "8": [
      {
       "ref": "item:80608",
-      "amount": 35
-     },
-     {
-      "ref": "item:80208",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80308",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80408",
+      "amount": 15
      }
     ],
     "9": [
      {
       "ref": "item:80609",
-      "amount": 35
-     },
-     {
-      "ref": "item:80209",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80309",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80409",
+      "amount": 15
      }
     ],
     "10": [
      {
       "ref": "item:80610",
-      "amount": 35
-     },
-     {
-      "ref": "item:80210",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80310",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80410",
+      "amount": 15
      }
     ],
     "11": [
      {
       "ref": "item:80611",
-      "amount": 35
-     },
-     {
-      "ref": "item:80211",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80311",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80411",
+      "amount": 15
      }
     ],
     "12": [
      {
       "ref": "item:80612",
-      "amount": 35
-     },
-     {
-      "ref": "item:80212",
-      "amount": 10
+      "amount": 40
      },
      {
       "ref": "item:80312",
-      "amount": 5
+      "amount": 20
+     },
+     {
+      "ref": "item:80412",
+      "amount": 15
      }
     ]
    }
@@ -6171,6 +6241,7 @@
    "CH0005": "item:5",
    "CH0006": "item:6",
    "CH0007": "item:7",
+   "CH0008": "item:8",
    "CH0009": "item:9",
    "CH0010": "item:10",
    "CH0011": "item:11",
@@ -6253,6 +6324,7 @@
     "CH0005",
     "CH0006",
     "CH0007",
+    "CH0008",
     "CH0009",
     "CH0010",
     "CH0011",

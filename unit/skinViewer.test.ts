@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { evaluate } from '@/components/skinViewer/interactions';
+import { interactionsFor, interactionsToday, type VoiceIndex } from '@/lib/voice';
 import { constrainOffset, stepMotion, isSettled, boneSettings } from '@/components/skinViewer/dragBone';
 
 describe('scene expression evaluator', () => {
@@ -63,5 +64,30 @@ describe('drag bone', () => {
     stepMotion(fast, 3, -2, tail, 1 / 60);
     expect(Math.hypot(fast.x, fast.y)).toBeGreaterThan(0);
     expect(Math.hypot(fast.x - 3, fast.y + 2)).toBeLessThan(Math.hypot(3, 2));
+  });
+});
+
+describe('seasonal lobby lines', () => {
+  const row = (id: string, occasion?: string, priority?: number) => ({
+    id, priority, filter: ['Standing', 'Lobby', 'Touch', ...(occasion ? [occasion] : [])],
+  });
+  const index: VoiceIndex = {
+    clips: {}, scripts: {},
+    occasions: { Newyear: ['12-31', '01-02'], Christmas: ['12-24', '12-26'] },
+    interactions: { CH0001: [
+      row('plain'), row('newyear', 'Newyear', 100), row('christmas', 'Christmas', 100),
+      row('hers', 'Birthday_Character', 200), row('yours', 'Birthday_User', 300),
+    ] },
+  };
+  it.each<[string, Date, number[] | null, string[]]>([
+    ['an ordinary day', new Date(2026, 11, 30), [3, 10], ['plain']],
+    ['the last day of the year', new Date(2026, 11, 31), [3, 10], ['newyear']],
+    ['the end of a range over the new year', new Date(2027, 0, 2), [3, 10], ['newyear']],
+    ['the day after it', new Date(2027, 0, 3), [3, 10], ['plain']],
+    ['her birthday', new Date(2027, 2, 10), [3, 10], ['hers']],
+    ['her birthday inside a season', new Date(2026, 11, 25), [12, 25], ['hers']],
+  ])('%s', (_name, today, birthday, ids) => {
+    const rows = interactionsFor(interactionsToday(index, 'CH0001', today, birthday), ['Lobby', 'Touch', 'Standing']);
+    expect(rows.map((r) => r.id)).toEqual(ids);
   });
 });

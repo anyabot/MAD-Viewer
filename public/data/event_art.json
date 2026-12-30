@@ -4869,6 +4869,26 @@
    "chibis": [],
    "stickers": [],
    "key": "event_1014"
+  },
+  "1015": {
+   "rigs": [],
+   "units": [
+    {
+     "asset": "EV1015_GACHA_MACHINE",
+     "skel": "EV1015_GACHA_MACHINE.skel",
+     "atlas": "EV1015_GACHA_MACHINE.atlas",
+     "dataScale": 0.009999999776482582,
+     "animations": [
+      "00_gacha_1",
+      "00_gacha_N"
+     ],
+     "role": "unit",
+     "start": "00_gacha_1"
+    }
+   ],
+   "chibis": [],
+   "stickers": [],
+   "key": "event_1015"
   }
  },
  "hub": {

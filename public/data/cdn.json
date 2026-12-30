@@ -15,13 +15,15 @@
         },
         "3": {
           "repo": "MAD-assets-3",
-          "ref": "v3",
+          "ref": "v4",
           "owner": "Altterisk-Sites"
         }
       },
       "units": {
         "af_ch0003__google": "2",
         "af_ch0003__onestore": "2",
+        "af_ch0008__google": "3",
+        "af_ch0008__onestore": "3",
         "af_ch0009__google": "1",
         "af_ch0009__onestore": "1",
         "af_ch0010__google": "1",
@@ -73,6 +75,8 @@
         "dm_ma0003": "2",
         "ds_ch0003__google": "2",
         "ds_ch0003__onestore": "2",
+        "ds_ch0008__google": "3",
+        "ds_ch0008__onestore": "3",
         "ds_ch0009__google": "1",
         "ds_ch0009__onestore": "1",
         "ds_ch0010": "1",
@@ -284,6 +288,11 @@
         "jp/ch0007/ingame": "1",
         "jp/ch0007/lobby": "1",
         "jp/ch0007/outgame": "1",
+        "jp/ch0008/affection": "1",
+        "jp/ch0008/desire": "1",
+        "jp/ch0008/ingame": "1",
+        "jp/ch0008/lobby": "1",
+        "jp/ch0008/outgame": "1",
         "jp/ch0009/affection": "1",
         "jp/ch0009/desire": "1",
         "jp/ch0009/ingame": "1",
@@ -482,7 +491,7 @@
       "buckets": {
         "1": {
           "repo": "MAD-audio-1",
-          "ref": "v22"
+          "ref": "v23"
         }
       },
       "units": {
@@ -505,6 +514,7 @@
         "view/af_ch0071": "1",
         "view/af_ch0075": "1",
         "view/ds_ch0003": "1",
+        "view/ds_ch0008": "1",
         "view/ds_ch0009": "1",
         "view/ds_ch0010": "1",
         "view/ds_ch0011": "1",
@@ -535,7 +545,7 @@
       "buckets": {
         "1": {
           "repo": "MAD-sd-1",
-          "ref": "v19"
+          "ref": "v20"
         }
       },
       "units": {
@@ -545,6 +555,7 @@
         "event_1011": "1",
         "event_1013": "1",
         "event_1014": "1",
+        "event_1015": "1",
         "hub_Attendance_New_0005": "1",
         "hub_QuestPointStack_0002": "1",
         "sd_ch0001": "1",
@@ -553,6 +564,7 @@
         "sd_ch0005": "1",
         "sd_ch0006": "1",
         "sd_ch0007": "1",
+        "sd_ch0008": "1",
         "sd_ch0009": "1",
         "sd_ch0010": "1",
         "sd_ch0011": "1",

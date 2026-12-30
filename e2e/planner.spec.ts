@@ -60,6 +60,54 @@ test.describe('/farm', () => {
     await expect(dialog.getByText('unsaved', { exact: true })).toBeVisible();
   });
 
+  for (const [how, leave] of [
+    ['a click outside', (page: Page) => page.mouse.click(2, 2)],
+    ['Escape', (page: Page) => page.keyboard.press('Escape')],
+  ] as const) {
+    test(`a typed inventory count is saved when ${how} closes the popup`, async ({ page }) => {
+      await skipTutorial(page);
+      await page.getByRole('button', { name: /^Inventory/ }).first().click();
+      const dialog = page.getByRole('dialog');
+      await dialog.getByRole('textbox').first().fill('4321');
+      await leave(page);
+      await expect(dialog).toBeHidden();
+      await expect.poll(() => stored(page, 'mad.farm')).toContain('4321');
+      await page.getByRole('button', { name: /^Inventory/ }).first().click();
+      await expect(dialog.getByRole('textbox').first()).toHaveValue('4321');
+    });
+  }
+
+  for (const [how, leave] of [
+    ['a click outside', (page: Page) => page.mouse.click(2, 2)],
+    ['Escape', (page: Page) => page.keyboard.press('Escape')],
+  ] as const) {
+    test(`a typed plan number asks before ${how} discards it`, async ({ page }) => {
+      await skipTutorial(page);
+      await page.getByPlaceholder('Add a unit to plan…').fill(SAMPLE.character.name);
+      await page.getByRole('button', { name: new RegExp(SAMPLE.character.name) }).first().click();
+      await expect.poll(() => stored(page, 'mad.farm')).toContain(SAMPLE.character.code);
+      const dialog = page.getByRole('dialog');
+      const field = dialog.getByRole('textbox').first();
+      const asked: string[] = [];
+      let discard = false;
+      page.on('dialog', (prompt) => {
+        asked.push(prompt.type());
+        return discard ? prompt.accept() : prompt.dismiss();
+      });
+      const before = await field.inputValue();
+      await field.fill('7');
+      expect(before).not.toBe('7');
+      await leave(page);
+      await expect.poll(() => asked).toEqual(['confirm']);
+      await expect(field).toHaveValue('7');
+      await expect(dialog.getByText('unsaved', { exact: true })).toBeVisible();
+      discard = true;
+      await leave(page);
+      await expect(dialog).toBeHidden();
+      expect(asked).toHaveLength(2);
+    });
+  }
+
   test('tabs switch', async ({ page }) => {
     await skipTutorial(page);
     await page.getByRole('tab', { name: /^Clears/ }).click();

@@ -99,7 +99,7 @@ function SkinGallery() {
   const { hide, facts } = useSpoilerFilter();
   const pending = hide && !facts;
   const skinSpoiler = useMemo(
-    () => (s: SkinListEntry) => hide && (!!facts?.units.has(s.character) || !!charOf(s)?.unreleased),
+    () => (s: SkinListEntry) => hide && s.kind !== 'standing' && (!!facts?.units.has(s.character) || !!charOf(s)?.unreleased),
     [hide, facts, charOf]);
   const visible = useMemo(
     () => (pending ? [] : (skins ?? []).filter((s) => !skinSpoiler(s))), [pending, skins, skinSpoiler]);
