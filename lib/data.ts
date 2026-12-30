@@ -403,6 +403,8 @@ export type SkillHit = {
   fieldCenter?: boolean;
   lifetime?: number;
   attach?: 'ATTACH_TARGET' | 'ATTACH_DISPATCHER';
+  // units per second the hitbox's effect travels toward the cast target
+  chase?: number;
   // opened when the dispatcher's effect reaches its cast target, not at cast
   arrive?: boolean;
   flight?: Flight;

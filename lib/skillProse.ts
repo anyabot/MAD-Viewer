@@ -797,9 +797,14 @@ function hitSentences(
     const placed = areaPhrase(hits, lang);
     // a projectile's hitbox on the unit it was fired at names that unit once
     const there = fired && target ? (ko ? placed.replace(`${target} 중심`, '그 대상 중심') : ja ? placed.replace(`${target}中心`, 'その対象中心') : zh ? placed.replace(`以${target}为中心`, '以该目标为中心') : placed.replace(` on ${target}`, ' on it')) : placed;
-    const area = hit.attach === 'ATTACH_DISPATCHER' && shape && !hit.arrive
+    const v = hit.chase;
+    const chasing = v && shape && target
+      ? (ko ? `${shape} (스킬 이펙트를 따라 초당 ${v}씩 ${target}에게 이동)` : ja ? `${shape} (スキルエフェクトに沿って毎秒${v}で${target}へ移動)` : zh ? `${shape} (随技能特效以每秒${v}向${target}移动)`
+        : `${shape} that moves with the skill's effect, drifting ${v} per second toward ${target}`)
+      : '';
+    const area = chasing || (hit.attach === 'ATTACH_DISPATCHER' && shape && !hit.arrive
       ? (ko ? `${shape}${moving}` : `${shape}${moving}`)
-      : `${there}${moving}`;
+      : `${there}${moving}`);
     const head = fired ? `${fired}${area}` : `${area[0].toUpperCase()}${area.slice(1)}`;
     return `${head}${times}${repeat}: ${ops}.`;
   });
