@@ -55,8 +55,14 @@ export function InventoryDialog({ growth, icons, isOpen, onClose }: {
   const counted = byKind.reduce((n, [, rows]) =>
     n + rows.filter((row) => (inventory[row.ref] ?? 0) > 0).length, 0);
 
+  // Outside click and Esc unmount the field before its blur, which is what saves the typed count.
+  const close = () => {
+    (document.activeElement as HTMLElement | null)?.blur();
+    onClose();
+  };
+
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="6xl" scrollBehavior="inside" isCentered>
+    <Modal isOpen={isOpen} onClose={close} size="6xl" scrollBehavior="inside" isCentered>
       <ModalOverlay bg="blackAlpha.700" backdropFilter="blur(4px)" />
       <ModalContent bg="gray.900" borderWidth="1px" borderColor="whiteAlpha.200"
         mx={{ base: 2, md: 6 }} my={{ base: 2, md: 8 }}>

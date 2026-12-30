@@ -28,6 +28,85 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-30',
+    title: { en: 'Mu and New Year, New Wings', ko: '뮤와 New Year, New Wings', ja: 'ミューとNew Year, New Wings', zh: '缪与新年新翼' },
+    entries: [
+      {
+        kind: 'unit',
+        code: 'CH0008',
+        text: {
+          en: 'Mu added, with her Affection and Desire scenes.',
+          ko: '뮤 추가, 어펙션·데자이어 장면 포함',
+          ja: 'ミューを追加。アフェクション・デザイアのシーンを含む。',
+          zh: '新增缪，包含好感与欲望场景。',
+        },
+      },
+      {
+        kind: 'scene',
+        text: {
+          en: '1.15.5 data, including the New Year, New Wings event and its story.',
+          ko: '1.15.5 데이터 반영, New Year, New Wings 이벤트와 스토리 포함',
+          ja: '1.15.5のデータ。New Year, New Wingsイベントとそのストーリーを含む。',
+          zh: '1.15.5数据，包含新年新翼活动及其剧情。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Tier 6 earrings, necklaces, bracelets and rings with their stats and materials.',
+          ko: '6티어 귀걸이·목걸이·팔찌·반지의 스탯과 재료 추가',
+          ja: 'ティア6の耳飾り・首飾り・腕輪・指輪のステータスと素材を追加。',
+          zh: '新增6阶耳环、项链、手链和戒指的属性与材料。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Lobby lines for New Year, Valentine\'s, summer, Halloween, Christmas and each character\'s birthday play in the skin viewer on the game\'s own dates.',
+          ko: '새해·발렌타인·여름·할로윈·크리스마스·캐릭터 생일 로비 대사가 스킨 뷰어에서 게임과 같은 날짜에 재생',
+          ja: 'お正月・バレンタイン・夏・ハロウィン・クリスマス・キャラの誕生日のロビーボイスを、スキンビューアーでゲームと同じ日付に再生。',
+          zh: '皮肤查看器会在与游戏相同的日期播放新年、情人节、夏日、万圣节、圣诞节及角色生日的大厅语音。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Page links moved to a sidebar on the left on tablets and computers; phones keep the menu.',
+          ko: '태블릿과 PC에서 페이지 링크를 왼쪽 사이드바로 이동, 휴대폰은 기존 메뉴 유지',
+          ja: 'タブレットとPCではページのリンクを左のサイドバーに移動。スマホは従来のメニューのまま。',
+          zh: '平板和电脑上的页面链接移至左侧边栏，手机仍使用菜单。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Team positions follow 1.15: with two units in the back row, the defender\'s two starting spots are swapped.',
+          ko: '팀 위치에 1.15 변경 반영: 후열이 2명일 때 방어 측의 두 시작 위치가 서로 바뀜',
+          ja: 'チーム位置を1.15に対応：後列が2人のとき、防衛側の2つの開始位置が入れ替わりました。',
+          zh: '队伍站位已按1.15更新：后排为两人时，防守方的两个起始位置互换。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Planner: a count typed in the inventory is saved when you click outside the popup, and the unit plan asks before dropping a number you just typed.',
+          ko: '플래너: 인벤토리에 입력한 수량이 창 밖을 눌러도 저장되고, 유닛 계획은 방금 입력한 숫자를 버리기 전에 확인',
+          ja: 'プランナー：在庫に入力した数がウィンドウの外をクリックしても保存され、ユニット計画は入力したばかりの数値を破棄する前に確認します。',
+          zh: '规划器：在库存中输入的数量在点击窗口外时也会保存，角色计划在放弃刚输入的数字前会先询问。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Boss intro titles of Marisquerade (every language) and Umbra Dei (Japanese, Chinese) are no longer black.',
+          ko: '보스 등장 연출의 검게 나오던 제목 수정: 마리스커레이드(모든 언어), 움브라 데이(일본어·중국어)',
+          ja: 'ボス登場演出の黒くなっていたタイトルを修正：マリスカレード（全言語）、ウンブラ・デイ（日本語・中国語）。',
+          zh: '修复首领登场演出中标题显示为黑色的问题：玛丽假面舞会（所有语言）与翁布拉·戴（日语、中文）。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-24',
     title: { en: 'Story player: missing lines', ko: '스토리 플레이어: 누락된 대사', ja: 'ストーリープレイヤー：抜けていたセリフ', zh: '剧情播放器：缺失的台词' },
     entries: [

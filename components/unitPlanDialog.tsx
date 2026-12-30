@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import NextLink from '@/components/appLink';
 import {
   Badge, Box, Flex, HStack, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter,
@@ -183,6 +184,7 @@ export function UnitPlanDialog({
   // The dialog edits a copy: nothing reaches the record until Save.
   const [draft, setDraft] = useState<UnitPlanPair | null>(null);
   const [held, setHeld] = useState(0);
+  const unsaved = useRef(false);
   const code = entry?.code ?? null;
   const memoryRef = code ? growth.star?.pieces[code] ?? null : null;
   useEffect(() => {
@@ -215,6 +217,7 @@ export function UnitPlanDialog({
     priority: undefined }, (_k, v) => (v && typeof v === 'object' && !Array.isArray(v)
     ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v));
   const dirty = held !== storedHeld || canonical(base) !== canonical(draft);
+  unsaved.current = dirty;
 
   const hidden = stored?.hidden ?? false;
   const priority = stored?.priority ?? false;
@@ -237,8 +240,10 @@ export function UnitPlanDialog({
   const bankPart = (part: PlanPart) => bank(part, applyPart(draft, part));
   const bankStep = (part: PlanPart) => bank(part, stepPart(growth, entry, draft, part));
 
+  // Outside click and Esc arrive before the focused field's blur, which is what puts the typed number in the draft.
   const leave = () => {
-    if (dirty && !window.confirm(t('planDiscardConfirm'))) return;
+    flushSync(() => (document.activeElement as HTMLElement | null)?.blur());
+    if (unsaved.current && !window.confirm(t('planDiscardConfirm'))) return;
     onClose();
   };
   const save = () => {

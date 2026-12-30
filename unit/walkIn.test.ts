@@ -15,20 +15,20 @@ const furthest = (left: string[], right: string[], side: 1 | -1) => {
 };
 
 describe('walk-in', () => {
-  it('the mirrored pair loses a different unit on each side', () => {
+  it('a mirrored team loses the same unit on each side', () => {
     const team = ['front', 'ines', 'yomi'];
     const right = furthest(team, team, -1);
-    expect(right.code).toBe('ines');
-    expect(right.margin).toBeCloseTo(0.055, 6);
+    expect(right.code).toBe('yomi');
+    expect(right.margin).toBeCloseTo(0.145, 6);
     const left = furthest(team, team, 1);
     expect(left.code).toBe('yomi');
     expect(left.margin).toBeCloseTo(0.145, 6);
   });
 
-  it('a longer range outweighs the start slot', () => {
+  it('a longer range adds to the start slot', () => {
     const far = furthest(['front', 'ines', 'yomi'], ['front', 'yomi', 'kouchou'], -1);
     expect(far.code).toBe('kouchou');
-    expect(far.margin).toBeCloseTo(0.37, 6);
+    expect(far.margin).toBeCloseTo(0.57, 6);
   });
 
   it('only range counts against a front that has already stopped', () => {

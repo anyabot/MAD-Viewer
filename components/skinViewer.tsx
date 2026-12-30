@@ -43,9 +43,9 @@ import {
 import {
   createScenePlayer, type Command, type ScenePlayer, type SceneRig, type SceneState,
 } from '@/components/skinViewer/sceneRuntime';
-import { loadSceneAudio, loadSceneTimelines, loadVoice } from '@/lib/data';
+import { loadCharacters, loadSceneAudio, loadSceneTimelines, loadVoice } from '@/lib/data';
 import {
-  interactionsFor, playVoice, prefetchVoice, setVoiceRate, stopVoice, voiceBusy, voiceLipValue, voicePlaying, voiceStarting,
+  interactionsFor, interactionsToday, playVoice, prefetchVoice, setVoiceRate, stopVoice, voiceBusy, voiceLipValue, voicePlaying, voiceStarting,
   type VoiceIndex, type VoiceInteraction,
 } from '@/lib/voice';
 import { lobbyBodyAnimation, lobbyFaceAnimation } from '@/components/skinViewer/lobby';
@@ -309,6 +309,7 @@ export default function SkinViewer({
   lockCameraRef.current = lockCamera;
   const dragJiggleRef = useRef(dragJiggle); dragJiggleRef.current = dragJiggle;
   const voiceIndexRef = useRef(voiceIndex); voiceIndexRef.current = voiceIndex;
+  const birthdayRef = useRef<number[] | null>(null);
   const voiceOnRef = useRef(voiceOn); voiceOnRef.current = voiceOn;
   const langRef = useRef(lang); langRef.current = lang;
   const bgmOnRef = useRef(bgmOn); bgmOnRef.current = bgmOn;
@@ -375,9 +376,10 @@ export default function SkinViewer({
   speakLobbyRef.current = (action, box) => {
     const wanted = ['Lobby', action, lobbyFamily];
     if (lobbyFamily !== 'Standing') wanted.push(`Situation${phaseIdx + 1}`);
-    let rows = interactionsFor(voiceIndexRef.current, lobbyCode, wanted);
+    const today = interactionsToday(voiceIndexRef.current, lobbyCode, new Date(), birthdayRef.current);
+    let rows = interactionsFor(today, wanted);
     if (!rows.length && lobbyFamily !== 'Standing') {
-      rows = interactionsFor(voiceIndexRef.current, lobbyCode, ['Lobby', action, lobbyFamily]);
+      rows = interactionsFor(today, ['Lobby', action, lobbyFamily]);
     }
     if (action === 'Touch') {
       const breast = !!box && /breast/i.test(box);
@@ -500,6 +502,16 @@ export default function SkinViewer({
   }, []);
 
   useEffect(() => {
+    birthdayRef.current = null;
+    if (!lobbyCode) return;
+    let cancelled = false;
+    loadCharacters().then((data) => {
+      if (!cancelled) birthdayRef.current = data.characters[lobbyCode]?.birthday ?? null;
+    }).catch(() => { /* only the birthday lines need it */ });
+    return () => { cancelled = true; };
+  }, [lobbyCode]);
+
+  useEffect(() => {
     if (!sceneAudioIndex || !bgmOn) return;
     const sound = pendingSceneSoundRef.current;
     if (sound) requestSceneSoundRef.current(sound.rig, sound.animation);
@@ -523,7 +535,7 @@ export default function SkinViewer({
   // Taken whole and up front: family and situation change while the rig stays loaded, and a fetch would land after the reaction.
   useEffect(() => {
     if (!voiceOn || !voiceIndex || !layout?.character) return;
-    const ids = (voiceIndex.interactions[layout.character] ?? [])
+    const ids = interactionsToday(voiceIndex, layout.character, new Date(), birthdayRef.current)
       .map((row) => row.voice)
       .filter((id): id is string => !!id);
     prefetchVoice(voiceIndex, ids);

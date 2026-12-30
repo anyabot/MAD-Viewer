@@ -22,12 +22,14 @@ const cutRings = (page: Page) => page.evaluate(() => {
       position = s.position;
       if (s.overflowX === 'visible') continue;
       const clip = a.getBoundingClientRect();
+      // `overflow: clip` paints this far outside its box.
+      const room = 0.6 + (s.overflowX === 'clip' ? parseFloat(s.getPropertyValue('overflow-clip-margin').replace(/[^\d.]/g, '')) || 0 : 0);
       const sides = [
         // A sideways scroller may leave a control half shown, so only its ends count.
-        a.scrollLeft < 1 && clip.left - (box.left - outline) > 0.6 && 'left',
-        a.scrollLeft + a.clientWidth > a.scrollWidth - 1 && box.right + outline - clip.right > 0.6 && 'right',
-        clip.top - (box.top - outline) > 0.6 && 'top',
-        box.bottom + outline - clip.bottom > 0.6 && 'bottom',
+        a.scrollLeft < 1 && clip.left - (box.left - outline) > room && 'left',
+        a.scrollLeft + a.clientWidth > a.scrollWidth - 1 && box.right + outline - clip.right > room && 'right',
+        clip.top - (box.top - outline) > room && 'top',
+        box.bottom + outline - clip.bottom > room && 'bottom',
       ].filter(Boolean);
       if (sides.length) cut.add(`"${(el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 40)}" ${sides.join('+')} by .${a.className}`);
     }

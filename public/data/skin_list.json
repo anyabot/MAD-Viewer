@@ -49,6 +49,91 @@
    }
   },
   {
+   "key": "af_ch0008",
+   "kind": "affection",
+   "character": "CH0008",
+   "stores": [
+    "google",
+    "onestore"
+   ],
+   "animations": 42,
+   "faces": 8,
+   "bodyGroups": [
+    "ani",
+    "lobby"
+   ],
+   "hasBg": false,
+   "uncensored": false,
+   "divergeReasons": [
+    "skeleton",
+    "atlas",
+    "texture:AF_CH0008.png"
+   ],
+   "divergeEdit": {
+    "censorship": true,
+    "mechanisms": [
+     "rename",
+     "dropped",
+     "added"
+    ],
+    "renamed": [
+     "1_1",
+     "chest_1_fix",
+     "chest_2_fix",
+     "grab_hand_L_SD_fix",
+     "grab_hand_R_SD_fix",
+     "icecream_paizuri_tits_L_fix",
+     "icecream_paizuri_tits_R_1",
+     "icecream_paizuri_tits_R_fix",
+     "neck_collar_shadow_1_fix",
+     "neck_collar_shadow_L_1_fix",
+     "neck_collar_shadow_L_2_fix",
+     "neck_collar_shadow_R_1_fix",
+     "neck_collar_shadow_R_2_fix",
+     "tits_HL_L_1_fix",
+     "tits_HL_R_1_fix",
+     "tits_L_fix",
+     "tits_R_fix",
+     "tits_arm_press_L_1_fix",
+     "tits_arm_press_L_2_fix",
+     "tits_arm_press_R_1_fix"
+    ],
+    "dropped": [
+     "1_1",
+     "chest_1_fix",
+     "chest_2_fix",
+     "grab_hand_L_SD_fix",
+     "grab_hand_R_SD_fix",
+     "icecream_paizuri_tits_L_fix",
+     "icecream_paizuri_tits_R_1",
+     "icecream_paizuri_tits_R_fix",
+     "neck_collar_shadow_1_fix",
+     "neck_collar_shadow_L_1_fix",
+     "neck_collar_shadow_L_1_fix2",
+     "neck_collar_shadow_L_2_fix",
+     "neck_collar_shadow_L_2_fix2",
+     "neck_collar_shadow_R_1_fix",
+     "neck_collar_shadow_R_1_fix2",
+     "neck_collar_shadow_R_2_fix",
+     "neck_collar_shadow_R_2_fix2",
+     "tits_HL_L_1_fix",
+     "tits_HL_R_1_fix",
+     "tits_L_fix"
+    ],
+    "added": [
+     "neck_collar_shadow_L_1_fix_CEN2",
+     "neck_collar_shadow_L_2_fix_CEN2",
+     "neck_collar_shadow_R_1_fix_CEN2",
+     "neck_collar_shadow_R_2_fix_CEN2",
+     "tits_grab_SD_R_3_fix_CEN"
+    ]
+   },
+   "bytes": {
+    "google": 16782526,
+    "onestore": 16600306
+   }
+  },
+  {
    "key": "af_ch0009",
    "kind": "affection",
    "character": "CH0009",
@@ -1157,6 +1242,48 @@
    "bytes": {
     "google": 13283428,
     "onestore": 13205966
+   }
+  },
+  {
+   "key": "ds_ch0008",
+   "kind": "desire",
+   "character": "CH0008",
+   "stores": [
+    "google",
+    "onestore"
+   ],
+   "animations": 38,
+   "faces": 0,
+   "bodyGroups": [
+    "10_basic",
+    "10_reaction",
+    "20_overlay",
+    "lobby"
+   ],
+   "hasBg": false,
+   "uncensored": true,
+   "divergeReasons": [
+    "skeleton",
+    "atlas",
+    "texture:DS_CH0008.png"
+   ],
+   "divergeEdit": {
+    "censorship": true,
+    "mechanisms": [
+     "dropped",
+     "added"
+    ],
+    "renamed": [],
+    "dropped": [
+     "nipple_L_UNCEN"
+    ],
+    "added": [
+     "bubble_oppai_CEN"
+    ]
+   },
+   "bytes": {
+    "google": 18401149,
+    "onestore": 18383766
    }
   },
   {
@@ -2681,8 +2808,8 @@
     ]
    },
    "bytes": {
-    "google": 4241065,
-    "onestore": 4246977
+    "google": 4234171,
+    "onestore": 4240037
    }
   },
   {
@@ -3208,8 +3335,8 @@
    "stores": [
     "onestore"
    ],
-   "animations": 16,
-   "faces": 12,
+   "animations": 17,
+   "faces": 13,
    "bodyGroups": [
     "",
     "00"
@@ -3219,7 +3346,7 @@
    "divergeReasons": [],
    "divergeEdit": null,
    "bytes": {
-    "onestore": 3551890
+    "onestore": 3607987
    }
   },
   {
@@ -3418,7 +3545,7 @@
     "google",
     "onestore"
    ],
-   "animations": 16,
+   "animations": 19,
    "faces": 15,
    "bodyGroups": [
     "00"
@@ -3443,8 +3570,8 @@
     "added": []
    },
    "bytes": {
-    "google": 4665489,
-    "onestore": 4673764
+    "google": 4839844,
+    "onestore": 4848117
    }
   },
   {
@@ -3522,8 +3649,8 @@
     "added": []
    },
    "bytes": {
-    "google": 12223830,
-    "onestore": 12229554
+    "google": 12204218,
+    "onestore": 12209443
    }
   },
   {

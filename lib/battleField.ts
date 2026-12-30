@@ -2,6 +2,7 @@ export type Slot = [x: number, z: number];
 export type SlotTable = Record<1 | 2 | 3, Record<1 | 2 | 3 | 4 | 5, Slot[]>>;
 
 export const FIELD_GAME_VERSION = '1.9.8';
+export const SLOTS_GAME_VERSION = '1.15.5';
 
 // Offsets from the team origin by line (1 front, 2 middle, 3 back) and how many units share that line.
 export const ALLY_SLOTS: SlotTable = {
@@ -45,7 +46,7 @@ export const ENEMY_SLOTS: SlotTable = {
   },
   3: {
     1: [[6.5, 0]],
-    2: [[6.5, 1.66], [6.3, -1.66]],
+    2: [[6.3, 1.66], [6.5, -1.66]],
     3: [[5, 0], [6.5, -1.66], [6.5, 1.66]],
     4: [[5.5, 1.66], [5.8, -1.66], [7.4, 0.83], [8, -0.83]],
     5: [[0, 0], [1.7, 0.83], [3, -1.66], [5, 1.66], [6, -0.83]],

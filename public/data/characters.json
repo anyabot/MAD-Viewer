@@ -2439,12 +2439,161 @@
    "descEn": null,
    "iconPath": "Icon_CH0004",
    "resourcesId": "ch0004_resources",
-   "voiceGroupId": "0",
+   "voiceGroupId": "voc_ch0004_group",
    "artist": null,
    "artistEn": null,
    "cv": null,
    "cvEn": null,
-   "unreleased": true
+   "unreleased": true,
+   "skillSetGroup": 4,
+   "battlePatterns": {
+    "start": [
+     {
+      "name": "기본 패턴",
+      "nameEn": "Basic Pattern",
+      "order": 0,
+      "condition": 0,
+      "conditionValue": [
+       "0"
+      ],
+      "steps": [
+       420
+      ]
+     }
+    ],
+    "repeat": [
+     {
+      "name": "기본 패턴",
+      "nameEn": "Basic Pattern",
+      "order": 0,
+      "condition": 23,
+      "conditionValue": [
+       "define_trigger_ch0004_hunting"
+      ],
+      "steps": [
+       420
+      ]
+     },
+     {
+      "name": "기본 패턴",
+      "nameEn": "Basic Pattern",
+      "order": 1,
+      "condition": 22,
+      "conditionValue": [
+       "define_trigger_ch0004_change"
+      ],
+      "steps": [
+       430
+      ]
+     },
+     {
+      "name": "기본 패턴",
+      "nameEn": "Basic Pattern",
+      "order": 2,
+      "condition": 0,
+      "conditionValue": [
+       "0"
+      ],
+      "steps": [
+       410,
+       430
+      ]
+     }
+    ]
+   },
+   "baseStats": {
+    "1": {
+     "PHYSICS_ATTACK": 64.0,
+     "PHYSICS_DEFENSE": 83.0,
+     "MAX_LIFE": 3520.0,
+     "ACCURACY": 20.0,
+     "EVASION": 11.0,
+     "PHYSICS_CRITICAL_CHANCE": 100.0,
+     "PHYSICS_CRITICAL_DAMAGE": 1.5,
+     "WEIGHT": 1.0,
+     "CRITICAL_CHANCE_RESIST": 60.0,
+     "HEAL_RECEIVE": 1.0,
+     "PENETRATION": 15.0,
+     "PENETRATION_DEFEND": 25.0,
+     "ATTACK_SPEED_NORMAL": 1.0
+    },
+    "2": {
+     "PHYSICS_ATTACK": 65.0,
+     "PHYSICS_DEFENSE": 84.0,
+     "MAX_LIFE": 3590.0,
+     "ACCURACY": 20.0,
+     "EVASION": 11.0,
+     "PHYSICS_CRITICAL_CHANCE": 100.0,
+     "PHYSICS_CRITICAL_DAMAGE": 1.5,
+     "WEIGHT": 1.0,
+     "CRITICAL_CHANCE_RESIST": 61.0,
+     "HEAL_RECEIVE": 1.0,
+     "PENETRATION": 15.0,
+     "PENETRATION_DEFEND": 26.0,
+     "ATTACK_SPEED_NORMAL": 1.0
+    },
+    "3": {
+     "PHYSICS_ATTACK": 68.0,
+     "PHYSICS_DEFENSE": 87.0,
+     "MAX_LIFE": 3731.0,
+     "ACCURACY": 21.0,
+     "EVASION": 12.0,
+     "PHYSICS_CRITICAL_CHANCE": 100.0,
+     "PHYSICS_CRITICAL_DAMAGE": 1.5,
+     "WEIGHT": 1.0,
+     "CRITICAL_CHANCE_RESIST": 64.0,
+     "HEAL_RECEIVE": 1.0,
+     "PENETRATION": 16.0,
+     "PENETRATION_DEFEND": 27.0,
+     "ATTACK_SPEED_NORMAL": 1.0
+    },
+    "4": {
+     "PHYSICS_ATTACK": 72.0,
+     "PHYSICS_DEFENSE": 92.0,
+     "MAX_LIFE": 3942.0,
+     "ACCURACY": 22.0,
+     "EVASION": 13.0,
+     "PHYSICS_CRITICAL_CHANCE": 100.0,
+     "PHYSICS_CRITICAL_DAMAGE": 1.5,
+     "WEIGHT": 1.0,
+     "CRITICAL_CHANCE_RESIST": 67.0,
+     "HEAL_RECEIVE": 1.0,
+     "PENETRATION": 17.0,
+     "PENETRATION_DEFEND": 28.0,
+     "ATTACK_SPEED_NORMAL": 1.0
+    },
+    "5": {
+     "PHYSICS_ATTACK": 77.0,
+     "PHYSICS_DEFENSE": 99.0,
+     "MAX_LIFE": 4224.0,
+     "ACCURACY": 24.0,
+     "EVASION": 14.0,
+     "PHYSICS_CRITICAL_CHANCE": 100.0,
+     "PHYSICS_CRITICAL_DAMAGE": 1.5,
+     "WEIGHT": 1.0,
+     "CRITICAL_CHANCE_RESIST": 72.0,
+     "HEAL_RECEIVE": 1.0,
+     "PENETRATION": 18.0,
+     "PENETRATION_DEFEND": 30.0,
+     "ATTACK_SPEED_NORMAL": 1.0
+    },
+    "6": {
+     "PHYSICS_ATTACK": 77.0,
+     "PHYSICS_DEFENSE": 99.0,
+     "MAX_LIFE": 4224.0,
+     "ACCURACY": 24.0,
+     "EVASION": 14.0,
+     "PHYSICS_CRITICAL_CHANCE": 100.0,
+     "PHYSICS_CRITICAL_DAMAGE": 1.5,
+     "WEIGHT": 1.0,
+     "CRITICAL_CHANCE_RESIST": 72.0,
+     "HEAL_RECEIVE": 1.0,
+     "PENETRATION": 18.0,
+     "PENETRATION_DEFEND": 30.0,
+     "ATTACK_SPEED_NORMAL": 1.0
+    }
+   },
+   "statsProvisional": true
   },
   "CH0005": {
    "code": "CH0005",
@@ -4873,17 +5022,58 @@
    "code": "CH0008",
    "name": "뮤",
    "nameEn": "Mu",
-   "desc": "",
-   "descEn": null,
+   "desc": "에어로스페어의 강하부대, ‘레볼라투스’의 막내. 최신형 사이보그로서, 에어로스페어 기술의 최고집약체이다. 밝은 에너지가 넘치는, 말 그대로 [무한 동력의 소녀]이기도 하다.",
+   "descEn": "The youngest member of Revolatus, Aerosphere's airborne squad. A state-of-the-art cyborg built with the very best of Aerosphere's technology. Brimming with energy, she truly is a [Girl of Perpetual Motion].",
    "iconPath": "Icon_CH0008",
    "resourcesId": "ch0008_resources",
    "voiceGroupId": "voc_ch0008_group",
-   "artist": null,
-   "artistEn": null,
-   "cv": null,
-   "cvEn": null,
-   "unreleased": true,
-   "inStory": true,
+   "id": 8,
+   "characterType": 1,
+   "nameKey": "character_name_ch0008",
+   "roleType": 2,
+   "divisionType": 4,
+   "factionType": 400,
+   "attributeType": 2,
+   "positionType": 2,
+   "approach": 7.0,
+   "hitRadius": 0.5,
+   "tribeType": 2,
+   "charGrade": 1,
+   "defaultStar": 3,
+   "equipmentSlots": [
+    2,
+    8,
+    10
+   ],
+   "skillMaterialGroup": 203,
+   "nameUppercaseKey": "character_uppercase_name_ch0008",
+   "nameUppercase": "MU",
+   "birthday": [
+    7,
+    12
+   ],
+   "giftItems": [
+    9102,
+    9114,
+    9203
+   ],
+   "dateDivisions": [
+    4
+   ],
+   "hobby": "그림책 보기, 하늘을 날며 새로운 곳 탐험하기",
+   "hobbyEn": "Reading picture books, flying through the sky and exploring new places",
+   "specialty": "감정 표현이 굉장히 풍부, 하모니카에 소질 있음",
+   "specialtyEn": "Very expressive and gifted at playing the harmonica",
+   "likes": "강아지, 꽃, 해바라기",
+   "likesEn": "Puppies, flowers, sunflowers",
+   "comment": "같이 하늘을 날아봐요!",
+   "commentEn": "Let's fly through the sky together!",
+   "birthdayComment": "오늘은 제 생일! 많이 많이 축하해주세요!",
+   "birthdayCommentEn": "It's my birthday today! Please send me lots and lots of birthday wishes!",
+   "artist": "SNOWBALL",
+   "artistEn": "SNOWBALL",
+   "cv": "사치 윤",
+   "cvEn": "Sachi Yoon",
    "skillSetGroup": 8,
    "battlePatterns": {
     "start": [
@@ -5016,7 +5206,602 @@
      "ATTACK_SPEED_NORMAL": 1.0
     }
    },
-   "statsProvisional": true
+   "levelStats": {
+    "1": {
+     "PHYSICS_ATTACK": 15.23,
+     "MAX_LIFE": 88.0,
+     "ACCURACY": 1.0,
+     "EVASION": 1.0
+    },
+    "2": {
+     "PHYSICS_ATTACK": 15.54,
+     "MAX_LIFE": 89.76,
+     "ACCURACY": 1.0,
+     "EVASION": 1.0
+    },
+    "3": {
+     "PHYSICS_ATTACK": 16.15,
+     "MAX_LIFE": 93.28,
+     "ACCURACY": 1.0,
+     "EVASION": 1.0
+    },
+    "4": {
+     "PHYSICS_ATTACK": 17.06,
+     "MAX_LIFE": 98.56,
+     "ACCURACY": 1.0,
+     "EVASION": 1.0
+    },
+    "5": {
+     "PHYSICS_ATTACK": 18.28,
+     "MAX_LIFE": 105.6,
+     "ACCURACY": 1.0,
+     "EVASION": 1.0
+    },
+    "6": {
+     "PHYSICS_ATTACK": 18.28,
+     "MAX_LIFE": 105.6,
+     "ACCURACY": 1.0,
+     "EVASION": 1.0
+    }
+   },
+   "loveStats": [
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    },
+    {
+     "PHYSICS_ATTACK": 1.0
+    }
+   ],
+   "datePlaces": [
+    100401,
+    100402,
+    100403,
+    100404,
+    100405
+   ],
+   "infusion": {
+    "piece": {
+     "ref": "item:8",
+     "name": "뮤의 메모리",
+     "nameEn": "Mu's Memory",
+     "icon": "Icon_Character_Piece_CH0008"
+    },
+    "nodes": [
+     {
+      "path": "deep",
+      "step": 1,
+      "grade": 5,
+      "core": true,
+      "cost": 30,
+      "name": "심부 경로(1단계)",
+      "nameEn": "Deep Path (Stage 1)",
+      "icon": "Icon_Injection_Stat_Skill01DamageRate",
+      "bonuses": [
+       {
+        "stat": "SKILL_01_DAMAGE_RATE",
+        "calc": "ADDTION",
+        "value": 0.135,
+        "special": true
+       },
+       {
+        "stat": "PHYSICS_ATTACK",
+        "calc": "MULTIPLICATION",
+        "value": 0.06
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0265
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 2,
+      "grade": 5,
+      "core": false,
+      "cost": 10,
+      "name": "심부 경로(2단계)",
+      "nameEn": "Deep Path (Stage 2)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 20.0
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0075
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 3,
+      "grade": 5,
+      "core": false,
+      "cost": 10,
+      "name": "심부 경로(3단계)",
+      "nameEn": "Deep Path (Stage 3)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 20.0
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0075
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 4,
+      "grade": 5,
+      "core": true,
+      "cost": 30,
+      "name": "심부 경로(4단계)",
+      "nameEn": "Deep Path (Stage 4)",
+      "icon": "Icon_Injection_Stat_Attack",
+      "bonuses": [
+       {
+        "stat": "PHYSICS_ATTACK",
+        "calc": "MULTIPLICATION",
+        "value": 0.06
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0265
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 5,
+      "grade": 5,
+      "core": false,
+      "cost": 10,
+      "name": "심부 경로(5단계)",
+      "nameEn": "Deep Path (Stage 5)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 20.0
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0075
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 6,
+      "grade": 5,
+      "core": false,
+      "cost": 10,
+      "name": "심부 경로(6단계)",
+      "nameEn": "Deep Path (Stage 6)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 20.0
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0075
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 7,
+      "grade": 5,
+      "core": true,
+      "cost": 30,
+      "name": "심부 경로(7단계)",
+      "nameEn": "Deep Path (Stage 7)",
+      "icon": "Icon_Injection_Stat_Attack",
+      "bonuses": [
+       {
+        "stat": "PHYSICS_ATTACK",
+        "calc": "MULTIPLICATION",
+        "value": 0.06
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.026
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 8,
+      "grade": 5,
+      "core": false,
+      "cost": 10,
+      "name": "심부 경로(8단계)",
+      "nameEn": "Deep Path (Stage 8)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 20.0
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0075
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 9,
+      "grade": 5,
+      "core": false,
+      "cost": 10,
+      "name": "심부 경로(9단계)",
+      "nameEn": "Deep Path (Stage 9)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 20.0
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0075
+       }
+      ]
+     },
+     {
+      "path": "deep",
+      "step": 10,
+      "grade": 5,
+      "core": true,
+      "cost": 30,
+      "name": "심부 경로(10단계)",
+      "nameEn": "Deep Path (Stage 10)",
+      "icon": "Icon_Injection_Stat_Skill01DamageRate",
+      "bonuses": [
+       {
+        "stat": "SKILL_01_DAMAGE_RATE",
+        "calc": "ADDTION",
+        "value": 0.135,
+        "special": true
+       },
+       {
+        "stat": "PHYSICS_ATTACK",
+        "calc": "MULTIPLICATION",
+        "value": 0.06
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.026
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 1,
+      "grade": 3,
+      "core": true,
+      "cost": 300,
+      "name": "표층 경로(1단계)",
+      "nameEn": "Surface Path (Stage 1)",
+      "icon": "Icon_Injection_Stat_Attack",
+      "bonuses": [
+       {
+        "stat": "PHYSICS_ATTACK",
+        "calc": "MULTIPLICATION",
+        "value": 0.04
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0175
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 2,
+      "grade": 3,
+      "core": false,
+      "cost": 100,
+      "name": "표층 경로(2단계)",
+      "nameEn": "Surface Path (Stage 2)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 13.34
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.005
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 3,
+      "grade": 3,
+      "core": false,
+      "cost": 100,
+      "name": "표층 경로(3단계)",
+      "nameEn": "Surface Path (Stage 3)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 13.34
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.005
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 4,
+      "grade": 3,
+      "core": true,
+      "cost": 300,
+      "name": "표층 경로(4단계)",
+      "nameEn": "Surface Path (Stage 4)",
+      "icon": "Icon_Injection_Stat_Attack",
+      "bonuses": [
+       {
+        "stat": "PHYSICS_ATTACK",
+        "calc": "MULTIPLICATION",
+        "value": 0.04
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0175
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 5,
+      "grade": 3,
+      "core": false,
+      "cost": 100,
+      "name": "표층 경로(5단계)",
+      "nameEn": "Surface Path (Stage 5)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 13.33
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.005
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 6,
+      "grade": 3,
+      "core": false,
+      "cost": 100,
+      "name": "표층 경로(6단계)",
+      "nameEn": "Surface Path (Stage 6)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 13.33
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.005
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 7,
+      "grade": 3,
+      "core": true,
+      "cost": 300,
+      "name": "표층 경로(7단계)",
+      "nameEn": "Surface Path (Stage 7)",
+      "icon": "Icon_Injection_Stat_Skill01DamageRate",
+      "bonuses": [
+       {
+        "stat": "SKILL_01_DAMAGE_RATE",
+        "calc": "ADDTION",
+        "value": 0.09,
+        "special": true
+       },
+       {
+        "stat": "PHYSICS_ATTACK",
+        "calc": "MULTIPLICATION",
+        "value": 0.04
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0175
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 8,
+      "grade": 3,
+      "core": false,
+      "cost": 100,
+      "name": "표층 경로(8단계)",
+      "nameEn": "Surface Path (Stage 8)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 13.33
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.005
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 9,
+      "grade": 3,
+      "core": false,
+      "cost": 100,
+      "name": "표층 경로(9단계)",
+      "nameEn": "Surface Path (Stage 9)",
+      "icon": "Icon_Injection_Stat_Penetration",
+      "bonuses": [
+       {
+        "stat": "PENETRATION",
+        "calc": "ADDTION",
+        "value": 13.33
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.005
+       }
+      ]
+     },
+     {
+      "path": "surface",
+      "step": 10,
+      "grade": 3,
+      "core": true,
+      "cost": 300,
+      "name": "표층 경로(10단계)",
+      "nameEn": "Surface Path (Stage 10)",
+      "icon": "Icon_Injection_Stat_Skill01DamageRate",
+      "bonuses": [
+       {
+        "stat": "SKILL_01_DAMAGE_RATE",
+        "calc": "ADDTION",
+        "value": 0.09,
+        "special": true
+       },
+       {
+        "stat": "PHYSICS_ATTACK",
+        "calc": "MULTIPLICATION",
+        "value": 0.04
+       },
+       {
+        "stat": "MAX_LIFE",
+        "calc": "MULTIPLICATION",
+        "value": 0.0175
+       }
+      ]
+     }
+    ]
+   }
   },
   "CH0009": {
    "code": "CH0009",
@@ -26836,7 +27621,7 @@
    "name": "발렌티나",
    "nameEn": "Valentina",
    "desc": "영세 영화사 키노가르텐의 리더이자 영화감독. 자신의 성인영화를 상영하기 위해 베르몬트 윤리위원회와의 충돌도 마다하지 않는다. 카리스마 넘치고 추진력이 뛰어난 그녀는, 안타깝게도 매번 영화 제작비에 허덕이고 있다. 미래에 베르몬트의 메이저 성인 영화사를 이끄는 것이 꿈이다.",
-   "descEn": "The leader and director of the small film studio Kinogarten. She won't hesitate to clash with the Vermont Ethics Committee to screen her adult films. Charismatic and driven, she unfortunately struggles constantly to fund her films. Her dream is to one day run a major adult film studio in Vermont.",
+   "descEn": "The leader and director of the small film studio Kinogarten. She won't hesitate to clash with the Vermont Ethical Review Committee to screen her adult films. Charismatic and driven, she unfortunately struggles constantly to fund her films. Her dream is to one day run a major adult film studio in Vermont.",
    "iconPath": "Icon_CH0038",
    "resourcesId": "ch0038_resources",
    "voiceGroupId": "voc_ch0038_group",
@@ -31006,7 +31791,7 @@
        "define_trigger_ch0044_form0"
       ],
       "steps": [
-       4440
+       4430
       ]
      },
      {
@@ -48097,6 +48882,15 @@
     "icons": [
      "Logo_Divisiton_Independent"
     ]
+   },
+   "4": {
+    "name": "에어로스페어",
+    "en": "AEROSPHERE",
+    "nameKey": "type_division_name_aerosphere",
+    "icon": "Logo_Division_Aerosphere",
+    "icons": [
+     "Logo_Division_Aerosphere"
+    ]
    }
   },
   "faction": {
@@ -48314,6 +49108,15 @@
     "icon": "Logo_Faction_Flullyhunters",
     "icons": [
      "Logo_Faction_Flullyhunters"
+    ]
+   },
+   "400": {
+    "name": "레볼라투스",
+    "en": "Revolatus",
+    "nameKey": "type_faction_name_revolatus",
+    "icon": "Logo_Faction_Revolatus",
+    "icons": [
+     "Logo_Faction_Revolatus"
     ]
    }
   }
@@ -48738,6 +49541,48 @@
     "descEn": "Snowsea Hot Springs",
     "thumbnail": "Thumbnail_Flirting_Spa_House"
    }
+  ],
+  "4": [
+   {
+    "id": 100401,
+    "name": "레볼라투스 스테이션",
+    "nameEn": "Revolatus Station",
+    "desc": "레볼라투스 스테이션",
+    "descEn": "Revolatus Station",
+    "thumbnail": "Thumbnail_Flirting_Revolatus_Station"
+   },
+   {
+    "id": 100402,
+    "name": "메카닉 플렉스",
+    "nameEn": "Mechanics Plex",
+    "desc": "메카닉 플렉스",
+    "descEn": "Mechanics Plex",
+    "thumbnail": "Thumbnail_Flirting_Mechanics_Plex"
+   },
+   {
+    "id": 100403,
+    "name": "플로라 가든",
+    "nameEn": "Flora Garden",
+    "desc": "플로라 가든",
+    "descEn": "Flora Garden",
+    "thumbnail": "Thumbnail_Flirting_Flora_Garden"
+   },
+   {
+    "id": 100404,
+    "name": "에어로 타워스",
+    "nameEn": "Aero Towers",
+    "desc": "에어로 타워스",
+    "descEn": "Aero Towers",
+    "thumbnail": "Thumbnail_Flirting_Aero_Towers"
+   },
+   {
+    "id": 100405,
+    "name": "오르비스",
+    "nameEn": "Orbis",
+    "desc": "오르비스",
+    "descEn": "Orbis",
+    "thumbnail": "Thumbnail_Flirting_Orbis"
+   }
   ]
  },
  "equipment": {
@@ -48848,14 +49693,14 @@
       {
        "stat": "PHYSICS_ATTACK",
        "calc": "MULTIPLICATION",
-       "value": 0.27,
-       "perLevel": 0.0006818181818181811
+       "value": 0.32,
+       "perLevel": 0.0006122448979591831
       },
       {
        "stat": "PHYSICS_CRITICAL_CHANCE",
        "calc": "ADDTION",
-       "value": 220.0,
-       "perLevel": 0.45454545454545453
+       "value": 270.0,
+       "perLevel": 1.2244897959183674
       }
      ],
      "icon": "Icon_Equipment_Earring_Tier6"
@@ -48969,14 +49814,14 @@
       {
        "stat": "PHYSICS_ATTACK",
        "calc": "MULTIPLICATION",
-       "value": 0.27,
-       "perLevel": 0.0006818181818181811
+       "value": 0.32,
+       "perLevel": 0.0006122448979591831
       },
       {
        "stat": "PENETRATION",
        "calc": "ADDTION",
-       "value": 165.0,
-       "perLevel": 0.3409090909090909
+       "value": 190.0,
+       "perLevel": 0.40816326530612246
       }
      ],
      "icon": "Icon_Equipment_Necklace_Tier6"
@@ -49090,14 +49935,14 @@
       {
        "stat": "PHYSICS_ATTACK",
        "calc": "MULTIPLICATION",
-       "value": 0.27,
-       "perLevel": 0.0006818181818181811
+       "value": 0.32,
+       "perLevel": 0.0006122448979591831
       },
       {
        "stat": "HEAL",
        "calc": "MULTIPLICATION",
-       "value": 0.21,
-       "perLevel": 0.0009090909090909093
+       "value": 0.26,
+       "perLevel": 0.0008163265306122445
       }
      ],
      "icon": "Icon_Equipment_Bracelet_Tier6"
@@ -49211,14 +50056,14 @@
       {
        "stat": "PHYSICS_ATTACK",
        "calc": "MULTIPLICATION",
-       "value": 0.27,
-       "perLevel": 0.0006818181818181811
+       "value": 0.32,
+       "perLevel": 0.0006122448979591831
       },
       {
        "stat": "MAX_LIFE",
        "calc": "ADDTION",
-       "value": 1700.0,
-       "perLevel": 6.818181818181818
+       "value": 2200.0,
+       "perLevel": 8.16326530612245
       }
      ],
      "icon": "Icon_Equipment_Ring_Tier6"
@@ -50559,6 +51404,46 @@
     320,
     330,
     390
+   ]
+  },
+  "4": {
+   "1": [
+    410,
+    420,
+    430,
+    480,
+    490
+   ],
+   "2": [
+    410,
+    420,
+    430,
+    480,
+    490
+   ],
+   "3": [
+    400,
+    410,
+    420,
+    430,
+    480,
+    490
+   ],
+   "4": [
+    401,
+    410,
+    420,
+    430,
+    480,
+    490
+   ],
+   "5": [
+    402,
+    410,
+    420,
+    430,
+    480,
+    490
    ]
   },
   "5": {
@@ -51932,7 +52817,6 @@
     4410,
     4420,
     4430,
-    4440,
     4490
    ],
    "2": [
@@ -51940,7 +52824,6 @@
     4410,
     4420,
     4430,
-    4440,
     4490
    ],
    "3": [
@@ -51948,23 +52831,20 @@
     4410,
     4420,
     4430,
-    4440,
     4490
    ],
    "4": [
-    4400,
+    4401,
     4410,
     4420,
     4430,
-    4440,
     4490
    ],
    "5": [
-    4400,
+    4402,
     4410,
     4420,
     4430,
-    4440,
     4490
    ]
   },
@@ -58268,6 +59148,2202 @@
     }
    }
   },
+  "400": {
+   "name": null,
+   "nameEn": "Passive",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_Passive_01",
+   "openStar": 3,
+   "categorize": 4,
+   "skillType": 13,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "triggers": [
+     {
+      "on": "TRIGGER_TYPE_ATTACK",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "1",
+       "2",
+       "3",
+       "14"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_heal_over_time_per_hp",
+        "name": "<color=#0C9F14>지속 회복</color>",
+        "nameEn": "<color=#0C9F14>Continuous Recovery</color>",
+        "icon": "Icon_BattleBuff_Heal_Over_Time",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.01,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          6.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 3,
+        "row": "ch0004_passive_duration_01",
+        "rowMaxStack": 3,
+        "stacking": "STACK",
+        "op": "OVERTIME_HEAL",
+        "scale": "MAX_LIFE_RATE",
+        "scaleOf": "HOLDER",
+        "interval": 1,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_INSTIGATOR",
+         "state": "define_trigger_ch0004_target",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_ACTOR_DEAD",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_hunting"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_ch0004_target",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_hunting"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HIT",
+      "check": "SELF",
+      "cooldown": 3.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_atk_per_atk_holder",
+        "name": "<color=#0C9F14>공격력 증가</color>",
+        "nameEn": "<color=#0C9F14>Attack Power Increase</color>",
+        "icon": "Icon_BattleBuff_Attack",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.2,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_ulti_atk_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "BUFF_PHYSICS_ATTACK_UP",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_buff_ch0004_ulti",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       },
+       {
+        "kind": "onetime",
+        "op": "USE_TRIGGER_SKILL",
+        "applyTo": null,
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_buff_ch0004_ulti",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "401": {
+   "name": null,
+   "nameEn": "Passive",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_Passive_02",
+   "openStar": 4,
+   "categorize": 4,
+   "skillType": 13,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "triggers": [
+     {
+      "on": "TRIGGER_TYPE_ATTACK",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "1",
+       "2",
+       "3",
+       "14"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_heal_over_time_per_hp",
+        "name": "<color=#0C9F14>지속 회복</color>",
+        "nameEn": "<color=#0C9F14>Continuous Recovery</color>",
+        "icon": "Icon_BattleBuff_Heal_Over_Time",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.01,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          6.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 4,
+        "row": "ch0004_passive_duration_02",
+        "rowMaxStack": 4,
+        "stacking": "STACK",
+        "op": "OVERTIME_HEAL",
+        "scale": "MAX_LIFE_RATE",
+        "scaleOf": "HOLDER",
+        "interval": 1,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_INSTIGATOR",
+         "state": "define_trigger_ch0004_target",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_ACTOR_DEAD",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_hunting"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_ch0004_target",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_hunting"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HIT",
+      "check": "SELF",
+      "cooldown": 3.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_atk_per_atk_holder",
+        "name": "<color=#0C9F14>공격력 증가</color>",
+        "nameEn": "<color=#0C9F14>Attack Power Increase</color>",
+        "icon": "Icon_BattleBuff_Attack",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.2,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_ulti_atk_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "BUFF_PHYSICS_ATTACK_UP",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_buff_ch0004_ulti",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       },
+       {
+        "kind": "onetime",
+        "op": "USE_TRIGGER_SKILL",
+        "applyTo": null,
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_buff_ch0004_ulti",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "402": {
+   "name": null,
+   "nameEn": "Passive",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_Passive_03",
+   "openStar": 5,
+   "categorize": 4,
+   "skillType": 13,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "triggers": [
+     {
+      "on": "TRIGGER_TYPE_ATTACK",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "value": [
+       "1",
+       "2",
+       "3",
+       "14"
+      ],
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_heal_over_time_per_hp",
+        "name": "<color=#0C9F14>지속 회복</color>",
+        "nameEn": "<color=#0C9F14>Continuous Recovery</color>",
+        "icon": "Icon_BattleBuff_Heal_Over_Time",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.01,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          6.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 5,
+        "row": "ch0004_passive_duration_03",
+        "rowMaxStack": 5,
+        "stacking": "STACK",
+        "op": "OVERTIME_HEAL",
+        "scale": "MAX_LIFE_RATE",
+        "scaleOf": "HOLDER",
+        "interval": 1,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_INSTIGATOR",
+         "state": "define_trigger_ch0004_target",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_ACTOR_DEAD",
+      "check": "ENEMY",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_hunting"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "TRIGGER_TARGET",
+         "state": "define_trigger_ch0004_target",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_hunting"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_HIT",
+      "check": "SELF",
+      "cooldown": 3.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_atk_per_atk_holder",
+        "name": "<color=#0C9F14>공격력 증가</color>",
+        "nameEn": "<color=#0C9F14>Attack Power Increase</color>",
+        "icon": "Icon_BattleBuff_Attack",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.2,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          10.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_ulti_atk_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "BUFF_PHYSICS_ATTACK_UP",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_buff_ch0004_ulti",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       },
+       {
+        "kind": "onetime",
+        "op": "USE_TRIGGER_SKILL",
+        "applyTo": null,
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "when": {
+         "check": "CHECK_DURATION_DEFINE",
+         "on": "HOLDER",
+         "state": "define_buff_ch0004_ulti",
+         "op": "COMPARISON_GREATER_OR_EQUAL",
+         "value": "1"
+        },
+        "via": "HOLDER"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "410": {
+   "name": null,
+   "nameEn": "Normal Attack",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_NormalAttack",
+   "openStar": 1,
+   "categorize": 1,
+   "skillType": 1,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.2,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_target"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       },
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          1.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_target"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       }
+      ],
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     }
+    ]
+   },
+   "variant": {
+    "when": {
+     "check": "SELF",
+     "type": "CHECK_DURATION_DEFINE",
+     "define": "define_trigger_ch0004_test_ulti",
+     "name": null,
+     "nameEn": null,
+     "value": 1,
+     "op": "COMPARISON_EQUAL_TO"
+    },
+    "action": "00_ulti_trigger",
+    "behaviour": {
+     "attack": true,
+     "hits": [
+      {
+       "shape": "X_AXIS",
+       "range": 1.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "ops": [
+        {
+         "kind": "onetime",
+         "op": "ADD_DAMAGE",
+         "applyTo": "HOLDER",
+         "scale": "PHYSICAL_ATTACK_RATE",
+         "scaleOf": "CASTER",
+         "value": {
+          "base": [
+           4.5,
+           0.0
+          ],
+          "up": [
+           0.0,
+           0.0
+          ],
+          "extra": [
+           0.0,
+           0.0
+          ]
+         },
+         "team": "ENEMY",
+         "pick": "N_TARGET_SELECT",
+         "sort": "DISTANCE_LOWEST",
+         "count": 1,
+         "weight": 20.0
+        }
+       ],
+       "cast": {
+        "team": "ENEMY",
+        "range": "FRONT",
+        "rangeValue": 99.0,
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       },
+       "count": 4
+      },
+      {
+       "shape": "GLOBAL",
+       "range": 0.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "ops": [
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0004_exclude_target",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "seconds": {
+          "base": [
+           2.65
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0004_ulti_trigger_exclude_duration_01",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "op": "EXCLUDE_CASTING_TARGET",
+         "scale": null,
+         "scaleOf": null,
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0004_exclude_target",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "seconds": {
+          "base": [
+           2.65
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0004_ulti_trigger_exclude_duration_01",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "op": "EXCLUDE_DETECTING_TARGET",
+         "scale": null,
+         "scaleOf": null,
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "onetime",
+         "op": "CLEAR_DURATION_DEFINE_ID",
+         "applyTo": "CASTER",
+         "scale": null,
+         "scaleOf": null,
+         "detail": {
+          "kind": "state",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0004_test_ulti"
+           }
+          ]
+         },
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        }
+       ],
+       "cast": {
+        "team": "ENEMY",
+        "range": "FRONT",
+        "rangeValue": 99.0,
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       },
+       "count": 1
+      },
+      {
+       "shape": "X_AXIS",
+       "range": 1.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "ops": [
+        {
+         "kind": "onetime",
+         "op": "ADD_DAMAGE",
+         "applyTo": "HOLDER",
+         "scale": "PHYSICAL_ATTACK_RATE",
+         "scaleOf": "CASTER",
+         "value": {
+          "base": [
+           4.5,
+           0.0
+          ],
+          "up": [
+           0.0,
+           0.0
+          ],
+          "extra": [
+           0.0,
+           0.0
+          ]
+         },
+         "team": "ENEMY",
+         "pick": "N_TARGET_SELECT",
+         "sort": "DISTANCE_LOWEST",
+         "count": 1,
+         "weight": 20.0
+        },
+        {
+         "kind": "onetime",
+         "op": "CLEAR_DURATION_DEFINE_ID",
+         "applyTo": "CASTER",
+         "scale": null,
+         "scaleOf": null,
+         "detail": {
+          "kind": "state",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_buff_ch0004_ulti"
+           }
+          ]
+         },
+         "team": "ENEMY",
+         "pick": "N_TARGET_SELECT",
+         "sort": "DISTANCE_LOWEST",
+         "count": 1
+        }
+       ],
+       "cast": {
+        "team": "ENEMY",
+        "range": "FRONT",
+        "rangeValue": 99.0,
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       },
+       "count": 1
+      }
+     ],
+     "moves": [
+      "MOVE_TO_TARGET"
+     ],
+     "moveTargets": [
+      {
+       "type": "MOVE_TO_TARGET",
+       "offset": 1.0,
+       "lookAtTarget": true
+      },
+      {
+       "type": "MOVE_TO_TARGET",
+       "offset": 2.0,
+       "lookAtTarget": true
+      },
+      {
+       "type": "MOVE_TO_TARGET",
+       "offset": 1.0,
+       "lookAtTarget": true
+      },
+      {
+       "type": "MOVE_TO_TARGET",
+       "offset": 2.0,
+       "lookAtTarget": true
+      }
+     ]
+    }
+   }
+  },
+  "420": {
+   "name": null,
+   "nameEn": "Skill 1",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_Skill_01",
+   "openStar": 1,
+   "categorize": 2,
+   "skillType": 2,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "weight": 50.0
+       }
+      ],
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "weight": 50.0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0004_target",
+        "nameEn": null,
+        "icon": "Icon_BattleDebuff_Ch0004",
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_target_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_ch0004_hunting",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_hunting_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       }
+      ],
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
+  "430": {
+   "name": null,
+   "nameEn": "Skill 2",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_Skill_02",
+   "openStar": 1,
+   "categorize": 2,
+   "skillType": 3,
+   "maxLevel": 10,
+   "levelable": true,
+   "levelPeriod": 3,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_ch0004_change",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_change_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_ANY_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": "<color=#0C9F14>보호막</color>",
+           "nameEn": "<color=#0C9F14>Shield</color>",
+           "id": "define_buff_shield_per_healpower_caster"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_buff_shield_per_hp_rate_caster"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_buff_ch0014_shield_per_atk_caster"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_buff_shield_per_hp_rate_holder"
+          },
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_buff_np8203_shield_per_atk_caster"
+          }
+         ]
+        },
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       },
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_target"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "weight": 50.0
+       },
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_target"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "weight": 50.0
+       }
+      ],
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "gate": {
+         "condition": "LACKS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_target"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "weight": 50.0
+       },
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          2.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_target"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "weight": 50.0
+       }
+      ],
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     }
+    ]
+   },
+   "variant": {
+    "when": {
+     "check": "SELF",
+     "type": "CHECK_DURATION_DEFINE",
+     "define": "define_trigger_ch0004_change",
+     "name": null,
+     "nameEn": null,
+     "value": 1,
+     "op": "COMPARISON_EQUAL_TO"
+    },
+    "action": "00_skill_02_change",
+    "behaviour": {
+     "attack": true,
+     "hits": [
+      {
+       "shape": "X_AXIS",
+       "range": 1.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "ops": [
+        {
+         "kind": "onetime",
+         "op": "CLEAR_DURATION_DEFINE_ID",
+         "applyTo": "HOLDER",
+         "scale": null,
+         "scaleOf": null,
+         "detail": {
+          "kind": "state",
+          "values": [
+           {
+            "name": "<color=#0C9F14>보호막</color>",
+            "nameEn": "<color=#0C9F14>Shield</color>",
+            "id": "define_buff_shield_per_healpower_caster",
+            "more": [
+             "define_buff_shield_per_hp_rate_caster",
+             "define_buff_ch0014_shield_per_atk_caster",
+             "define_buff_shield_per_hp_rate_holder",
+             "define_buff_np8203_shield_per_atk_caster"
+            ]
+           }
+          ]
+         },
+         "team": "ENEMY",
+         "pick": "N_TARGET_SELECT",
+         "sort": "DISTANCE_LOWEST",
+         "count": 1
+        },
+        {
+         "kind": "onetime",
+         "op": "ADD_DAMAGE",
+         "applyTo": "HOLDER",
+         "scale": "PHYSICAL_ATTACK_RATE",
+         "scaleOf": "CASTER",
+         "value": {
+          "base": [
+           3.5,
+           0.0
+          ],
+          "up": [
+           0.0,
+           0.0
+          ],
+          "extra": [
+           0.0,
+           0.0
+          ]
+         },
+         "team": "ENEMY",
+         "pick": "N_TARGET_SELECT",
+         "sort": "DISTANCE_LOWEST",
+         "count": 1,
+         "weight": 25.0
+        },
+        {
+         "kind": "onetime",
+         "op": "CLEAR_DURATION_DEFINE_ID",
+         "applyTo": "CASTER",
+         "scale": null,
+         "scaleOf": null,
+         "detail": {
+          "kind": "state",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0004_change"
+           }
+          ]
+         },
+         "team": "ENEMY",
+         "pick": "N_TARGET_SELECT",
+         "sort": "DISTANCE_LOWEST",
+         "count": 1
+        }
+       ],
+       "cast": {
+        "team": "ENEMY",
+        "range": "FRONT",
+        "rangeValue": 99.0,
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       },
+       "count": 1
+      },
+      {
+       "shape": "X_AXIS",
+       "range": 1.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "ops": [
+        {
+         "kind": "onetime",
+         "op": "ADD_DAMAGE",
+         "applyTo": "HOLDER",
+         "scale": "PHYSICAL_ATTACK_RATE",
+         "scaleOf": "CASTER",
+         "value": {
+          "base": [
+           3.5,
+           0.0
+          ],
+          "up": [
+           0.0,
+           0.0
+          ],
+          "extra": [
+           0.0,
+           0.0
+          ]
+         },
+         "team": "ENEMY",
+         "pick": "N_TARGET_SELECT",
+         "sort": "DISTANCE_LOWEST",
+         "count": 1,
+         "weight": 25.0
+        }
+       ],
+       "cast": {
+        "team": "ENEMY",
+        "range": "FRONT",
+        "rangeValue": 99.0,
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       },
+       "count": 3
+      }
+     ],
+     "moves": [
+      "MOVE_TO_TARGET",
+      "LOOK_TARGET"
+     ],
+     "moveTargets": [
+      {
+       "type": "MOVE_TO_TARGET",
+       "offset": 1.5
+      }
+     ]
+    }
+   }
+  },
+  "480": {
+   "name": null,
+   "nameEn": "Skill",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_02",
+   "openStar": 1,
+   "categorize": 5,
+   "skillType": 14,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          4.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "weight": 20.0
+       }
+      ],
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 4
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0004_exclude_target",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          2.65
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_ulti_trigger_exclude_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "EXCLUDE_CASTING_TARGET",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0004_exclude_target",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          2.65
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_ulti_trigger_exclude_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "EXCLUDE_DETECTING_TARGET",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0004_test_ulti"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     },
+     {
+      "shape": "X_AXIS",
+      "range": 1.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "ADD_DAMAGE",
+        "applyTo": "HOLDER",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "CASTER",
+        "value": {
+         "base": [
+          4.5,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1,
+        "weight": 20.0
+       },
+       {
+        "kind": "onetime",
+        "op": "CLEAR_DURATION_DEFINE_ID",
+        "applyTo": "CASTER",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "state",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_buff_ch0004_ulti"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
+       }
+      ],
+      "cast": {
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
+       "count": 1
+      },
+      "count": 1
+     }
+    ],
+    "moves": [
+     "MOVE_TO_TARGET"
+    ],
+    "moveTargets": [
+     {
+      "type": "MOVE_TO_TARGET",
+      "offset": 1.0,
+      "lookAtTarget": true
+     },
+     {
+      "type": "MOVE_TO_TARGET",
+      "offset": 2.0,
+      "lookAtTarget": true
+     },
+     {
+      "type": "MOVE_TO_TARGET",
+      "offset": 1.0,
+      "lookAtTarget": true
+     },
+     {
+      "type": "MOVE_TO_TARGET",
+      "offset": 2.0,
+      "lookAtTarget": true
+     }
+    ]
+   }
+  },
+  "490": {
+   "name": null,
+   "nameEn": "Burst",
+   "desc": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "icon": "Icon_Ultimate_CH0004",
+   "openStar": 1,
+   "categorize": 3,
+   "skillType": 12,
+   "maxLevel": 5,
+   "levelable": true,
+   "levelPeriod": 2,
+   "behaviour": {
+    "attack": true,
+    "hits": [
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_ch0004_ulti",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Ch0004_Ulti",
+        "categorize": 1,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.99
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          5.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_ulti_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "DAMAGE_REDUCE",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_ch0004_ulti",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Ch0004_Ulti",
+        "categorize": 1,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          5.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_ulti_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "IMMUNE_DURATION_CATEGORIZE_TYPE",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "durationCategory",
+         "values": [
+          {
+           "name": "CATEGORIZE_CC",
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_ch0004_ulti",
+        "nameEn": null,
+        "icon": "Icon_BattleBuff_Ch0004_Ulti",
+        "categorize": 1,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          5.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_ulti_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "IMMUNE_ONETIME_CATEGORIZE_TYPE",
+        "scale": null,
+        "scaleOf": null,
+        "detail": {
+         "kind": "instantCategory",
+         "values": [
+          {
+           "name": "MOVE_CONTROL",
+           "nameEn": null,
+           "id": "3"
+          }
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "CASTER",
+        "define": "define_trigger_ch0004_test_ulti",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0004_test_ulti_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 1
+      },
+      "count": 1
+     }
+    ]
+   }
+  },
   "500": {
    "name": "선조의 역작 I",
    "nameEn": "Ancestor's Masterpiece I",
@@ -61001,12 +64077,14 @@
    }
   },
   "800": {
-   "name": null,
-   "nameEn": "Passive",
+   "name": "체이싱 레이저 I",
+   "nameEn": "Chasing Laser I",
    "desc": [
-    ""
+    "뮤의 공격력이 <color=#0094FF>10%</color> 증가합니다. 적에게 피해를 입힐 때마다 무작위 적 1명에게 공격력의 <color=#0094FF>25%</color>만큼 피해를 입힙니다. (1초당 1회 발동)"
    ],
-   "descEn": [],
+   "descEn": [
+    "Increases Mu's Attack Power by <color=#0094FF>10%</color>. Whenever she deals damage to an enemy, she deals damage equal to <color=#0094FF>25%</color> of Attack Power to 1 random enemy. (Triggers up to once per second)"
+   ],
    "buffs": [
     []
    ],
@@ -61072,12 +64150,14 @@
    }
   },
   "801": {
-   "name": null,
-   "nameEn": "Passive",
+   "name": "체이싱 레이저 II",
+   "nameEn": "Chasing Laser II",
    "desc": [
-    ""
+    "뮤의 공격력이 <color=#0094FF>20%</color> 증가합니다. 적에게 피해를 입힐 때마다 무작위 적들에게 공격력의 <color=#0094FF>25%</color>만큼 피해를 <color=#0094FF>2</color>회 입힙니다. (1초당 1회 발동)"
    ],
-   "descEn": [],
+   "descEn": [
+    "Increases Mu's Attack Power by <color=#0094FF>20%</color>. Whenever she deals damage to an enemy, she deals damage equal to <color=#0094FF>25%</color> of Attack Power <color=#0094FF>2</color> times to random enemies. (Triggers up to once per second)"
+   ],
    "buffs": [
     []
    ],
@@ -61169,12 +64249,14 @@
    }
   },
   "802": {
-   "name": null,
-   "nameEn": "Passive",
+   "name": "체이싱 레이저 III",
+   "nameEn": "Chasing Laser III",
    "desc": [
-    ""
+    "뮤의 공격력이 <color=#0094FF>30%</color> 증가합니다. 적에게 피해를 입힐 때마다 무작위 적들에게 공격력의 <color=#0094FF>25%</color>만큼 피해를 <color=#0094FF>3</color>회 입힙니다. (1초당 1회 발동)"
    ],
-   "descEn": [],
+   "descEn": [
+    "Increases Mu's Attack Power by <color=#0094FF>30%</color>. Whenever she deals damage to an enemy, she deals damage equal to <color=#0094FF>25%</color> of Attack Power <color=#0094FF>3</color> times to random enemies. (Triggers up to once per second)"
+   ],
    "buffs": [
     []
    ],
@@ -61292,12 +64374,14 @@
    }
   },
   "810": {
-   "name": null,
-   "nameEn": "Normal Attack",
+   "name": "이클립스 빔",
+   "nameEn": "Eclipse Beam",
    "desc": [
-    ""
+    "가장 가까운 적에게 공격력의 <color=#0094FF>70%</color>만큼 피해를 <color=#0094FF>2</color>회 입힙니다."
    ],
-   "descEn": [],
+   "descEn": [
+    "Deals damage equal to <color=#0094FF>70%</color> of Attack Power <color=#0094FF>2</color> times to the nearest enemy."
+   ],
    "buffs": [
     []
    ],
@@ -61345,6 +64429,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -61359,21 +64446,32 @@
    }
   },
   "820": {
-   "name": null,
-   "nameEn": "Skill 1",
+   "name": "루미너스 샤워",
+   "nameEn": "Luminous Shower",
    "desc": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>21.25%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>42.5%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.55%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>21.5%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>43%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.58%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>21.75%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>43.5%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.61%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>22.5%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>45%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.7%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>22.75%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>45.5%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.73%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>23%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>46%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.76%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>23.75%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>47.5%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.85%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>24%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>48%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.88%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>24.25%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>48.5%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>2.91%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>25%</color>만큼 피해를 <color=#0094FF>2</color>회, 공격력의 <color=#0094FF>50%</color>만큼 피해를 <color=#0094FF>1</color>회 입힙니다. 그동안 무작위 적들에게 공격력의 <color=#0094FF>3%</color>만큼 피해를 <color=#0094FF>64</color>회 입힙니다."
    ],
-   "descEn": [],
+   "descEn": [
+    "Deals damage equal to <color=#0094FF>21.25%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>42.5%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.55%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>21.5%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>43%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.58%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>21.75%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>43.5%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.61%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>22.5%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>45%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.7%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>22.75%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>45.5%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.73%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>23%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>46%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.76%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>23.75%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>47.5%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.85%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>24%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>48%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.88%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>24.25%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>48.5%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>2.91%</color> of Attack Power <color=#0094FF>64</color> times to random enemies.",
+    "Deals damage equal to <color=#0094FF>25%</color> of Attack Power <color=#0094FF>2</color> times and damage equal to <color=#0094FF>50%</color> of Attack Power <color=#0094FF>1</color> time to enemies in the area ahead. During this time, deals damage equal to <color=#0094FF>3%</color> of Attack Power <color=#0094FF>64</color> times to random enemies."
+   ],
    "buffs": [
     [],
     [],
@@ -61475,6 +64573,9 @@
        }
       ],
       "arrive": true,
+      "flight": {
+       "speed": 120.0
+      },
       "cast": {
        "team": "ENEMY",
        "range": "FRONT",
@@ -61534,21 +64635,32 @@
    }
   },
   "830": {
-   "name": null,
-   "nameEn": "Skill 2",
+   "name": "퀀텀 블래스터",
+   "nameEn": "Quantum Blaster",
    "desc": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>85%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>86%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>87%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>90%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>91%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>92%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>95%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>96%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>97%</color>만큼 피해를 입힙니다.",
+    "전방 범위 내 적들에게 공격력의 <color=#0094FF>100%</color>만큼 피해를 입힙니다."
    ],
-   "descEn": [],
+   "descEn": [
+    "Deals damage equal to <color=#0094FF>85%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>86%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>87%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>90%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>91%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>92%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>95%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>96%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>97%</color> of Attack Power to enemies in the area ahead.",
+    "Deals damage equal to <color=#0094FF>100%</color> of Attack Power to enemies in the area ahead."
+   ],
    "buffs": [
     [],
     [],
@@ -61573,12 +64685,12 @@
     "hits": [
      {
       "shape": "X_AXIS",
-      "range": 20.0,
+      "range": 10.0,
       "ticks": 1,
       "cycle": 0.0,
       "delay": 0.0,
       "offset": "FORWARD",
-      "offsetValue": 10.0,
+      "offsetValue": 5.0,
       "ops": [
        {
         "kind": "onetime",
@@ -61620,16 +64732,22 @@
    }
   },
   "890": {
-   "name": null,
-   "nameEn": "Burst",
+   "name": "오비탈 멜트다운",
+   "nameEn": "Orbital Meltdown",
    "desc": [
-    "",
-    "",
-    "",
-    "",
-    ""
+    "가장 먼 적과 주변 적들에게 <color=#0094FF>5초</color> 동안 <color=#0094FF>0.33초</color>마다 공격력의 <color=#0094FF>56%</color>만큼 피해를 입힙니다.",
+    "가장 먼 적과 주변 적들에게 <color=#0094FF>5초</color> 동안 <color=#0094FF>0.33초</color>마다 공격력의 <color=#0094FF>58.1%</color>만큼 피해를 입힙니다.",
+    "가장 먼 적과 주변 적들에게 <color=#0094FF>5초</color> 동안 <color=#0094FF>0.33초</color>마다 공격력의 <color=#0094FF>63%</color>만큼 피해를 입힙니다.",
+    "가장 먼 적과 주변 적들에게 <color=#0094FF>5초</color> 동안 <color=#0094FF>0.33초</color>마다 공격력의 <color=#0094FF>65.1%</color>만큼 피해를 입힙니다.",
+    "가장 먼 적과 주변 적들에게 <color=#0094FF>5초</color> 동안 <color=#0094FF>0.33초</color>마다 공격력의 <color=#0094FF>70%</color>만큼 피해를 입힙니다."
    ],
-   "descEn": [],
+   "descEn": [
+    "For <color=#0094FF>5 seconds</color>, deals damage equal to <color=#0094FF>56%</color> of Attack Power to the furthest enemy and nearby enemies every <color=#0094FF>0.33 seconds</color>.",
+    "For <color=#0094FF>5 seconds</color>, deals damage equal to <color=#0094FF>58.1%</color> of Attack Power to the furthest enemy and nearby enemies every <color=#0094FF>0.33 seconds</color>.",
+    "For <color=#0094FF>5 seconds</color>, deals damage equal to <color=#0094FF>63%</color> of Attack Power to the furthest enemy and nearby enemies every <color=#0094FF>0.33 seconds</color>.",
+    "For <color=#0094FF>5 seconds</color>, deals damage equal to <color=#0094FF>65.1%</color> of Attack Power to the furthest enemy and nearby enemies every <color=#0094FF>0.33 seconds</color>.",
+    "For <color=#0094FF>5 seconds</color>, deals damage equal to <color=#0094FF>70%</color> of Attack Power to the furthest enemy and nearby enemies every <color=#0094FF>0.33 seconds</color>."
+   ],
    "buffs": [
     [],
     [],
@@ -61652,7 +64770,8 @@
       "range": 3.0,
       "ticks": 0,
       "cycle": 0.33,
-      "delay": 1.0,
+      "delay": 0.0,
+      "lifetime": 5.0,
       "effect": true,
       "ops": [
        {
@@ -70449,9 +73568,6 @@
        }
       ],
       "arrive": true,
-      "flight": {
-       "speed": 15.0
-      },
       "cast": {
        "team": "FRIENDLY_NOT_SELF",
        "range": "ALL",
@@ -70611,9 +73727,6 @@
         }
        ],
        "arrive": true,
-       "flight": {
-        "speed": 15.0
-       },
        "cast": {
         "team": "FRIENDLY_NOT_SELF",
         "range": "ALL",
@@ -74721,7 +77834,7 @@
   },
   "2190": {
    "name": "호접비무",
-   "nameEn": "Butterfly Dance",
+   "nameEn": "Fluttering Butterfly Dance",
    "desc": [
     "공격력이 가장 높은 적에게 이동해 공격력의 <color=#0094FF>1050%</color>만큼 피해를 입힙니다. <color=#0C9F14>회접</color> 효과가 <color=#0094FF>8</color>중첩 이상이라면 <color=#0C9F14>회접</color> 효과 <color=#0094FF>8</color>중첩을 제거하고 버스트 쿨타임을 <color=#0094FF>10</color>초 감소시킵니다.",
     "공격력이 가장 높은 적에게 이동해 공격력의 <color=#0094FF>1081.5%</color>만큼 피해를 입힙니다. <color=#0C9F14>회접</color> 효과가 <color=#0094FF>8</color>중첩 이상이라면 <color=#0C9F14>회접</color> 효과 <color=#0094FF>8</color>중첩을 제거하고 버스트 쿨타임을 <color=#0094FF>10</color>초 감소시킵니다.",
@@ -89844,28 +92957,28 @@
    "name": "감히 덤비다니",
    "nameEn": "How Dare You Challenge Me",
    "desc": [
-    "가장 가까운 적에게 공격력의 <color=#0094FF>100%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>60%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>101.4%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>61%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>102.8%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>62%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>107%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>65%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>108.4%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>66%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>109.8%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>67%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>114%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>70%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>115.4%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>71%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>116.8%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>72%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>",
-    "가장 가까운 적에게 공격력의 <color=#0094FF>121%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>75%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.<br>"
+    "가장 가까운 적에게 공격력의 <color=#0094FF>100%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>60%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>101.4%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>61%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>102.8%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>62%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>107%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>65%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>108.4%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>66%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>109.8%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>67%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>114%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>70%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>115.4%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>71%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>116.8%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>72%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다.",
+    "가장 가까운 적에게 공격력의 <color=#0094FF>121%</color>만큼 피해를 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 얻습니다. <color=#0094FF>2</color>중첩 달성 시 다음에 사용하는 <color=#0094FF>감히 덤비다니</color> 스킬이 공격력의 <color=#0094FF>75%</color>만큼 피해를 <color=#0094FF>3</color>회 입히고 <color=#0C9F14>반복된 귀납</color> 효과를 제거합니다."
    ],
    "descEn": [
-    "Deals damage equal to <color=#0094FF>100%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>60%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>101.4%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>61%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>102.8%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>62%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>107%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>65%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>108.4%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>66%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>109.8%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>67%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>114%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>70%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>115.4%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>71%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>116.8%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>72%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>",
-    "Deals damage equal to <color=#0094FF>121%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>75%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.<br>"
+    "Deals damage equal to <color=#0094FF>100%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>60%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>101.4%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>61%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>102.8%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>62%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>107%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>65%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>108.4%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>66%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>109.8%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>67%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>114%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>70%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>115.4%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>71%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>116.8%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>72%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect.",
+    "Deals damage equal to <color=#0094FF>121%</color> of Attack Power to the nearest enemy and gains the <color=#0C9F14>Repeated Induction</color> effect. Upon reaching <color=#0094FF>2</color> stacks, the next <color=#0094FF>How Dare You Challenge Me</color> skill deals damage equal to <color=#0094FF>75%</color> of Attack Power <color=#0094FF>3</color> times and removes the <color=#0C9F14>Repeated Induction</color> effect."
    ],
    "buffs": [
     [
@@ -100417,10 +103530,10 @@
    "name": "뉴럴 네트워크 I",
    "nameEn": "Neural Network I",
    "desc": [
-    "전투 시작 시 <color=#0C9F14>준비된 드론</color> 효과를 <color=#0094FF>2</color>중첩 획득합니다. 오블리아가 소환한 전투 드론은 <color=#0094FF>대상 지정에서 제외되며 피해 및 스킬 효과를 적용 받지 않습니다</color>. 모든 전투 드론은 오블리아의 <color=#0094FF>기본 공격력</color>의 <color=#0094FF>40%</color>만큼 공격력이 증가합니다. (해제 불가) 만큼 공격력을 가집니다."
+    "전투 시작 시 <color=#0C9F14>준비된 드론</color> 효과를 <color=#0094FF>2</color>중첩 획득합니다. 오블리아가 소환한 전투 드론은 <color=#0094FF>대상 지정에서 제외되며 피해 및 스킬 효과를 적용받지 않습니다</color>. 모든 전투 드론은 오블리아의 <color=#0094FF>기본 공격력</color>의 <color=#0094FF>40%</color>만큼 공격력이 증가합니다. (해제 불가)"
    ],
    "descEn": [
-    "At the start of battle, gains <color=#0094FF>2</color> stacks of the <color=#0C9F14>Ready Drone</color> effect. Combat drones summoned by Oblia <color=#0094FF>cannot be targeted, and do not take damage or receive skill effects</color>. All combat drones receive the following effect: Increases Attack Power by <color=#0094FF>40%</color> of Oblia's <color=#0094FF>Base Attack Power</color>. (Cannot be dispelled)."
+    "At the start of battle, Oblia gains <color=#0094FF>2</color> stacks of the <color=#0C9F14>Ready Drone</color> effect. Combat drones summoned by Oblia <color=#0094FF>cannot be targeted and are unaffected by damage or skill effects</color>. All combat drones: Increases Attack Power by <color=#0094FF>40%</color> of Oblia's <color=#0094FF>Base Attack Power</color>. (Cannot be dispelled)"
    ],
    "buffs": [
     [
@@ -100807,10 +103920,10 @@
    "name": "뉴럴 네트워크 II",
    "nameEn": "Neural Network II",
    "desc": [
-    "전투 시작 시 <color=#0C9F14>준비된 드론</color> 효과를 <color=#0094FF>2</color>중첩 획득합니다. 오블리아가 소환한 전투 드론은 <color=#0094FF>대상 지정에서 제외되며 피해 및 스킬 효과를 적용 받지 않습니다</color>. 모든 전투 드론은 오블리아의 <color=#0094FF>기본 공격력</color>의 <color=#0094FF>50%</color>만큼 공격력이 증가합니다. (해제 불가) 만큼 공격력을 가집니다."
+    "전투 시작 시 <color=#0C9F14>준비된 드론</color> 효과를 <color=#0094FF>2</color>중첩 획득합니다. 오블리아가 소환한 전투 드론은 <color=#0094FF>대상 지정에서 제외되며 피해 및 스킬 효과를 적용받지 않습니다</color>. 모든 전투 드론은 오블리아의 <color=#0094FF>기본 공격력</color>의 <color=#0094FF>50%</color>만큼 공격력이 증가합니다. (해제 불가)"
    ],
    "descEn": [
-    "At the start of battle, gains <color=#0094FF>2</color> stacks of the <color=#0C9F14>Ready Drone</color> effect. Combat drones summoned by Oblia <color=#0094FF>cannot be targeted, and do not take damage or receive skill effects</color>. All combat drones receive the following effect: Increases Attack Power by <color=#0094FF>50%</color> of Oblia's <color=#0094FF>Base Attack Power</color>. (Cannot be dispelled)."
+    "At the start of battle, Oblia gains <color=#0094FF>2</color> stacks of the <color=#0C9F14>Ready Drone</color> effect. Combat drones summoned by Oblia <color=#0094FF>cannot be targeted and are unaffected by damage or skill effects</color>. All combat drones: Increases Attack Power by <color=#0094FF>50%</color> of Oblia's <color=#0094FF>Base Attack Power</color>. (Cannot be dispelled)"
    ],
    "buffs": [
     [
@@ -101197,10 +104310,10 @@
    "name": "뉴럴 네트워크 III",
    "nameEn": "Neural Network III",
    "desc": [
-    "전투 시작 시 <color=#0C9F14>준비된 드론</color> 효과를 <color=#0094FF>3</color>중첩 획득합니다. 오블리아가 소환한 전투 드론은 <color=#0094FF>대상 지정에서 제외되며 피해 및 스킬 효과를 적용 받지 않습니다</color>. 모든 전투 드론은 오블리아의 <color=#0094FF>기본 공격력</color>의 <color=#0094FF>50%</color>만큼 공격력이 증가합니다. (해제 불가) 만큼 공격력을 가집니다."
+    "전투 시작 시 <color=#0C9F14>준비된 드론</color> 효과를 <color=#0094FF>3</color>중첩 획득합니다. 오블리아가 소환한 전투 드론은 <color=#0094FF>대상 지정에서 제외되며 피해 및 스킬 효과를 적용받지 않습니다</color>. 모든 전투 드론은 오블리아의 <color=#0094FF>기본 공격력</color>의 <color=#0094FF>50%</color>만큼 공격력이 증가합니다. (해제 불가)"
    ],
    "descEn": [
-    "At the start of battle, gains <color=#0094FF>3</color> stacks of the <color=#0C9F14>Ready Drone</color> effect. Combat drones summoned by Oblia <color=#0094FF>cannot be targeted, and do not take damage or receive skill effects</color>. All combat drones receive the following effect: Increases Attack Power by <color=#0094FF>50%</color> of Oblia's <color=#0094FF>Base Attack Power</color>. (Cannot be dispelled)."
+    "At the start of battle, Oblia gains <color=#0094FF>3</color> stacks of the <color=#0C9F14>Ready Drone</color> effect. Combat drones summoned by Oblia <color=#0094FF>cannot be targeted and are unaffected by damage or skill effects</color>. All combat drones: Increases Attack Power by <color=#0094FF>50%</color> of Oblia's <color=#0094FF>Base Attack Power</color>. (Cannot be dispelled)"
    ],
    "buffs": [
     [
@@ -104905,6 +108018,17 @@
         "nameEn": null,
         "categorize": 0,
         "dispellable": false,
+        "value": {
+         "base": [
+          0.1
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
         "seconds": {
          "base": [
           99999.0
@@ -104918,6 +108042,564 @@
         },
         "maxStack": 1,
         "row": "ch0044_form0_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "DEBUFF_PHYSICS_ATTACK_DOWN",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_form0",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.2
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_form0_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "BUFF_PHYSICS_DEFEND_UP",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_passive_lv1",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_passive_lv1_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "REDUCE_BURST_COOLDOWN",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          5.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_passive_lv1",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_passive_lv1_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "4401": {
+   "name": null,
+   "nameEn": "Passive",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_Passive_01",
+   "openStar": 4,
+   "categorize": 4,
+   "skillType": 13,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "triggers": [
+     {
+      "on": "TRIGGER_TYPE_BATTLE_START",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_form0",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.1
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_form0_duration_02",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "DEBUFF_PHYSICS_ATTACK_DOWN",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_form0",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.25
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_form0_duration_02",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "BUFF_PHYSICS_DEFEND_UP",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_passive_lv2",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_passive_lv2_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "REDUCE_BURST_COOLDOWN",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          10.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_passive_lv2",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_passive_lv2_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "4402": {
+   "name": null,
+   "nameEn": "Passive",
+   "desc": [
+    ""
+   ],
+   "descEn": [],
+   "buffs": [
+    []
+   ],
+   "icon": "Icon_Skill_Passive_01",
+   "openStar": 5,
+   "categorize": 4,
+   "skillType": 13,
+   "maxLevel": 1,
+   "levelable": false,
+   "levelPeriod": 0,
+   "behaviour": {
+    "triggers": [
+     {
+      "on": "TRIGGER_TYPE_BATTLE_START",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_form0",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.1
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_form0_duration_03",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "DEBUFF_PHYSICS_ATTACK_DOWN",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_form0",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.3
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_form0_duration_03",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "BUFF_PHYSICS_DEFEND_UP",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_passive_lv3",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_passive_lv3_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "op": "MARKER",
+        "scale": null,
+        "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       }
+      ]
+     },
+     {
+      "on": "TRIGGER_TYPE_WAVE_START",
+      "check": "SELF",
+      "cooldown": 0.0,
+      "limit": 0,
+      "ops": [
+       {
+        "kind": "onetime",
+        "op": "REDUCE_BURST_COOLDOWN",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          15.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0,
+        "via": "HOLDER"
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_passive_lv3",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_passive_lv3_duration_01",
         "rowMaxStack": 1,
         "stacking": "STACK",
         "op": "MARKER",
@@ -104956,12 +108638,10 @@
     "hits": [
      {
       "shape": "X_AXIS",
-      "range": 3.0,
+      "range": 1.0,
       "ticks": 1,
       "cycle": 0.0,
       "delay": 0.0,
-      "offset": "FORWARD",
-      "offsetValue": 2.0,
       "ops": [
        {
         "kind": "onetime",
@@ -104971,7 +108651,7 @@
         "scaleOf": "CASTER",
         "value": {
          "base": [
-          1.0,
+          1.5,
           0.0
          ],
          "up": [
@@ -104984,17 +108664,17 @@
          ]
         },
         "team": "ENEMY",
-        "pick": "ALL",
-        "sort": null,
-        "count": 0
+        "pick": "N_TARGET_SELECT",
+        "sort": "DISTANCE_LOWEST",
+        "count": 1
        }
       ],
       "cast": {
-       "team": "SELF",
-       "range": null,
-       "rangeValue": 0.0,
-       "pick": null,
-       "sort": null,
+       "team": "ENEMY",
+       "range": "FRONT",
+       "rangeValue": 99.0,
+       "pick": "N_TARGET_SELECT",
+       "sort": "DISTANCE_LOWEST",
        "count": 1
       },
       "count": 1
@@ -105032,7 +108712,7 @@
          "scaleOf": "CASTER",
          "value": {
           "base": [
-           1.0,
+           0.8,
            0.0
           ],
           "up": [
@@ -105103,13 +108783,11 @@
     "attack": true,
     "hits": [
      {
-      "shape": "X_AXIS",
-      "range": 3.0,
+      "shape": "GLOBAL",
+      "range": 0.0,
       "ticks": 1,
       "cycle": 0.0,
       "delay": 0.0,
-      "offset": "FORWARD",
-      "offsetValue": 2.0,
       "ops": [
        {
         "kind": "onetime",
@@ -105119,7 +108797,7 @@
         "scaleOf": "CASTER",
         "value": {
          "base": [
-          1.0,
+          2.0,
           0.0
          ],
          "up": [
@@ -105133,6 +108811,107 @@
         },
         "team": "ENEMY",
         "pick": "ALL",
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "onetime",
+        "op": "CC_KNOCKBACK",
+        "applyTo": "HOLDER",
+        "scale": null,
+        "scaleOf": null,
+        "value": {
+         "base": [
+          1.0,
+          1.0
+         ],
+         "up": [
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0
+         ]
+        },
+        "gate": {
+         "condition": "HP_LESS_THAN",
+         "on": "HOLDER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "0.5"
+          }
+         ]
+        },
+        "team": "ENEMY",
+        "pick": "ALL",
+        "sort": null,
+        "count": 0
+       }
+      ],
+      "cast": {
+       "team": "SELF",
+       "range": null,
+       "rangeValue": 0.0,
+       "pick": null,
+       "sort": null,
+       "count": 1
+      },
+      "count": 1
+     },
+     {
+      "shape": "GLOBAL",
+      "range": 0.0,
+      "ticks": 1,
+      "cycle": 0.0,
+      "delay": 0.0,
+      "ops": [
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_buff_shield_per_hp_rate_caster",
+        "name": "<color=#0C9F14>보호막</color>",
+        "nameEn": "<color=#0C9F14>Shield</color>",
+        "icon": "Icon_BattleBuff_Shield",
+        "categorize": 1,
+        "dispellable": true,
+        "value": {
+         "base": [
+          0.2,
+          0.0,
+          0.0
+         ],
+         "up": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "extra": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          5.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "row": "ch0044_skill01_duration_01",
+        "stacking": "STACK",
+        "op": "BUFF_TOTAL_DAMAGE_BARRIER",
+        "scale": "MAX_LIFE_RATE",
+        "scaleOf": "CASTER",
+        "team": "SELF",
+        "pick": null,
         "sort": null,
         "count": 0
        }
@@ -105164,13 +108943,13 @@
      "attack": true,
      "hits": [
       {
-       "shape": "X_AXIS",
-       "range": 3.0,
-       "ticks": 1,
-       "cycle": 0.0,
+       "shape": "CIRCLE",
+       "range": 4.0,
+       "ticks": 0,
+       "cycle": 0.12,
        "delay": 0.0,
-       "offset": "FORWARD",
-       "offsetValue": 2.0,
+       "lifetime": 1.1,
+       "effect": true,
        "ops": [
         {
          "kind": "onetime",
@@ -105180,7 +108959,7 @@
          "scaleOf": "CASTER",
          "value": {
           "base": [
-           1.0,
+           0.4,
            0.0
           ],
           "up": [
@@ -105194,6 +108973,84 @@
          },
          "team": "ENEMY",
          "pick": "ALL",
+         "sort": null,
+         "count": 0
+        }
+       ],
+       "cast": {
+        "team": "SELF",
+        "range": null,
+        "rangeValue": 0.0,
+        "pick": null,
+        "sort": null,
+        "count": 1
+       },
+       "count": 1
+      },
+      {
+       "shape": "GLOBAL",
+       "range": 0.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "ops": [
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0044_exclude_target",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "seconds": {
+          "base": [
+           1.02
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0044_skill01_blade_exclude_duration_01",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "op": "EXCLUDE_CASTING_TARGET",
+         "scale": null,
+         "scaleOf": null,
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0044_exclude_target",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "seconds": {
+          "base": [
+           1.02
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0044_skill01_blade_exclude_duration_01",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "op": "EXCLUDE_DETECTING_TARGET",
+         "scale": null,
+         "scaleOf": null,
+         "team": "SELF",
+         "pick": null,
          "sort": null,
          "count": 0
         }
@@ -105273,12 +109130,12 @@
     "hits": [
      {
       "shape": "X_AXIS",
-      "range": 3.0,
+      "range": 12.0,
       "ticks": 1,
       "cycle": 0.0,
       "delay": 0.0,
       "offset": "FORWARD",
-      "offsetValue": 2.0,
+      "offsetValue": 6.5,
       "ops": [
        {
         "kind": "onetime",
@@ -105288,7 +109145,7 @@
         "scaleOf": "CASTER",
         "value": {
          "base": [
-          1.0,
+          2.5,
           0.0
          ],
          "up": [
@@ -105315,97 +109172,28 @@
        "count": 1
       },
       "count": 1
-     }
-    ]
-   }
-  },
-  "4440": {
-   "name": null,
-   "nameEn": "Skill",
-   "desc": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-   ],
-   "descEn": [],
-   "buffs": [
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    []
-   ],
-   "icon": "Icon_Skill_02",
-   "openStar": 1,
-   "categorize": 2,
-   "skillType": 4,
-   "maxLevel": 10,
-   "levelable": true,
-   "levelPeriod": 3,
-   "behaviour": {
-    "attack": false,
-    "hits": [
+     },
      {
-      "shape": "GLOBAL",
-      "range": 0.0,
+      "shape": "X_AXIS",
+      "range": 2.0,
       "ticks": 1,
       "cycle": 0.0,
       "delay": 0.0,
+      "offset": "FORWARD",
+      "offsetValue": 1.5,
       "ops": [
-       {
-        "kind": "onetime",
-        "op": "SET_FORM_CHANGE",
-        "applyTo": "CASTER",
-        "scale": null,
-        "scaleOf": null,
-        "team": "SELF",
-        "pick": null,
-        "sort": null,
-        "count": 0
-       },
-       {
-        "kind": "onetime",
-        "op": "CLEAR_DURATION_DEFINE_ID",
-        "applyTo": "HOLDER",
-        "scale": null,
-        "scaleOf": null,
-        "detail": {
-         "kind": "state",
-         "values": [
-          {
-           "name": null,
-           "nameEn": null,
-           "id": "define_trigger_ch0044_blade"
-          }
-         ]
-        },
-        "team": "SELF",
-        "pick": null,
-        "sort": null,
-        "count": 0
-       },
        {
         "kind": "duration",
         "applyTo": "HOLDER",
-        "define": "define_trigger_ch0044_form0",
-        "nameEn": null,
-        "categorize": 0,
-        "dispellable": false,
+        "define": "define_cc_stun",
+        "name": "<color=#B147FF>기절</color>",
+        "nameEn": "<color=#B147FF>Stun</color>",
+        "icon": "Icon_cc_Stun",
+        "categorize": 3,
+        "dispellable": true,
         "seconds": {
          "base": [
-          99999.0
+          1.0
          ],
          "up": [
           0.0
@@ -105414,15 +109202,13 @@
           0.0
          ]
         },
-        "maxStack": 1,
-        "row": "ch0044_form0_duration_01",
-        "rowMaxStack": 1,
-        "stacking": "STACK",
-        "op": "MARKER",
+        "row": "ch0044_skill02_duration_01",
+        "stacking": "TIME_REPLACE",
+        "op": "CC_STUN",
         "scale": null,
         "scaleOf": null,
-        "team": "SELF",
-        "pick": null,
+        "team": "ENEMY",
+        "pick": "ALL",
         "sort": null,
         "count": 0
        }
@@ -105438,6 +109224,385 @@
       "count": 1
      }
     ]
+   },
+   "variant": {
+    "when": {
+     "check": "SELF",
+     "type": "CHECK_DURATION_DEFINE",
+     "define": "define_trigger_ch0044_blade",
+     "name": null,
+     "nameEn": null,
+     "value": 1,
+     "op": "COMPARISON_EQUAL_TO"
+    },
+    "action": "01_skill_02",
+    "behaviour": {
+     "attack": false,
+     "hits": [
+      {
+       "shape": "GLOBAL",
+       "range": 0.0,
+       "ticks": 1,
+       "cycle": 0.0,
+       "delay": 0.0,
+       "ops": [
+        {
+         "kind": "onetime",
+         "op": "SET_FORM_CHANGE",
+         "applyTo": "CASTER",
+         "scale": null,
+         "scaleOf": null,
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "onetime",
+         "op": "CLEAR_DURATION_DEFINE_ID",
+         "applyTo": "HOLDER",
+         "scale": null,
+         "scaleOf": null,
+         "detail": {
+          "kind": "state",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0044_blade"
+           }
+          ]
+         },
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0044_form0",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "value": {
+          "base": [
+           0.1
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "seconds": {
+          "base": [
+           99999.0
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0044_form0_duration_01",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "gate": {
+          "condition": "HAS_DURATIONS",
+          "on": "CASTER",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0044_passive_lv1"
+           }
+          ]
+         },
+         "op": "DEBUFF_PHYSICS_ATTACK_DOWN",
+         "scale": "PHYSICAL_ATTACK_RATE",
+         "scaleOf": "HOLDER",
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0044_form0",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "value": {
+          "base": [
+           0.2
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "seconds": {
+          "base": [
+           99999.0
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0044_form0_duration_01",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "gate": {
+          "condition": "HAS_DURATIONS",
+          "on": "CASTER",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0044_passive_lv1"
+           }
+          ]
+         },
+         "op": "BUFF_PHYSICS_DEFEND_UP",
+         "scale": "PHYSICAL_DEFENSE_RATE",
+         "scaleOf": "HOLDER",
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0044_form0",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "value": {
+          "base": [
+           0.1
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "seconds": {
+          "base": [
+           99999.0
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0044_form0_duration_02",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "gate": {
+          "condition": "HAS_DURATIONS",
+          "on": "CASTER",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0044_passive_lv2"
+           }
+          ]
+         },
+         "op": "DEBUFF_PHYSICS_ATTACK_DOWN",
+         "scale": "PHYSICAL_ATTACK_RATE",
+         "scaleOf": "HOLDER",
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0044_form0",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "value": {
+          "base": [
+           0.25
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "seconds": {
+          "base": [
+           99999.0
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0044_form0_duration_02",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "gate": {
+          "condition": "HAS_DURATIONS",
+          "on": "CASTER",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0044_passive_lv2"
+           }
+          ]
+         },
+         "op": "BUFF_PHYSICS_DEFEND_UP",
+         "scale": "PHYSICAL_DEFENSE_RATE",
+         "scaleOf": "HOLDER",
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0044_form0",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "value": {
+          "base": [
+           0.1
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "seconds": {
+          "base": [
+           99999.0
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0044_form0_duration_03",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "gate": {
+          "condition": "HAS_DURATIONS",
+          "on": "CASTER",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0044_passive_lv3"
+           }
+          ]
+         },
+         "op": "DEBUFF_PHYSICS_ATTACK_DOWN",
+         "scale": "PHYSICAL_ATTACK_RATE",
+         "scaleOf": "HOLDER",
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        },
+        {
+         "kind": "duration",
+         "applyTo": "HOLDER",
+         "define": "define_trigger_ch0044_form0",
+         "nameEn": null,
+         "categorize": 0,
+         "dispellable": false,
+         "value": {
+          "base": [
+           0.3
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "seconds": {
+          "base": [
+           99999.0
+          ],
+          "up": [
+           0.0
+          ],
+          "extra": [
+           0.0
+          ]
+         },
+         "maxStack": 1,
+         "row": "ch0044_form0_duration_03",
+         "rowMaxStack": 1,
+         "stacking": "STACK",
+         "gate": {
+          "condition": "HAS_DURATIONS",
+          "on": "CASTER",
+          "values": [
+           {
+            "name": null,
+            "nameEn": null,
+            "id": "define_trigger_ch0044_passive_lv3"
+           }
+          ]
+         },
+         "op": "BUFF_PHYSICS_DEFEND_UP",
+         "scale": "PHYSICAL_DEFENSE_RATE",
+         "scaleOf": "HOLDER",
+         "team": "SELF",
+         "pick": null,
+         "sort": null,
+         "count": 0
+        }
+       ],
+       "cast": {
+        "team": "SELF",
+        "range": null,
+        "rangeValue": 0.0,
+        "pick": null,
+        "sort": null,
+        "count": 1
+       },
+       "count": 1
+      }
+     ]
+    }
    }
   },
   "4490": {
@@ -105469,13 +109634,11 @@
     "attack": true,
     "hits": [
      {
-      "shape": "X_AXIS",
-      "range": 3.0,
+      "shape": "GLOBAL",
+      "range": 0.0,
       "ticks": 1,
       "cycle": 0.0,
       "delay": 0.0,
-      "offset": "FORWARD",
-      "offsetValue": 2.0,
       "ops": [
        {
         "kind": "onetime",
@@ -105485,7 +109648,7 @@
         "scaleOf": "CASTER",
         "value": {
          "base": [
-          1.0,
+          3.6,
           0.0
          ],
          "up": [
@@ -105573,6 +109736,17 @@
         "nameEn": null,
         "categorize": 0,
         "dispellable": false,
+        "value": {
+         "base": [
+          0.2
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
         "seconds": {
          "base": [
           99999.0
@@ -105588,9 +109762,72 @@
         "row": "ch0044_blade_duration_01",
         "rowMaxStack": 1,
         "stacking": "STACK",
-        "op": "MARKER",
-        "scale": null,
-        "scaleOf": null,
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "CASTER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0044_passive_lv1"
+          }
+         ]
+        },
+        "op": "DEBUFF_PHYSICS_DEFEND_DOWN",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_blade",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.1
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_blade_duration_01",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "CASTER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0044_passive_lv1"
+          }
+         ]
+        },
+        "op": "BUFF_PHYSICS_ATTACK_UP",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
         "team": "SELF",
         "pick": null,
         "sort": null,
@@ -105621,6 +109858,214 @@
         "op": "MARKER",
         "scale": null,
         "scaleOf": null,
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_blade",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.2
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_blade_duration_02",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "CASTER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0044_passive_lv2"
+          }
+         ]
+        },
+        "op": "DEBUFF_PHYSICS_DEFEND_DOWN",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_blade",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.15
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_blade_duration_02",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "CASTER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0044_passive_lv2"
+          }
+         ]
+        },
+        "op": "BUFF_PHYSICS_ATTACK_UP",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_blade",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.2
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_blade_duration_03",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "CASTER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0044_passive_lv3"
+          }
+         ]
+        },
+        "op": "DEBUFF_PHYSICS_DEFEND_DOWN",
+        "scale": "PHYSICAL_DEFENSE_RATE",
+        "scaleOf": "HOLDER",
+        "team": "SELF",
+        "pick": null,
+        "sort": null,
+        "count": 0
+       },
+       {
+        "kind": "duration",
+        "applyTo": "HOLDER",
+        "define": "define_trigger_ch0044_blade",
+        "nameEn": null,
+        "categorize": 0,
+        "dispellable": false,
+        "value": {
+         "base": [
+          0.2
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "seconds": {
+         "base": [
+          99999.0
+         ],
+         "up": [
+          0.0
+         ],
+         "extra": [
+          0.0
+         ]
+        },
+        "maxStack": 1,
+        "row": "ch0044_blade_duration_03",
+        "rowMaxStack": 1,
+        "stacking": "STACK",
+        "gate": {
+         "condition": "HAS_DURATIONS",
+         "on": "CASTER",
+         "values": [
+          {
+           "name": null,
+           "nameEn": null,
+           "id": "define_trigger_ch0044_passive_lv3"
+          }
+         ]
+        },
+        "op": "BUFF_PHYSICS_ATTACK_UP",
+        "scale": "PHYSICAL_ATTACK_RATE",
+        "scaleOf": "HOLDER",
         "team": "SELF",
         "pick": null,
         "sort": null,
@@ -109830,10 +114275,10 @@
    "name": "별무리 충돌",
    "nameEn": "Stardust Collision",
    "desc": [
-    "가장 가까운 적에게 공격력의 <color=#0094FF>150%</color>만큼 피해를 입힙니다"
+    "가장 가까운 적에게 공격력의 <color=#0094FF>150%</color>만큼 피해를 입힙니다."
    ],
    "descEn": [
-    "Deals damage equal to <color=#0094FF>150%</color> of Attack Power to the nearest enemy"
+    "Deals damage equal to <color=#0094FF>150%</color> of Attack Power to the nearest enemy."
    ],
    "buffs": [
     []

@@ -1,5 +1,5 @@
 import {
-  FEEDBACK_LIMITS, LanguageSuggest, NavMenu, SettingRow, SiteShell, homeLink, routerLinks,
+  FEEDBACK_LIMITS, LanguageSuggest, SettingRow, SiteShell, homeLink, routerLinks,
   type FeedbackLabels, type NavIconName, type SettingsLabels,
 } from '@altterisk/game-hub';
 import NextLink from '@/components/appLink';
@@ -157,9 +157,6 @@ export default function Layout({ children }: { children: ReactNode }) {
         menu: t('navMenu'), closeMenu: t('navClose'),
       }}
       renderHomeLink={nextHome}
-      nav={NAV_GROUPS.map((g) => (
-        <NavMenu key={g.title} label={t(g.title)} showActiveLabel renderLink={nextLinks} items={links(g.items)} />
-      ))}
       actions={<SyncButton />}
       settings={{
         label: t('settings'),

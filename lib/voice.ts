@@ -12,6 +12,8 @@ export type VoiceIndex = {
   scripts: Record<string, Record<string, string>>;
   /** Character code -> the lobby / UI interactions the game voices. */
   interactions: Record<string, VoiceInteraction[]>;
+  /** Seasonal filter token -> its first and last `MM-DD`, both included. */
+  occasions?: Record<string, [string, string]>;
 };
 
 // `filter` is the game's own selector minus the character code: rig family, an
@@ -162,13 +164,27 @@ export async function playVoice(index: VoiceIndex | null, voiceId: string, loop 
   }
 }
 
-/**
- * Matches on a filter prefix, in table order. A row carrying extra selectors
- * after the prefix still matches, which is how the game groups variants.
- */
-export function interactionsFor(
-  index: VoiceIndex | null, code: string, wanted: string[],
+const BIRTHDAY = ['Birthday_Character', 'Birthday_User'];
+
+/** Rows whose occasion, if they have one, is today. */
+export function interactionsToday(
+  index: VoiceIndex | null, code: string, today: Date, birthday?: number[] | null,
 ): VoiceInteraction[] {
-  const rows = index?.interactions[code] ?? [];
-  return rows.filter((row) => wanted.every((part) => row.filter.includes(part)));
+  const month = today.getMonth() + 1;
+  const day = today.getDate();
+  const now = `${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const inactive = new Set(BIRTHDAY);
+  if (birthday?.[0] === month && birthday[1] === day) inactive.delete('Birthday_Character');
+  for (const [token, [from, to]] of Object.entries(index?.occasions ?? {})) {
+    const on = from <= to ? now >= from && now <= to : now >= from || now <= to;
+    if (!on) inactive.add(token);
+  }
+  return (index?.interactions[code] ?? []).filter((row) => !row.filter.some((part) => inactive.has(part)));
+}
+
+/** Rows carrying every wanted selector, in table order; an occasion's rows replace the ordinary ones. */
+export function interactionsFor(rows: VoiceInteraction[], wanted: string[]): VoiceInteraction[] {
+  const matched = rows.filter((row) => wanted.every((part) => row.filter.includes(part)));
+  const top = Math.max(0, ...matched.map((row) => row.priority ?? 0));
+  return matched.filter((row) => (row.priority ?? 0) === top);
 }

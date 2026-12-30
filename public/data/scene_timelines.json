@@ -1687,6 +1687,1681 @@
         "pairs": []
       }
     },
+    "af_ch0008": {
+      "story": {
+        "script": "ch0008_03_affection_story",
+        "modelCommands": [
+          {
+            "class": "UsingScopeCommand",
+            "line": 0,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Scopes": "affection"
+            }
+          },
+          {
+            "class": "ShowUI",
+            "line": 1,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "UINames": "ExControlPanel.Unskippable"
+            }
+          },
+          {
+            "class": "NaniSummary",
+            "line": 2,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            }
+          },
+          {
+            "class": "PlayBgm",
+            "line": 3,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "BgmPath": "bgm_romance_046_lp",
+              "IntroBgmPath": "bgm_romance_046_in",
+              "FadeInDuration": "3",
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "ModifyTextPrinter",
+            "line": 4,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Visible": "true",
+              "Duration": "0",
+              "IdAndAppearance": "DesireAffectionSubtitle"
+            }
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 5,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/enter",
+              "Track": "1"
+            },
+            "clip": "ani/10_enter"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 6,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/idle",
+              "Track": "1"
+            },
+            "clip": "ani/10_idle"
+          },
+          {
+            "class": "ShowUI",
+            "line": 8,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "UINames": "ExControlPanel.Default",
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "AffectionWaitCommand",
+            "line": 10,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1"
+            }
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 12,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_1",
+              "Track": "11",
+              "Mix": "0.1"
+            },
+            "clip": "ani/ani_1"
+          },
+          {
+            "class": "PrintText",
+            "line": 14,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "에헤헤...저질러버렸다...",
+            "texts": {
+              "en": "Ehehe... I went and did it...",
+              "ja": "えへへ…やっちゃった…。",
+              "zh-Hans": "诶嘿嘿……还是干出这种事了……",
+              "zh-Hant": "欸嘿嘿……還是忍不住做了……",
+              "th": "เอะเฮะๆ...ทำลงไปแล้วสิ...",
+              "es": "Ejeje... al final lo he hecho..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_1"
+          },
+          {
+            "class": "AffectionWaitCommand",
+            "line": 15,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 16,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_1",
+              "Reset": "true",
+              "Mix": "0.2"
+            },
+            "clip": "ani/ani_1"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 18,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_2",
+              "Track": "12"
+            },
+            "clip": "ani/ani_2"
+          },
+          {
+            "class": "PrintText",
+            "line": 20,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "해결사가 워낙 바빠보였지만... 해결사가 보고 싶어서 말이야...",
+            "texts": {
+              "en": "You looked so busy, Fixer... but I really wanted to see you...",
+              "ja": "フィクサー、とても忙しそうだったけど…。フィクサーに会いたくてね…。",
+              "zh-Hans": "解决师看起来明明那么忙……但我实在太想见解决师了……",
+              "zh-Hant": "雖然解決師看起來很忙……可是我好想見解決師嘛……",
+              "th": "ถึงฟิกเซอร์จะดูยุ่งมากๆ ก็เถอะ... แต่ก็เพราะคิดถึงฟิกเซอร์นี่นา...",
+              "es": "Aunque el Fixer parecía muy ocupado... tenía muchas ganas de verte..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_2"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 22,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_3",
+              "Track": "13"
+            },
+            "clip": "ani/ani_3"
+          },
+          {
+            "class": "PrintText",
+            "line": 24,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "멋대로 찾아와버렸네... 에헤헤헤...",
+            "texts": {
+              "en": "I just came over without asking... Ehehehe...",
+              "ja": "勝手に来ちゃった…。えへへへ…。",
+              "zh-Hans": "结果就擅自跑过来了……诶嘿嘿嘿……",
+              "zh-Hant": "就擅自跑過來了……欸嘿嘿嘿……",
+              "th": "เลยบุกมาหาตามใจชอบซะได้... เอะเฮะๆ...",
+              "es": "Y he venido sin avisar... Ejejeje..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_3"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 26,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_4",
+              "Track": "14"
+            },
+            "clip": "ani/ani_4"
+          },
+          {
+            "class": "PrintText",
+            "line": 28,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "그런데 혹시... 내가 갑자기 와서 뭔가 방해한 건 아니지...?",
+            "texts": {
+              "en": "Wait... I didn't interrupt anything by showing up out of nowhere, did I...?",
+              "ja": "でもひょっとして…。わたし、急に来ちゃったけど、なんかお邪魔だったりしないよね…？",
+              "zh-Hans": "不过……我突然跑过来，应该没打扰到你什么吧……？",
+              "zh-Hant": "不過……我突然跑來，該不會打擾到你了吧……？",
+              "th": "ว่าแต่... ฉันโผล่มาแบบนี้คงไม่ได้มารบกวนอะไรใช่ไหม...?",
+              "es": "Pero... no te habré molestado en algo por aparecer así de repente, ¿verdad...?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_4"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 30,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_5",
+              "Track": "15"
+            },
+            "clip": "ani/ani_5"
+          },
+          {
+            "class": "PrintText",
+            "line": 32,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "안 그래도 바빠서 같이 놀기 힘들었던 걸텐데... 아하하하...",
+            "texts": {
+              "en": "You were probably too busy to hang out with me anyway... Ahahaha...",
+              "ja": "ただでさえ忙しいから、一緒に遊ぶ時間なんてなかったはずなのに…。あははは…。",
+              "zh-Hans": "本来你就忙得抽不出空一起玩……啊哈哈哈……",
+              "zh-Hant": "你本來就很忙，應該很難陪我玩的……啊哈哈哈……",
+              "th": "ปกติก็ยุ่งจนแทบไม่มีเวลาเล่นด้วยกันอยู่แล้วแท้ๆ... อะฮ่าๆ...",
+              "es": "Con lo ocupado que estabas, ya te debía de costar sacar tiempo para jugar conmigo... Ajajaja..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_5"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 34,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_6",
+              "Track": "16"
+            },
+            "clip": "ani/ani_6"
+          },
+          {
+            "class": "PrintText",
+            "line": 36,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "이렇게 몸 식힐 공간까지 마련하게 만들고... 민폐 끼친 건 아닌가 싶어서...",
+            "texts": {
+              "en": "And I even made you set up a place for me to cool down... I was worried I might be causing you trouble...",
+              "ja": "こんなに体を冷やすスペースまで作らせちゃって…迷惑になったんじゃないかって…。",
+              "zh-Hans": "还让你特意腾出地方帮我降温……会不会给你添麻烦了呀……",
+              "zh-Hant": "還讓你特地準備讓我降溫的地方……我在想是不是給你添麻煩了……",
+              "th": "แถมยังต้องให้จัดเตรียมที่คลายร้อนให้อีก... กลัวว่าจะมาสร้างความลำบากให้น่ะ...",
+              "es": "Y encima hacerte preparar un sitio para refrescarme el cuerpo... me preocupaba estar siendo una molestia..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_6"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 37,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 39,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_7",
+              "Track": "17"
+            },
+            "clip": "ani/ani_7"
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 40,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 42,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "아, 그런 건 아니라고? 휴, 다행이다~",
+            "texts": {
+              "en": "Oh, I'm not? Phew, what a relief!",
+              "ja": "あ、それは違う？ふぅ、よかった～",
+              "zh-Hans": "啊，你说没那回事？呼，太好了～",
+              "zh-Hant": "啊，不是那樣嗎？呼，太好了～",
+              "th": "อ๋อ ไม่ใช่แบบนั้นเหรอ? เฮ้อ โล่งอกไปที~",
+              "es": "¿Ah, que no es eso? ¡Uf, menos mal!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_7"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 44,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_8",
+              "Track": "18"
+            },
+            "clip": "ani/ani_8"
+          },
+          {
+            "class": "PrintText",
+            "line": 46,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "역시 해결사는 상냥하다니까. 헤헤헤...",
+            "texts": {
+              "en": "You're always so kind, Fixer. Hehehe...",
+              "ja": "やっぱりフィクサーは優しいんだから～えへへ…。",
+              "zh-Hans": "解决师果然最温柔了。嘿嘿嘿……",
+              "zh-Hant": "解決師果然好溫柔呢。嘿嘿嘿……",
+              "th": "ฟิกเซอร์นี่ใจดีจริงๆ เลยนะ เฮะๆ...",
+              "es": "El Fixer siempre es tan amable. Jejeje..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_8"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 48,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_9",
+              "Track": "19"
+            },
+            "clip": "ani/ani_9"
+          },
+          {
+            "class": "PrintText",
+            "line": 50,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "응? 나한테 줄 선물이 있다고? 뭔데 뭔데?",
+            "texts": {
+              "en": "Huh? You have a present for me? What is it, what is it?",
+              "ja": "うん？わたしにプレゼント？なになに？",
+              "zh-Hans": "嗯？有礼物要送给我？是什么是什么？",
+              "zh-Hant": "嗯？你有禮物要送我？是什麼是什麼？",
+              "th": "หือ? มีของขวัญจะให้ฉันเหรอ? อะไรน่ะๆ?",
+              "es": "¿Eh? ¿Que tienes un regalo para mí? ¿Qué es, qué es?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_9"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 52,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_10",
+              "Track": "20"
+            },
+            "clip": "ani/ani_10"
+          },
+          {
+            "class": "PrintText",
+            "line": 54,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "어... 우와... 뭐야, 그거... 엄청 크고 굵어...",
+            "texts": {
+              "en": "Uh... whoa... what is that... It's huge and thick...",
+              "ja": "え…。うわぁ…。なに、それ…。すっごく大きくて、太い…。",
+              "zh-Hans": "呃……哇……那是什么啊……好大好粗……",
+              "zh-Hant": "呃……哇……那是什麼……好大又好粗……",
+              "th": "เอ๋... ว้าว... อะไรน่ะ... ทั้งใหญ่ทั้งอวบเลย...",
+              "es": "Oh... Guau... ¿Qué es eso...? Es enorme y supergrueso..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_10_ver2"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 55,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 57,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_11",
+              "Track": "21"
+            },
+            "clip": "ani/ani_11"
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 58,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 60,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "이, 이게 아이스크림? 어디서 이런 걸 구한 거야...?",
+            "texts": {
+              "en": "T-This is ice cream? Where did you even find something like this...?",
+              "ja": "こ、これがアイス？こんなの、一体どこで手に入れたの…？",
+              "zh-Hans": "这、这是冰淇淋？你从哪儿弄来这种东西的……？",
+              "zh-Hant": "這、這是冰淇淋？你是從哪裡弄來這種東西的……？",
+              "th": "นะ... นี่คือไอศกรีมเหรอ? ไปหามาจากไหนเนี่ย...?",
+              "es": "¿E-Esto es un helado? ¿De dónde has sacado algo así...?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_11"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 61,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 63,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_12",
+              "Track": "22"
+            },
+            "clip": "ani/ani_12"
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 64,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 66,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "앗 차거 -  우와아, 이거 다 먹을 수 있을까...",
+            "texts": {
+              "en": "Ooh, that's cold—whoa, can I even finish all of this...",
+              "ja": "あっ、冷た…！うわぁ、これ、全部食べ切れるかな…？",
+              "zh-Hans": "啊好冰——呜哇啊，这个我吃得完吗……",
+              "zh-Hant": "啊，好冰——哇啊，這我吃得完嗎……",
+              "th": "อ๊ะ เย็น - อู้หู จะกินหมดไหมเนี่ย...",
+              "es": "¡Uy, qué frío! — Guau, ¿podré comérmelo entero...?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_12"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 68,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_13",
+              "Track": "23"
+            },
+            "clip": "ani/ani_13"
+          },
+          {
+            "class": "PrintText",
+            "line": 70,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "하지만 아직 물 밖으로 나가고 싶진 않은데... 우웅...",
+            "texts": {
+              "en": "But I don't want to get out of the water yet... Mmm...",
+              "ja": "でも、まだ水の外には出たくないのに…。ううーん…。",
+              "zh-Hans": "可是我还不想从水里出去呢……呜嗯……",
+              "zh-Hant": "可是我還不想離開水裡呢……唔嗯……",
+              "th": "แต่ยังไม่ค่อยอยากขึ้นจากน้ำเลยน่ะสิ... อือ...",
+              "es": "Pero todavía no quiero salir del agua... Mmm..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_13"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 73,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "ScreenFadeCommand",
+            "line": 75,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Wait": "true",
+              "Color": "white",
+              "Direction": "Out"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 77,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "AffectionEndingCommand",
+            "line": 79,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "End",
+            "line": 81,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          }
+        ]
+      },
+      "view": {
+        "script": "ch0008_03_affection_view",
+        "modelCommands": [
+          {
+            "class": "UsingScopeCommand",
+            "line": 0,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Scopes": "affection"
+            }
+          },
+          {
+            "class": "PlayBgm",
+            "line": 1,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "BgmPath": "bgm_romance_046_lp",
+              "IntroBgmPath": "bgm_romance_046_in",
+              "FadeInDuration": "3",
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "ModifyTextPrinter",
+            "line": 2,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Visible": "true",
+              "Duration": "0",
+              "IdAndAppearance": "DesireAffectionSubtitle"
+            }
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 3,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/enter",
+              "Track": "1"
+            },
+            "clip": "ani/10_enter"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 4,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/idle",
+              "Track": "1"
+            },
+            "clip": "ani/10_idle"
+          },
+          {
+            "class": "ShowUI",
+            "line": 6,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "UINames": "DesireAffectionViewMenuPanel",
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "AffectionWaitCommand",
+            "line": 8,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1"
+            }
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 10,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_1",
+              "Track": "11",
+              "Mix": "0.1"
+            },
+            "clip": "ani/ani_1"
+          },
+          {
+            "class": "PrintText",
+            "line": 12,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "에헤헤...저질러버렸다...",
+            "texts": {
+              "en": "Ehehe... I went and did it...",
+              "ja": "えへへ…やっちゃった…。",
+              "zh-Hans": "诶嘿嘿……还是干出这种事了……",
+              "zh-Hant": "欸嘿嘿……還是忍不住做了……",
+              "th": "เอะเฮะๆ...ทำลงไปแล้วสิ...",
+              "es": "Ejeje... al final lo he hecho..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_1"
+          },
+          {
+            "class": "AffectionWaitCommand",
+            "line": 13,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 14,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_1",
+              "Reset": "true",
+              "Mix": "0.2"
+            },
+            "clip": "ani/ani_1"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 16,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_2",
+              "Track": "12"
+            },
+            "clip": "ani/ani_2"
+          },
+          {
+            "class": "PrintText",
+            "line": 18,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "해결사가 워낙 바빠보였지만... 해결사가 보고 싶어서 말이야...",
+            "texts": {
+              "en": "You looked so busy, Fixer... but I really wanted to see you...",
+              "ja": "フィクサー、とても忙しそうだったけど…。フィクサーに会いたくてね…。",
+              "zh-Hans": "解决师看起来明明那么忙……但我实在太想见解决师了……",
+              "zh-Hant": "雖然解決師看起來很忙……可是我好想見解決師嘛……",
+              "th": "ถึงฟิกเซอร์จะดูยุ่งมากๆ ก็เถอะ... แต่ก็เพราะคิดถึงฟิกเซอร์นี่นา...",
+              "es": "Aunque el Fixer parecía muy ocupado... tenía muchas ganas de verte..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_2"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 20,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_3",
+              "Track": "13"
+            },
+            "clip": "ani/ani_3"
+          },
+          {
+            "class": "PrintText",
+            "line": 22,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "멋대로 찾아와버렸네... 에헤헤헤...",
+            "texts": {
+              "en": "I just came over without asking... Ehehehe...",
+              "ja": "勝手に来ちゃった…。えへへへ…。",
+              "zh-Hans": "结果就擅自跑过来了……诶嘿嘿嘿……",
+              "zh-Hant": "就擅自跑過來了……欸嘿嘿嘿……",
+              "th": "เลยบุกมาหาตามใจชอบซะได้... เอะเฮะๆ...",
+              "es": "Y he venido sin avisar... Ejejeje..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_3"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 24,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_4",
+              "Track": "14"
+            },
+            "clip": "ani/ani_4"
+          },
+          {
+            "class": "PrintText",
+            "line": 26,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "그런데 혹시... 내가 갑자기 와서 뭔가 방해한 건 아니지...?",
+            "texts": {
+              "en": "Wait... I didn't interrupt anything by showing up out of nowhere, did I...?",
+              "ja": "でもひょっとして…。わたし、急に来ちゃったけど、なんかお邪魔だったりしないよね…？",
+              "zh-Hans": "不过……我突然跑过来，应该没打扰到你什么吧……？",
+              "zh-Hant": "不過……我突然跑來，該不會打擾到你了吧……？",
+              "th": "ว่าแต่... ฉันโผล่มาแบบนี้คงไม่ได้มารบกวนอะไรใช่ไหม...?",
+              "es": "Pero... no te habré molestado en algo por aparecer así de repente, ¿verdad...?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_4"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 28,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_5",
+              "Track": "15"
+            },
+            "clip": "ani/ani_5"
+          },
+          {
+            "class": "PrintText",
+            "line": 30,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "안 그래도 바빠서 같이 놀기 힘들었던 걸텐데... 아하하하...",
+            "texts": {
+              "en": "You were probably too busy to hang out with me anyway... Ahahaha...",
+              "ja": "ただでさえ忙しいから、一緒に遊ぶ時間なんてなかったはずなのに…。あははは…。",
+              "zh-Hans": "本来你就忙得抽不出空一起玩……啊哈哈哈……",
+              "zh-Hant": "你本來就很忙，應該很難陪我玩的……啊哈哈哈……",
+              "th": "ปกติก็ยุ่งจนแทบไม่มีเวลาเล่นด้วยกันอยู่แล้วแท้ๆ... อะฮ่าๆ...",
+              "es": "Con lo ocupado que estabas, ya te debía de costar sacar tiempo para jugar conmigo... Ajajaja..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_5"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 32,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_6",
+              "Track": "16"
+            },
+            "clip": "ani/ani_6"
+          },
+          {
+            "class": "PrintText",
+            "line": 34,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "이렇게 몸 식힐 공간까지 마련하게 만들고... 민폐 끼친 건 아닌가 싶어서...",
+            "texts": {
+              "en": "And I even made you set up a place for me to cool down... I was worried I might be causing you trouble...",
+              "ja": "こんなに体を冷やすスペースまで作らせちゃって…迷惑になったんじゃないかって…。",
+              "zh-Hans": "还让你特意腾出地方帮我降温……会不会给你添麻烦了呀……",
+              "zh-Hant": "還讓你特地準備讓我降溫的地方……我在想是不是給你添麻煩了……",
+              "th": "แถมยังต้องให้จัดเตรียมที่คลายร้อนให้อีก... กลัวว่าจะมาสร้างความลำบากให้น่ะ...",
+              "es": "Y encima hacerte preparar un sitio para refrescarme el cuerpo... me preocupaba estar siendo una molestia..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_6"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 35,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 37,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_7",
+              "Track": "17"
+            },
+            "clip": "ani/ani_7"
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 38,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 40,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "아, 그런 건 아니라고? 휴, 다행이다~",
+            "texts": {
+              "en": "Oh, I'm not? Phew, what a relief!",
+              "ja": "あ、それは違う？ふぅ、よかった～",
+              "zh-Hans": "啊，你说没那回事？呼，太好了～",
+              "zh-Hant": "啊，不是那樣嗎？呼，太好了～",
+              "th": "อ๋อ ไม่ใช่แบบนั้นเหรอ? เฮ้อ โล่งอกไปที~",
+              "es": "¿Ah, que no es eso? ¡Uf, menos mal!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_7"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 42,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_8",
+              "Track": "18"
+            },
+            "clip": "ani/ani_8"
+          },
+          {
+            "class": "PrintText",
+            "line": 44,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "역시 해결사는 상냥하다니까. 헤헤헤...",
+            "texts": {
+              "en": "You're always so kind, Fixer. Hehehe...",
+              "ja": "やっぱりフィクサーは優しいんだから～えへへ…。",
+              "zh-Hans": "解决师果然最温柔了。嘿嘿嘿……",
+              "zh-Hant": "解決師果然好溫柔呢。嘿嘿嘿……",
+              "th": "ฟิกเซอร์นี่ใจดีจริงๆ เลยนะ เฮะๆ...",
+              "es": "El Fixer siempre es tan amable. Jejeje..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_8"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 46,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_9",
+              "Track": "19"
+            },
+            "clip": "ani/ani_9"
+          },
+          {
+            "class": "PrintText",
+            "line": 48,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "응? 나한테 줄 선물이 있다고? 뭔데 뭔데?",
+            "texts": {
+              "en": "Huh? You have a present for me? What is it, what is it?",
+              "ja": "うん？わたしにプレゼント？なになに？",
+              "zh-Hans": "嗯？有礼物要送给我？是什么是什么？",
+              "zh-Hant": "嗯？你有禮物要送我？是什麼是什麼？",
+              "th": "หือ? มีของขวัญจะให้ฉันเหรอ? อะไรน่ะๆ?",
+              "es": "¿Eh? ¿Que tienes un regalo para mí? ¿Qué es, qué es?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_9"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 50,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_10",
+              "Track": "20"
+            },
+            "clip": "ani/ani_10"
+          },
+          {
+            "class": "PrintText",
+            "line": 52,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "어... 우와... 뭐야, 그거... 엄청 크고 굵어...",
+            "texts": {
+              "en": "Uh... whoa... what is that... It's huge and thick...",
+              "ja": "え…。うわぁ…。なに、それ…。すっごく大きくて、太い…。",
+              "zh-Hans": "呃……哇……那是什么啊……好大好粗……",
+              "zh-Hant": "呃……哇……那是什麼……好大又好粗……",
+              "th": "เอ๋... ว้าว... อะไรน่ะ... ทั้งใหญ่ทั้งอวบเลย...",
+              "es": "Oh... Guau... ¿Qué es eso...? Es enorme y supergrueso..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_10_ver2"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 53,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 55,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_11",
+              "Track": "21"
+            },
+            "clip": "ani/ani_11"
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 56,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 58,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "이, 이게 아이스크림? 어디서 이런 걸 구한 거야...?",
+            "texts": {
+              "en": "T-This is ice cream? Where did you even find something like this...?",
+              "ja": "こ、これがアイス？こんなの、一体どこで手に入れたの…？",
+              "zh-Hans": "这、这是冰淇淋？你从哪儿弄来这种东西的……？",
+              "zh-Hant": "這、這是冰淇淋？你是從哪裡弄來這種東西的……？",
+              "th": "นะ... นี่คือไอศกรีมเหรอ? ไปหามาจากไหนเนี่ย...?",
+              "es": "¿E-Esto es un helado? ¿De dónde has sacado algo así...?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_11"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 59,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 61,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_12",
+              "Track": "22"
+            },
+            "clip": "ani/ani_12"
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 62,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 64,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "앗 차거 -  우와아, 이거 다 먹을 수 있을까...",
+            "texts": {
+              "en": "Ooh, that's cold—whoa, can I even finish all of this...",
+              "ja": "あっ、冷た…！うわぁ、これ、全部食べ切れるかな…？",
+              "zh-Hans": "啊好冰——呜哇啊，这个我吃得完吗……",
+              "zh-Hant": "啊，好冰——哇啊，這我吃得完嗎……",
+              "th": "อ๊ะ เย็น - อู้หู จะกินหมดไหมเนี่ย...",
+              "es": "¡Uy, qué frío! — Guau, ¿podré comérmelo entero...?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_12"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 66,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_13",
+              "Track": "23"
+            },
+            "clip": "ani/ani_13"
+          },
+          {
+            "class": "PrintText",
+            "line": 68,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "하지만 아직 물 밖으로 나가고 싶진 않은데... 우웅...",
+            "texts": {
+              "en": "But I don't want to get out of the water yet... Mmm...",
+              "ja": "でも、まだ水の外には出たくないのに…。ううーん…。",
+              "zh-Hans": "可是我还不想从水里出去呢……呜嗯……",
+              "zh-Hant": "可是我還不想離開水裡呢……唔嗯……",
+              "th": "แต่ยังไม่ค่อยอยากขึ้นจากน้ำเลยน่ะสิ... อือ...",
+              "es": "Pero todavía no quiero salir del agua... Mmm..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_13"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 70,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_14",
+              "Track": "24"
+            },
+            "clip": "ani/ani_14"
+          },
+          {
+            "class": "PrintText",
+            "line": 72,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "어떻게 해야 나가지 않고 잘 먹어볼 수 있을까...",
+            "texts": {
+              "en": "How can I eat this without getting out...",
+              "ja": "どうすればこのままうまく食べられるのかな…？",
+              "zh-Hans": "要怎么做才能既不出去，又能好好吃掉它呢……",
+              "zh-Hant": "要怎麼做才能不用出去又好好吃掉呢……",
+              "th": "จะทำยังไงถึงจะกินได้สบายๆ โดยไม่ต้องขึ้นจากน้ำนะ...",
+              "es": "¿Cómo puedo comérmelo bien sin salir del agua...?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_14"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 73,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 75,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_15",
+              "Track": "25"
+            },
+            "clip": "ani/ani_15"
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 76,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 78,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "아아~ 해결사, 나 좋은 생각 났어~",
+            "texts": {
+              "en": "Ooh, Fixer, I've got a great idea!",
+              "ja": "あ～！フィクサー、わたし、いいこと思いついたよ～",
+              "zh-Hans": "啊啊～解决师，我想到好主意啦～",
+              "zh-Hant": "啊啊～解決師，我想到好主意了～",
+              "th": "อ๊ะ~ ฟิกเซอร์ ฉันคิดอะไรดีๆ ออกแล้วล่ะ~",
+              "es": "¡Ah! Fixer, ¡se me ha ocurrido una gran idea!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_15"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 80,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_16",
+              "Track": "26"
+            },
+            "clip": "ani/ani_16"
+          },
+          {
+            "class": "PrintText",
+            "line": 82,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "아이스크림을 여기 사이, 끼워넣어줄 수 있어?",
+            "texts": {
+              "en": "Could you tuck the ice cream right in here?",
+              "ja": "アイスをこの間に、挟んでもらえるかな？",
+              "zh-Hans": "能把冰淇淋夹进这里中间吗？",
+              "zh-Hant": "你能幫我把冰淇淋夾進這裡中間嗎？",
+              "th": "ช่วยเอาไอศกรีมมาหนีบไว้ตรงร่องนี้ให้หน่อยได้ไหม?",
+              "es": "¿Puedes meterme el helado aquí en medio?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_16"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 84,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_17",
+              "Track": "27"
+            },
+            "clip": "ani/ani_17"
+          },
+          {
+            "class": "PrintText",
+            "line": 86,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "우웃, 차가워... 하지만 시원해~",
+            "texts": {
+              "en": "Ooh, it's cold... but so refreshing...",
+              "ja": "っっ、冷たい…。でも涼しい～",
+              "zh-Hans": "呜嗯，好冰……但是好凉快～",
+              "zh-Hant": "唔，好冰……不過好涼快～",
+              "th": "อึ๋ย เย็นจัง... แต่ก็เย็นสบายดีนะ~",
+              "es": "¡Uy, qué frío...! ¡Pero qué fresquito da!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_17"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 88,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_18",
+              "Track": "28"
+            },
+            "clip": "ani/ani_18"
+          },
+          {
+            "class": "PrintText",
+            "line": 90,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "이대로 이렇게... 이렇게 하면...",
+            "texts": {
+              "en": "If I just do this... like this...",
+              "ja": "このままこうやって…こうすれば…。",
+              "zh-Hans": "就这样……这样弄的话……",
+              "zh-Hant": "就這樣……這樣做的話……",
+              "th": "ทำแบบนี้... แบบนี้ไปเรื่อยๆ...",
+              "es": "Así, de esta forma... si hago esto..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_18"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 92,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_19",
+              "Track": "29"
+            },
+            "clip": "ani/ani_19"
+          },
+          {
+            "class": "PrintText",
+            "line": 94,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "몸도 식히면서... 으읏, 아이스크림도 ... 추웁... 마음껏, 먹을 수 있을 거야~",
+            "texts": {
+              "en": "I can cool down and... ngh, eat all the ice cream... slurp... I want...",
+              "ja": "体も冷やしながら…っ、アイスも…はあ…。いっぱい、食べれると思う～",
+              "zh-Hans": "既能给身体降温……唔嗯，冰淇淋也能……啾吸……尽情地、吃个够啦～",
+              "zh-Hant": "既能幫身體降溫……唔，又能……啾……盡情吃冰淇淋了～",
+              "th": "ทั้งได้คลายร้อน... อึก แล้วก็จะได้กินไอศกรีม... จุ๊บ... ได้อย่างจุใจเลย~",
+              "es": "Mientras me refresco el cuerpo... Mmm, podré comerme el helado... chup... todo lo que quiera."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_19"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 96,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_20",
+              "Track": "30"
+            },
+            "clip": "ani/ani_20"
+          },
+          {
+            "class": "PrintText",
+            "line": 98,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으읏... 조금, 후우...  녹았으려나... 어디어디...",
+            "texts": {
+              "en": "Ngh... has it, haah... melted a little... let's see...",
+              "ja": "うう…このくらいならちょっとは、ふぅ…溶けてきたかな…？どれどれ…。",
+              "zh-Hans": "唔嗯……稍微、呼……化了一点了吗……我看看……",
+              "zh-Hant": "唔……呼……是不是融化一點了……讓我看看……",
+              "th": "อึก... เฮ้อ... ละลายลงไปนิดนึงหรือยังนะ... ไหนดูซิ...",
+              "es": "Mmm... ¿Se habrá... puf... derretido un poco...? A ver, a ver..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_20"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 100,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_21",
+              "Track": "31"
+            },
+            "clip": "ani/ani_21"
+          },
+          {
+            "class": "PrintText",
+            "line": 102,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "에으... 우으... 우유마이구나~ 마이허~",
+            "texts": {
+              "en": "Mmgh... mmm... it's milk-flavo'ed... sho good...",
+              "ja": "ぺろっ…。うぅん…。ミルク味だぁ～おいひい～",
+              "zh-Hans": "唔呃……呜嗯……是牛奶味的呀～好次～",
+              "zh-Hant": "唔嗯……嗚……是牛奶口味呢～豪好吃～",
+              "th": "เอ้อ... อื้อ... รสนมนี่นา~ อ่าหร่อย~",
+              "es": "Eh... Mmm... Sabe a leshe. ¡Qué riko!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_21"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 104,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_22",
+              "Track": "32"
+            },
+            "clip": "ani/ani_22"
+          },
+          {
+            "class": "PrintText",
+            "line": 106,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으에... 그데... 생가보다 느리게 녹느거 가기도...",
+            "texts": {
+              "en": "Mngh... bu'... seems like i's meltin' slower than I though'...",
+              "ja": "べぇ…。でもぉ…。おもっはおいとけふの…おほいはも…。",
+              "zh-Hans": "唔诶……不过……好像比想象中化得慢了点……",
+              "zh-Hant": "唔欸……可是……好像比想像中融化得慢呢……",
+              "th": "อือ... แต่ว่า... เหมือนจะละลายช้ากว่าที่คิดนะ...",
+              "es": "Mmm... Pedo... padece que se dedite más lento de lo que creía..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_22"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 108,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_23",
+              "Track": "33"
+            },
+            "clip": "ani/ani_23"
+          },
+          {
+            "class": "PrintText",
+            "line": 110,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "에으... 우으...으응...후아...",
+            "texts": {
+              "en": "Mmgh... mmm... mmn... haah...",
+              "ja": "ぺろ…。ううぅん…へぇ…。ふぁ…。",
+              "zh-Hans": "唔呃……呜嗯……嗯嗯……呼啊……",
+              "zh-Hant": "唔嗯……嗚……嗯……呼啊……",
+              "th": "เอ้อ... อื้อ...อือ...ฮ้า...",
+              "es": "Eh... Mmm... Mmm... Ah..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_23"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 112,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_24",
+              "Track": "34"
+            },
+            "clip": "ani/ani_24"
+          },
+          {
+            "class": "PrintText",
+            "line": 114,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으응...그러타며... 이러케...꾹꾹 누러서...",
+            "texts": {
+              "en": "Mmn... then... like thih... if I squeeze i' tight...",
+              "ja": "ううん…そへはら…。こうやっへ…ぐいっほおひへ…。",
+              "zh-Hans": "嗯嗯……既然这样……就像这样……用力夹紧按压……",
+              "zh-Hant": "嗯……既然這樣……就像這樣……用力壓一壓……",
+              "th": "อื้อ...ถ้างั้น... แบบนี้...กดแน่นๆ...",
+              "es": "Mmm... Entonses... si apieto así... fuerte..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_24"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 116,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_25",
+              "Track": "35"
+            },
+            "clip": "ani/ani_25"
+          },
+          {
+            "class": "PrintText",
+            "line": 118,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으앗... 아이스크림이...",
+            "texts": {
+              "en": "Ah... the ice cream...",
+              "ja": "ああっ…！アイスが…。",
+              "zh-Hans": "呜啊……冰淇淋它……",
+              "zh-Hant": "哇啊……冰淇淋……",
+              "th": "อ๊ะ... ไอศกรีมมัน...",
+              "es": "¡Ah...! El helado..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_25"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 120,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_26",
+              "Track": "36"
+            },
+            "clip": "ani/ani_26"
+          },
+          {
+            "class": "PrintText",
+            "line": 122,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으에, 온몸이 하얀걸로 끈적끈적...",
+            "texts": {
+              "en": "Ugh, there's sticky white stuff all over me...",
+              "ja": "うぇ…体中が白いのでべとべとぉ…。",
+              "zh-Hans": "呜诶，浑身上下都沾满白白的黏糊糊的……",
+              "zh-Hant": "唔欸，全身都沾滿白白的東西，黏答答的……",
+              "th": "แง้ ทั้งตัวมีแต่ของสีขาวๆ เหนียวหนึบไปหมดเลย...",
+              "es": "Joo, tengo todo el cuerpo pegajoso de esta cosa blanca..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_26"
+          },
+          {
+            "class": "AffectionCommand",
+            "line": 124,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.ani/ani_27",
+              "Track": "37"
+            },
+            "clip": "ani/ani_27"
+          },
+          {
+            "class": "PrintText",
+            "line": 126,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "히잉, 아까워...",
+            "texts": {
+              "en": "Aww, what a waste...",
+              "ja": "ひいぃん、もったいないよぉ…。",
+              "zh-Hans": "呜呜，好可惜……",
+              "zh-Hant": "嗚嗚，好浪費喔……",
+              "th": "ฮือ เสียดายจัง...",
+              "es": "Snif, qué desperdicio..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_affection_view_27"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 128,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "ScreenFadeCommand",
+            "line": 130,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Wait": "true",
+              "Color": "white",
+              "Direction": "Out"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 132,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "AffectionEndingCommand",
+            "line": 134,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "End",
+            "line": 136,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          }
+        ]
+      },
+      "mix": {
+        "default": 0.2,
+        "pairs": [
+          [
+            "lobby/10_idle",
+            "lobby/10_touch1",
+            0.1
+          ],
+          [
+            "lobby/10_touch1",
+            "lobby/10_idle",
+            0.4
+          ],
+          [
+            "lobby/10_idle_2",
+            "lobby/10_touch2",
+            0.3
+          ],
+          [
+            "lobby/10_touch2",
+            "lobby/10_idle_2",
+            0.4
+          ]
+        ]
+      },
+      "bases": [
+        "lobby/00_base",
+        "lobby/00_base"
+      ]
+    },
     "af_ch0009": {
       "story": {
         "script": "ch0009_05_affection_story",
@@ -50164,6 +51839,3039 @@
         "pairs": []
       }
     },
+    "ds_ch0008": {
+      "story": {
+        "script": "ch0008_05_desire_story",
+        "modelCommands": [
+          {
+            "class": "UsingScopeCommand",
+            "line": 0,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Scopes": "desire"
+            }
+          },
+          {
+            "class": "PlayBgm",
+            "line": 1,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "BgmPath": "bgm_romance_045_lp",
+              "IntroBgmPath": "bgm_romance_045_in",
+              "FadeInDuration": "3",
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "ShowUI",
+            "line": 2,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "UINames": "ExControlPanel.Unskippable"
+            }
+          },
+          {
+            "class": "NaniSummary",
+            "line": 4,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 5,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.basic/enter"
+            },
+            "clip": "10_basic/10_enter"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 6,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/cloud",
+              "Track": "30",
+              "Loop": "true"
+            },
+            "clip": "20_overlay/00_cloud"
+          },
+          {
+            "class": "DesireIdleCommand",
+            "line": 8,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.basic/idle"
+            },
+            "clip": "10_basic/10_idle"
+          },
+          {
+            "class": "ModifyTextPrinter",
+            "line": 10,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "DesireAffectionSubtitle"
+            }
+          },
+          {
+            "class": "ShowUI",
+            "line": 12,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "UINames": "ExControlPanel.Default",
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 14,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "0.5"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 16,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.lobby/touch"
+            },
+            "clip": "lobby/10_touch"
+          },
+          {
+            "class": "PrintText",
+            "line": 17,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "아, 살 것 같아~~ 역시 몸에 열이 오를 땐, 이렇게 차가운 물에 들어가는 게 최고야~",
+            "texts": {
+              "en": "Ah, that hits the spot. When I'm overheating, nothing beats a nice cold bath!",
+              "ja": "あ～生き返る～～やっぱり体に熱が籠もった時は、こうやって冷たい水に入るのが一番だよ～",
+              "zh-Hans": "啊，活过来了～～果然身体发热的时候，泡在这么冰凉的水里最舒服了～",
+              "zh-Hant": "啊，活過來了～～果然身體發熱的時候，像這樣泡進冰水裡最棒了～",
+              "th": "อา รอดตายแล้ว~~ เวลาร่างกายร้อนจัดแบบนี้ การได้ลงแช่น้ำเย็นๆ นี่แหละดีที่สุดเลย~",
+              "es": "¡Ah, qué alivio! Definitivamente, cuando el cuerpo se me recalienta, no hay nada mejor que meterse en agua así de fría."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_1"
+          },
+          {
+            "class": "PrintText",
+            "line": 18,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "해결사도 얼른 들어와! 공간은 충분하니까~",
+            "texts": {
+              "en": "Hurry up and get in too, Fixer! There's plenty of room!",
+              "ja": "フィクサーも早く入ってきて！スペースは十分だから～",
+              "zh-Hans": "解决师也快进来吧！空间很充足哦～",
+              "zh-Hant": "解決師也快進來嘛！空間很寬敞喔～",
+              "th": "ฟิกเซอร์ก็รีบลงมาสิ! ที่ว่างยังเหลือเฟือเลยนะ~",
+              "es": "¡Fixer, métete rápido tú también! ¡Hay espacio de sobra!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_2"
+          },
+          {
+            "class": "PrintText",
+            "line": 20,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "너는 몰라도, 내가 들어가기에는 너무 차가워 보이는데.",
+            "texts": {
+              "en": "I don't know about you, but that looks way too cold for me.",
+              "ja": "お前はさておき、俺が入るには冷たすぎないか？",
+              "zh-Hans": "你倒是没关系，但对我来说这水看着也太冰了吧。",
+              "zh-Hant": "妳就算了，這水對我來說看起來太冰了啊。",
+              "th": "เธออาจจะไม่เป็นไร แต่สำหรับฉันมันดูเย็นเกินไปหน่อยนะ",
+              "es": "Para ti puede que no, pero a mí me parece demasiado fría para meterme."
+            },
+            "author": "player"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 21,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1.5"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 22,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 24,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "대체 몸에 얼마나 열이 많길래... 앗 뜨거!",
+            "texts": {
+              "en": "How do you get this hot...? Ow, that's hot!",
+              "ja": "一体どんだけ体が熱いんだ…？…あちち！",
+              "zh-Hans": "你身上到底有多烫啊……啊，好烫！",
+              "zh-Hant": "妳身體到底有多燙啊……啊，好燙！",
+              "th": "นี่ตัวเธอร้อนขนาดไหนกันเนี่ย... โอ๊ย ร้อน!",
+              "es": "¿Cuánto calor tienes en el cuerpo como para...? ¡Ay, quema!"
+            },
+            "author": "player"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 25,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1.5"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 26,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 28,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A1"
+            },
+            "clip": "10_reaction/10_A1"
+          },
+          {
+            "class": "PrintText",
+            "line": 29,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으응...? 뭐하는 거야?",
+            "texts": {
+              "en": "Hmm...? What are you doing?",
+              "ja": "ううぅん…？何してるの？",
+              "zh-Hans": "嗯……？你在干嘛呀？",
+              "zh-Hant": "嗯嗯……？你在做什麼？",
+              "th": "หืม...? ทำอะไรน่ะ?",
+              "es": "¿Mmm...? ¿Qué haces?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_3"
+          },
+          {
+            "class": "PrintText",
+            "line": 31,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "아무것도 아니야. 아무튼, 네 몸의 열이나 빨리 식혀야겠어.",
+            "texts": {
+              "en": "Nothing. Anyway, we need to cool your body down fast.",
+              "ja": "いや、なんでも。とにかく、お前の体を早く冷めさせないとな。",
+              "zh-Hans": "没什么。总之，得赶紧给你降降温才行。",
+              "zh-Hant": "沒事。總之，得趕快把妳身體的熱度降下來才行。",
+              "th": "ไม่มีอะไรหรอก ยังไงก็ต้องรีบระบายความร้อนออกจากตัวเธอให้ได้ก่อน",
+              "es": "Nada, nada. En fin, tenemos que bajar el calor de tu cuerpo cuanto antes."
+            },
+            "author": "player"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 32,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1.5"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 33,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 35,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "그런데 이 버튼은 뭐야?",
+            "texts": {
+              "en": "By the way, what's this button for?",
+              "ja": "それにしても、このボタンはなんだ？",
+              "zh-Hans": "话说，这个按钮是干嘛的？",
+              "zh-Hant": "不過，這個按鈕是什麼？",
+              "th": "ว่าแต่ปุ่มนี้คืออะไรน่ะ?",
+              "es": "Por cierto, ¿qué es este botón?"
+            },
+            "author": "player"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 36,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1.5"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 37,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 39,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.lobby/touch"
+            },
+            "clip": "lobby/10_touch"
+          },
+          {
+            "class": "PrintText",
+            "line": 40,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "아, 그 버튼? 그건 얼음 나오는 버튼이야!",
+            "texts": {
+              "en": "Oh, that button? That's the ice dispenser button!",
+              "ja": "あ、それ？それは製氷機のボタンだよ！",
+              "zh-Hans": "啊，那个按钮？那是出冰块的按钮！",
+              "zh-Hant": "啊，那個按鈕？那是會掉出冰塊的按鈕喔！",
+              "th": "อ้อ ปุ่มนั้นเหรอ? ปุ่มกดน้ำแข็งน่ะ!",
+              "es": "¿Ah, ese botón? ¡Es el botón del que sale hielo!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_4"
+          },
+          {
+            "class": "PrintText",
+            "line": 41,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "저번에 해결사가 아이스크림 준 이후로 설치 부탁했어~ 아이디어 괜찮지?",
+            "texts": {
+              "en": "After you gave me ice cream last time, I asked them to install it! Pretty neat idea, right?",
+              "ja": "この間、フィクサーがアイスをくれた後にお願いして置いてもらったの～いいアイデアでしょう？",
+              "zh-Hans": "上次解决师给了我冰淇淋之后，我就拜托别人装了这个～这主意不错吧？",
+              "zh-Hant": "上次解決師請我吃冰淇淋之後，我就拜託別人裝了這個～這點子不錯吧？",
+              "th": "ตั้งแต่คราวก่อนที่ฟิกเซอร์ให้กินไอศกรีม มิวก็เลยขอให้ติดตั้งเพิ่มน่ะ~ ไอเดียดีใช่ไหมล่ะ?",
+              "es": "¡Pedí que lo instalaran después de que el Fixer me diera helado la última vez! ¿A que fue buena idea?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_5"
+          },
+          {
+            "class": "PrintText",
+            "line": 42,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "이젠 찬물 목욕을 즐기면서, 시원한 얼음도 먹을 수 있다고~?",
+            "texts": {
+              "en": "Now I can enjoy a cold bath and eat ice at the same time!",
+              "ja": "これで水風呂を楽しみながら、冷たい氷も食べられるんだよ～？",
+              "zh-Hans": "这样一来，既能享受冷水澡，又能吃冰凉的冰块啦～？",
+              "zh-Hant": "現在一邊享受冷水浴，還能一邊吃冰涼的冰塊喔～？",
+              "th": "ทีนี้ก็แช่น้ำเย็นไปกินน้ำแข็งเย็นๆ ไปได้ด้วยเลยนะ~?",
+              "es": "¡Ahora puedo darme un baño de agua fría y comer hielo fresquito a la vez!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_6"
+          },
+          {
+            "class": "PrintText",
+            "line": 44,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "오, 그렇단 말이지... 그럼.",
+            "texts": {
+              "en": "Oh, is that so... Well then.",
+              "ja": "ほぅ、そうなのか…。それなら。",
+              "zh-Hans": "哦，原来如此……那么。",
+              "zh-Hant": "喔，原來是這樣啊……那麼。",
+              "th": "โอ้ อย่างนั้นเองเหรอ... งั้น",
+              "es": "Oh, conque esas tenemos... Pues vamos allá."
+            },
+            "author": "player"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 45,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1.5"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 46,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 48,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceerection"
+            },
+            "clip": "20_overlay/20_iceerection"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 50,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1.5"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 52,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A3"
+            },
+            "clip": "10_reaction/10_A3"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 53,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceerection",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_iceerection"
+          },
+          {
+            "class": "PrintText",
+            "line": 54,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Text": ""
+            },
+            "text": "읍...!? 웁... 후룹... 푸하...",
+            "texts": {
+              "en": "Mmmph...!? Mmm... *slurp*... *gasp*...",
+              "ja": "うぷっ…！？むぐっ…。ちゅるっ…。ぷはあ…。",
+              "zh-Hans": "唔……？！呜……吸溜……呼哈……",
+              "zh-Hant": "唔……？！嗚……咕嚕……呼哈……",
+              "th": "อุ๊บ...!? อื้ม... ซู้ด... ฮ่า...",
+              "es": "¡¿Mmph...?! Mmm... slurp... aah..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_7"
+          },
+          {
+            "class": "PrintText",
+            "line": 56,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "흐응~ 재밌는데? 한 번 더.",
+            "texts": {
+              "en": "Heh. That's fun. One more time.",
+              "ja": "ふむ、面白いな。ならもう一回。",
+              "zh-Hans": "哼～挺有意思的嘛？再来一次。",
+              "zh-Hant": "哼嗯～挺有趣的嘛？再來一次。",
+              "th": "หืม~ สนุกดีนี่? ขออีกครั้งนะ",
+              "es": "Mmm, qué divertido, ¿no? Una vez más."
+            },
+            "author": "player"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 57,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1.5"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 58,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 60,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceerection"
+            },
+            "clip": "20_overlay/20_iceerection"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 62,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A1_1"
+            },
+            "clip": "10_reaction/10_A1_1"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 63,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceerection",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_iceerection"
+          },
+          {
+            "class": "PrintText",
+            "line": 64,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Text": ""
+            },
+            "text": "흣...! 으읏... 으응... 하앙...",
+            "texts": {
+              "en": "Hngh...! Mmm... Mmm... Haahng...",
+              "ja": "あうっ…！はう…。ううぅん…。ひやぁん…。",
+              "zh-Hans": "唔……！嗯唔……嗯嗯……哈嗯……",
+              "zh-Hant": "呼……！唔嗯……嗯嗯……哈嗯……",
+              "th": "ฮึ่ก...! อื้อ... อืม... อ๊าง...",
+              "es": "¡Ah...! Mmmh... mmm... aaah..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_8"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 65,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 67,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "0.7"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 69,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/transition"
+            },
+            "clip": "10_reaction/10_transition"
+          },
+          {
+            "class": "DesireIdleCommand",
+            "line": 71,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.basic/idle_1"
+            },
+            "clip": "10_basic/10_idle_1"
+          },
+          {
+            "class": "PrintText",
+            "line": 72,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "기, 기분 이상해... 몸은 시원해졌는데, 아, 아래쪽은 뜨겁고... 간질간질한 기분이야...",
+            "texts": {
+              "en": "Th-This feels weird... My body's cooled down, but d-down there is so hot... and tingly...",
+              "ja": "へ、変な気分…。体は涼しくなったけど、し、下の方は熱いし…。むずむずするぅ…。",
+              "zh-Hans": "感、感觉好奇怪……身体明明凉快下来了，可、可下面却热乎乎的……痒痒的好奇怪……",
+              "zh-Hant": "感、感覺好奇怪……身體明明變涼了，下、下面卻好燙……癢癢的……",
+              "th": "ระ... รู้สึกแปลกๆ... ตัวเย็นสบายแล้วแท้ๆ แต่ขะ... ข้างล่างมันร้อนไปหมด... รู้สึกจั๊กจี้ยังไงไม่รู้...",
+              "es": "Q-Qué sensación más rara... tengo el cuerpo fresquito, pero a-ahí abajo está ardiendo... y siento cosquillas..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_9"
+          },
+          {
+            "class": "PrintText",
+            "line": 73,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "해결사... 이거... 어떻게 해줘...",
+            "texts": {
+              "en": "Fixer... please... do something about this...",
+              "ja": "フィクサー…。これ…なんとかしてぇ…。",
+              "zh-Hans": "解决师……这里……帮帮我……",
+              "zh-Hant": "解決師……幫我……想想辦法……",
+              "th": "ฟิกเซอร์... ช่วยทำอะไรกับ... ตรงนี้ที...",
+              "es": "Fixer... haz algo... con esto..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_story_10"
+          },
+          {
+            "class": "PrintText",
+            "line": 75,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Text": ""
+            },
+            "text": "후우, 어쩔 수 없네~ 이쪽은 내가 전문가지!",
+            "texts": {
+              "en": "*sigh* Guess I have no choice. This happens to be my specialty!",
+              "ja": "ふむ、仕方ねぇな。こっちは俺の専門だしなぁ！",
+              "zh-Hans": "呼，真拿你没办法～这方面我可是专家！",
+              "zh-Hant": "呼，真拿妳沒辦法呢～這方面可是我的拿手好戲！",
+              "th": "เฮ้อ ช่วยไม่ได้นะ~ เรื่องแบบนี้ฉันถนัดอยู่แล้ว!",
+              "es": "Uff, no hay remedio. ¡En esto sí que soy todo un experto!"
+            },
+            "author": "player"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 76,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "WaitMode": "1.5"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 77,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireEndingCommand",
+            "line": 79,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Skip",
+            "line": 81,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Enable": "false"
+            }
+          },
+          {
+            "class": "End",
+            "line": 83,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          }
+        ]
+      },
+      "view": {
+        "script": "ch0008_05_desire_view",
+        "modelCommands": [
+          {
+            "class": "UsingScopeCommand",
+            "line": 0,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Scopes": "desire"
+            }
+          },
+          {
+            "class": "PlayBgm",
+            "line": 1,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "BgmPath": "bgm_romance_045_lp",
+              "IntroBgmPath": "bgm_romance_045_in",
+              "FadeInDuration": "3",
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 2,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.basic/enter"
+            },
+            "clip": "10_basic/10_enter"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 3,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/cloud",
+              "Track": "30",
+              "Loop": "true"
+            },
+            "clip": "20_overlay/00_cloud"
+          },
+          {
+            "class": "ShowUI",
+            "line": 5,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "UINames": "DesireAffectionViewMenuPanel",
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "ModifyTextPrinter",
+            "line": 6,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Visible": "false",
+              "Duration": "0",
+              "IdAndAppearance": "DesireAffectionSubtitle",
+              "MakeDefault": "true"
+            }
+          },
+          {
+            "class": "Label",
+            "label": "setting",
+            "line": 8,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 9,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Expression": "x=100"
+            }
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 10,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Expression": "y=0"
+            }
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 11,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Expression": "z=12"
+            }
+          },
+          {
+            "class": "Label",
+            "label": "phase1",
+            "line": 14,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireIdleCommand",
+            "line": 15,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.basic/idle"
+            },
+            "clip": "10_basic/10_idle"
+          },
+          {
+            "class": "ModifyTextPrinter",
+            "line": 17,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Visible": "false",
+              "Duration": "0.5",
+              "Wait": "false",
+              "IdAndAppearance": "DesireAffectionSubtitle"
+            }
+          },
+          {
+            "class": "DesireOnlookTriggerCommand",
+            "line": 19,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Appearance": "basic/wait",
+              "Id": "mu",
+              "Threshold": "10"
+            },
+            "clip": "10_basic/10_wait"
+          },
+          {
+            "class": "Delay",
+            "line": 20,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Seconds": "0"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 21,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "IdAndAppearance": "mu.basic/wait",
+              "Track": "11",
+              "Mix": "0.2"
+            },
+            "clip": "10_basic/10_wait"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 22,
+            "inline": 0,
+            "indent": 3,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 23,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "IdAndAppearance": "mu.basic/wait",
+              "Track": "11",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_basic/10_wait"
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 26,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "ConditionalExpression": "y<1",
+              "Appearance": "reaction/A1",
+              "Mix": "0.2",
+              "IdAndBoundingBox": "mu.A1"
+            },
+            "clip": "10_reaction/10_A1",
+            "box": "bd_A1"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 27,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "64f"
+            }
+          },
+          {
+            "class": "PlayVoice",
+            "line": 28,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "VoicePath": "ch0008/desire/voc_ch0008_desire_enjoy_18"
+            },
+            "voice": "voc_ch0008_desire_enjoy_18"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 29,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "39f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 30,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 31,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으응...? 왜 그래..?",
+            "texts": {
+              "en": "Mmm...? What's wrong...?",
+              "ja": "ううん…？どうしたの…？",
+              "zh-Hans": "嗯……？怎么了……？",
+              "zh-Hant": "嗯嗯……？怎麼了……？",
+              "th": "หืม...? เป็นอะไรไปเหรอ..?",
+              "es": "¿Mmm...? ¿Qué pasa..?"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_1"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 32,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 33,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 34,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A1",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_reaction/10_A1"
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 37,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Mix": "0.1",
+              "IdAndBoundingBox": "mu.B1"
+            },
+            "box": "bd_B1"
+          },
+          {
+            "class": "PickRandom",
+            "line": 38,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 39,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 40,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/icepick_first",
+              "Track": "z"
+            },
+            "clip": "20_overlay/20_icepick_first"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 41,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "WaitMode": "0.2"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 42,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceup_first",
+              "Track": "z"
+            },
+            "clip": "20_overlay/20_iceup_first"
+          },
+          {
+            "class": "Group",
+            "line": 43,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 44,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/icepick_second",
+              "Track": "z"
+            },
+            "clip": "20_overlay/20_icepick_second"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 45,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "WaitMode": "0.2"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 46,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceup_second",
+              "Track": "z"
+            },
+            "clip": "20_overlay/20_iceup_second"
+          },
+          {
+            "class": "Group",
+            "line": 47,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 48,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/icepick_third",
+              "Track": "z"
+            },
+            "clip": "20_overlay/20_icepick_third"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 49,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "WaitMode": "0.2"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 50,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceup_third",
+              "Track": "z"
+            },
+            "clip": "20_overlay/20_iceup_third"
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 51,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "y=1"
+            }
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 52,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "z=z+1"
+            }
+          },
+          {
+            "class": "Goto",
+            "line": 53,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".ice"
+            }
+          },
+          {
+            "class": "Stop",
+            "line": 55,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Label",
+            "label": "ice",
+            "line": 58,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 60,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceerection",
+              "Track": "z"
+            },
+            "clip": "20_overlay/20_iceerection"
+          },
+          {
+            "class": "DesireOnlookTriggerCommand",
+            "line": 61,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Track": "z",
+              "Id": "mu",
+              "Threshold": "5"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 62,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceerection",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_iceerection"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 63,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/B1_1"
+            },
+            "clip": "10_reaction/10_B1_1"
+          },
+          {
+            "class": "PickRandom",
+            "line": 64,
+            "inline": 0,
+            "indent": 3,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 65,
+            "inline": 0,
+            "indent": 4,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 66,
+            "inline": 0,
+            "indent": 5,
+            "fields": {
+              "WaitMode": "3f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 67,
+            "inline": 0,
+            "indent": 5,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 68,
+            "inline": 0,
+            "indent": 5,
+            "fields": {
+              "Text": ""
+            },
+            "text": "아, 더 시원해진 거 같아~",
+            "texts": {
+              "en": "Ah, it feels even cooler now.",
+              "ja": "あ、もっと涼しくなった気がする～",
+              "zh-Hans": "啊，感觉更凉快了～",
+              "zh-Hant": "啊，好像變得更涼快了～",
+              "th": "อ๊ะ รู้สึกเย็นขึ้นกว่าเดิมอีก~",
+              "es": "Ah, parece que está aún más fresquito."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_2"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 69,
+            "inline": 0,
+            "indent": 5,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 70,
+            "inline": 0,
+            "indent": 4,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 71,
+            "inline": 0,
+            "indent": 5,
+            "fields": {
+              "WaitMode": "7f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 72,
+            "inline": 0,
+            "indent": 5,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 73,
+            "inline": 0,
+            "indent": 5,
+            "fields": {
+              "Text": ""
+            },
+            "text": "에헤헤, 얼음 추가 좋아~",
+            "texts": {
+              "en": "Ehehe, extra ice is nice!",
+              "ja": "えへへ、もっと氷入れよう～",
+              "zh-Hans": "诶嘿嘿，加冰块真好～",
+              "zh-Hant": "欸嘿嘿，加冰塊好棒～",
+              "th": "เอะเฮะๆ เพิ่มน้ำแข็งแบบนี้ชอบจัง~",
+              "es": "Ejeje, me encanta añadir hielo."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_3"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 74,
+            "inline": 0,
+            "indent": 5,
+            "fields": {}
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 75,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Expression": "x=x-20"
+            }
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 76,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Expression": "y=0"
+            }
+          },
+          {
+            "class": "Gosub",
+            "line": 77,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Path": ".check1"
+            }
+          },
+          {
+            "class": "Gosub",
+            "line": 78,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Path": ".check2"
+            }
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 80,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Expression": "z=z+1"
+            }
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 83,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "ConditionalExpression": "y=1",
+              "Appearance": "reaction/A3",
+              "Track": "z",
+              "Mix": "0.1",
+              "IdAndBoundingBox": "mu.A3"
+            },
+            "clip": "10_reaction/10_A3",
+            "box": "bd_A3"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 84,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "7f"
+            }
+          },
+          {
+            "class": "PlayVoice",
+            "line": 85,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "VoicePath": "ch0008/desire/voc_ch0008_desire_enjoy_20"
+            },
+            "voice": "voc_ch0008_desire_enjoy_20"
+          },
+          {
+            "class": "Await",
+            "line": 86,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 87,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 88,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "WaitMode": "77f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 89,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 90,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "Text": ""
+            },
+            "text": "헙...!? 움... 하음... 하아...",
+            "texts": {
+              "en": "Hup...!? Mmm... Hahm... Haah...",
+              "ja": "むぐっ…！はむ…。ちゅるっ…。はああ…。",
+              "zh-Hans": "唔……？！呜……哈嗯……哈啊……",
+              "zh-Hant": "唔……？！嗯……哈嗯……哈啊……",
+              "th": "เฮือก...!? อื้ม... อ้า... ฮ่า...",
+              "es": "¡¿Ah...?! Mmm... mmmh... aah..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_5"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 91,
+            "inline": 0,
+            "indent": 3,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 92,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceerection",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_iceerection"
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 93,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "x=x-50"
+            }
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 94,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "y=0"
+            }
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 95,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 96,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A3",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_reaction/10_A3"
+          },
+          {
+            "class": "Gosub",
+            "line": 97,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".check1"
+            }
+          },
+          {
+            "class": "Gosub",
+            "line": 98,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".check2"
+            }
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 101,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "ConditionalExpression": "y=1",
+              "Appearance": "reaction/A1_1",
+              "Track": "z",
+              "Mix": "0.1",
+              "IdAndBoundingBox": "mu.body"
+            },
+            "clip": "10_reaction/10_A1_1",
+            "box": "bd_body"
+          },
+          {
+            "class": "Await",
+            "line": 102,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 103,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 104,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "WaitMode": "85f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 105,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 106,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "Text": ""
+            },
+            "text": "핫...! 으읏... 아앙... 흐읏...",
+            "texts": {
+              "en": "Hah...! Mmm... Ahng... Hngh...",
+              "ja": "ひゃん…！うう…。ああぁん…。はう…。",
+              "zh-Hans": "哈……！嗯唔……啊嗯……呼唔……",
+              "zh-Hant": "哈啊……！唔嗯……啊嗯……呼嗯……",
+              "th": "อ๊ะ...! อื้อ... อ๊าง... ฮึ่ก...",
+              "es": "¡Ah...! Mmmh... aaah... mmmh..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_4"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 107,
+            "inline": 0,
+            "indent": 3,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 108,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/iceerection",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_iceerection"
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 109,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "x=x-50"
+            }
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 110,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "y=0"
+            }
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 111,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 112,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A1_1",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_reaction/10_A1_1"
+          },
+          {
+            "class": "Gosub",
+            "line": 113,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".check1"
+            }
+          },
+          {
+            "class": "Gosub",
+            "line": 114,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".check2"
+            }
+          },
+          {
+            "class": "Stop",
+            "line": 116,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Label",
+            "label": "phase2",
+            "line": 118,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "ModifyTextPrinter",
+            "line": 119,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Visible": "false",
+              "Duration": "0",
+              "IdAndAppearance": "DesireAffectionSubtitle",
+              "MakeDefault": "true"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 120,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/transition",
+              "Mix": "0.1"
+            },
+            "clip": "10_reaction/10_transition"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 121,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/temperature_cold",
+              "Track": "28",
+              "Wait": "false"
+            },
+            "clip": "20_overlay/20_temperature_cold"
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 122,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 123,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "기, 기분 이상해...",
+            "texts": {
+              "en": "Th-This feels weird...",
+              "ja": "へ、変な気分…。",
+              "zh-Hans": "感、感觉好奇怪……",
+              "zh-Hant": "感、感覺好奇怪……",
+              "th": "รู้... รู้สึกแปลกๆ...",
+              "es": "M-Me siento rara..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_17"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 124,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.basic/idle_1",
+              "Track": "8",
+              "Wait": "false"
+            },
+            "clip": "10_basic/10_idle_1"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 125,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "Delay",
+            "line": 126,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Seconds": "0"
+            }
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 127,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 128,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/transition",
+              "Wait": "false",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_reaction/10_transition"
+          },
+          {
+            "class": "Goto",
+            "line": 130,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Path": ".phase3"
+            }
+          },
+          {
+            "class": "Stop",
+            "line": 132,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Label",
+            "label": "phase3",
+            "line": 135,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireIdleCommand",
+            "line": 136,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.basic/idle_1"
+            },
+            "clip": "10_basic/10_idle_1"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 138,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/temperature_cold",
+              "Track": "28",
+              "Loop": "true"
+            },
+            "clip": "20_overlay/20_temperature_cold"
+          },
+          {
+            "class": "BeginIf",
+            "line": 140,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Expression": "x>=100"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 141,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/eff_circle",
+              "Loop": "true"
+            },
+            "clip": "20_overlay/20_eff_circle"
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 144,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Appearance": "reaction/A1_2",
+              "Track": "13",
+              "Mix": "0.1",
+              "IdAndBoundingBox": "mu.A1"
+            },
+            "clip": "10_reaction/10_A1_2",
+            "box": "bd_A1"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 145,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/eff_circle",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_eff_circle"
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 146,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "x=x+20"
+            }
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 147,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "9f"
+            }
+          },
+          {
+            "class": "PlayVoice",
+            "line": 148,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "VoicePath": "ch0008/desire/voc_ch0008_desire_enjoy_19"
+            },
+            "voice": "voc_ch0008_desire_enjoy_19"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 149,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "45f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 150,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PickRandom",
+            "line": 151,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 152,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Text": ""
+            },
+            "text": "하앗... 흐응...",
+            "texts": {
+              "en": "Haah... Mmm...",
+              "ja": "ああっ…。ううん…。",
+              "zh-Hans": "哈啊……呼嗯……",
+              "zh-Hant": "哈啊……呼嗯……",
+              "th": "อ๊ะ... อืม...",
+              "es": "Aah... mmmh..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_6"
+          },
+          {
+            "class": "PrintText",
+            "line": 153,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으읏... 아아...",
+            "texts": {
+              "en": "Mmm... Aah...",
+              "ja": "ううっ…。はああ…。",
+              "zh-Hans": "嗯唔……啊啊……",
+              "zh-Hant": "唔嗯……啊啊……",
+              "th": "อื้อ... อา...",
+              "es": "Mmmh... aaah..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_7"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 154,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 155,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 156,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A1",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_reaction/10_A1"
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 159,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Appearance": "reaction/A2",
+              "Track": "13",
+              "IdAndBoundingBox": "mu.A2"
+            },
+            "clip": "10_reaction/10_A2",
+            "box": "bd_A2"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 160,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/eff_circle",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_eff_circle"
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 161,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "x=x+20"
+            }
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 162,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "50f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 163,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PickRandom",
+            "line": 164,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 165,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Text": ""
+            },
+            "text": "하응... 후우...",
+            "texts": {
+              "en": "Hahng... Haaah...",
+              "ja": "はぅぅん…。ふぅ…。",
+              "zh-Hans": "哈嗯……呼呜……",
+              "zh-Hant": "哈嗯……呼嗚……",
+              "th": "อ๊าง... ฮู่ว...",
+              "es": "Aah... uff..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_8"
+          },
+          {
+            "class": "PrintText",
+            "line": 166,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Text": ""
+            },
+            "text": "우웅... 아앗...",
+            "texts": {
+              "en": "Mmm... Aah...",
+              "ja": "ううん…。ああっ…。",
+              "zh-Hans": "呜嗯……啊啊……",
+              "zh-Hant": "嗚嗯……啊啊……",
+              "th": "อื้ม... อ๊ะ...",
+              "es": "Mmmh... aah..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_9"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 167,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 168,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 169,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A1",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_reaction/10_A1"
+          },
+          {
+            "class": "Goto",
+            "line": 170,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".check3"
+            }
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 173,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Appearance": "reaction/A5",
+              "Track": "13",
+              "Mix": "0.1",
+              "IdAndBoundingBox": "mu.A5-H1"
+            },
+            "clip": "10_reaction/10_A5",
+            "box": "bd_A5-H1"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 174,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/eff_circle",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_eff_circle"
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 175,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Expression": "x=x+40"
+            }
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 176,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "3f"
+            }
+          },
+          {
+            "class": "PlayVoice",
+            "line": 177,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "VoicePath": "ch0008/desire/voc_ch0008_desire_enjoy_19"
+            },
+            "voice": "voc_ch0008_desire_enjoy_19"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 178,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "43f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 179,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PickRandom",
+            "line": 180,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 181,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으읏...! 흐응...",
+            "texts": {
+              "en": "Mmm...! Hngh...",
+              "ja": "んんん…！！ううん…。",
+              "zh-Hans": "嗯唔……！呼嗯……",
+              "zh-Hant": "唔嗯……！呼嗯……",
+              "th": "อื้อ...! อืม...",
+              "es": "¡Mmmh...! Mmmh..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_10"
+          },
+          {
+            "class": "PrintText",
+            "line": 182,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Text": ""
+            },
+            "text": "흐읏...! 하앙...",
+            "texts": {
+              "en": "Hngh...! Haahng...",
+              "ja": "ッッ…！！はあぁん…。",
+              "zh-Hans": "呼唔……！哈嗯……",
+              "zh-Hant": "呼嗯……！哈嗯……",
+              "th": "ฮึ่ก...! อ๊าง...",
+              "es": "¡Ah...! Aaah..."
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_11"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 183,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 184,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 185,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/A5",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_reaction/10_A5"
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 188,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "ConditionalExpression": "x>=100",
+              "IdAndBoundingBox": "mu.A5-H1"
+            },
+            "box": "bd_A5-H1"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 189,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/eff_circle",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "20_overlay/20_eff_circle"
+          },
+          {
+            "class": "Goto",
+            "line": 190,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".phase4"
+            }
+          },
+          {
+            "class": "Stop",
+            "line": 192,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Label",
+            "label": "phase4",
+            "line": 195,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 196,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/temperature_excitement",
+              "Track": "32",
+              "Loop": "true"
+            },
+            "clip": "20_overlay/20_temperature_excitement"
+          },
+          {
+            "class": "DesireCommand",
+            "line": 197,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/H1",
+              "Track": "15",
+              "Mix": "0.2"
+            },
+            "clip": "10_reaction/10_H1"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 198,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "215f"
+            }
+          },
+          {
+            "class": "PlayVoice",
+            "line": 199,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "VoicePath": "ch0008/desire/voc_ch0008_desire_enjoy_18"
+            },
+            "voice": "voc_ch0008_desire_enjoy_18"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 200,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "25f"
+            }
+          },
+          {
+            "class": "PlayVoice",
+            "line": 201,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "VoicePath": "ch0008/desire/voc_ch0008_desire_enjoy_21"
+            },
+            "voice": "voc_ch0008_desire_enjoy_21"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 202,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "56f"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 203,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PrintText",
+            "line": 204,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Text": ""
+            },
+            "text": "흣... 하... 으 - 읏 - 으 - 핫 - 아 - 앙 - 앗 - 앗 - 앗 ---- 흐아아앙...!!!",
+            "texts": {
+              "en": "Hngh... ha... uh - ugh - uh - hah - ah - aah - ah - ah - ah... Haaaah...!!!",
+              "ja": "っ…。はあ…。っ、うっ、う、はっ、あっ、あっ、あん、あっ、あっ、あ…！ーーふあああん…！！！",
+              "zh-Hans": "唔……哈……嗯——唔——嗯——哈——啊——嗯——啊——啊——啊——呼啊啊嗯……！！！",
+              "zh-Hant": "呼……哈……唔——嗯——唔——哈——啊——嗯——啊——啊——啊——呼啊啊嗯……！！！",
+              "th": "ฮึ่ก... ฮ่า... อึ - อื้อ - อึ - อ๊ะ - อา - อ๊าง - อ๊ะ - อ๊ะ - อ๊ะ ---- อ๊าาาง...!!!",
+              "es": "Ah... ja... m — mmh — m — ah — a — ah — ah — ah — ah — ¡¡¡Aaaah...!!!"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_12"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 205,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 206,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "50f"
+            }
+          },
+          {
+            "class": "PlayVoice",
+            "line": 207,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "VoicePath": "ch0008/desire/voc_ch0008_desire_enjoy_23"
+            },
+            "voice": "voc_ch0008_desire_enjoy_23"
+          },
+          {
+            "class": "Group",
+            "line": 208,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 209,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "WaitMode": "5"
+            }
+          },
+          {
+            "class": "ScreenFadeCommand",
+            "line": 210,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "Duration": "1",
+              "Color": "black",
+              "Direction": "Out"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 211,
+            "inline": 0,
+            "indent": 2,
+            "fields": {
+              "IdAndAppearance": "mu",
+              "Wait": "false",
+              "Reset": "true"
+            }
+          },
+          {
+            "class": "HidePrinter",
+            "line": 212,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 213,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.reaction/H1",
+              "Wait": "false",
+              "Reset": "true"
+            },
+            "clip": "10_reaction/10_H1"
+          },
+          {
+            "class": "Goto",
+            "line": 214,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".phase_after"
+            }
+          },
+          {
+            "class": "Stop",
+            "line": 216,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Label",
+            "label": "phase_after",
+            "line": 219,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 220,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.lobby/after_base",
+              "Track": "1",
+              "Loop": "true"
+            },
+            "clip": "lobby/00_after_base"
+          },
+          {
+            "class": "ScreenFadeCommand",
+            "line": 221,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Duration": "1",
+              "Color": "black",
+              "Direction": "In"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 223,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/temperature_excitement",
+              "Track": "32",
+              "Loop": "true"
+            },
+            "clip": "20_overlay/20_temperature_excitement"
+          },
+          {
+            "class": "DesireIdleCommand",
+            "line": 225,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.basic/after_idle"
+            },
+            "clip": "10_basic/10_after_idle"
+          },
+          {
+            "class": "DesireTouchTriggerCommand",
+            "line": 228,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Appearance": "basic/after_touch",
+              "Track": "31",
+              "Mix": "0.2",
+              "IdAndBoundingBox": "mu"
+            },
+            "clip": "10_basic/10_after_touch"
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 229,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "0.5"
+            }
+          },
+          {
+            "class": "ShowPrinter",
+            "line": 230,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Wait": "false"
+            }
+          },
+          {
+            "class": "PickRandom",
+            "line": 231,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 232,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 233,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "Text": ""
+            },
+            "text": "흣...♡",
+            "texts": {
+              "en": "Hngh...♡",
+              "ja": "ん…♡",
+              "zh-Hans": "唔……♡",
+              "zh-Hant": "呼……♡",
+              "th": "ฮึ่ก...♡",
+              "es": "Ah...♡"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_13"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 234,
+            "inline": 0,
+            "indent": 3,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 235,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 236,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으읏...♡",
+            "texts": {
+              "en": "Mmm...♡",
+              "ja": "っん…♡",
+              "zh-Hans": "嗯唔……♡",
+              "zh-Hant": "唔嗯……♡",
+              "th": "อื้อ...♡",
+              "es": "Mmmh...♡"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_14"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 237,
+            "inline": 0,
+            "indent": 3,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 238,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 239,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "Text": ""
+            },
+            "text": "하아앗...♡",
+            "texts": {
+              "en": "Haaah...♡",
+              "ja": "ひゃあっ…！♡",
+              "zh-Hans": "哈啊啊……♡",
+              "zh-Hant": "哈啊啊……♡",
+              "th": "อ๊าาา...♡",
+              "es": "Aaaah...♡"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_15"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 240,
+            "inline": 0,
+            "indent": 3,
+            "fields": {}
+          },
+          {
+            "class": "Group",
+            "line": 241,
+            "inline": 0,
+            "indent": 2,
+            "fields": {}
+          },
+          {
+            "class": "PrintText",
+            "line": 242,
+            "inline": 0,
+            "indent": 3,
+            "fields": {
+              "Text": ""
+            },
+            "text": "으으응...♡",
+            "texts": {
+              "en": "Mmmm...♡",
+              "ja": "ううぅん…♡",
+              "zh-Hans": "嗯嗯嗯……♡",
+              "zh-Hant": "唔唔嗯……♡",
+              "th": "อื้มมม...♡",
+              "es": "Mmmh...♡"
+            },
+            "author": "mu",
+            "voice": "voc_ch0008_desire_enjoy_16"
+          },
+          {
+            "class": "HidePrinter",
+            "line": 243,
+            "inline": 0,
+            "indent": 3,
+            "fields": {}
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 244,
+            "inline": 0,
+            "indent": 1,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 245,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu.basic/after_touch",
+              "Reset": "true",
+              "Mix": "0.3"
+            },
+            "clip": "10_basic/10_after_touch"
+          },
+          {
+            "class": "DesireResetCommand",
+            "line": 247,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Destination": ".setting"
+            }
+          },
+          {
+            "class": "ModifyTextPrinter",
+            "line": 248,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Visible": "false",
+              "Duration": "0.5",
+              "Wait": "false",
+              "IdAndAppearance": "DesireAffectionSubtitle"
+            }
+          },
+          {
+            "class": "ModifyBackground",
+            "line": 249,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Transition": "Crossfade",
+              "Duration": "0.5",
+              "Wait": "false",
+              "ScenePosition": ",,-50",
+              "AppearanceAndTransition": "BG_Fade_White"
+            }
+          },
+          {
+            "class": "DesireWaitCommand",
+            "line": 250,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "WaitMode": "2"
+            }
+          },
+          {
+            "class": "DesireCommand",
+            "line": 251,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "IdAndAppearance": "mu",
+              "Reset": "true"
+            }
+          },
+          {
+            "class": "ModifyBackground",
+            "line": 252,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Visible": "false",
+              "Duration": "3",
+              "Wait": "false",
+              "AppearanceAndTransition": "BG_Fade_Black"
+            }
+          },
+          {
+            "class": "Stop",
+            "line": 254,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Label",
+            "label": "check1",
+            "line": 258,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "SetCustomVariable",
+            "line": 259,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Expression": "z=z+1"
+            }
+          },
+          {
+            "class": "Label",
+            "label": "check2",
+            "line": 263,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "BeginIf",
+            "line": 264,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Expression": "x<=0"
+            }
+          },
+          {
+            "class": "Goto",
+            "line": 265,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".phase2"
+            }
+          },
+          {
+            "class": "Else",
+            "line": 267,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Goto",
+            "line": 268,
+            "inline": 0,
+            "indent": 1,
+            "fields": {
+              "Path": ".phase1"
+            }
+          },
+          {
+            "class": "Return",
+            "line": 270,
+            "inline": 0,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "Label",
+            "label": "check3",
+            "line": 273,
+            "inline": null,
+            "indent": 0,
+            "fields": {}
+          },
+          {
+            "class": "DesireCommand",
+            "line": 274,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "IdAndAppearance": "mu.overlay/nipple",
+              "Track": "999",
+              "Hold": "true"
+            },
+            "clip": "20_overlay/20_nipple"
+          },
+          {
+            "class": "Goto",
+            "line": 276,
+            "inline": 0,
+            "indent": 0,
+            "fields": {
+              "Path": ".phase3"
+            }
+          }
+        ]
+      },
+      "mix": {
+        "default": 0.2,
+        "pairs": [
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_iceerection",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_icepick_first",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_icepick_second",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_icepick_third",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_icepick_fourth",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_iceup_first",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_icepick_second",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_iceup_third",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_iceup_fourth",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "20_overlay/20_nipple",
+            0.0
+          ],
+          [
+            "10_basic/10_idle",
+            "10_basic/10_idle_1",
+            0.3
+          ],
+          [
+            "lobby/10_touch",
+            "lobby/10_idle",
+            0.7
+          ],
+          [
+            "lobby/10_after_touch",
+            "lobby/10_after_idle",
+            0.7
+          ],
+          [
+            "lobby/10_after_idle",
+            "lobby/10_after_touch",
+            0.7
+          ],
+          [
+            "lobby/10_idle",
+            "lobby/10_touch",
+            0.7
+          ]
+        ]
+      },
+      "bases": [
+        "lobby/00_base",
+        "lobby/00_after_base"
+      ]
+    },
     "ds_ch0009": {
       "story": {
         "script": "ch0009_03_desire_story",
@@ -59325,7 +64033,7 @@
             "inline": 0,
             "indent": 2,
             "fields": {
-              "VoicePath": "victoria/desire/voc_ch0019_desire_enjoy_8_1",
+              "VoicePath": "ch0019/desire/voc_ch0019_desire_enjoy_8_1",
               "AuthorId": "victoria"
             },
             "voice": "voc_ch0019_desire_enjoy_8_1"
@@ -94189,7 +98897,7 @@
               "zh-Hans": "毕竟充电接口如果暴露在外面，难免会担心受损之类的问题……所以我把它改装到了内部。",
               "zh-Hant": "畢竟如果充電埠外露的話，會很擔心受損之類的問題……所以我把它改裝在內部了。",
               "th": "คือว่าถ้าขั้วชาร์จโผล่ออกมาข้างนอก มันจะทำให้กังวลเรื่องความเสียหายน่ะค่ะ... ดิฉันก็เลยปรับแต่งให้มันเข้าไปอยู่ด้านในแทนค่ะ",
-              "es": "Como me preocupaba que el terminal de carga pudiera sufrir daños si quedaba expuesto en el exterior... lo personalicé para que estuviera ubicado en el interior."
+              "es": "Como me preocupaba que el terminal de carga pudiera sufrir daños si quedaba expuesto en el exterior…\nlo personalicé para que estuviera ubicado en el interior."
             },
             "author": "gin_model",
             "voice": "voc_ch0071_desire_story_3"
@@ -94237,7 +98945,7 @@
               "zh-Hans": "虽然位置稍微有些深，但这样既安全，又离核心更近，效率也高得多。",
               "zh-Hant": "雖然位置有點深，但這樣既安全，離核心又近，效率也高出許多。",
               "th": "ถึงจะอยู่ลึกไปสักหน่อย แต่ทางนี้ทั้งปลอดภัยกว่า แถมยังอยู่ใกล้กับคอร์ ทำให้มีประสิทธิภาพดีกว่ามากเลยค่ะ",
-              "es": "Está a cierta profundidad, pero así resulta más seguro y, al encontrarse cerca del núcleo, la eficiencia también es mucho mayor."
+              "es": "Está a cierta profundidad, pero así resulta más seguro y,\nal encontrarse cerca del núcleo, la eficiencia también es mucho mayor."
             },
             "author": "gin_model",
             "voice": "voc_ch0071_desire_story_4"

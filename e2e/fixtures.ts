@@ -12,7 +12,7 @@ const stages = readData('stages.json');
 const stage = stages.stages.find((s: any) => s.mode === 'story');
 const chapters: any[] = Object.values(readData('story/index.json').chapters);
 const event = readData('events.json').events.find((e: any) =>
-  e.bonus?.length && chapters.some((c) => c.kind === 'event' && c.event === e.id));
+  Date.parse(e.start) <= Date.now() && e.bonus?.length && chapters.some((c) => c.kind === 'event' && c.event === e.id));
 const [itemRef, item]: [string, any] = Object.entries<any>(readData('items.json').items).find(([, i]) => i.name.en)!;
 
 export const SAMPLE = {
