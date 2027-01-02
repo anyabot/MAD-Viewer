@@ -59,6 +59,15 @@ export const RELEASES: Release[] = [
         },
       },
       {
+        kind: 'feature',
+        text: {
+          en: 'Battle simulator: event story stages, with each event’s bonus units. Prefer bonus units ranks teams by clear rate times the currency drop bonus, so new players can farm with the bonus partners they can still clear with.',
+          ko: '전투 시뮬레이터: 이벤트 스토리 스테이지와 이벤트별 보너스 대상을 추가했습니다. 보너스 대상 우선을 켜면 클리어율 × 재화 드롭 보너스로 팀을 정렬해, 막 시작한 플레이어도 클리어할 수 있는 보너스 파트너로 파밍할 수 있습니다.',
+          ja: 'バトルシミュレーター: イベントストーリーのステージと各イベントのボーナス対象を追加。「ボーナス対象を優先」でクリア率 × 通貨ドロップボーナスの順にチームを並べ、始めたばかりでもクリアできるボーナス対象で周回できます。',
+          zh: '战斗模拟器：新增活动剧情关卡及各活动的加成单位。开启"优先加成单位"后，按通关率×货币掉落加成排序队伍，新玩家也能用还能通关的加成伙伴刷活动。',
+        },
+      },
+      {
         kind: 'fix',
         text: {
           en: 'Item slots show the tier number only on equipment and vouchers, as the game does, so T6 pieces read 6 instead of 5; the art sits inside the slot as in game.',

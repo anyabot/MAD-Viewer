@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { findTeams } from '@/lib/battle/finder';
 import { higher } from '@/lib/battle/builds';
-import { archScore, blindPacks, combineWaves, earlyOf, type ArchBattle } from '@/lib/battle/run';
+import { archScore, blindPacks, bonusOf, combineWaves, dropsOf, earlyOf, type ArchBattle } from '@/lib/battle/run';
 import type { UnitPlan } from '@/lib/battle/engine';
 import type { QuestCell } from '@/lib/battle/worker';
 
@@ -34,6 +34,21 @@ describe('battle finder', () => {
     const score = async (teams: string[][]) => { calls += 1; return teams.map((): [number, number, number[]] => [0, 0, [0]]); };
     await findTeams({ plain: ['A', 'B', 'C', 'D', 'E', 'F'], extra: [], must: [] }, 1, score, () => false, () => {});
     expect(calls).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('event drop bonus', () => {
+  const bonus = { rates: { A: 50, B: 25, C: 25, D: 25 }, max: 100 };
+  const cell = (clear: number) => ({ goals: [clear, 0, 0] }) as unknown as QuestCell;
+  it('adds the rates of the team and caps the total', () => {
+    expect(bonusOf(bonus, ['A', 'E'])).toBe(50);
+    expect(bonusOf(bonus, ['A', 'B', 'C', 'D'])).toBe(100);
+    expect(bonusOf(bonus, ['B+star', 'E'])).toBe(25);
+  });
+  it('weighs the clear rate by the bonus', () => {
+    expect(dropsOf(bonus, ['A', 'B', 'C', 'D'], cell(1))).toBe(1);
+    expect(dropsOf(bonus, ['E'], cell(1))).toBe(0.5);
+    expect(dropsOf(bonus, ['A', 'B', 'C'], cell(0.8))).toBeGreaterThan(dropsOf(bonus, ['E'], cell(1)));
   });
 });
 

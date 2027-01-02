@@ -24,8 +24,17 @@ test.describe('/battle', () => {
     await expect(page.getByRole('combobox', { name: 'Bursts' })).toHaveValue('timed');
   });
 
+  test('an event stage lists its bonus units and keeps the bonus preference', async ({ page }) => {
+    await page.goto('/battle/?mode=event');
+    await expect(page.getByText('Bonus units', { exact: true })).toBeVisible();
+    const prefer = page.getByRole('checkbox', { name: 'Prefer bonus units' });
+    await prefer.check({ force: true });
+    await page.reload();
+    await expect(page.getByRole('checkbox', { name: 'Prefer bonus units' })).toBeChecked();
+  });
+
   test('each mode is addressable', async ({ page }) => {
-    for (const [tab, mode] of [['Archive', 'archive'], ['Infinity Archive', 'infinity']]) {
+    for (const [tab, mode] of [['Archive', 'archive'], ['Event', 'event'], ['Infinity Archive', 'infinity']]) {
       await page.goto('/battle/');
       await page.getByRole('tab', { name: tab, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`mode=${mode}`));

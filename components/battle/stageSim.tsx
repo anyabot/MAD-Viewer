@@ -8,14 +8,16 @@ import { subMissionText, subMissionsOf, stageName, groupLabel, groupWindow } fro
 import { typeLabel } from '@/lib/characters';
 import { PARTY_FIELD, openingImmune, opensWithControl, partyFits, type BattleStage, type BurstMode, type Goal, type UnitPlan } from '@/lib/battle/engine';
 import { maxTemplate, minimumTemplate, type Template } from '@/lib/battle/builds';
-import { SOLO_RUNS, clearOnly, findStory, measureStory, sure, type Runner, type StoryFound, type StoryStep, type Told } from '@/lib/battle/run';
+import { SOLO_RUNS, bonusOf, clearOnly, findStory, measureStory, sure, type Bonus, type Runner, type StoryFound, type StoryStep, type Told } from '@/lib/battle/run';
 import type { Progress } from '@/lib/battle/finder';
 import type { QuestCell } from '@/lib/battle/worker';
 import type { StageEntry } from '@/lib/data';
-import { BurstSelect, CellView, unitName, Foes, L, Note, Status, TeamEditor, TeamLine, TemplateEditor, TimedRules, num, pct, type Ctx, type Member } from '@/components/battle/parts';
+import { useT } from '@/lib/i18n';
+import { BurstSelect, CellView, Face, unitName, Foes, L, Note, Status, TeamEditor, TeamLine, TemplateEditor, TimedRules, num, pct, type Ctx, type Member } from '@/components/battle/parts';
 
 export type Builds = { template: Template; planner: 'off' | 'use' | 'higher'; boxOnly: boolean };
-type Result = { stage: number; solo?: QuestCell; found?: StoryFound };
+type Result = { stage: number; solo?: QuestCell; found?: StoryFound; prefer?: boolean };
+export type EventBonus = { groups: Record<string, Record<string, number>>; max: number; prefer: boolean; setPrefer: (v: boolean) => void };
 
 const teamKey = (t: string[]) => [...t].sort().join();
 
@@ -67,8 +69,11 @@ function stepText(ctx: Ctx, s: StoryStep, goals: string[], stage: BattleStage): 
   return pass + head + progressText(ctx, s.progress);
 }
 
-function Verdict({ ctx, stage, cell }: { ctx: Ctx; stage: BattleStage; cell: QuestCell }) {
+function Verdict({ ctx, stage, cell, extra }: { ctx: Ctx; stage: BattleStage; cell: QuestCell; extra?: string }) {
   const weaker = cell.near ? Math.round(100 * (1 - cell.near)) : 0;
+  if (extra && sure(cell) > 0) {
+    return <Text fontSize="sm" fontWeight="bold">{L(ctx, 'Best simulated result', '최고 시뮬레이션 결과', '最良のシミュレーション結果', '最佳模拟结果')} · {L(ctx, 'Clear', '클리어', 'クリア', '通关')} {pct(sure(cell))} · {extra}</Text>;
+  }
   if (cell.full > 0) {
     return <Text fontSize="sm" fontWeight="bold">{clearOnly(stage)
       ? L(ctx, `Best simulated result · Clear ${pct(cell.full)}`, `최고 시뮬레이션 결과 · 클리어 ${pct(cell.full)}`, `最良のシミュレーション結果・クリア ${pct(cell.full)}`, `最佳模拟结果·通关 ${pct(cell.full)}`)
@@ -138,21 +143,23 @@ function Pair({ ctx, stage, one, pair, split, goals, effect, onUse }: {
   );
 }
 
-export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam, builds, setBuilds, split, setSplit, fps, setFps, bursts, setBursts, roster, planOf, autoPlan, planned, runner, effect }: {
-  ctx: Ctx; kind: 'conquest' | 'archive'; battle: Record<string, Omit<BattleStage, 'id'>>; stageId: number; setStageId: (id: number) => void;
+export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam, builds, setBuilds, split, setSplit, fps, setFps, bursts, setBursts, roster, planOf, autoPlan, planned, runner, effect, bonus }: {
+  ctx: Ctx; kind: 'conquest' | 'archive' | 'event'; bonus?: EventBonus; battle: Record<string, Omit<BattleStage, 'id'>>; stageId: number; setStageId: (id: number) => void;
   team: Member[]; setTeam: (m: Member[]) => void; builds: Builds; setBuilds: (b: Builds) => void; split: boolean; setSplit: (v: boolean) => void;
   fps: 30 | 60; setFps: (v: 30 | 60) => void; bursts: BurstMode; setBursts: (v: BurstMode) => void; roster: string[]; planOf: (m: Member) => UnitPlan; autoPlan: (code: string) => UnitPlan; planned: string[];
   runner: () => Promise<Runner>; effect: (def: string) => string;
 }) {
+  const t = useT();
   const job = useRef(0);
   const [busy, setBusy] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const [live, setLive] = useState<Told[] | null>(null);
-  const mode = kind === 'conquest' ? 'story' : 'ascent';
+  const mode = kind === 'conquest' ? 'story' : kind === 'archive' ? 'ascent' : 'event';
   const today = new Date().toISOString().slice(0, 10);
   const entries = useMemo(() => ctx.stages.stages.filter((s) => s.mode === mode && battle[String(s.id)]
-    && !(kind === 'archive' && (ctx.stages.groups[s.group]?.from ?? '') > today)), [ctx, mode, battle, kind, today]);
-  const entry = entries.find((s) => s.id === stageId) ?? entries[0];
+    && !(kind !== 'conquest' && (ctx.stages.groups[s.group]?.from ?? '') > today)), [ctx, mode, battle, kind, today]);
+  const newest = kind === 'event' ? [...entries].sort((a, b) => (ctx.stages.groups[b.group]?.from ?? '').localeCompare(ctx.stages.groups[a.group]?.from ?? '') || (a.order ?? 0) - (b.order ?? 0))[0] : undefined;
+  const entry = entries.find((s) => s.id === stageId) ?? newest ?? entries[0];
   if (!entry) return <Note>{L(ctx, 'No stages.', '스테이지가 없습니다.', 'ステージがありません。', '没有关卡。')}</Note>;
   const stage: BattleStage = { id: entry.id, ...battle[String(entry.id)] };
   const goals = goalTexts(ctx, entry, stage);
@@ -163,6 +170,10 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
   const limit = stage.waves.reduce((n, w) => n + w.time, 0);
   const fits = (t: string[]) => stage.goals.every((g) => partyFits(t, g, ctx.chars));
   const top = clearOnly(stage) ? L(ctx, 'Clear', '클리어', 'クリア', '通关') : L(ctx, '3 stars', '별 3개', '星3', '三星');
+  const rates = bonus?.groups[entry.group];
+  const drop: Bonus | undefined = bonus && rates && Object.keys(rates).length ? { rates, max: bonus.max } : undefined;
+  const preferring = !!(drop && bonus?.prefer);
+  const bonusText = (t0: string[]) => (drop ? `${L(ctx, 'Bonus', '보너스', 'ボーナス', '加成')} +${bonusOf(drop, t0)}%` : '');
 
   const chapters = [...new Set(entries.map((s) => ctx.stages.groups[s.group]?.chapter ?? 0))].sort((a, b) => a - b);
   const sameChapter = entries.filter((s) => (ctx.stages.groups[s.group]?.chapter ?? 0) === (group?.chapter ?? 0));
@@ -197,14 +208,15 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
     const plans: Record<string, UnitPlan> = Object.fromEntries(pool.map((c) => [c, autoPlan(c)]));
     for (const m of team) if (m.plan && plans[m.code]) plans[m.code] = m.plan;
     setResult((x) => (x?.stage === stage.id ? { stage: stage.id, solo: x.solo } : null));
-    const found = await findStory(r, alive, id, { stage, plans, pool, must, openers: openingImmune(stage, ctx.kits) ? [] : pool.filter((c) => opensWithControl(c, ctx.chars, ctx.kits)), split, fps, bursts, fits }, (s, told) => { if (alive()) { setBusy(stepText(ctx, s, goals, stage)); setLive(told); } });
+    const found = await findStory(r, alive, id, { stage, plans, pool, must, openers: openingImmune(stage, ctx.kits) ? [] : pool.filter((c) => opensWithControl(c, ctx.chars, ctx.kits)), split, fps, bursts, fits, bonus: preferring ? drop : undefined }, (s, told) => { if (alive()) { setBusy(stepText(ctx, s, goals, stage)); setLive(told); } });
     if (!alive() || !found) return;
     setBusy(''); setLive(null);
-    setResult((x) => ({ stage: stage.id, solo: x?.stage === stage.id ? x.solo : undefined, found }));
+    setResult((x) => ({ stage: stage.id, solo: x?.stage === stage.id ? x.solo : undefined, found, prefer: preferring }));
   };
   const use = (t: string[]) => { setTeam(t.map((c) => team.find((m) => m.code === c) ?? { code: c })); };
   const shown = result?.stage === stage.id ? result : null;
   const list = live ?? shown?.found?.told ?? null;
+  const ranked = live ? preferring : !!shown?.prefer;
 
   return (
     <VStack align="stretch" spacing={4}>
@@ -223,13 +235,13 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
                 </Select>
               </>
             ) : (
-              <Select size="sm" w="auto" maxW="100%" aria-label={L(ctx, 'Archive', '아카이브', 'アーカイブ', '档案')} value={entry.group}
+              <Select size="sm" w="auto" maxW="100%" aria-label={kind === 'event' ? L(ctx, 'Event', '이벤트', 'イベント', '活动') : L(ctx, 'Archive', '아카이브', 'アーカイブ', '档案')} value={entry.group}
                 onChange={(e) => { const next = entries.filter((s) => s.group === e.target.value).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)); setStageId((next.find((s) => s.order === entry.order) ?? next[0]).id); }}>
                 {zones.map((g) => <option key={g.key} value={g.key}>{[groupLabel(ctx.stages, g, ctx.lang), groupWindow(g)].filter(Boolean).join(' · ')}</option>)}
               </Select>
             )}
             <Select size="sm" w="auto" maxW="100%" aria-label={L(ctx, 'Stage', '스테이지', 'ステージ', '关卡')} value={entry.id} onChange={(e) => setStageId(Number(e.target.value))}>
-              {siblings.map((s) => <option key={s.id} value={s.id}>{kind === 'conquest' ? stageName(ctx.stages, s, ctx.lang) : L(ctx, `Floor ${s.order}`, `${s.order}층`, `${s.order}階`, `第${s.order}层`)}</option>)}
+              {siblings.map((s) => <option key={s.id} value={s.id}>{kind === 'archive' ? L(ctx, `Floor ${s.order}`, `${s.order}층`, `${s.order}階`, `第${s.order}层`) : stageName(ctx.stages, s, ctx.lang)}</option>)}
             </Select>
           </Flex>
           <Flex gap={3} wrap="wrap" align="center" fontSize="sm">
@@ -253,6 +265,17 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
             })()}
           </VStack>
           <Foes ctx={ctx} waves={stage.waves} />
+          {drop && (
+            <VStack align="stretch" spacing={1}>
+              <Text fontSize="sm" fontWeight="bold">{t('eventsBonusUnits')}</Text>
+              <Flex gap={3} wrap="wrap">
+                {Object.entries(drop.rates).sort((a, b) => b[1] - a[1]).map(([code, rate]) => (
+                  <HStack key={code} spacing={1}><Face ctx={ctx} code={code} size={8} /><Text fontSize="sm">{unitName(ctx, code)} +{rate}%</Text></HStack>
+                ))}
+              </Flex>
+              <Note>{t('eventsBonusNote', { max: drop.max })}</Note>
+            </VStack>
+          )}
           {kind === 'conquest' && hard && group?.chapter === 16 && (
             <Text fontSize="xs" color="orange.200">{L(ctx, 'In Chapter 16 Hard the simulator has shown higher survival than real runs: a partner can fall in the first wave.', '16장 하드에서는 시뮬레이터의 생존율이 실제보다 높게 나왔습니다. 첫 웨이브에서 파트너가 쓰러질 수 있습니다.', '第16章ハードでは、シミュレーターの生存率が実際より高く出ています。最初のウェーブでパートナーが倒れることがあります。', '第16章困难中，模拟器的存活率高于实战：伙伴可能在第一波倒下。')}</Text>
           )}
@@ -285,7 +308,10 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
           <Flex gap={2} wrap="wrap" align="center">
             <Button size="sm" colorScheme="accent" isDisabled={!!busy || !team.length} onClick={() => { void simulate(); }}>{L(ctx, 'Simulate', '시뮬레이션', 'シミュレーション', '模拟')}</Button>
             <Button size="sm" variant="outline" isDisabled={!!busy} onClick={() => { void search(); }}>{L(ctx, 'Find the best team', '최적 팀 찾기', '最適なチームを探す', '寻找最佳队伍')}</Button>
-            {!clearOnly(stage) && (
+            {drop && bonus && (
+              <Checkbox size="sm" isChecked={bonus.prefer} onChange={(e) => bonus.setPrefer(e.target.checked)}>{L(ctx, 'Prefer bonus units', '보너스 대상 우선', 'ボーナス対象を優先', '优先加成单位')}</Checkbox>
+            )}
+            {!clearOnly(stage) && !preferring && (
               <Checkbox size="sm" isChecked={split} onChange={(e) => setSplit(e.target.checked)}>{L(ctx, 'Split stars between two teams', '두 팀으로 별 나눠 얻기', '2チームで星を分担', '两队分别拿星')}</Checkbox>
             )}
             <Select size="sm" w="auto" aria-label={L(ctx, 'Frame rate', '프레임', 'フレームレート', '帧率')} value={fps} onChange={(e) => setFps(Number(e.target.value) === 30 ? 30 : 60)}>
@@ -302,7 +328,7 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
       {shown?.solo && (
         <Panel title={L(ctx, 'My team, simulated', '내 팀 시뮬레이션', '自分のチームのシミュレーション', '我的队伍模拟结果')}>
           <VStack align="stretch" spacing={2}>
-            <Text fontSize="md" fontWeight="bold">{top} {pct(shown.solo.full)}</Text>
+            <Text fontSize="md" fontWeight="bold">{[`${top} ${pct(shown.solo.full)}`, bonusText(team.map((m) => m.code))].filter(Boolean).join(' · ')}</Text>
             <CellView ctx={ctx} cell={shown.solo} goals={goals} waves={stage.waves.length} effect={effect} />
             <Note>{L(ctx, `${SOLO_RUNS} simulated runs.`, `${SOLO_RUNS}회 시뮬레이션.`, `${SOLO_RUNS}回のシミュレーション。`, `模拟${SOLO_RUNS}次。`)}</Note>
           </VStack>
@@ -312,12 +338,14 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
       {list && (
         <Panel title={L(ctx, 'Best teams found', '찾은 최적 팀', '見つかった最適なチーム', '找到的最佳队伍')}>
           <VStack align="stretch" spacing={2}>
-            {!live && list[0] && <Verdict ctx={ctx} stage={stage} cell={list[0].cell} />}
+            {!live && list[0] && <Verdict ctx={ctx} stage={stage} cell={list[0].cell} extra={shown?.prefer ? bonusText(list[0].team) : undefined} />}
+            {!live && shown?.prefer && <Note>{L(ctx, 'Ranked by clear rate × drop bonus.', '클리어율 × 드롭 보너스 순.', 'クリア率 × ドロップボーナス順。', '按通关率×掉落加成排序。')}</Note>}
             {!live && shown?.found?.pair && list[0] && (
               <Pair ctx={ctx} stage={stage} one={list[0].cell} pair={shown.found.pair} split={split} goals={goals} effect={effect} onUse={use} />
             )}
             {list.filter((x) => x.cell).map((x, k) => (
-              <Row key={teamKey(x.team)} ctx={ctx} stage={stage} told={x} goals={goals} effect={effect} onUse={() => use(x.team)} label={`${k + 1}. ${top} ${pct(x.cell.full)}`} />
+              <Row key={teamKey(x.team)} ctx={ctx} stage={stage} told={x} goals={goals} effect={effect} onUse={() => use(x.team)}
+                label={[`${k + 1}. ${ranked ? `${L(ctx, 'Clear', '클리어', 'クリア', '通关')} ${pct(sure(x.cell))}` : `${top} ${pct(x.cell.full)}`}`, bonusText(x.team)].filter(Boolean).join(' · ')} />
             ))}
             {!live && !list.length && <Note>{L(ctx, 'No team fits: check the kept partners and the Planner filter.', '맞는 팀이 없습니다. 고정한 파트너와 플래너 필터를 확인하세요.', '条件に合うチームがありません。固定したパートナーとプランナーの絞り込みを確認してください。', '没有符合的队伍：请检查保留的伙伴和规划器筛选。')}</Note>}
           </VStack>

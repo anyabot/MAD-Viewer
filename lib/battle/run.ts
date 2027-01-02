@@ -1,5 +1,5 @@
 import { PARTY_FIELD, type Augment, type BattleStage, type BurstMode, type UnitPlan } from '@/lib/battle/engine';
-import { findTeams, type Found, type Progress } from '@/lib/battle/finder';
+import { codeOf, findTeams, type Found, type Progress } from '@/lib/battle/finder';
 import type { Arch, ArchFight, ArchOut, ArchSetup, Arched, Quest, QuestCell, Quested, Setup, WaveStats } from '@/lib/battle/worker';
 
 const PIECE = 24;
@@ -99,16 +99,23 @@ export type Told = { team: string[]; cell: QuestCell };
 // `straight`: a short search with `unit`, an opening crowd-control partner, always in the team
 export type StoryStep = { step: 'plain' | 'rule' | 'any' | 'weaker' | 'survive' | 'third' | 'near' | 'check' | 'straight'; foe?: number; pass?: [number, number]; unit?: string; progress?: Progress };
 // `openers`: pool partners whose opening lands crowd control, empty when the first wave is immune to it
-export type StoryQuery = { stage: BattleStage; plans: Record<string, UnitPlan>; pool: string[]; must: string[]; openers: string[]; split: boolean; fps: number; bursts: BurstMode; fits: (team: string[]) => boolean };
+// `bonus`: rank by event currency per try instead of stars
+export type StoryQuery = { stage: BattleStage; plans: Record<string, UnitPlan>; pool: string[]; must: string[]; openers: string[]; split: boolean; fps: number; bursts: BurstMode; fits: (team: string[]) => boolean; bonus?: Bonus };
 export type StoryFound = { told: Told[]; pair: [Told, Told] | null };
 
 export const clearOnly = (s: BattleStage) => s.goals.length === 1;
 export const sure = (c: QuestCell) => c.goals[0] ?? 0;
 export const ruleOf = (s: BattleStage) => s.goals.findIndex(([type]) => type in PARTY_FIELD);
 const teamKey = (t: string[]) => [...t].sort().join();
+// an event's bonus partners by code, and the cap on a team's total
+export type Bonus = { rates: Record<string, number>; max: number };
+export const bonusOf = (b: Bonus, team: string[]) => Math.min(b.max, team.reduce((n, m) => n + (b.rates[codeOf(m)] ?? 0), 0));
+// clear chance times the drop multiplier, 1 = every try cleared with a full bonus
+export const dropsOf = (b: Bonus, team: string[], c: QuestCell) => (sure(c) * (100 + bonusOf(b, team))) / (100 + b.max);
 
 export async function findStory(r: Runner, alive: () => boolean, id: number, q: StoryQuery, report: (s: StoryStep, told: Told[] | null) => void): Promise<StoryFound | null> {
-  const { stage, plans } = q;
+  const { stage, plans, bonus } = q;
+  const lead = (t: Told) => (bonus ? sure(t.cell) : t.cell.full);
   const step = (x: number) => Math.round(x * 50);
   const tried = new Map<string, string[]>();
   const best = new Map<string, QuestCell>();
@@ -122,7 +129,7 @@ export async function findStory(r: Runner, alive: () => boolean, id: number, q: 
     const score = async (teams: string[][], count: number, from: number) => {
       const got = await measure(teams, count, from, { aim: aim || undefined, foe, alive: held || undefined });
       if (alive()) teams.forEach((t, i) => cells.set(teamKey(t), got[i]));
-      return got.map((c): [number, number, number[]] => { const x = aim ? c.goals[at] : c.full; return [x, c.edge, [x]]; });
+      return got.map((c, i): [number, number, number[]] => { const x = aim ? c.goals[at] : bonus ? dropsOf(bonus, teams[i], c) : c.full; return [x, c.edge, [x]]; });
     };
     const must = forced ? [...q.must, forced] : q.must;
     const list = await findTeams({ plain: q.pool, extra: [], must, enough: 40, ...(limited ? { allow: q.fits } : {}), ...(forced ? { rounds: STRAIGHT_ROUNDS } : {}) }, 1, score, alive, (progress, top) => {
@@ -140,7 +147,7 @@ export async function findStory(r: Runner, alive: () => boolean, id: number, q: 
     if (!alive()) return;
     list.forEach(([k], i) => best.set(k, got[i]));
     told = [...tried].map(([k, t]): Told => ({ team: t, cell: best.get(k)! }))
-      .sort((a, b) => step(b.cell.full) - step(a.cell.full) || step(sure(b.cell)) - step(sure(a.cell)) || (b.cell.near ?? 0) - (a.cell.near ?? 0) || b.cell.edge - a.cell.edge);
+      .sort((a, b) => (bonus ? step(dropsOf(bonus, b.team, b.cell)) - step(dropsOf(bonus, a.team, a.cell)) : 0) || step(b.cell.full) - step(a.cell.full) || step(sure(b.cell)) - step(sure(a.cell)) || (b.cell.near ?? 0) - (a.cell.near ?? 0) || b.cell.edge - a.cell.edge);
   };
   // nothing clears: against weaker enemies a search can tell which teams come closest to winning
   const approach = async () => {
@@ -171,16 +178,17 @@ export async function findStory(r: Runner, alive: () => boolean, id: number, q: 
     for (const [k, foe] of near) { const c = best.get(k); if (c) c.near = foe; }
     await check();
   };
-  await search(0, rule < 0 ? 'plain' : 'rule', 1, rule >= 0);
+  const ruled = rule >= 0 && !bonus;
+  await search(0, ruled ? 'rule' : 'plain', 1, ruled);
   if (!alive()) return null;
   await check();
   if (!alive()) return null;
   const top = () => told as Told[] | null;
   // a hard survive star: one search lands on a good team only about half the time, so more passes, most led by how far runs get with everyone alive
-  if (stage.goals.some(([type]) => type === 10) && (top()?.[0]?.cell.full ?? 0) < SPLIT_THRESHOLD) {
+  if (!bonus && stage.goals.some(([type]) => type === 10) && (top()?.[0]?.cell.full ?? 0) < SPLIT_THRESHOLD) {
     const passes = [false, true, true, true];
     for (const [k, held] of passes.entries()) {
-      await search(0, rule < 0 ? 'plain' : 'rule', 1, rule >= 0, held, [k + 2, passes.length + 1]);
+      await search(0, ruled ? 'rule' : 'plain', 1, ruled, held, [k + 2, passes.length + 1]);
       if (!alive()) return null;
     }
     await check();
@@ -188,16 +196,16 @@ export async function findStory(r: Runner, alive: () => boolean, id: number, q: 
   }
   // still near nothing and the first wave can be controlled: each opening crowd-control partner in turn, the way a player would force one in
   const openers = q.openers.filter((c) => !q.must.includes(c));
-  if (openers.length && (top()?.[0]?.cell.full ?? 0) < STRAIGHT_BELOW) {
-    const held = stage.goals.some(([type]) => type === 10);
+  if (openers.length && (top()?.[0] ? lead(top()![0]) : 0) < STRAIGHT_BELOW) {
+    const held = !bonus && stage.goals.some(([type]) => type === 10);
     for (const [k, c] of openers.entries()) {
-      await search(0, 'straight', 1, rule >= 0, held, [k + 1, openers.length], c);
+      await search(0, 'straight', 1, ruled, held, [k + 1, openers.length], c);
       if (!alive()) return null;
     }
     await check();
     if (!alive()) return null;
   }
-  if (rule >= 0 && top()?.length && sure(top()![0].cell) < 0.05) {
+  if (ruled && top()?.length && sure(top()![0].cell) < 0.05) {
     await search(1, 'any');
     if (!alive()) return null;
     await check();
@@ -207,7 +215,7 @@ export async function findStory(r: Runner, alive: () => boolean, id: number, q: 
   if (top()?.length && sure(top()![0].cell) < 0.05) {
     await approach();
     if (!alive()) return null;
-  } else if (top()?.length && (q.split || top()![0].cell.full < SPLIT_THRESHOLD) && !clearOnly(stage)) {
+  } else if (!bonus && top()?.length && (q.split || top()![0].cell.full < SPLIT_THRESHOLD) && !clearOnly(stage)) {
     const third = stage.goals[2][0];
     await search(10, 'survive');
     if (alive()) await search(third, 'third', 1, rule === 2);
