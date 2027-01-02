@@ -786,7 +786,7 @@ export function loadStages(): Promise<StageData> {
   return fetchJson<StageData>('stages.json');
 }
 
-export function loadBattleData<T>(name: 'kits' | 'story' | 'ascent' | 'archive'): Promise<T> {
+export function loadBattleData<T>(name: 'kits' | 'story' | 'ascent' | 'event' | 'archive'): Promise<T> {
   return fetchJson<T>(`battle/${name}.json`);
 }
 

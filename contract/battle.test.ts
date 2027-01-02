@@ -13,20 +13,30 @@ const kits = load<Kits>('battle/kits.json');
 type Doc = { stages: Record<string, Omit<BattleStage, 'id'>> };
 const story = load<Doc>('battle/story.json');
 const ascent = load<Doc>('battle/ascent.json');
+const event = load<Doc & { bonus: Record<string, Record<string, number>>; max: number }>('battle/event.json');
 const arch = load<{ stages: Record<string, { group: number; waves: WaveRow[] }>; augments: Record<string, Augment> }>('battle/archive.json');
 const byId = new Map(stages.stages.map((s) => [s.id, s]));
 const units = Object.keys(chars.characters).filter((c) => usable(c, chars, kits));
 
 describe('battle data', () => {
-  it('holds only Conquest, Archive and Infinity Archive stages the site publishes', () => {
+  it('holds only Conquest, Archive, event and Infinity Archive stages the site publishes', () => {
     const bad = [
       ...Object.keys(story.stages).filter((id) => byId.get(Number(id))?.mode !== 'story').map((id) => `story ${id}`),
       ...Object.keys(ascent.stages).filter((id) => byId.get(Number(id))?.mode !== 'ascent').map((id) => `ascent ${id}`),
+      ...Object.keys(event.stages).filter((id) => byId.get(Number(id))?.mode !== 'event').map((id) => `event ${id}`),
       ...Object.keys(arch.stages).filter((id) => byId.get(Number(id))?.mode !== 'archive').map((id) => `archive ${id}`),
     ];
     expect(bad).toEqual([]);
     expect(Object.keys(story.stages).length).toBeGreaterThan(0);
     expect(Object.keys(ascent.stages).length).toBeGreaterThan(0);
+    expect(Object.keys(event.stages).length).toBeGreaterThan(0);
+  });
+
+  it('every event with battle data names its bonus units and the cap', () => {
+    const groups = new Set(Object.keys(event.stages).map((id) => byId.get(Number(id))!.group));
+    expect(event.max).toBeGreaterThan(0);
+    expect([...groups].filter((g) => !Object.keys(event.bonus[g] ?? {}).length)).toEqual([]);
+    expect(Object.values(event.bonus).flatMap((b) => Object.entries(b)).filter(([c, r]) => !chars.characters[c] || !(r > 0))).toEqual([]);
   });
 
   it('carries no Arena, Nemesis or raid tables', () => {
@@ -36,7 +46,7 @@ describe('battle data', () => {
 
   it('every enemy has a body, skills and clips', () => {
     const bad: string[] = [];
-    const docs = [story.stages, ascent.stages, arch.stages] as Record<string, { waves: WaveRow[] }>[];
+    const docs = [story.stages, ascent.stages, event.stages, arch.stages] as Record<string, { waves: WaveRow[] }>[];
     for (const doc of docs) {
       for (const [id, s] of Object.entries(doc)) {
         for (const w of s.waves) {
@@ -83,6 +93,7 @@ describe('battle data', () => {
     const runs = [
       fight(prepareStage(team, pick(story), chars, kits), 1),
       fight(prepareStage(team, pick(ascent), chars, kits), 1),
+      fight(prepareStage(team, pick(event), chars, kits), 1),
       fight(prepareArchive(team, { ...as, id: Number(aid) } as never, Object.values(arch.augments).slice(0, 2), chars, kits), 1),
     ];
     for (const r of runs) {
