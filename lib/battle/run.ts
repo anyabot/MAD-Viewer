@@ -1,4 +1,4 @@
-import { PARTY_FIELD, type Augment, type BattleStage, type UnitPlan } from '@/lib/battle/engine';
+import { PARTY_FIELD, type Augment, type BattleStage, type BurstMode, type UnitPlan } from '@/lib/battle/engine';
 import { findTeams, type Found, type Progress } from '@/lib/battle/finder';
 import type { Arch, ArchFight, ArchOut, ArchSetup, Arched, Quest, QuestCell, Quested, Setup, WaveStats } from '@/lib/battle/worker';
 
@@ -70,14 +70,14 @@ export function combineWaves(parts: QuestCell[]): WaveStats[] | undefined {
   });
 }
 
-export type Measure = { aim?: number; foe?: number; breakdown?: boolean; fps: number };
+export type Measure = { aim?: number; foe?: number; breakdown?: boolean; fps: number; bursts: BurstMode };
 
 export async function measureStory(r: Runner, alive: () => boolean, id: number, stage: BattleStage, teams: UnitPlan[][], count: number, from: number, o: Measure): Promise<QuestCell[]> {
   const each = Math.ceil(count / PIECE);
   const pieces = teams.flatMap((t) => Array.from({ length: each }, (_, k) => ({ t, from: from + k * PIECE, n: Math.min(PIECE, count - k * PIECE) })));
   // one message holds teams with the same seeds
   const got = await r.spread(pieces, each > 1 ? 1 : Math.max(1, Math.floor(PIECE / count)), alive,
-    (part, first) => ({ quest: { id, first, breakdown: o.breakdown, from: part[0].from, count: part[0].n, stage, aim: o.aim, foe: o.foe, teams: part.map((x) => x.t), options: { fps: o.fps } } satisfies Quest }),
+    (part, first) => ({ quest: { id, first, breakdown: o.breakdown, from: part[0].from, count: part[0].n, stage, aim: o.aim, foe: o.foe, teams: part.map((x) => x.t), options: { fps: o.fps, bursts: o.bursts } } satisfies Quest }),
     (m: Quested) => (m.id === id ? m.quests : undefined));
   return teams.map((_, i) => {
     const part = got.slice(i * each, (i + 1) * each);
@@ -94,7 +94,7 @@ export async function measureStory(r: Runner, alive: () => boolean, id: number, 
 export type Told = { team: string[]; cell: QuestCell };
 // what the search is doing: `rule` teams that fit the make-up star, `any` any team, `weaker` enemies at `foe`, `survive` / `third` the two-team split
 export type StoryStep = { step: 'plain' | 'rule' | 'any' | 'weaker' | 'survive' | 'third' | 'near' | 'check'; foe?: number; progress?: Progress };
-export type StoryQuery = { stage: BattleStage; plans: Record<string, UnitPlan>; pool: string[]; must: string[]; split: boolean; fps: number; fits: (team: string[]) => boolean };
+export type StoryQuery = { stage: BattleStage; plans: Record<string, UnitPlan>; pool: string[]; must: string[]; split: boolean; fps: number; bursts: BurstMode; fits: (team: string[]) => boolean };
 export type StoryFound = { told: Told[]; pair: [Told, Told] | null };
 
 export const clearOnly = (s: BattleStage) => s.goals.length === 1;
@@ -108,7 +108,7 @@ export async function findStory(r: Runner, alive: () => boolean, id: number, q: 
   const tried = new Map<string, string[]>();
   const best = new Map<string, QuestCell>();
   let told: Told[] | null = null;
-  const measure = (teams: string[][], count: number, from: number, o: Omit<Measure, 'fps'> = {}) => measureStory(r, alive, id, stage, teams.map((t) => t.map((m) => plans[m])), count, from, { ...o, fps: q.fps });
+  const measure = (teams: string[][], count: number, from: number, o: Omit<Measure, 'fps' | 'bursts'> = {}) => measureStory(r, alive, id, stage, teams.map((t) => t.map((m) => plans[m])), count, from, { ...o, fps: q.fps, bursts: q.bursts });
   const rule = ruleOf(stage);
   // aim 0 = all three stars at once
   const search = async (aim: number, s: StoryStep['step'], foe = 1, limited = false) => {
@@ -196,10 +196,10 @@ export type ArchBattle = { n: number; picks: number; stages: number[]; boss: boo
 export type ArchRow = { key: string; win: number; clean: number; score: number };
 export type ArchTeam = { team: string[]; score: number; win: number };
 type Item = { team: string[]; stage: number; packs: string[]; seed: number; count: number };
-export type ArchQuery = { plan: (code: string) => UnitPlan; fps: number };
+export type ArchQuery = { plan: (code: string) => UnitPlan; fps: number; bursts: BurstMode };
 
 const archRun = (r: Runner, alive: () => boolean, id: number, items: Item[], q: ArchQuery) => r.spread(items, 6, alive,
-  (part, first) => ({ arch: { id, first, items: part.map((x): ArchFight => ({ ...x, team: x.team.map(q.plan) })), options: { fps: q.fps } } satisfies Arch }),
+  (part, first) => ({ arch: { id, first, items: part.map((x): ArchFight => ({ ...x, team: x.team.map(q.plan) })), options: { fps: q.fps, bursts: q.bursts } } satisfies Arch }),
   (m: Arched) => (m.id === id ? m.arch : undefined));
 // the final battle only has to be won; every other one with everyone alive
 export const archScore = (b: ArchBattle, o: ArchOut, n: number) => (b.last ? o.wins : o.clean) / n;

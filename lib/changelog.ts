@@ -41,6 +41,15 @@ export const RELEASES: Release[] = [
         },
       },
       {
+        kind: 'feature',
+        text: {
+          en: 'Timed bursts in the battle simulator: Isabel waits until 3 enemies have Yearning, Casey until 2 have Target Acquired, Lumina until an ally is at 40% HP or less, and on multi-wave stages Victoria bursts during Sweetly! so Heavenly Taste stays. Everyone else bursts on auto.',
+          ko: '전투 시뮬레이터에 타이밍 버스트 추가: 이자벨은 적 3명에게 갈망이 걸릴 때, 케이시는 적 2명에게 타겟 포착이 걸릴 때, 루미나는 아군 체력이 40% 이하일 때 버스트하고, 여러 웨이브 스테이지에서 빅토리아는 천상의 맛이 유지되도록 감미롭게! 도중에 버스트합니다. 나머지는 자동 버스트입니다.',
+          ja: 'バトルシミュレーターにタイミングバーストを追加。イザベルやヴィクトリアなど、バーストのタイミングで結果が変わる一部のキャラクターは、その瞬間までバーストを待ちます。それ以外はオートのままです。',
+          zh: '战斗模拟器新增择时爆发：伊莎贝尔、维多利亚等少数讲究爆发时机的角色会等到合适时刻再爆发，其余角色仍自动爆发。',
+        },
+      },
+      {
         kind: 'fix',
         text: {
           en: 'Desire scenes where a spot reacts differently once a condition is met now follow it, so Mane (Swimsuit) hands over the beer after three bottles.',

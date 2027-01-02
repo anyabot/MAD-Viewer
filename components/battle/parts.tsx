@@ -9,7 +9,7 @@ import { GameIcon } from '@/components/gameIcon';
 import { characterName, typeLabel, tr } from '@/lib/characters';
 import { characterHref } from '@/lib/routes';
 import { FIELDS, clean, topGear, type Field, type Template } from '@/lib/battle/builds';
-import type { Kits, UnitPlan, WaveRow } from '@/lib/battle/engine';
+import { TIMED_UNITS, type BurstMode, type Kits, type UnitPlan, type WaveRow } from '@/lib/battle/engine';
 import type { QuestCell } from '@/lib/battle/worker';
 import type { CharacterData, IconManifest, StageData } from '@/lib/data';
 import { dataText, type Lang } from '@/lib/i18n';
@@ -401,4 +401,39 @@ export function Status({ ctx, text, onStop }: { ctx: Ctx; text: string; onStop: 
 
 export function Note({ children }: { children: ReactNode }) {
   return <Text fontSize="xs" color="gray.400">{children}</Text>;
+}
+
+export function BurstSelect({ ctx, value, onChange }: { ctx: Ctx; value: BurstMode; onChange: (v: BurstMode) => void }) {
+  return (
+    <Select size="sm" w="auto" aria-label={L(ctx, 'Bursts', '버스트', 'バースト', '爆发')} value={value} onChange={(e) => onChange(e.target.value === 'timed' ? 'timed' : 'auto')}>
+      <option value="auto">{L(ctx, 'Auto bursts', '자동 버스트', 'オートバースト', '自动爆发')}</option>
+      <option value="timed">{L(ctx, 'Timed bursts', '타이밍 버스트', 'タイミングバースト', '择时爆发')}</option>
+    </Select>
+  );
+}
+
+const skillOf = (ctx: Ctx, code: string, type: number) => {
+  const set = ctx.chars.skillSets[String(ctx.chars.characters[code]?.skillSetGroup)]?.['5'] ?? [];
+  const id = set.map(String).find((x) => ctx.kits.base[x]?.type === type && ctx.kits.base[x]?.cat !== 4);
+  const sk = id ? ctx.chars.skills[id] : undefined;
+  return dataText(ctx.lang, sk?.name, sk?.nameEn).replace(/<[^>]+>/g, '');
+};
+
+// the timed rule of each team member that has one
+export function TimedRules({ ctx, team, waves }: { ctx: Ctx; team: string[]; waves: number }) {
+  const effect = useEffectNames(ctx.chars, ctx.lang);
+  const rows = team.filter((c) => TIMED_UNITS.includes(c)).map((c) => {
+    const name = unitName(ctx, c);
+    if (c === 'CH0019') {
+      const s2 = skillOf(ctx, c, 3); const taste = effect('define_trigger_ch0019');
+      return waves > 1
+        ? L(ctx, `${name}: bursts during ${s2} so ${taste} stays`, `${name}: ${s2} 도중에 버스트해 ${taste} 유지`, `${name}: ${s2}の最中にバーストして${taste}を維持`, `${name}: 在${s2}途中爆发，保留${taste}`)
+        : L(ctx, `${name}: auto (one wave)`, `${name}: 자동 (웨이브 1개)`, `${name}: オート（1ウェーブ）`, `${name}: 自动（单波次）`);
+    }
+    if (c === 'CH0040') { const y = effect('define_trigger_ch0040_skill02_debuff'); return L(ctx, `${name}: bursts once 3 enemies have ${y}`, `${name}: 적 3명에게 ${y}이 걸리면 버스트`, `${name}: 敵3体に${y}が付いたらバースト`, `${name}: 3名敌人带有${y}时爆发`); }
+    if (c === 'CH0057') { const t = effect('define_trigger_ch0057'); return L(ctx, `${name}: bursts once 2 enemies have ${t}`, `${name}: 적 2명에게 ${t}이 걸리면 버스트`, `${name}: 敵2体に${t}が付いたらバースト`, `${name}: 2名敌人带有${t}时爆发`); }
+    return L(ctx, `${name}: bursts when an ally is at 40% HP or less`, `${name}: 아군 체력이 40% 이하일 때 버스트`, `${name}: 味方のHPが40%以下でバースト`, `${name}: 有队友生命值不高于40%时爆发`);
+  });
+  if (!rows.length) return <Note>{L(ctx, 'No one in this team has a timed burst; all burst on auto.', '이 팀에는 타이밍 버스트 대상이 없어 모두 자동으로 버스트합니다.', 'このチームにタイミングバーストの対象はおらず、全員オートでバーストします。', '本队没有择时爆发的角色，全部自动爆发。')}</Note>;
+  return <VStack align="stretch" spacing={0}>{rows.map((r) => <Note key={r}>{r}</Note>)}</VStack>;
 }

@@ -6,7 +6,10 @@ export type UnitPlan = {
   code: string; star: number; level: number; skill1: number; skill2: number; burst: number;
   gear: Record<string, { tier: number; level: number }>; surface: number; deep: number; love: number;
 };
-export type Options = { fps: number; speed: number; onControl?: (wave: number, caster: string, effect: string, target: string) => void; onHit?: (caster: Unit, target: Unit, damage: number, type: number) => void };
+export type BurstMode = 'auto' | 'timed';
+// units whose burst waits for a moment in their own kit when bursts are timed
+export const TIMED_UNITS = ['CH0019', 'CH0040', 'CH0057', 'CH0036'];
+export type Options = { fps: number; speed: number; bursts?: BurstMode; onControl?: (wave: number, caster: string, effect: string, target: string) => void; onHit?: (caster: Unit, target: Unit, damage: number, type: number) => void };
 export const DEFAULTS: Options = { fps: 60, speed: 1.3 };
 
 export type UnitResult = { code: string; side: number; life: number; diedAt: number | null; deathWave?: number; defeatedBy?: string; damage: number; taken: number; heal: number; shield: number; cc: number; casts: number; bursts: number; burstAt?: number[] };
@@ -905,12 +908,36 @@ export function fight(m: Matchup, seed: number): Result {
     u.step += 1;
     return ids[(u.step - 1) % ids.length];
   }
+  const enemies = (u: Unit) => units.filter((t) => alive(t) && t.side !== u.side && !t.summon);
+  const marked = (u: Unit, def: string, most: number) => { const list = enemies(u); return list.length > 0 && list.filter((t) => stacks(t, def) > 0).length >= Math.min(most, list.length); };
+  // the current action has landed all its hits and is not mid-move
+  const landed = (u: Unit) => u.state !== CAST || (!!u.run && u.run.i >= u.run.list.length && !u.slide);
+  const casting = (u: Unit, type: number) => u.state === CAST && !!u.run && u.run.id === u.skills.get(type);
+  // each rule says when a held burst is tapped; Victoria's drops Sweetly! before it takes Heavenly Taste off
+  const TIMED: Record<string, (u: Unit) => boolean> = {
+    CH0019: (u) => (stacks(u, 'define_trigger_ch0019') === 0 ? landed(u) : casting(u, 3) && u.run!.i === 0),
+    CH0040: (u) => marked(u, 'define_trigger_ch0040_skill02_debuff', 3) && landed(u),
+    CH0057: (u) => marked(u, 'define_trigger_ch0057', 2) && landed(u),
+    CH0036: (u) => units.some((t) => alive(t) && t.side === u.side && !t.summon && hp(t) <= 0.4) && landed(u),
+  };
+  // in a single wave Victoria's burst is never back before Sweetly! lands, so she stays on auto
+  const timed = (u: Unit) => opts.bursts === 'timed' && u.side === 1 && !u.summon && TIMED_UNITS.includes(u.code) && !!TIMED[u.code] && (m.waves.length > 1 || u.code !== 'CH0019');
+  // a tapped burst starts at once and drops the current action; refused in crowd control, knockback, charm and another burst
+  function tapBursts() {
+    for (const u of lefts) {
+      if (!timed(u) || !alive(u) || !u.burstId || !u.pending || owner || teamCd[u.side + 1] > 0) continue;
+      if (u.state === BURST || u.state === CC || u.state === KNOCK || u.state === APPEAR || u.state === IDLE || u.state === WALK) continue;
+      if (BURST_BLOCK.some((op) => flag(u, op)) || flag(u, CHARM) || !nearest(u) || !TIMED[u.code](u)) continue;
+      stop(u);
+      begin(u, u.burstId, true);
+    }
+  }
   // a chosen burst starts on the next frame and no other unit can take one meanwhile
   function hold(u: Unit) { u.ready = u.burstId; u.state = READY; owner = u; }
   const inReach = (u: Unit) => { const t = nearest(u); return !!t && Math.abs(t.x - u.x) - t.r - u.approach <= 1e-6; };
   function select(u: Unit) {
     if (!playing || holding) return;
-    if (u.pending && u.burstId && teamCd[u.side + 1] <= 0 && !BURST_BLOCK.some((op) => flag(u, op))) {
+    if (u.pending && u.burstId && !timed(u) && teamCd[u.side + 1] <= 0 && !BURST_BLOCK.some((op) => flag(u, op))) {
       if (owner) return;
       const t = nearest(u);
       if (!t) return;
@@ -1126,6 +1153,7 @@ export function fight(m: Matchup, seed: number): Result {
     dt = frame;
     step();
     if (freeze > 0) { freeze = owner ? freeze - dt : 0; continue; }
+    if (opts.bursts === 'timed') tapBursts();
     ticks();
     clock += dt;
     teamCd[2] -= dt;

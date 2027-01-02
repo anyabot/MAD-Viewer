@@ -7,7 +7,7 @@ import { Seo } from '@/components/seo';
 import { L, useEffectNames, type Ctx, type Member } from '@/components/battle/parts';
 import { StageSim, type Builds } from '@/components/battle/stageSim';
 import { InfinitySim, type BattleArchive, type InfState } from '@/components/battle/infinitySim';
-import { usable, type BattleStage, type Kits, type UnitPlan } from '@/lib/battle/engine';
+import { usable, type BattleStage, type BurstMode, type Kits, type UnitPlan } from '@/lib/battle/engine';
 import { clean, higher, minimumTemplate, plannerPlan, seasonPlan, templatePlan, type Minimum, type Template } from '@/lib/battle/builds';
 import { createRunner, type Runner } from '@/lib/battle/run';
 import {
@@ -21,11 +21,11 @@ import { useHideSpoilers, useSpoilerUnit } from '@/lib/spoilers';
 
 type Stages = { stages: Record<string, Omit<BattleStage, 'id'>> };
 type Saved = {
-  story: number; ascent: number; teams: { conquest: Member[]; archive: Member[] }; builds: Builds; split: boolean; fps: 30 | 60; inf: InfState;
+  story: number; ascent: number; teams: { conquest: Member[]; archive: Member[] }; builds: Builds; split: boolean; fps: 30 | 60; bursts: BurstMode; inf: InfState;
 };
 const KEY = 'mad.battle';
 const blank = (): Saved => ({
-  story: 0, ascent: 0, teams: { conquest: [], archive: [] }, builds: { template: minimumTemplate(), planner: 'use', boxOnly: false }, split: false, fps: 60,
+  story: 0, ascent: 0, teams: { conquest: [], archive: [] }, builds: { template: minimumTemplate(), planner: 'use', boxOnly: false }, split: false, fps: 60, bursts: 'auto',
   inf: { season: 0, diff: 1, team: [], packs: [], battle: 1, variant: 0, offers: [], lift: true, blind: false },
 });
 const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
@@ -43,7 +43,7 @@ function read(): Saved {
     return {
       story: n(x.story, 0), ascent: n(x.ascent, 0), teams: { conquest: members(x.teams?.conquest), archive: members(x.teams?.archive) },
       builds: { template, planner: ['off', 'use', 'higher'].includes(x.builds?.planner) ? x.builds.planner : 'use', boxOnly: x.builds?.boxOnly === true },
-      split: x.split === true, fps: x.fps === 30 ? 30 : 60,
+      split: x.split === true, fps: x.fps === 30 ? 30 : 60, bursts: x.bursts === 'timed' ? 'timed' : 'auto',
       inf: {
         season: n(x.inf?.season, 0), diff: n(x.inf?.diff, 1), team: strings(x.inf?.team).slice(0, 5), packs: strings(x.inf?.packs), battle: n(x.inf?.battle, 1),
         variant: n(x.inf?.variant, 0), offers: strings(x.inf?.offers).slice(0, 4), lift: x.inf?.lift !== false, blind: x.inf?.blind === true,
@@ -138,7 +138,7 @@ function BattleContent() {
   const stageProps = (kind: 'conquest' | 'archive') => ({
     ctx, kind, team: saved.teams[kind].filter((m) => roster.includes(m.code)), setTeam: (list: Member[]) => put({ teams: { ...saved.teams, [kind]: list } }),
     builds: saved.builds, setBuilds: (builds: Builds) => put({ builds }), split: saved.split, setSplit: (split: boolean) => put({ split }),
-    fps: saved.fps, setFps: (fps: 30 | 60) => put({ fps }), roster, planOf, autoPlan, planned, runner: getRunner, effect,
+    fps: saved.fps, setFps: (fps: 30 | 60) => put({ fps }), bursts: saved.bursts, setBursts: (bursts: BurstMode) => put({ bursts }), roster, planOf, autoPlan, planned, runner: getRunner, effect,
   });
   const loading = <LoadState loading error={null} labels={{ loading: t('loading'), error: null }} />;
 
@@ -153,17 +153,17 @@ function BattleContent() {
           'このシミュレーターは制覇とアーカイブ（ベーシック、コア、インフィニティ・アーカイブ）の戦闘のみを扱います。悪用を防ぐため、PvP（アリーナ）のシミュレーターは公開しません。',
           '本模拟器仅涵盖制霸与档案（基础、核心、无限档案）战斗。为防止滥用，PvP（竞技场）模拟器将不会公开。')}</Text>
         <Text fontSize="xs" color="gray.400" mt={1}>{L(ctx,
-          'Each run follows the game’s battle rules with automatic bursts. Results are simulations and can differ from real runs: use them as a guide. Searches use several CPU cores and can take a minute or more.',
-          '각 전투는 자동 버스트로 게임의 전투 규칙을 따릅니다. 결과는 시뮬레이션이며 실제와 다를 수 있으니 참고용으로 쓰세요. 검색은 여러 CPU 코어를 쓰며 1분 이상 걸릴 수 있습니다.',
-          '各戦闘はオートバーストでゲームの戦闘ルールに従います。結果はシミュレーションで、実際とは異なる場合があります。目安としてご利用ください。検索は複数のCPUコアを使い、1分以上かかることがあります。',
-          '每场战斗按游戏的战斗规则并自动爆发。结果为模拟，可能与实战不同，请作为参考。搜索会占用多个CPU核心，可能需要一分钟以上。')}</Text>
+          'Each run follows the game’s battle rules. Bursts are automatic, or timed by hand for the few units that gain from it (Timed bursts). Results are simulations and can differ from real runs: use them as a guide. Searches use several CPU cores and can take a minute or more.',
+          '각 전투는 게임의 전투 규칙을 따릅니다. 버스트는 자동이며, 타이밍이 중요한 일부 캐릭터는 수동 타이밍으로 쓸 수 있습니다(타이밍 버스트). 결과는 시뮬레이션이며 실제와 다를 수 있으니 참고용으로 쓰세요. 검색은 여러 CPU 코어를 쓰며 1분 이상 걸릴 수 있습니다.',
+          '各戦闘はゲームの戦闘ルールに従います。バーストはオートで、タイミングが重要な一部のキャラクターは手動タイミングにできます（タイミングバースト）。結果はシミュレーションで、実際とは異なる場合があります。目安としてご利用ください。検索は複数のCPUコアを使い、1分以上かかることがあります。',
+          '每场战斗按游戏的战斗规则进行。爆发为自动，少数讲究时机的角色可改为手动择时（择时爆发）。结果为模拟，可能与实战不同，请作为参考。搜索会占用多个CPU核心，可能需要一分钟以上。')}</Text>
       </Box>
       <UrlTabs tabs={tabs} active={tab} onChange={setTab} label={t('navBattle')} idBase="battle" />
       <TabPanel tab={tab} idBase="battle">
         {tab === 'conquest' && (story ? <StageSim {...stageProps('conquest')} battle={story.stages} stageId={saved.story} setStageId={(id) => put({ story: id })} /> : loading)}
         {tab === 'archive' && (ascent ? <StageSim {...stageProps('archive')} battle={ascent.stages} stageId={saved.ascent} setStageId={(id) => put({ ascent: id })} /> : loading)}
         {tab === 'infinity' && (arch && site ? (
-          <InfinitySim ctx={ctx} site={site} battle={arch} state={saved.inf} set={(inf) => put({ inf })} gameLang={gameLang} hide={hide} fps={saved.fps}
+          <InfinitySim ctx={ctx} site={site} battle={arch} state={saved.inf} set={(inf) => put({ inf })} gameLang={gameLang} hide={hide} fps={saved.fps} bursts={saved.bursts} setBursts={(bursts) => put({ bursts })}
             roster={(codes) => codes.filter((c) => roster.includes(c))} planFor={planFor} runner={getRunner} />
         ) : loading)}
       </TabPanel>
