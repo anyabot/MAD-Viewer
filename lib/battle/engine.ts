@@ -190,6 +190,39 @@ function blank(entry: CharacterEntry, code: string, plan: UnitPlan, side: 1 | -1
   };
 }
 
+function reached(kits: Kits, group: string, seen: Set<string>, out: Effect[]) {
+  if (seen.has(group)) return;
+  seen.add(group);
+  for (const o of kits.groups[group] ?? []) {
+    for (const w of o.works) { if (kits.effects[w.val]) out.push(kits.effects[w.val]); if (kits.groups[w.val]) reached(kits, w.val, seen, out); }
+    if (kits.groups[o.next[1]]) reached(kits, o.next[1], seen, out);
+  }
+}
+const CONTROL = new Set([CHARM, ...CC_HARD]);
+// a unit whose opening rotation lands crowd control with no condition attached
+export function opensWithControl(code: string, data: CharacterData, kits: Kits): boolean {
+  const steps = (data.characters[code]?.battlePatterns?.start ?? []).flatMap((p) => p.steps.map(String));
+  return steps.some((id) => {
+    const b = kits.base[id];
+    if (!b) return false;
+    const out: Effect[] = [];
+    for (const ev of kits.data[b.data]?.events ?? []) reached(kits, ev.val, new Set(), out);
+    return out.some((e) => !e.gate && ((e.dur?.cat === 3 && e.dur.f.some((f) => CONTROL.has(f.op))) || e.one?.op === 1000));
+  });
+}
+// every enemy of the first wave shrugs off crowd control from the start
+export function openingImmune(stage: Pick<BattleStage, 'waves'>, kits: Kits): boolean {
+  const proof = (body: string) => (kits.bodies[body]?.skills ?? []).some((id) => {
+    const b = kits.base[id];
+    if (b?.cat !== 4) return false;
+    const out: Effect[] = [];
+    for (const t of kits.passives[b.data]?.triggers ?? []) for (const w of t.works) { if (kits.effects[w.val]) out.push(kits.effects[w.val]); reached(kits, w.val, new Set(), out); }
+    return out.some((e) => e.dur?.f.some((f) => (f.op === 402 || f.op === 404) && f.ids.includes('3')));
+  });
+  const first = stage.waves[0]?.foes ?? [];
+  return first.length > 0 && first.every((f) => proof(f.body ?? f.code));
+}
+
 export type Matchup = { left: Blank[]; right: Blank[]; opts: Options; kits: Kits; data: CharacterData; plans: Map<string, UnitPlan>; waves: { row: WaveRow; foes: Blank[] }[] };
 
 export function usable(code: string, data: CharacterData, kits: Kits): boolean {

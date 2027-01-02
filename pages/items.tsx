@@ -137,7 +137,7 @@ const ItemTile = memo(function ItemTile({ itemRef, entry, icons, gameLang, held,
   return (
     <HStack spacing={2} p={2} borderRadius="md" borderWidth="1px" minW={0}
       borderColor={short > 0 ? 'orange.400' : 'whiteAlpha.200'} bg="whiteAlpha.50">
-      <ItemIcon manifest={icons} group={group} name={entry.icon} grade={entry.grade} size={10}
+      <ItemIcon manifest={icons} group={group} name={entry.icon} grade={entry.grade} tier={entry.tier} size={10}
         href={itemHref(itemRef)} />
       <VStack align="stretch" spacing={1} minW={0} flex="1">
         <Text as={NextLink} href={itemHref(itemRef)} fontSize="sm" fontWeight="bold" noOfLines={1}

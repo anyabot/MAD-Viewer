@@ -62,7 +62,7 @@ function MemoryPanel({
           <WrapItem>
             <HStack spacing={2}>
               <ItemIcon manifest={icons} group={materialGroup(icons, material?.icon)}
-                name={material?.icon} grade={material?.grade} size={8}
+                name={material?.icon} grade={material?.grade} tier={material?.tier} size={8}
                 title={dataText(lang, material?.name, material?.nameEn) || undefined} />
               <Box>
                 <Text fontSize="0.65rem" color="gray.500" textTransform="uppercase"
@@ -82,7 +82,7 @@ function MemoryPanel({
           <WrapItem>
             <HStack spacing={2}>
               <ItemIcon manifest={icons} group={materialGroup(icons, material?.icon)}
-                name={material?.icon} grade={material?.grade} size={8}
+                name={material?.icon} grade={material?.grade} tier={material?.tier} size={8}
                 title={dataText(lang, material?.name, material?.nameEn) || undefined}
                 href={ref ? itemHref(ref) : undefined} />
               <Box>

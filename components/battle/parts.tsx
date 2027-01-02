@@ -346,25 +346,27 @@ function WaveDetails({ ctx, cell, i, effect }: { ctx: Ctx; cell: QuestCell; i: n
   );
 }
 
-export function CellView({ ctx, cell, goals, waves, effect }: { ctx: Ctx; cell: QuestCell; goals: string[]; waves: number; effect: (def: string) => string }) {
+// `summed`: the caller already shows the goals and average time, so they are left out here
+export function CellView({ ctx, cell, goals, waves, effect, summed }: { ctx: Ctx; cell: QuestCell; goals: string[]; waves: number; effect: (def: string) => string; summed?: boolean }) {
   const all = cell.units.reduce((n, u) => n + u[1], 0) || 1;
   return (
     <VStack align="stretch" spacing={2}>
       <Flex gap={3} wrap="wrap" fontSize="sm">
-        {goals.map((g, i) => <Text key={i}>{g}: <b>{pct(cell.goals[i] ?? 0)}</b></Text>)}
-        {(cell.goals[0] ?? 0) < 1 && <Text>{L(ctx, 'Gets through', '진행도', '進行度', '推进')}: <b>{pct(cell.reached / waves)}</b></Text>}
+        {!summed && goals.map((g, i) => <Text key={i}>{g}: <b>{pct(cell.goals[i] ?? 0)}</b></Text>)}
+        {(cell.goals[0] ?? 0) < 1 - 1e-6 && <Text>{L(ctx, 'Gets through', '진행도', '進行度', '推进')}: <b>{pct(cell.reached / waves)}</b></Text>}
         {cell.near && <Text>{L(ctx, 'Wins half against enemies', '절반 승리: 적 약화', '半分勝てる敵の弱体', '胜率过半需敌人减弱')} <b>{Math.round(100 * (1 - cell.near))}%</b></Text>}
-        <Text color="gray.400">{L(ctx, 'Average time', '평균 시간', '平均時間', '平均时间')} {cell.seconds.toFixed(0)}s</Text>
+        {!summed && <Text color="gray.400">{L(ctx, 'Average time', '평균 시간', '平均時間', '平均时间')} {cell.seconds.toFixed(0)}s</Text>}
       </Flex>
       {cell.deathless.length > 1 || cell.breakdown ? (
         <VStack align="stretch" spacing={1}>
-          <Text fontSize="xs" fontWeight="bold">{L(ctx, 'Waves cleared with everyone alive', '전원 생존 웨이브 클리어', '全員生存でのウェーブ突破', '全员存活通过的波次')}</Text>
+          <Text fontSize="xs" fontWeight="bold">{L(ctx, 'Waves cleared with everyone alive (cleared at all)', '전원 생존 웨이브 클리어 (클리어만)', '全員生存でのウェーブ突破（突破のみ）', '全员存活通过的波次（仅通过）')}</Text>
           {cell.deathless.map((n, i) => {
             const line = (
               <Flex gap={2} align="center" fontSize="xs" w="100%">
                 <Text w="4.5rem" flexShrink={0}>{L(ctx, `Wave ${i + 1}`, `웨이브 ${i + 1}`, `ウェーブ${i + 1}`, `第${i + 1}波`)}</Text>
                 <Bar value={n} max={cell.runs} label={L(ctx, `Wave ${i + 1}`, `웨이브 ${i + 1}`, `ウェーブ${i + 1}`, `第${i + 1}波`)} />
                 <Text w="3rem" textAlign="right" fontWeight="bold">{pct(n / cell.runs)}</Text>
+                {cell.cleared && <Text w="3.5rem" textAlign="right" color="gray.400" title={L(ctx, 'Cleared', '클리어', '突破', '通过')}>({pct((cell.cleared[i] ?? 0) / cell.runs)})</Text>}
               </Flex>
             );
             return cell.breakdown ? (

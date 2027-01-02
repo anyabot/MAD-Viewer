@@ -746,420 +746,480 @@
    "nameEn": "T2 Earrings Voucher",
    "icon": "Icon_Equipment_Piece_Earring_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80202": {
    "name": "T2 목걸이 바우처",
    "nameEn": "T2 Necklace Voucher",
    "icon": "Icon_Equipment_Piece_Necklace_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80203": {
    "name": "T2 팔찌 바우처",
    "nameEn": "T2 Bracelet Voucher",
    "icon": "Icon_Equipment_Piece_Bracelet_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80204": {
    "name": "T2 반지 바우처",
    "nameEn": "T2 Ring Voucher",
    "icon": "Icon_Equipment_Piece_Ring_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80205": {
    "name": "T2 모자 바우처",
    "nameEn": "T2 Hat Voucher",
    "icon": "Icon_Equipment_Piece_Hat_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80206": {
    "name": "T2 신발 바우처",
    "nameEn": "T2 Shoes Voucher",
    "icon": "Icon_Equipment_Piece_Shoes_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80207": {
    "name": "T2 가방 바우처",
    "nameEn": "T2 Bag Voucher",
    "icon": "Icon_Equipment_Piece_Bag_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80208": {
    "name": "T2 장갑 바우처",
    "nameEn": "T2 Gloves Voucher",
    "icon": "Icon_Equipment_Piece_Gloves_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80209": {
    "name": "T2 키링 바우처",
    "nameEn": "T2 Keyring Voucher",
    "icon": "Icon_Equipment_Piece_Key_ring_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80210": {
    "name": "T2 배지 바우처",
    "nameEn": "T2 Badge Voucher",
    "icon": "Icon_Equipment_Piece_Badge_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80211": {
    "name": "T2 브라 바우처",
    "nameEn": "T2 Bra Voucher",
    "icon": "Icon_Equipment_Piece_Bra_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80212": {
    "name": "T2 팬티 바우처",
    "nameEn": "T2 Panties Voucher",
    "icon": "Icon_Equipment_Piece_Panties_Tier2",
    "kind": "equipPiece",
-   "grade": 2
+   "grade": 2,
+   "tier": 2
   },
   "item:80301": {
    "name": "T3 귀걸이 바우처",
    "nameEn": "T3 Earrings Voucher",
    "icon": "Icon_Equipment_Piece_Earring_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80302": {
    "name": "T3 목걸이 바우처",
    "nameEn": "T3 Necklace Voucher",
    "icon": "Icon_Equipment_Piece_Necklace_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80303": {
    "name": "T3 팔찌 바우처",
    "nameEn": "T3 Bracelet Voucher",
    "icon": "Icon_Equipment_Piece_Bracelet_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80304": {
    "name": "T3 반지 바우처",
    "nameEn": "T3 Ring Voucher",
    "icon": "Icon_Equipment_Piece_Ring_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80305": {
    "name": "T3 모자 바우처",
    "nameEn": "T3 Hat Voucher",
    "icon": "Icon_Equipment_Piece_Hat_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80306": {
    "name": "T3 신발 바우처",
    "nameEn": "T3 Shoes Voucher",
    "icon": "Icon_Equipment_Piece_Shoes_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80307": {
    "name": "T3 가방 바우처",
    "nameEn": "T3 Bag Voucher",
    "icon": "Icon_Equipment_Piece_Bag_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80308": {
    "name": "T3 장갑 바우처",
    "nameEn": "T3 Gloves Voucher",
    "icon": "Icon_Equipment_Piece_Gloves_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80309": {
    "name": "T3 키링 바우처",
    "nameEn": "T3 Keyring Voucher",
    "icon": "Icon_Equipment_Piece_Key_ring_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80310": {
    "name": "T3 배지 바우처",
    "nameEn": "T3 Badge Voucher",
    "icon": "Icon_Equipment_Piece_Badge_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80311": {
    "name": "T3 브라 바우처",
    "nameEn": "T3 Bra Voucher",
    "icon": "Icon_Equipment_Piece_Bra_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80312": {
    "name": "T3 팬티 바우처",
    "nameEn": "T3 Panties Voucher",
    "icon": "Icon_Equipment_Piece_Panties_Tier3",
    "kind": "equipPiece",
-   "grade": 3
+   "grade": 3,
+   "tier": 3
   },
   "item:80401": {
    "name": "T4 귀걸이 바우처",
    "nameEn": "T4 Earrings Voucher",
    "icon": "Icon_Equipment_Piece_Earring_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80402": {
    "name": "T4 목걸이 바우처",
    "nameEn": "T4 Necklace Voucher",
    "icon": "Icon_Equipment_Piece_Necklace_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80403": {
    "name": "T4 팔찌 바우처",
    "nameEn": "T4 Bracelet Voucher",
    "icon": "Icon_Equipment_Piece_Bracelet_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80404": {
    "name": "T4 반지 바우처",
    "nameEn": "T4 Ring Voucher",
    "icon": "Icon_Equipment_Piece_Ring_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80405": {
    "name": "T4 모자 바우처",
    "nameEn": "T4 Hat Voucher",
    "icon": "Icon_Equipment_Piece_Hat_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80406": {
    "name": "T4 신발 바우처",
    "nameEn": "T4 Shoes Voucher",
    "icon": "Icon_Equipment_Piece_Shoes_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80407": {
    "name": "T4 가방 바우처",
    "nameEn": "T4 Bag Voucher",
    "icon": "Icon_Equipment_Piece_Bag_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80408": {
    "name": "T4 장갑 바우처",
    "nameEn": "T4 Gloves Voucher",
    "icon": "Icon_Equipment_Piece_Gloves_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80409": {
    "name": "T4 키링 바우처",
    "nameEn": "T4 Keyring Voucher",
    "icon": "Icon_Equipment_Piece_Key_ring_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80410": {
    "name": "T4 배지 바우처",
    "nameEn": "T4 Badge Voucher",
    "icon": "Icon_Equipment_Piece_Badge_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80411": {
    "name": "T4 브라 바우처",
    "nameEn": "T4 Bra Voucher",
    "icon": "Icon_Equipment_Piece_Bra_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80412": {
    "name": "T4 팬티 바우처",
    "nameEn": "T4 Panties Voucher",
    "icon": "Icon_Equipment_Piece_Panties_Tier4",
    "kind": "equipPiece",
-   "grade": 4
+   "grade": 4,
+   "tier": 4
   },
   "item:80501": {
    "name": "T5 귀걸이 바우처",
    "nameEn": "T5 Earrings Voucher",
    "icon": "Icon_Equipment_Piece_Earring_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80502": {
    "name": "T5 목걸이 바우처",
    "nameEn": "T5 Necklace Voucher",
    "icon": "Icon_Equipment_Piece_Necklace_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80503": {
    "name": "T5 팔찌 바우처",
    "nameEn": "T5 Bracelet Voucher",
    "icon": "Icon_Equipment_Piece_Bracelet_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80504": {
    "name": "T5 반지 바우처",
    "nameEn": "T5 Ring Voucher",
    "icon": "Icon_Equipment_Piece_Ring_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80505": {
    "name": "T5 모자 바우처",
    "nameEn": "T5 Hat Voucher",
    "icon": "Icon_Equipment_Piece_Hat_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80506": {
    "name": "T5 신발 바우처",
    "nameEn": "T5 Shoes Voucher",
    "icon": "Icon_Equipment_Piece_Shoes_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80507": {
    "name": "T5 가방 바우처",
    "nameEn": "T5 Bag Voucher",
    "icon": "Icon_Equipment_Piece_Bag_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80508": {
    "name": "T5 장갑 바우처",
    "nameEn": "T5 Gloves Voucher",
    "icon": "Icon_Equipment_Piece_Gloves_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80509": {
    "name": "T5 키링 바우처",
    "nameEn": "T5 Keyring Voucher",
    "icon": "Icon_Equipment_Piece_Key_ring_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80510": {
    "name": "T5 배지 바우처",
    "nameEn": "T5 Badge Voucher",
    "icon": "Icon_Equipment_Piece_Badge_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80511": {
    "name": "T5 브라 바우처",
    "nameEn": "T5 Bra Voucher",
    "icon": "Icon_Equipment_Piece_Bra_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80512": {
    "name": "T5 팬티 바우처",
    "nameEn": "T5 Panties Voucher",
    "icon": "Icon_Equipment_Piece_Panties_Tier5",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 5
   },
   "item:80601": {
    "name": "T6 귀걸이 바우처",
    "nameEn": "T6 Earrings Voucher",
    "icon": "Icon_Equipment_Piece_Earring_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80602": {
    "name": "T6 목걸이 바우처",
    "nameEn": "T6 Necklace Voucher",
    "icon": "Icon_Equipment_Piece_Necklace_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80603": {
    "name": "T6 팔찌 바우처",
    "nameEn": "T6 Bracelet Voucher",
    "icon": "Icon_Equipment_Piece_Bracelet_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80604": {
    "name": "T6 반지 바우처",
    "nameEn": "T6 Ring Voucher",
    "icon": "Icon_Equipment_Piece_Ring_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80605": {
    "name": "T6 모자 바우처",
    "nameEn": "T6 Hat Voucher",
    "icon": "Icon_Equipment_Piece_Hat_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80606": {
    "name": "T6 신발 바우처",
    "nameEn": "T6 Shoes Voucher",
    "icon": "Icon_Equipment_Piece_Shoes_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80607": {
    "name": "T6 가방 바우처",
    "nameEn": "T6 Bag Voucher",
    "icon": "Icon_Equipment_Piece_Bag_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80608": {
    "name": "T6 장갑 바우처",
    "nameEn": "T6 Gloves Voucher",
    "icon": "Icon_Equipment_Piece_Gloves_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80609": {
    "name": "T6 키링 바우처",
    "nameEn": "T6 Keyring Voucher",
    "icon": "Icon_Equipment_Piece_Key_ring_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80610": {
    "name": "T6 배지 바우처",
    "nameEn": "T6 Badge Voucher",
    "icon": "Icon_Equipment_Piece_Badge_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80611": {
    "name": "T6 브라 바우처",
    "nameEn": "T6 Bra Voucher",
    "icon": "Icon_Equipment_Piece_Bra_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:80612": {
    "name": "T6 팬티 바우처",
    "nameEn": "T6 Panties Voucher",
    "icon": "Icon_Equipment_Piece_Panties_Tier6",
    "kind": "equipPiece",
-   "grade": 5
+   "grade": 5,
+   "tier": 6
   },
   "item:9": {
    "name": "엘리시아의 메모리",
@@ -1172,84 +1232,96 @@
    "nameEn": "Surgical Steel Earrings",
    "icon": "Icon_Equipment_Earring_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90102": {
    "name": "넥밴드 선풍기",
    "nameEn": "Neckband Fan",
    "icon": "Icon_Equipment_Necklace_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90103": {
    "name": "미르가늄 팔찌",
    "nameEn": "Mirganium Bracelet",
    "icon": "Icon_Equipment_Bracelet_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90104": {
    "name": "미르가늄 반지",
    "nameEn": "Mirganium Ring",
    "icon": "Icon_Equipment_Ring_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90105": {
    "name": "검정 볼캡",
    "nameEn": "Black Ball Cap",
    "icon": "Icon_Equipment_Hat_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90106": {
    "name": "블루 러닝화",
    "nameEn": "Blue Running Shoes",
    "icon": "Icon_Equipment_Shoes_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90107": {
    "name": "기본 더플백",
    "nameEn": "Basic Duffle Bag",
    "icon": "Icon_Equipment_Bag_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90108": {
    "name": "스포츠 반 장갑",
    "nameEn": "Sports Half Gloves",
    "icon": "Icon_Equipment_Gloves_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90109": {
    "name": "네잎클로버 키링",
    "nameEn": "Four-Leaf Clover Keyring",
    "icon": "Icon_Equipment_Key_ring_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90110": {
    "name": "배드민턴 배지",
    "nameEn": "Badminton Badge",
    "icon": "Icon_Equipment_Badge_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90111": {
    "name": "스포츠 브라",
    "nameEn": "Sports Bra",
    "icon": "Icon_Equipment_Bra_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   },
   "item:90112": {
    "name": "심리스 티팬티",
    "nameEn": "Seamless Thong",
    "icon": "Icon_Equipment_Panties_Tier1",
    "kind": "equipment",
-   "grade": 1
+   "grade": 1,
+   "tier": 1
   }
  },
  "_noItemRow": [],

@@ -50,6 +50,33 @@ export const RELEASES: Release[] = [
         },
       },
       {
+        kind: 'feature',
+        text: {
+          en: 'Battle simulator: multi-wave results show how often each wave is cleared next to how often it is cleared with everyone alive, and Find the best team on stages with a hard "all partners survive" star runs several more searches, most led by how far teams get with everyone alive, then tries each opening crowd-control partner in turn if nothing reaches 5% three stars. Results are far more consistent from one search to the next.',
+          ko: '전투 시뮬레이터: 여러 웨이브 결과에 웨이브별 전원 생존 클리어율과 함께 클리어율을 표시합니다. "전원 생존" 별이 어려운 스테이지에서는 최적 팀 찾기가 검색을 여러 번 더 하고(대부분 전원 생존으로 얼마나 버티는지 기준), 별 3개 5%에 못 미치면 초반 제어 캐릭터를 하나씩 넣어 봅니다. 검색할 때마다 결과가 훨씬 일정합니다.',
+          ja: 'バトルシミュレーター: 複数ウェーブの結果に、全員生存での突破率と並べてウェーブごとの突破率を表示。「全員生存」の星が難しいステージでは、最適なチームの検索を複数回追加で行い（主に全員生存でどこまで進めるかが基準）、星3が5%に届かなければ序盤の行動阻害キャラを1人ずつ入れて試します。検索ごとの結果がずっと安定します。',
+          zh: '战斗模拟器：多波次结果在全员存活通过率旁显示各波次的通过率；在"全员存活"星难以达成的关卡，寻找最佳队伍会再多搜索几次（多数按全员存活能坚持多远），若三星仍不到5%，再逐一放入开场控制角色尝试。每次搜索的结果更加稳定。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Item slots show the tier number only on equipment and vouchers, as the game does, so T6 pieces read 6 instead of 5; the art sits inside the slot as in game.',
+          ko: '아이템 슬롯의 티어 숫자를 게임처럼 장비와 바우처에만 표시합니다. T6 장비가 5가 아닌 6으로 보이며, 아이콘이 게임처럼 슬롯 안쪽에 들어갑니다.',
+          ja: 'アイテム枠のティア数字をゲームと同じく装備とバウチャーだけに表示。T6が5ではなく6と表示され、絵柄もゲーム同様に枠の内側に収まります。',
+          zh: '物品格的阶级数字与游戏一致，只显示在装备和兑换券上，T6会显示为6而不是5；图标也像游戏中一样位于格子内侧。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Unreleased units get a plain card frame in the character list, and best-team results in the battle simulator no longer repeat the star lines.',
+          ko: '캐릭터 목록에서 미출시 캐릭터 카드에 기본 테두리를 적용하고, 전투 시뮬레이터 최적 팀 결과에서 별 조건 줄이 두 번 나오지 않게 했습니다.',
+          ja: 'キャラクター一覧で未実装キャラのカードに標準の枠を付け、バトルシミュレーターの最適チーム結果で星の条件が二重に表示されないように。',
+          zh: '角色列表中未实装角色的卡片改用普通边框；战斗模拟器的最佳队伍结果不再重复显示星级条件。',
+        },
+      },
+      {
         kind: 'fix',
         text: {
           en: 'Desire scenes where a spot reacts differently once a condition is met now follow it, so Mane (Swimsuit) hands over the beer after three bottles.',

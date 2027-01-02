@@ -621,7 +621,7 @@ function UnitRow({ row, growth, icons, leftover, lang, onOpen, open, onExpand }:
         {memories.short > 0 && (
           <HStack spacing={1.5} flexShrink={0}>
             <ItemIcon manifest={icons} group={materialGroup(icons, material?.icon)}
-              name={material?.icon} grade={material?.grade} size={6}
+              name={material?.icon} grade={material?.grade} tier={material?.tier} size={6}
               title={dataText(lang, material?.name, material?.nameEn) || undefined} />
             <Text fontSize="sm" fontFamily="mono" color="accent.200">
               {memories.short.toLocaleString()}
@@ -821,7 +821,7 @@ function PlanPanel({ plan, growth, stages, icons, title }: {
               label={stages.drops[ref]?.name || ref}
               icon={<ItemIcon manifest={icons} group={materialGroup(icons,
                 stages.drops[ref]?.icon)} name={stages.drops[ref]?.icon} size={5}
-                grade={stages.drops[ref]?.grade} href={itemHref(ref)} />} />
+                grade={stages.drops[ref]?.grade} tier={stages.drops[ref]?.tier} href={itemHref(ref)} />} />
           </WrapItem>
         ))}
       </Wrap>
@@ -923,7 +923,7 @@ function RouteLine({ route, labels, alternatives, growth, stages, icons, lang }:
             return label ? (
               <ItemIcon key={key} manifest={icons}
                 group={materialGroup(icons, label.icon)} name={label.icon}
-                grade={label.grade} size={6}
+                grade={label.grade} tier={label.tier} size={6}
                 title={`${label.name} ${Math.round(amount).toLocaleString()}`} />
             ) : null;
           })}
@@ -980,7 +980,7 @@ function AlternativeLine({ alt, drops, stages, icons, lang, onUse }: {
       <HStack spacing={1}>
         {extra.map((ref) => (
           <ItemIcon key={ref} manifest={icons} group={materialGroup(icons, stages.drops[ref]?.icon)}
-            name={stages.drops[ref]?.icon} grade={stages.drops[ref]?.grade} size={5}
+            name={stages.drops[ref]?.icon} grade={stages.drops[ref]?.grade} tier={stages.drops[ref]?.tier} size={5}
             title={stages.drops[ref]?.name || ref} href={itemHref(ref)} />
         ))}
       </HStack>
@@ -1025,7 +1025,7 @@ function DropCell({ dropRef, growth, stages, icons }: {
   return (
     <VStack spacing={1}>
       <ItemIcon manifest={icons} group={materialGroup(icons, entry?.icon)}
-        name={entry?.icon} grade={entry?.grade} size={10}
+        name={entry?.icon} grade={entry?.grade} tier={entry?.tier} size={10}
         title={entry?.name || dropRef} href={itemHref(dropRef)} />
       <Stepper value={held} onChange={(v) => setInventory(dropRef, v)}>
         <AmountField value={held} min={0} max={999_999_999} width="4rem"
@@ -1073,7 +1073,7 @@ function NeedRow({ row, growth, stages, icons, lang }: {
       bg="whiteAlpha.50" px={3} py={2}>
       <Flex align="center" gap={2} wrap="wrap">
         <ItemIcon manifest={icons} group={materialGroup(icons, label.icon)}
-          name={label.icon} grade={label.grade} size={10}
+          name={label.icon} grade={label.grade} tier={label.tier} size={10}
           href={held ? itemHref(held) : undefined} />
         <Text fontSize="sm" flex="1" minW="8rem">{label.name}</Text>
         <Stat label={t('farmNeed')} value={need.required} />
@@ -1235,7 +1235,7 @@ function SelectBoxPanel({ boxes, uses, items, icons }: {
               <Checkbox isChecked={!boxOff[ref]} isDisabled={!useBoxes}
                 onChange={(e) => setBoxOff(ref, !e.target.checked)} aria-label={t('farmBoxUse')} />
               <ItemIcon manifest={icons} group={materialGroup(icons, box?.icon)} name={box?.icon}
-                grade={box?.grade} size={9} href={itemHref(ref)} />
+                grade={box?.grade} tier={box?.tier} size={9} href={itemHref(ref)} />
               <Box minW={0} flex="1">
                 <Text fontSize="sm">{gameText(box?.name, gameLang)}</Text>
                 <Text fontSize="xs" color="gray.500">
@@ -1250,7 +1250,7 @@ function SelectBoxPanel({ boxes, uses, items, icons }: {
                 <HStack spacing={1} wrap="wrap">
                   {Object.entries(use.picks).map(([pick, n]) => (
                     <ItemIcon key={pick} manifest={icons} group={materialGroup(icons, entry(pick)?.icon)}
-                      name={entry(pick)?.icon} grade={entry(pick)?.grade} size={8} count={n}
+                      name={entry(pick)?.icon} grade={entry(pick)?.grade} tier={entry(pick)?.tier} size={8} count={n}
                       href={itemHref(pick)} title={gameText(entry(pick)?.name, gameLang)} />
                   ))}
                 </HStack>
@@ -1273,11 +1273,11 @@ function ExchangeRow({ use, growth, icons }: {
   return (
     <HStack spacing={2}>
       <ItemIcon manifest={icons} group={materialGroup(icons, from?.icon)} name={from?.icon}
-        grade={from?.grade} size={7} count={use.count * use.price} href={itemHref(use.from)}
+        grade={from?.grade} tier={from?.tier} size={7} count={use.count * use.price} href={itemHref(use.from)}
         title={dataText(lang, from?.name, from?.nameEn) || undefined} />
       <ChevronRightIcon color="gray.500" />
       <ItemIcon manifest={icons} group={materialGroup(icons, to?.icon)} name={to?.icon}
-        grade={to?.grade} size={7} count={use.count} href={itemHref(use.to)}
+        grade={to?.grade} tier={to?.tier} size={7} count={use.count} href={itemHref(use.to)}
         title={dataText(lang, to?.name, to?.nameEn) || undefined} />
     </HStack>
   );

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { dropPlaceholderTiers, type ArchiveIndex, type CharacterData, type StageData } from '@/lib/data';
-import { TIMED_UNITS, fight, maxPlan, prepareArchive, prepareStage, usable, type Augment, type BattleStage, type Kits, type WaveRow } from '@/lib/battle/engine';
+import { TIMED_UNITS, fight, maxPlan, openingImmune, opensWithControl, prepareArchive, prepareStage, usable, type Augment, type BattleStage, type Kits, type WaveRow } from '@/lib/battle/engine';
 import { DATA } from './source';
 
 const load = <T>(file: string): T => JSON.parse(readFileSync(path.join(DATA, file), 'utf8'));
@@ -97,6 +97,13 @@ describe('battle data', () => {
     const [, s] = Object.entries(story.stages).at(-1)!;
     const m = prepareStage(team, s, chars, kits);
     expect(JSON.stringify(fight(m, 7))).toBe(JSON.stringify(fight(m, 7)));
+  });
+
+  it('finds the partners whose opening lands crowd control, and first waves that resist it', () => {
+    expect(['CH0039', 'CH0028', 'CH0034'].map((c) => opensWithControl(c, chars, kits))).toEqual([true, true, true]);
+    // Kasa's opening stun needs her burst buff
+    expect(opensWithControl('CH0037', chars, kits)).toBe(false);
+    expect(openingImmune(story.stages['1016203'], kits)).toBe(false);
   });
 
   it('timed bursts change only teams with a timed unit', () => {

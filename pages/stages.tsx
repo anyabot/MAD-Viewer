@@ -649,7 +649,7 @@ function StageList({ grouping, data, chars, icons, lang, query, onQuery, extra }
                         return (
                           <ItemIcon key={i} manifest={icons}
                             group={iconGroup(icons, DROP_ICON_GROUPS, entry?.icon)}
-                            names={[entry?.icon]} grade={entry?.grade} count={dropAmount(drop)}
+                            names={[entry?.icon]} grade={entry?.grade} tier={entry?.tier} count={dropAmount(drop)}
                             title={`${dropName(data, drop, lang)} ×${dropAmount(drop)}`} size="34px" />
                         );
                       })}

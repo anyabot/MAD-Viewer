@@ -153,10 +153,10 @@ function BattleContent() {
           'このシミュレーターは制覇とアーカイブ（ベーシック、コア、インフィニティ・アーカイブ）の戦闘のみを扱います。悪用を防ぐため、PvP（アリーナ）のシミュレーターは公開しません。',
           '本模拟器仅涵盖制霸与档案（基础、核心、无限档案）战斗。为防止滥用，PvP（竞技场）模拟器将不会公开。')}</Text>
         <Text fontSize="xs" color="gray.400" mt={1}>{L(ctx,
-          'Each run follows the game’s battle rules. Bursts are automatic, or timed by hand for the few units that gain from it (Timed bursts). Results are simulations and can differ from real runs: use them as a guide. Searches use several CPU cores and can take a minute or more.',
-          '각 전투는 게임의 전투 규칙을 따릅니다. 버스트는 자동이며, 타이밍이 중요한 일부 캐릭터는 수동 타이밍으로 쓸 수 있습니다(타이밍 버스트). 결과는 시뮬레이션이며 실제와 다를 수 있으니 참고용으로 쓰세요. 검색은 여러 CPU 코어를 쓰며 1분 이상 걸릴 수 있습니다.',
-          '各戦闘はゲームの戦闘ルールに従います。バーストはオートで、タイミングが重要な一部のキャラクターは手動タイミングにできます（タイミングバースト）。結果はシミュレーションで、実際とは異なる場合があります。目安としてご利用ください。検索は複数のCPUコアを使い、1分以上かかることがあります。',
-          '每场战斗按游戏的战斗规则进行。爆发为自动，少数讲究时机的角色可改为手动择时（择时爆发）。结果为模拟，可能与实战不同，请作为参考。搜索会占用多个CPU核心，可能需要一分钟以上。')}</Text>
+          'Each run follows the game’s battle rules. Bursts are automatic, or timed by hand for the few units that gain from it (Timed bursts). Results are simulations and can differ from real runs: use them as a guide. Searches use several CPU cores and can take a minute or more, a few minutes on the hardest stages.',
+          '각 전투는 게임의 전투 규칙을 따릅니다. 버스트는 자동이며, 타이밍이 중요한 일부 캐릭터는 수동 타이밍으로 쓸 수 있습니다(타이밍 버스트). 결과는 시뮬레이션이며 실제와 다를 수 있으니 참고용으로 쓰세요. 검색은 여러 CPU 코어를 쓰며 1분 이상, 가장 어려운 스테이지에서는 몇 분 걸릴 수 있습니다.',
+          '各戦闘はゲームの戦闘ルールに従います。バーストはオートで、タイミングが重要な一部のキャラクターは手動タイミングにできます（タイミングバースト）。結果はシミュレーションで、実際とは異なる場合があります。目安としてご利用ください。検索は複数のCPUコアを使い、1分以上、最も難しいステージでは数分かかることがあります。',
+          '每场战斗按游戏的战斗规则进行。爆发为自动，少数讲究时机的角色可改为手动择时（择时爆发）。结果为模拟，可能与实战不同，请作为参考。搜索会占用多个CPU核心，可能需要一分钟以上，最难的关卡需要几分钟。')}</Text>
       </Box>
       <UrlTabs tabs={tabs} active={tab} onChange={setTab} label={t('navBattle')} idBase="battle" />
       <TabPanel tab={tab} idBase="battle">
