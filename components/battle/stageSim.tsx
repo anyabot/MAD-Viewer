@@ -6,13 +6,13 @@ import { GameIcon } from '@/components/gameIcon';
 import { Mission } from '@/components/stageWave';
 import { subMissionText, subMissionsOf, stageName, groupLabel, groupWindow } from '@/lib/stages';
 import { typeLabel } from '@/lib/characters';
-import { PARTY_FIELD, partyFits, type BattleStage, type Goal, type UnitPlan } from '@/lib/battle/engine';
+import { PARTY_FIELD, openingImmune, opensWithControl, partyFits, type BattleStage, type BurstMode, type Goal, type UnitPlan } from '@/lib/battle/engine';
 import { maxTemplate, minimumTemplate, type Template } from '@/lib/battle/builds';
 import { SOLO_RUNS, clearOnly, findStory, measureStory, sure, type Runner, type StoryFound, type StoryStep, type Told } from '@/lib/battle/run';
 import type { Progress } from '@/lib/battle/finder';
 import type { QuestCell } from '@/lib/battle/worker';
 import type { StageEntry } from '@/lib/data';
-import { CellView, Foes, L, Note, Status, TeamEditor, TeamLine, TemplateEditor, num, pct, type Ctx, type Member } from '@/components/battle/parts';
+import { BurstSelect, CellView, unitName, Foes, L, Note, Status, TeamEditor, TeamLine, TemplateEditor, TimedRules, num, pct, type Ctx, type Member } from '@/components/battle/parts';
 
 export type Builds = { template: Template; planner: 'off' | 'use' | 'higher'; boxOnly: boolean };
 type Result = { stage: number; solo?: QuestCell; found?: StoryFound };
@@ -61,8 +61,10 @@ function stepText(ctx: Ctx, s: StoryStep, goals: string[], stage: BattleStage): 
     third: stage.goals[2]?.[0] === 11 ? L(ctx, 'Team that is fast. ', '빠른 팀. ', '速いチーム。', '速度队伍。') : L(ctx, `Team that fits “${goals[2]}”. `, `“${goals[2]}”에 맞는 팀. `, `「${goals[2]}」に合うチーム。`, `符合“${goals[2]}”的队伍。`),
     near: L(ctx, 'Checking how close they are…', '얼마나 근접한지 확인 중…', 'どこまで迫れるか確認中…', '检查差距…'),
     check: L(ctx, 'Checking the finalists…', '최종 후보 확인 중…', '最終候補を確認中…', '复查候选队伍…'),
+    straight: L(ctx, `Opening crowd control: teams with ${s.unit ? unitName(ctx, s.unit) : ''}. `, `초반 제어: ${s.unit ? unitName(ctx, s.unit) : ''} 포함 팀. `, `序盤の行動阻害: ${s.unit ? unitName(ctx, s.unit) : ''}を入れたチーム。`, `开场控制：含${s.unit ? unitName(ctx, s.unit) : ''}的队伍。`),
   }[s.step];
-  return head + progressText(ctx, s.progress);
+  const pass = s.pass ? L(ctx, `Search ${s.pass[0]} of ${s.pass[1]}. `, `검색 ${s.pass[0]}/${s.pass[1]}. `, `検索 ${s.pass[0]}/${s.pass[1]}。`, `第${s.pass[0]}/${s.pass[1]}次搜索。`) : '';
+  return pass + head + progressText(ctx, s.progress);
 }
 
 function Verdict({ ctx, stage, cell }: { ctx: Ctx; stage: BattleStage; cell: QuestCell }) {
@@ -97,7 +99,7 @@ function Row({ ctx, stage, told, label, goals, effect, onUse }: {
             <Text as="span" color="gray.400">{L(ctx, 'Average time', '평균 시간', '平均時間', '平均时间')} {told.cell.seconds.toFixed(0)}s ▾</Text>
           </Flex>
         </summary>
-        <Box pt={2}><CellView ctx={ctx} cell={told.cell} goals={goals} waves={stage.waves.length} effect={effect} /></Box>
+        <Box pt={2}><CellView ctx={ctx} cell={told.cell} goals={goals} waves={stage.waves.length} effect={effect} summed /></Box>
       </details>
     </Box>
   );
@@ -136,10 +138,10 @@ function Pair({ ctx, stage, one, pair, split, goals, effect, onUse }: {
   );
 }
 
-export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam, builds, setBuilds, split, setSplit, fps, setFps, roster, planOf, autoPlan, planned, runner, effect }: {
+export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam, builds, setBuilds, split, setSplit, fps, setFps, bursts, setBursts, roster, planOf, autoPlan, planned, runner, effect }: {
   ctx: Ctx; kind: 'conquest' | 'archive'; battle: Record<string, Omit<BattleStage, 'id'>>; stageId: number; setStageId: (id: number) => void;
   team: Member[]; setTeam: (m: Member[]) => void; builds: Builds; setBuilds: (b: Builds) => void; split: boolean; setSplit: (v: boolean) => void;
-  fps: 30 | 60; setFps: (v: 30 | 60) => void; roster: string[]; planOf: (m: Member) => UnitPlan; autoPlan: (code: string) => UnitPlan; planned: string[];
+  fps: 30 | 60; setFps: (v: 30 | 60) => void; bursts: BurstMode; setBursts: (v: BurstMode) => void; roster: string[]; planOf: (m: Member) => UnitPlan; autoPlan: (code: string) => UnitPlan; planned: string[];
   runner: () => Promise<Runner>; effect: (def: string) => string;
 }) {
   const job = useRef(0);
@@ -182,7 +184,7 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
     const id = start(L(ctx, 'Simulating…', '시뮬레이션 중…', 'シミュレーション中…', '模拟中…'));
     const alive = () => id === job.current;
     const r = await runner();
-    const [cell] = await measureStory(r, alive, id, stage, [team.map(planOf)], SOLO_RUNS, 500_000, { breakdown: true, fps });
+    const [cell] = await measureStory(r, alive, id, stage, [team.map(planOf)], SOLO_RUNS, 500_000, { breakdown: true, fps, bursts });
     if (!alive()) return;
     setBusy(''); setResult({ stage: stage.id, solo: cell });
   };
@@ -195,7 +197,7 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
     const plans: Record<string, UnitPlan> = Object.fromEntries(pool.map((c) => [c, autoPlan(c)]));
     for (const m of team) if (m.plan && plans[m.code]) plans[m.code] = m.plan;
     setResult((x) => (x?.stage === stage.id ? { stage: stage.id, solo: x.solo } : null));
-    const found = await findStory(r, alive, id, { stage, plans, pool, must, split, fps, fits }, (s, told) => { if (alive()) { setBusy(stepText(ctx, s, goals, stage)); setLive(told); } });
+    const found = await findStory(r, alive, id, { stage, plans, pool, must, openers: openingImmune(stage, ctx.kits) ? [] : pool.filter((c) => opensWithControl(c, ctx.chars, ctx.kits)), split, fps, bursts, fits }, (s, told) => { if (alive()) { setBusy(stepText(ctx, s, goals, stage)); setLive(told); } });
     if (!alive() || !found) return;
     setBusy(''); setLive(null);
     setResult((x) => ({ stage: stage.id, solo: x?.stage === stage.id ? x.solo : undefined, found }));
@@ -290,7 +292,9 @@ export function StageSim({ ctx, kind, battle, stageId, setStageId, team, setTeam
               <option value={60}>60 fps</option>
               <option value={30}>30 fps</option>
             </Select>
+            <BurstSelect ctx={ctx} value={bursts} onChange={setBursts} />
           </Flex>
+          {bursts === 'timed' && team.length > 0 && <TimedRules ctx={ctx} team={team.map((m) => m.code)} waves={stage?.waves.length ?? 1} />}
           {busy && <Status ctx={ctx} text={busy} onStop={stop} />}
         </VStack>
       </Panel>

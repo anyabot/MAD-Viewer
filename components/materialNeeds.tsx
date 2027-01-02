@@ -30,7 +30,7 @@ export function MaterialNeeds({ bill, growth, icons, lang, inventory, size = 7, 
             <HStack spacing={2} borderWidth="1px" borderColor="whiteAlpha.200"
               borderRadius="md" bg="blackAlpha.200" py={1} pl={1} pr={2}>
               <ItemIcon manifest={icons} group={materialGroup(icons, label.icon)}
-                name={label.icon} grade={label.grade} size={size}
+                name={label.icon} grade={label.grade} tier={label.tier} size={size}
                 title={label.name ?? undefined}
                 href={need.kind === 'material' ? itemHref(need.key) : undefined} />
               <Box minW={0}>

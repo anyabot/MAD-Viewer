@@ -1,11 +1,12 @@
 import { fight, partyFits, prepareArchive, prepareStage, type Augment, type BattleStage, type Kits, type Options, type UnitPlan, type WaveRow } from '@/lib/battle/engine';
 import type { CharacterData } from '@/lib/data';
 
-// `foe` scales the enemies' ATK and HP; `aim` is the goal type (10 survive, 11 speed) that `edge` leads to, else all three stars
-export type Quest = { id: number; first: number; stage: BattleStage; aim?: number; foe?: number; breakdown?: boolean; teams: UnitPlan[][]; from: number; count: number; options: Partial<Options> };
+// `foe` scales the enemies' ATK and HP; `aim` is the goal type (10 survive, 11 speed) that `edge` leads to, else all three stars; `alive` makes `edge` how far a run got with everyone alive
+export type Quest = { id: number; first: number; stage: BattleStage; aim?: number; foe?: number; alive?: boolean; breakdown?: boolean; teams: UnitPlan[][]; from: number; count: number; options: Partial<Options> };
 // losses: "fallen codes|source codes" -> runs; controls: "caster|effect|target" -> [runs it happened, runs the wave was cleared with everyone alive]
 export type WaveStats = { losses: Record<string, number>; controls: Record<string, [attempts: number, intact: number]> };
-export type QuestCell = { breakdown?: WaveStats[]; deathless: number[]; runs: number; full: number; goals: number[]; edge: number; seconds: number; reached: number; near?: number; units: [code: string, damage: number, alive: number][] };
+// `cleared` / `deathless`: runs that got past each wave, and got past it with everyone alive
+export type QuestCell = { breakdown?: WaveStats[]; deathless: number[]; cleared: number[]; runs: number; full: number; goals: number[]; edge: number; seconds: number; reached: number; near?: number; units: [code: string, damage: number, alive: number][] };
 export type Quested = { id: number; first: number; quests: QuestCell[] };
 export type ArchStage = { id: number; group: number; waves: WaveRow[] };
 export type ArchFight = { team: UnitPlan[]; stage: number; packs: string[]; seed: number; count: number };
@@ -31,15 +32,17 @@ function quest(q: Quest): QuestCell[] {
     const options: Partial<Options> = events ? { ...q.options, onControl: (wave, caster, effect, target) => { events[wave].add(`${caster}|${effect}|${target}`); } } : q.options;
     const m = prepareStage(team, stage, data, kits, options);
     const deathless = stage.waves.map(() => 0);
+    const cleared = stage.waves.map(() => 0);
     const fits = stage.goals.map((g) => partyFits(team.map((u) => u.code), g, data));
-    const out: QuestCell = { breakdown, deathless, runs: count, full: 0, goals: stage.goals.map(() => 0), edge: 0, seconds: 0, reached: 0, units: team.map((u) => [u.code, 0, 0]) };
+    const out: QuestCell = { breakdown, deathless, cleared, runs: count, full: 0, goals: stage.goals.map(() => 0), edge: 0, seconds: 0, reached: 0, units: team.map((u) => [u.code, 0, 0]) };
     for (let i = 0; i < count; i += 1) {
       if (events) for (const group of events) group.clear();
       const r = fight(m, q.from + i);
       const ours = r.units.filter((u) => u.side === 1 && team.some((p) => p.code === u.code));
       const dead = ours.filter((u) => u.diedAt !== null).length;
-      const cleared = r.win ? stage.waves.length : r.waves.length - 1;
-      let intact = cleared;
+      const passed = r.win ? stage.waves.length : r.waves.length - 1;
+      for (let wave = 0; wave < passed; wave += 1) cleared[wave] += 1;
+      let intact = passed;
       for (const u of ours) if (u.deathWave !== undefined) intact = Math.min(intact, u.deathWave);
       for (let wave = 0; wave < intact; wave += 1) deathless[wave] += 1;
       if (events && breakdown) {
@@ -63,8 +66,13 @@ function quest(q: Quest): QuestCell[] {
       const reached = r.waves.reduce((n, x) => n + x, 0);
       stars.forEach((ok, k) => { if (ok) out.goals[k] += 1 / count; });
       if (stars.every(Boolean)) out.full += 1 / count;
+      // later waves weigh five times the one before, and the wave of the first death counts half of the HP taken off it
+      const weight = (w: number) => 5 ** w;
+      const whole = stage.waves.reduce((n, _w, w) => n + weight(w), 0);
+      const alive = q.alive ? (stars.every(Boolean) ? 1 + 0.1 * (1 - r.seconds / limit)
+        : (0.9 * (stage.waves.slice(0, intact).reduce((n, _w, w) => n + weight(w), 0) + (intact < stage.waves.length ? 0.5 * weight(intact) * (r.waves[intact] ?? 0) : 0))) / whole) : 0;
       // every clear beats every loss, then stars, survivors and speed
-      out.edge += (r.win ? q.aim === 10 ? 0.2 + 0.7 * (1 - dead / team.length) : q.aim === 11 ? 0.2 + 0.7 * (1 - r.seconds / limit) : 0.1 * stars.filter(Boolean).length + 0.4 * (1 - dead / team.length) + 0.2 * (1 - r.seconds / limit) : (0.9 * reached) / stage.waves.length - 1) / count;
+      out.edge += q.alive ? alive / count : (r.win ? q.aim === 10 ? 0.2 + 0.7 * (1 - dead / team.length) : q.aim === 11 ? 0.2 + 0.7 * (1 - r.seconds / limit) : 0.1 * stars.filter(Boolean).length + 0.4 * (1 - dead / team.length) + 0.2 * (1 - r.seconds / limit) : (0.9 * reached) / stage.waves.length - 1) / count;
       out.seconds += r.seconds / count;
       out.reached += reached / count;
       for (const u of ours) { const row = out.units.find((x) => x[0] === u.code)!; row[1] += u.damage / count; row[2] += (u.diedAt === null ? 1 : 0) / count; }

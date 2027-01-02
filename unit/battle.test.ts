@@ -63,7 +63,7 @@ describe('battle helpers', () => {
 
   it('wave totals add up over the parts', () => {
     const part = (n: number): QuestCell => ({
-      deathless: [n], runs: n, full: 0, goals: [], edge: 0, seconds: 0, reached: 0, units: [],
+      deathless: [n], cleared: [n], runs: n, full: 0, goals: [], edge: 0, seconds: 0, reached: 0, units: [],
       breakdown: [{ losses: { 'A|X': n }, controls: { 'A|S|X': [n, 1] } }],
     });
     expect(combineWaves([part(2), part(3)])).toEqual([{ losses: { 'A|X': 5 }, controls: { 'A|S|X': [5, 2] } }]);

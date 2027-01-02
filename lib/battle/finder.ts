@@ -2,8 +2,8 @@
 export type Found = { team: string[]; win: number; edge: number; each: number[] };
 export type Progress = { kind: 'all'; done: number; total: number } | { kind: 'round'; round: number; rounds: number; tried: number; total: number } | { kind: 'check'; fights: number; top: number };
 export type Scorer = (teams: string[][], count: number, from: number) => Promise<[win: number, edge: number, each: number[]][]>;
-// `enough` stops once this many teams won every fight; teams `allow` refuses are never built or fought
-export type Pool = { plain: string[]; extra: string[]; must: string[]; enough?: number; allow?: (team: string[]) => boolean };
+// `enough` stops once this many teams won every fight; teams `allow` refuses are never built or fought; `rounds` shortens the search
+export type Pool = { plain: string[]; extra: string[]; must: string[]; enough?: number; allow?: (team: string[]) => boolean; rounds?: number };
 
 const SIZE = 5;
 const EXHAUST = 5000;
@@ -133,7 +133,8 @@ export async function findTeams(
     const groups = Array.from({ length: GROUPS }, () => new Set<string>());
     const grow = async (g: Set<string>, teams: string[][]) => { for (const t of teams) { const k = key(t); if (!seen.has(k) && allow(t)) g.add(k); } await add(teams); };
     for (const g of groups) await grow(g, Array.from({ length: Math.ceil((TRIED * 2) / GROUPS) }, () => build(extras.length ? any(extras) : null, [])));
-    for (let round = 1; round <= ROUNDS && alive() && !settled(); round += 1) {
+    const rounds = pool.rounds ?? ROUNDS;
+    for (let round = 1; round <= rounds && alive() && !settled(); round += 1) {
       const apart = round <= APART;
       const teams = (apart ? groups : [null]).map((g) => {
         const best = g ? [...g].map((k) => seen.get(k)!).sort((x, y) => rank(y) - rank(x)).slice(0, KEEP) : top(KEEP * 2);
@@ -143,7 +144,7 @@ export async function findTeams(
       if (apart) { teams.forEach((list, i) => { for (const t of list) { const k = key(t); if (!seen.has(k) && allow(t)) groups[i].add(k); } }); }
       await add(teams.flat());
       if (!alive()) break;
-      report({ kind: 'round', round, rounds: ROUNDS, tried: seen.size, total }, top(5));
+      report({ kind: 'round', round, rounds, tried: seen.size, total }, top(5));
     }
   }
   if (!alive()) return top(10);

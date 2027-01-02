@@ -610,6 +610,8 @@ export type DropEntry = {
   nameEn: string | null;
   icon: string | null;
   grade?: number;
+  // equipment and vouchers only: the number the game prints in the slot corner
+  tier?: number;
 };
 
 /** `first` is the one-time clear, `star` the mission reward, `repeat` per clear. */
@@ -805,6 +807,8 @@ export type GrowthMaterial = {
   /** What the tracker groups it under: `goods`, `skill`, `equipPiece`, … */
   kind?: string;
   grade?: number;
+  // equipment and vouchers only: the number the game prints in the slot corner
+  tier?: number;
 };
 
 // `skill.costs` is keyed by the level being left; `accumExp` is a total, not a step.

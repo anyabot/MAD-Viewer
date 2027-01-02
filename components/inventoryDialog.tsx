@@ -33,7 +33,7 @@ export function InventoryDialog({ growth, icons, isOpen, onClose }: {
     // The stored experience balance leads its group.
     const pools = new Set([growth.unit.pool, growth.equipment.pool]);
     const out = new Map<string, { ref: string; name: string; icon: string | null;
-      grade: number | null; big: boolean }[]>();
+      grade: number | null; tier: number | null; big: boolean }[]>();
     for (const [ref, material] of Object.entries(growth.materials)) {
       if (missing.has(ref)) continue;
       const kind = material.kind ?? 'goods';
@@ -42,6 +42,7 @@ export function InventoryDialog({ growth, icons, isOpen, onClose }: {
         name: dataText(lang, material.name, material.nameEn) || ref,
         icon: material.icon ?? null,
         grade: material.grade ?? null,
+        tier: material.tier ?? null,
         big: kind === 'goods' || pools.has(ref),
       }]);
     }
@@ -89,7 +90,7 @@ export function InventoryDialog({ growth, icons, isOpen, onClose }: {
                     return (
                       <HStack key={row.ref} spacing={2}>
                         <ItemIcon manifest={icons} group={materialGroup(icons, row.icon)}
-                          name={row.icon} grade={row.grade} size={10} href={itemHref(row.ref)} />
+                          name={row.icon} grade={row.grade} tier={row.tier} size={10} href={itemHref(row.ref)} />
                         <Text fontSize="sm" noOfLines={1} flex="1" minW={0} title={row.name}>
                           {row.name}
                         </Text>

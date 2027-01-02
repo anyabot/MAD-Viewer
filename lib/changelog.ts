@@ -40,6 +40,51 @@ export const RELEASES: Release[] = [
           zh: '新增制霸与档案（基础、核心、无限档案）战斗模拟器：模拟我的队伍、寻找能通关的队伍、比较游戏卡包。仅限PvE，不会公开PvP模拟器。',
         },
       },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Timed bursts in the battle simulator: Isabel waits until 3 enemies have Yearning, Casey until 2 have Target Acquired, Lumina until an ally is at 40% HP or less, and on multi-wave stages Victoria bursts during Sweetly! so Heavenly Taste stays. Everyone else bursts on auto.',
+          ko: '전투 시뮬레이터에 타이밍 버스트 추가: 이자벨은 적 3명에게 갈망이 걸릴 때, 케이시는 적 2명에게 타겟 포착이 걸릴 때, 루미나는 아군 체력이 40% 이하일 때 버스트하고, 여러 웨이브 스테이지에서 빅토리아는 천상의 맛이 유지되도록 감미롭게! 도중에 버스트합니다. 나머지는 자동 버스트입니다.',
+          ja: 'バトルシミュレーターにタイミングバーストを追加。イザベルやヴィクトリアなど、バーストのタイミングで結果が変わる一部のキャラクターは、その瞬間までバーストを待ちます。それ以外はオートのままです。',
+          zh: '战斗模拟器新增择时爆发：伊莎贝尔、维多利亚等少数讲究爆发时机的角色会等到合适时刻再爆发，其余角色仍自动爆发。',
+        },
+      },
+      {
+        kind: 'feature',
+        text: {
+          en: 'Battle simulator: multi-wave results show how often each wave is cleared next to how often it is cleared with everyone alive, and Find the best team on stages with a hard "all partners survive" star runs several more searches, most led by how far teams get with everyone alive, then tries each opening crowd-control partner in turn if nothing reaches 5% three stars. Results are far more consistent from one search to the next.',
+          ko: '전투 시뮬레이터: 여러 웨이브 결과에 웨이브별 전원 생존 클리어율과 함께 클리어율을 표시합니다. "전원 생존" 별이 어려운 스테이지에서는 최적 팀 찾기가 검색을 여러 번 더 하고(대부분 전원 생존으로 얼마나 버티는지 기준), 별 3개 5%에 못 미치면 초반 제어 캐릭터를 하나씩 넣어 봅니다. 검색할 때마다 결과가 훨씬 일정합니다.',
+          ja: 'バトルシミュレーター: 複数ウェーブの結果に、全員生存での突破率と並べてウェーブごとの突破率を表示。「全員生存」の星が難しいステージでは、最適なチームの検索を複数回追加で行い（主に全員生存でどこまで進めるかが基準）、星3が5%に届かなければ序盤の行動阻害キャラを1人ずつ入れて試します。検索ごとの結果がずっと安定します。',
+          zh: '战斗模拟器：多波次结果在全员存活通过率旁显示各波次的通过率；在"全员存活"星难以达成的关卡，寻找最佳队伍会再多搜索几次（多数按全员存活能坚持多远），若三星仍不到5%，再逐一放入开场控制角色尝试。每次搜索的结果更加稳定。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Item slots show the tier number only on equipment and vouchers, as the game does, so T6 pieces read 6 instead of 5; the art sits inside the slot as in game.',
+          ko: '아이템 슬롯의 티어 숫자를 게임처럼 장비와 바우처에만 표시합니다. T6 장비가 5가 아닌 6으로 보이며, 아이콘이 게임처럼 슬롯 안쪽에 들어갑니다.',
+          ja: 'アイテム枠のティア数字をゲームと同じく装備とバウチャーだけに表示。T6が5ではなく6と表示され、絵柄もゲーム同様に枠の内側に収まります。',
+          zh: '物品格的阶级数字与游戏一致，只显示在装备和兑换券上，T6会显示为6而不是5；图标也像游戏中一样位于格子内侧。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Unreleased units get a plain card frame in the character list, and best-team results in the battle simulator no longer repeat the star lines.',
+          ko: '캐릭터 목록에서 미출시 캐릭터 카드에 기본 테두리를 적용하고, 전투 시뮬레이터 최적 팀 결과에서 별 조건 줄이 두 번 나오지 않게 했습니다.',
+          ja: 'キャラクター一覧で未実装キャラのカードに標準の枠を付け、バトルシミュレーターの最適チーム結果で星の条件が二重に表示されないように。',
+          zh: '角色列表中未实装角色的卡片改用普通边框；战斗模拟器的最佳队伍结果不再重复显示星级条件。',
+        },
+      },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Desire scenes where a spot reacts differently once a condition is met now follow it, so Mane (Swimsuit) hands over the beer after three bottles.',
+          ko: '조건을 채우면 반응이 바뀌는 데자이어 장면이 제대로 진행됩니다. 마네(수영복)가 병 세 개 뒤 맥주를 건넵니다.',
+          ja: '条件を満たすと反応が変わるデザイアのシーンが正しく進むように。マーネ(水着)が瓶3本の後にビールを渡します。',
+          zh: '满足条件后反应会改变的欲望场景现在能正确推进，马内（泳装）在三瓶之后会递出啤酒。',
+        },
+      },
     ],
   },
   {

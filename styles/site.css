@@ -52,3 +52,8 @@ p[style*="font-size: 0.6rem"] { font-size: 0.65rem !important; }
 .mad-battle-wave > summary { cursor: pointer; list-style: none; padding: 2px 0; border-radius: 4px; }
 .mad-battle-wave > summary::-webkit-details-marker { display: none; }
 .mad-battle-wave > summary:hover { background: var(--hub-surface-raised); }
+
+/* the TIER caption under a slot's tier number is unreadable below 48px */
+@container (max-height: 47px) {
+  .mad-tier-label { display: none; }
+}

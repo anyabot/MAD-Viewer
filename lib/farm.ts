@@ -1195,13 +1195,14 @@ export function farmStages(growth: GrowthData, data: StageData): StageEntry[] {
 /** A pool borrows its stored balance's art, which is what the game counts against. */
 export function needLabel(
   growth: GrowthData, need: Need, lang: Lang,
-): { name: string; icon: string | null; grade: number | null } {
+): { name: string; icon: string | null; grade: number | null; tier: number | null } {
   if (need.kind !== 'material') {
     const balance = need.kind === 'unitExp' ? growth.unit.pool : growth.equipment.pool;
     return {
       name: POOL_LABEL[need.kind][lang],
       icon: growth.materials[balance]?.icon ?? null,
       grade: growth.materials[balance]?.grade ?? null,
+      tier: growth.materials[balance]?.tier ?? null,
     };
   }
   const material = growth.materials[need.key];
@@ -1209,5 +1210,6 @@ export function needLabel(
     name: gameLabel(lang, material?.name, material?.nameEn) || need.key,
     icon: material?.icon ?? null,
     grade: material?.grade ?? null,
+    tier: material?.tier ?? null,
   };
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { dropPlaceholderTiers, type ArchiveIndex, type CharacterData, type StageData } from '@/lib/data';
-import { fight, maxPlan, prepareArchive, prepareStage, usable, type Augment, type BattleStage, type Kits, type WaveRow } from '@/lib/battle/engine';
+import { TIMED_UNITS, fight, maxPlan, openingImmune, opensWithControl, prepareArchive, prepareStage, usable, type Augment, type BattleStage, type Kits, type WaveRow } from '@/lib/battle/engine';
 import { DATA } from './source';
 
 const load = <T>(file: string): T => JSON.parse(readFileSync(path.join(DATA, file), 'utf8'));
@@ -97,5 +97,29 @@ describe('battle data', () => {
     const [, s] = Object.entries(story.stages).at(-1)!;
     const m = prepareStage(team, s, chars, kits);
     expect(JSON.stringify(fight(m, 7))).toBe(JSON.stringify(fight(m, 7)));
+  });
+
+  it('finds the partners whose opening lands crowd control, and first waves that resist it', () => {
+    expect(['CH0039', 'CH0028', 'CH0034'].map((c) => opensWithControl(c, chars, kits))).toEqual([true, true, true]);
+    // Kasa's opening stun needs her burst buff
+    expect(opensWithControl('CH0037', chars, kits)).toBe(false);
+    expect(openingImmune(story.stages['1016203'], kits)).toBe(false);
+  });
+
+  it('timed bursts change only teams with a timed unit', () => {
+    expect(TIMED_UNITS.filter((c) => !units.includes(c))).toEqual([]);
+    const same = (codes: string[], s: Omit<BattleStage, 'id'>) => {
+      const team = codes.map((c) => maxPlan(c, chars));
+      const auto = prepareStage(team, s, chars, kits, { bursts: 'auto' });
+      const timed = prepareStage(team, s, chars, kits, { bursts: 'timed' });
+      return [1, 2, 3, 4, 5, 6, 7, 8].every((seed) => JSON.stringify(fight(auto, seed)) === JSON.stringify(fight(timed, seed)));
+    };
+    const plain = units.filter((c) => !TIMED_UNITS.includes(c));
+    const hard = story.stages['1016203'];
+    const single = Object.values(ascent.stages).find((s) => s.waves.length === 1)!;
+    expect(same(plain.slice(0, 5), hard)).toBe(true);
+    expect(same(['CH0019', ...plain.slice(0, 4)], single)).toBe(true);
+    const late = Object.entries(story.stages).filter(([id]) => id.startsWith('10161')).map(([, x]) => x);
+    expect(late.some((x) => !same(['CH0040', 'CH0003', 'CH0007', 'CH0026', 'CH0056'], x))).toBe(true);
   });
 });

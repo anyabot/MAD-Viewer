@@ -1,6 +1,4 @@
-// The game's own item slot: a plate, the art, the grade-coloured band and the
-// tier in the corner. Material art repeats across tiers, so the slot is the only
-// thing separating them.
+// The game's own item slot: a plate, the art, the grade-coloured band, and on equipment and vouchers the tier in the corner.
 import type { ComponentProps } from 'react';
 import NextLink from '@/components/appLink';
 import { Box, Text } from '@altterisk/game-hub/ui';
@@ -21,8 +19,7 @@ export const ITEM_GRADE_COLOR: Record<number, string> = {
 const UNGRADED_COLOR = '#CFD3DE';
 
 const PLATE = '#A6A9BE';
-// The tier reading is the same two-stop gradient at every tier — only the band
-// carries the grade colour.
+// the tier number is the same two-stop gradient at every tier; only the band carries the grade colour
 const TIER_GRADIENT = 'linear(to-b, #53A5FF, #39FFF2)';
 
 // The band bleeds into the frame and is clipped with it. It stays under the art:
@@ -49,7 +46,7 @@ function bandMask(url: string) {
 }
 
 export function ItemIcon({
-  manifest, group, name, names, grade, count, size = 7, title, href, ...rest
+  manifest, group, name, names, grade, tier, count, size = 7, title, href, ...rest
 }: {
   manifest: IconManifest | null;
   group: IconGroup;
@@ -57,6 +54,8 @@ export function ItemIcon({
   names?: (string | null | undefined)[];
   /** Nothing below 1 — an ungraded item is drawn on a bare plate, as in game. */
   grade?: number | null;
+  // only equipment and vouchers carry one; the game prints it in the corner and nothing for any other item
+  tier?: number | null;
   /** Drawn where the game draws a stack count, over the band. */
   count?: string | number | null;
   size?: BoxProps['boxSize'];
@@ -77,16 +76,21 @@ export function ItemIcon({
       <Box position="absolute" left="-1px" right="-1px" bottom="-1px"
         h={BAND_HEIGHT} bg={color}
         style={band ? bandMask(band) : undefined} borderRadius={band ? undefined : '1px'} />
-      <Box position="absolute" inset="0">
+      {/* the game insets the art 10px inside its 160px slot */}
+      <Box position="absolute" inset="6.25%">
         <GameIcon manifest={manifest} group={group} name={name} names={names}
           size="100%" reserve={false} />
       </Box>
-      {grade ? (
-        <Text position="absolute" top="3%" left="5%" lineHeight={1} fontWeight="extrabold"
-          fontSize="40cqh" bgGradient={TIER_GRADIENT} bgClip="text" color="transparent"
-          style={{ WebkitTextStroke: '0.025em rgba(8, 18, 32, 0.85)' }}>
-          {grade}
-        </Text>
+      {tier ? (
+        <Box position="absolute" top="3%" left="6%" lineHeight={1} textAlign="center">
+          <Text lineHeight={0.9} fontWeight="extrabold" fontSize="34cqh" bgGradient={TIER_GRADIENT} bgClip="text"
+            color="transparent" style={{ WebkitTextStroke: '0.025em rgba(8, 18, 32, 0.85)' }}>
+            {tier}
+          </Text>
+          <Text className="mad-tier-label" lineHeight={1} fontWeight="extrabold" fontSize="9cqh" color="#0B0F18" letterSpacing="0.02em">
+            TIER
+          </Text>
+        </Box>
       ) : null}
       {count ? (
         <Text position="absolute" right="5%" bottom="1%" lineHeight={1} fontWeight="bold"

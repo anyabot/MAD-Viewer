@@ -13,6 +13,8 @@ export type ItemEntry = {
   type?: string;
   inventory?: string;
   grade?: number;
+  // equipment and vouchers only: the number the game prints in the slot corner
+  tier?: number;
   name: GameLocalized;
   desc?: GameLocalized;
   flavor?: GameLocalized;

@@ -153,7 +153,7 @@ export function rewardItem(drop: StageDrop, data: StageData, icons: IconManifest
   const group = DROP_ICON_GROUPS.find((g) => hasIcon(icons, g, entry?.icon))
     ?? DROP_ICON_GROUPS[0];
   return {
-    icon: <ItemIcon manifest={icons} group={group} names={[entry?.icon]} grade={entry?.grade} size={10} />,
+    icon: <ItemIcon manifest={icons} group={group} names={[entry?.icon]} grade={entry?.grade} tier={entry?.tier} size={10} />,
     name: dropName(data, drop, lang),
     amount: dropAmount(drop),
     chance: drop.chance ?? undefined,

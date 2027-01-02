@@ -1,21 +1,21 @@
 import { useMemo, useRef, useState } from 'react';
 import { Box, Button, Checkbox, Flex, HStack, Select, Table, Tbody, Td, Text, Th, Thead, Tr, VStack } from '@altterisk/game-hub/ui';
 import { Panel } from '@altterisk/game-hub';
-import type { Augment, UnitPlan, WaveRow } from '@/lib/battle/engine';
+import type { Augment, BurstMode, UnitPlan, WaveRow } from '@/lib/battle/engine';
 import { archEarly, archFind, archPick, archSimulate, blindPacks, earlyOf, type ArchBattle, type ArchRow, type ArchTeam, type Runner } from '@/lib/battle/run';
 import type { ArchiveIndex } from '@/lib/data';
 import { gameText, type GameLang } from '@/lib/gameText';
 import { isFuture } from '@/lib/spoilers';
-import { Face, Foes, L, Note, Status, TeamLine, byLine, pct, unitName, type Ctx } from '@/components/battle/parts';
+import { BurstSelect, Face, Foes, L, Note, Status, TeamLine, TimedRules, byLine, pct, unitName, type Ctx } from '@/components/battle/parts';
 import { progressText } from '@/components/battle/stageSim';
 
 export type BattleArchive = { stages: Record<string, { group: number; waves: WaveRow[] }>; augments: Record<string, Augment> };
 export type InfState = { season: number; diff: number; team: string[]; packs: string[]; battle: number; variant: number; offers: string[]; lift: boolean; blind: boolean };
 type View = { kind: 'battle' | 'early' | 'pick'; title: string; note?: string; rows?: ArchRow[]; labels?: Record<string, string> } | { kind: 'teams'; title: string; note?: string; teams: ArchTeam[] };
 
-export function InfinitySim({ ctx, site, battle, state, set, roster, planFor, runner, gameLang, hide, fps }: {
+export function InfinitySim({ ctx, site, battle, state, set, roster, planFor, runner, gameLang, hide, fps, bursts, setBursts }: {
   ctx: Ctx; site: ArchiveIndex; battle: BattleArchive; state: InfState; set: (s: InfState) => void; roster: (codes: string[]) => string[];
-  planFor: (code: string, m: ArchiveIndex['seasons'][number]['minimum']) => UnitPlan; runner: () => Promise<Runner>; gameLang: GameLang; hide: boolean; fps: 30 | 60;
+  planFor: (code: string, m: ArchiveIndex['seasons'][number]['minimum']) => UnitPlan; runner: () => Promise<Runner>; gameLang: GameLang; hide: boolean; fps: 30 | 60; bursts: BurstMode; setBursts: (v: BurstMode) => void;
 }) {
   const job = useRef(0);
   const [busy, setBusy] = useState('');
@@ -49,7 +49,7 @@ export function InfinitySim({ ctx, site, battle, state, set, roster, planFor, ru
   const packName = (id: string) => gameText(site.augments[id]?.name, gameLang) || id;
   const packText = (id: string) => (gameText(site.augments[id]?.desc, gameLang) || '').replace(/<[^>]+>/g, '');
   const stageText = (id: number) => (battle.stages[String(id)]?.waves[0]?.foes ?? []).map((f) => unitName(ctx, f.code)).join(', ');
-  const q = { plan: (code: string) => planFor(code, season.minimum), fps };
+  const q = { plan: (code: string) => planFor(code, season.minimum), fps, bursts };
   const packsAt = (x: ArchBattle, seed: number) => (state.blind ? blindPacks(picks, seed, x.picks) : state.packs.slice(0, x.picks));
   const put = (patch: Partial<InfState>) => { job.current += 1; setBusy(''); setView(null); set({ ...state, ...patch }); };
   const battleLabel = (x: ArchBattle) => `${L(ctx, `Battle ${x.n}`, `전투 ${x.n}`, `戦闘${x.n}`, `战斗${x.n}`)}${x.last ? L(ctx, ', final boss', ', 최종 보스', '・最終ボス', '，最终首领') : x.boss ? L(ctx, ', boss', ', 보스', '・ボス', '，首领') : ''} · ${L(ctx, `${x.picks} pack${x.picks === 1 ? '' : 's'} by then`, `그때까지 팩 ${x.picks}개`, `その時点でパック${x.picks}個`, `届时${x.picks}个卡包`)}`;
@@ -184,7 +184,9 @@ export function InfinitySim({ ctx, site, battle, state, set, roster, planFor, ru
           <Flex gap={2} wrap="wrap">
             <Button size="sm" colorScheme="accent" isDisabled={!ok} onClick={() => { void simulate(); }}>{L(ctx, 'Simulate', '시뮬레이션', 'シミュレーション', '模拟')}</Button>
             <Button size="sm" variant="outline" isDisabled={!!busy} onClick={() => { void find(false); }}>{L(ctx, 'Best team for this battle', '이 전투의 최적 팀', 'この戦闘の最適なチーム', '本场战斗的最佳队伍')}</Button>
+            <BurstSelect ctx={ctx} value={bursts} onChange={(v) => { job.current += 1; setBusy(''); setView(null); setBursts(v); }} />
           </Flex>
+          {bursts === 'timed' && team.length > 0 && <TimedRules ctx={ctx} team={team} waves={1} />}
         </VStack>
       </Panel>
 

@@ -152,6 +152,33 @@ describe('a trigger nested in a command', () => {
   });
 });
 
+describe('two touch triggers on one box', () => {
+  const program = [
+    set(0, 'x=0'),
+    cmd('Label', 0, {}, { label: 'phase' }), cmd('DesireIdleCommand', 0),
+    cmd('DesireTouchTriggerCommand', 0, {}, { box: 'bd_box' }), set(1, 'got=1'),
+    cmd('DesireTouchTriggerCommand', 0, { ConditionalExpression: 'x>=3' }, { box: 'bd_box' }), set(1, 'got=2'),
+    cmd('Stop', 0),
+  ];
+  const ticked = (s: ReturnType<typeof open>) => async (seconds: number) => {
+    for (let i = 0; i < seconds * 60; i++) { await s.run(1 / 60); s.player.tick(); }
+  };
+
+  it('the one registered later takes the tap once its condition holds', async () => {
+    const s = open(program);
+    const run = ticked(s);
+    s.player.start(false);
+    await run(0.3);
+    expect(s.player.touch('bd_box')).toBe(true);
+    await run(0.3);
+    expect(s.vars.got).toBe(1);
+    s.player.scene.vars = { ...s.vars, x: 3 };
+    expect(s.player.touch('bd_box')).toBe(true);
+    await run(0.3);
+    expect(s.vars.got).toBe(2);
+  });
+});
+
 describe('UI events', () => {
   const program = (once = 'true') => [
     cmd('Group', 0),

@@ -477,9 +477,9 @@ export class SceneActor {
 
   clearTriggers(): void { this.triggers = []; }
 
-  // `CheckTrigger`: the first registration whose trigger holds moves playback to its command.
+  // registrations are checked newest first: the last one whose trigger holds moves playback to its command
   checkTrigger(play: (index: number) => void): boolean {
-    for (const trigger of this.triggers) {
+    for (const trigger of [...this.triggers].reverse()) {
       if (!trigger.isTriggered) continue;
       play(trigger.spot);
       return true;
@@ -1904,7 +1904,7 @@ export function createScenePlayer(program: Command[], host: SceneHost, vars: Var
       restampOnlooks();
       const e = event(box, [x, y]);
       for (const t of scene.actor.triggers) t.down?.(e);
-      pressed = scene.actor.triggers.find((t): t is DragTrigger => t instanceof DragTrigger && t.pressed) ?? null;
+      pressed = [...scene.actor.triggers].reverse().find((t): t is DragTrigger => t instanceof DragTrigger && t.pressed) ?? null;
       scene.actor.checkTrigger(play);
       return !!pressed;
     },

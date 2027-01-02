@@ -114,7 +114,7 @@ function ItemContent() {
       </Flex>
 
       <Flex gap={5} direction={{ base: 'column', sm: 'row' }}>
-        <ItemIcon manifest={icons} group={group} name={entry.icon} grade={entry.grade} size="96px" />
+        <ItemIcon manifest={icons} group={group} name={entry.icon} grade={entry.grade} tier={entry.tier} size="96px" />
         <VStack align="stretch" spacing={2} minW={0} flex="1">
           <HStack spacing={2} wrap="wrap">
             <Badge>{pick(CATEGORY_LABEL[itemCategory(entry)], lang)}</Badge>
@@ -285,7 +285,7 @@ function RewardTile({ reward, index, icons, chars, gameLang }: {
   const group = DROP_ICON_GROUPS.find((g) => hasIcon(icons, g, entry.icon)) ?? 'item';
   return (
     <VStack spacing={0.5} w="64px">
-      <ItemIcon manifest={icons} group={group} name={entry.icon} grade={entry.grade} size={12}
+      <ItemIcon manifest={icons} group={group} name={entry.icon} grade={entry.grade} tier={entry.tier} size={12}
         count={amountText(reward.amount)} href={itemHref(reward.ref)} title={gameText(entry.name, gameLang)} />
       <Text fontSize="2xs" textAlign="center" noOfLines={2}>{gameText(entry.name, gameLang)}</Text>
       {reward.chance != null && <Text fontSize="2xs" color="gray.500">{(reward.chance * 100).toFixed(1)}%</Text>}

@@ -13,6 +13,17 @@ test.describe('/battle', () => {
     await expect(page.getByText('My team, simulated')).toBeVisible({ timeout: 60_000 });
   });
 
+  test('timed bursts show the rules of the team and survive a reload', async ({ page }) => {
+    await page.goto('/battle/');
+    await page.getByRole('button', { name: /Add a partner/ }).click();
+    await page.getByRole('dialog').locator('button[aria-disabled="false"]').first().click();
+    await page.keyboard.press('Escape');
+    await page.getByRole('combobox', { name: 'Bursts' }).selectOption('timed');
+    await expect(page.getByText(/timed burst|bursts (once|during|when)/)).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('combobox', { name: 'Bursts' })).toHaveValue('timed');
+  });
+
   test('each mode is addressable', async ({ page }) => {
     for (const [tab, mode] of [['Archive', 'archive'], ['Infinity Archive', 'infinity']]) {
       await page.goto('/battle/');

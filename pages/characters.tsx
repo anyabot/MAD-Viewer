@@ -304,6 +304,8 @@ const STAR_TIER: Record<number, UnitTier> = {
   2: { frame: 'linear-gradient(135deg, #ffe9a3, #c9962f)', glow: '#f2c14e', strength: 0.3 },
   3: { frame: 'conic-gradient(from 0deg, #ff8fd0, #ffd36e, #8ff0c4, #7fc8ff, #c39bff, #ff8fd0)', glow: '#c39bff', strength: 0.45, shine: true },
 };
+// unreleased units and NPCs have no rarity yet; a muted frame keeps the art off the card edge like every other card
+const NO_TIER: UnitTier = { frame: 'linear-gradient(135deg, #6b7383, #3a404c)', glow: '#6b7383', strength: 0.12 };
 
 const CharacterCard = memo(function CharacterCard({
   entry, types, icons, skins, lang, collected, favorite, setCollected,
@@ -325,7 +327,7 @@ const CharacterCard = memo(function CharacterCard({
 
   return (
     <UnitTile density="portrait" textOnArt artRatio="3 / 4" href={characterHref(entry.code)} renderLink={nextLink}
-      accent={element?.color} tier={STAR_TIER[star]}
+      accent={element?.color} tier={STAR_TIER[star] ?? NO_TIER}
       art={art ? <Box as="img" src={art} alt="" loading="lazy" /> : undefined}
       title={characterName(entry, lang)} hint={[subName, entry.code].filter(Boolean).join(' · ')}
       meta={(
