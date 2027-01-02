@@ -193,6 +193,7 @@ export const UI = {
   navFormula: { en: 'Battle formulas', ko: '전투 공식', ja: '戦闘の計算式', zh: '战斗公式' },
   navField: { en: 'Battle field', ko: '전장 배치', ja: '戦場配置', zh: '战场布局' },
   navDps: { en: 'DPS comparison', ko: 'DPS 비교', ja: 'DPS比較', zh: 'DPS对比' },
+  navBattle: { en: 'Battle simulator', ko: '전투 시뮬레이터', ja: 'バトルシミュレーター', zh: '战斗模拟器' },
   navTimeline: { en: 'Skill timeline', ko: '스킬 타임라인', ja: 'スキルタイムライン', zh: '技能时间轴' },
   navPositions: { en: 'Team positions', ko: '팀 위치', ja: 'チーム位置', zh: '队伍站位' },
   navTiers: { en: 'Tier maker', ko: '티어 메이커', ja: 'ティアメーカー', zh: '梯度表制作' },
@@ -1275,6 +1276,12 @@ export const UI = {
     ko: '메이크 드라마의 피해량, 회복량, 상태이상 확률 계산 방식.',
     ja: 'メイクドラマのダメージ、回復量、状態異常確率の計算方法。',
     zh: 'Make Drama如何计算伤害、治疗和状态概率。',
+  },
+  seoDescBattle: {
+    en: 'Simulate Make Drama Conquest and Archive battles with your own team and find teams that clear them. PvE only.',
+    ko: '메이크 드라마의 작전과 아카이브 전투를 내 팀으로 시뮬레이션하고 클리어할 팀을 찾습니다. PvE 전용.',
+    ja: 'メイクドラマの制覇とアーカイブの戦闘を自分のチームでシミュレーションし、クリアできるチームを探す。PvE専用。',
+    zh: '用自己的队伍模拟Make Drama的制霸与档案战斗，并寻找能通关的队伍。仅限PvE。',
   },
   seoDescDps: {
     en: 'Compare expected DPS and HPS of Make Drama units on one target.',

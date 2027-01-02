@@ -163,7 +163,7 @@ export function rewardItem(drop: StageDrop, data: StageData, icons: IconManifest
 }
 
 // A party check is drawn with the type's own art; the rest carry the game's mark where one exists.
-function Mission({ mission, chars, icons, lang }: {
+export function Mission({ mission, chars, icons, lang }: {
   mission: StageSubMission; chars: CharacterData | null;
   icons: IconManifest | null; lang: Lang;
 }) {
