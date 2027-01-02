@@ -40,6 +40,15 @@ export const RELEASES: Release[] = [
           zh: '新增制霸与档案（基础、核心、无限档案）战斗模拟器：模拟我的队伍、寻找能通关的队伍、比较游戏卡包。仅限PvE，不会公开PvP模拟器。',
         },
       },
+      {
+        kind: 'fix',
+        text: {
+          en: 'Desire scenes where a spot reacts differently once a condition is met now follow it, so Mane (Swimsuit) hands over the beer after three bottles.',
+          ko: '조건을 채우면 반응이 바뀌는 데자이어 장면이 제대로 진행됩니다. 마네(수영복)가 병 세 개 뒤 맥주를 건넵니다.',
+          ja: '条件を満たすと反応が変わるデザイアのシーンが正しく進むように。マーネ(水着)が瓶3本の後にビールを渡します。',
+          zh: '满足条件后反应会改变的欲望场景现在能正确推进，马内（泳装）在三瓶之后会递出啤酒。',
+        },
+      },
     ],
   },
   {
