@@ -21,6 +21,7 @@ export const CASES: PageCase[] = [
   { path: '/formula/', title: full('Battle formulas'), text: 'Raw value (I)' },
   { path: '/field/', title: full('Battle field'), text: 'Formation planner' },
   { path: '/dps/', title: full('DPS comparison'), text: 'Ranking' },
+  { path: '/battle/', title: full('Battle simulator'), text: 'PvE only' },
   { path: '/timeline/', title: full('Skill timeline'), text: 'In order' },
   { path: '/positions/', title: full('Team positions'), text: 'Furthest unit' },
   { path: '/tiers/', title: full('Tier maker'), text: 'Unranked' },

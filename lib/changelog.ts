@@ -28,6 +28,21 @@ export const KIND_ORDER: ChangeKind[] = ['unit', 'scene', 'feature', 'fix'];
 
 export const RELEASES: Release[] = [
   {
+    date: '2027-01-02',
+    title: { en: 'Battle simulator', ko: '전투 시뮬레이터', ja: 'バトルシミュレーター', zh: '战斗模拟器' },
+    entries: [
+      {
+        kind: 'feature',
+        text: {
+          en: 'Battle simulator for Conquest and Archive (Basic, Core and Infinity Archive): simulate your team, find teams that clear a stage, and compare Game Packs. PvE only; no PvP simulator will be released.',
+          ko: '작전과 아카이브(베이직, 코어, 인피니티 아카이브) 전투 시뮬레이터 추가: 내 팀 시뮬레이션, 스테이지를 클리어할 팀 찾기, 게임 팩 비교. PvE 전용이며 PvP 시뮬레이터는 공개하지 않습니다.',
+          ja: '制覇とアーカイブ（ベーシック、コア、インフィニティ・アーカイブ）のバトルシミュレーターを追加。自分のチームのシミュレーション、ステージをクリアできるチームの検索、ゲームパックの比較。PvE専用で、PvPのシミュレーターは公開しません。',
+          zh: '新增制霸与档案（基础、核心、无限档案）战斗模拟器：模拟我的队伍、寻找能通关的队伍、比较游戏卡包。仅限PvE，不会公开PvP模拟器。',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-30',
     title: { en: 'Mu and New Year, New Wings', ko: '뮤와 New Year, New Wings', ja: 'ミューとNew Year, New Wings', zh: '缪与新年新翼' },
     entries: [

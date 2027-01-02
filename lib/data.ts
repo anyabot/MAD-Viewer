@@ -784,6 +784,10 @@ export function loadStages(): Promise<StageData> {
   return fetchJson<StageData>('stages.json');
 }
 
+export function loadBattleData<T>(name: 'kits' | 'story' | 'ascent' | 'archive'): Promise<T> {
+  return fetchJson<T>(`battle/${name}.json`);
+}
+
 export function loadIcons(): Promise<IconManifest> {
   return fetchJson<IconManifest>('icons.json');
 }

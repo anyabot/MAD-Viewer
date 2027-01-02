@@ -47,6 +47,7 @@ const NAV_GROUPS: { title: UiKey; items: NavItem[]; fold?: string }[] = [
       { href: '/farm', icon: 'farm', label: 'navFarm', match: (p: string) => p === '/farm' },
       { href: '/party', icon: 'team', label: 'navParty', match: (p: string) => p === '/party' },
       { href: '/dps', icon: 'dps', label: 'navDps', match: (p: string) => p === '/dps' },
+      { href: '/battle', icon: 'equipment', label: 'navBattle', match: (p: string) => p === '/battle' },
       { href: '/timeline', icon: 'events', label: 'navTimeline', match: (p: string) => p === '/timeline' },
       { href: '/positions', icon: 'enemies', label: 'navPositions', match: (p: string) => p === '/positions' },
       { href: '/tiers', icon: 'tiers', label: 'navTiers', match: (p: string) => p === '/tiers' },

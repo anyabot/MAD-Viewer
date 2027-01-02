@@ -48,3 +48,7 @@ p[style*="font-size: 0.6rem"] { font-size: 0.65rem !important; }
 
 /* on the page's own controls, not on html: there it scrolls the page when a header button takes focus */
 :where(main) :where(a, button, input, select, textarea, summary, [tabindex], [id]) { scroll-margin-top: calc(var(--hub-bar-height) + 6px); }
+
+.mad-battle-wave > summary { cursor: pointer; list-style: none; padding: 2px 0; border-radius: 4px; }
+.mad-battle-wave > summary::-webkit-details-marker { display: none; }
+.mad-battle-wave > summary:hover { background: var(--hub-surface-raised); }

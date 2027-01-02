@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('/battle', () => {
+  test('simulates a picked team on a Conquest stage', { tag: '@smoke' }, async ({ page }) => {
+    await page.goto('/battle/');
+    await expect(page.getByText('PvE only')).toBeVisible();
+    await page.getByRole('button', { name: /Add a partner/ }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.locator('button[aria-disabled="false"]').first().click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: /Add a partner \(1 \/ 5\)/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Simulate', exact: true }).click();
+    await expect(page.getByText('My team, simulated')).toBeVisible({ timeout: 60_000 });
+  });
+
+  test('each mode is addressable', async ({ page }) => {
+    for (const [tab, mode] of [['Archive', 'archive'], ['Infinity Archive', 'infinity']]) {
+      await page.goto('/battle/');
+      await page.getByRole('tab', { name: tab, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`mode=${mode}`));
+      await page.reload();
+      await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
+    }
+  });
+});

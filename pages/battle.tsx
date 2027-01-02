@@ -1,0 +1,172 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
+import { Box, Text, VStack } from '@altterisk/game-hub/ui';
+import { LoadState, PageHeader, TabPanel, UrlTabs, tabParam } from '@altterisk/game-hub';
+import { nextRouterAdapter } from '@altterisk/game-hub/filters';
+import { Seo } from '@/components/seo';
+import { L, useEffectNames, type Ctx, type Member } from '@/components/battle/parts';
+import { StageSim, type Builds } from '@/components/battle/stageSim';
+import { InfinitySim, type BattleArchive, type InfState } from '@/components/battle/infinitySim';
+import { usable, type BattleStage, type Kits, type UnitPlan } from '@/lib/battle/engine';
+import { clean, higher, minimumTemplate, plannerPlan, seasonPlan, templatePlan, type Minimum, type Template } from '@/lib/battle/builds';
+import { createRunner, type Runner } from '@/lib/battle/run';
+import {
+  loadArchive, loadBattleData, loadCharacters, loadIcons, loadStages,
+  type ArchiveIndex, type CharacterData, type IconManifest, type StageData,
+} from '@/lib/data';
+import { useFarm } from '@/lib/farmStore';
+import { useGameLang } from '@/lib/gameText';
+import { useLang, useT } from '@/lib/i18n';
+import { useHideSpoilers, useSpoilerUnit } from '@/lib/spoilers';
+
+type Stages = { stages: Record<string, Omit<BattleStage, 'id'>> };
+type Saved = {
+  story: number; ascent: number; teams: { conquest: Member[]; archive: Member[] }; builds: Builds; split: boolean; fps: 30 | 60; inf: InfState;
+};
+const KEY = 'mad.battle';
+const blank = (): Saved => ({
+  story: 0, ascent: 0, teams: { conquest: [], archive: [] }, builds: { template: minimumTemplate(), planner: 'use', boxOnly: false }, split: false, fps: 60,
+  inf: { season: 0, diff: 1, team: [], packs: [], battle: 1, variant: 0, offers: [], lift: true, blind: false },
+});
+const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+const members = (v: unknown): Member[] => (Array.isArray(v) ? v : []).filter((m) => m && typeof m.code === 'string').slice(0, 5)
+  .map((m) => ({ code: m.code, ...(m.plan && typeof m.plan === 'object' ? { plan: m.plan } : {}), ...(m.pin ? { pin: true } : {}) }));
+
+function read(): Saved {
+  const d = blank();
+  try {
+    const x = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (!x || typeof x !== 'object') return d;
+    const n = (v: unknown, f: number) => (typeof v === 'number' && Number.isFinite(v) ? v : f);
+    const t = x.builds?.template ?? {};
+    const template = Object.fromEntries(Object.entries(d.builds.template).map(([k, v]) => [k, n(t[k], v)])) as Template;
+    return {
+      story: n(x.story, 0), ascent: n(x.ascent, 0), teams: { conquest: members(x.teams?.conquest), archive: members(x.teams?.archive) },
+      builds: { template, planner: ['off', 'use', 'higher'].includes(x.builds?.planner) ? x.builds.planner : 'use', boxOnly: x.builds?.boxOnly === true },
+      split: x.split === true, fps: x.fps === 30 ? 30 : 60,
+      inf: {
+        season: n(x.inf?.season, 0), diff: n(x.inf?.diff, 1), team: strings(x.inf?.team).slice(0, 5), packs: strings(x.inf?.packs), battle: n(x.inf?.battle, 1),
+        variant: n(x.inf?.variant, 0), offers: strings(x.inf?.offers).slice(0, 4), lift: x.inf?.lift !== false, blind: x.inf?.blind === true,
+      },
+    };
+  } catch { return d; }
+}
+
+export default function BattlePage() {
+  const t = useT();
+  return <><Seo title={t('navBattle')} description={t('seoDescBattle')} /><BattleContent /></>;
+}
+
+function BattleContent() {
+  const t = useT();
+  const lang = useLang();
+  const router = useRouter();
+  const gameLang = useGameLang();
+  const hide = useHideSpoilers();
+  const spoilerUnit = useSpoilerUnit();
+  const farmUnits = useFarm((s) => s.units);
+  const [chars, setChars] = useState<CharacterData | null>(null);
+  const [stages, setStages] = useState<StageData | null>(null);
+  const [icons, setIcons] = useState<IconManifest | null>(null);
+  const [kits, setKits] = useState<Kits | null>(null);
+  const [story, setStory] = useState<Stages | null>(null);
+  const [ascent, setAscent] = useState<Stages | null>(null);
+  const [arch, setArch] = useState<BattleArchive | null>(null);
+  const [site, setSite] = useState<ArchiveIndex | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState<Saved | null>(null);
+  const runner = useRef<Runner | null>(null);
+  const archSent = useRef(false);
+
+  const tabs = [
+    { id: 'conquest', label: L({ lang }, 'Conquest', '작전', '制覇', '制霸') },
+    { id: 'archive', label: L({ lang }, 'Archive', '아카이브', 'アーカイブ', '档案') },
+    { id: 'infinity', label: L({ lang }, 'Infinity Archive', '인피니티 아카이브', 'インフィニティ・アーカイブ', '无限档案') },
+  ];
+  const [tab, setTab] = tabParam(nextRouterAdapter(router), tabs, 'mode');
+
+  useEffect(() => {
+    const fail = (e: unknown) => setError(String(e));
+    loadCharacters().then(setChars).catch(fail);
+    loadStages().then(setStages).catch(fail);
+    loadIcons().then(setIcons).catch(() => setIcons(null));
+    loadBattleData<Kits>('kits').then(setKits).catch(fail);
+    setSaved(read());
+    return () => { runner.current?.close(); runner.current = null; };
+  }, []);
+  useEffect(() => {
+    const fail = (e: unknown) => setError(String(e));
+    if (tab === 'conquest' && !story) loadBattleData<Stages>('story').then(setStory).catch(fail);
+    if (tab === 'archive' && !ascent) loadBattleData<Stages>('ascent').then(setAscent).catch(fail);
+    if (tab === 'infinity' && !arch) {
+      loadBattleData<BattleArchive>('archive').then(setArch).catch(fail);
+      loadArchive().then(setSite).catch(fail);
+    }
+  }, [tab, story, ascent, arch]);
+  useEffect(() => { if (saved) localStorage.setItem(KEY, JSON.stringify(saved)); }, [saved]);
+
+  const getRunner = useCallback(async () => {
+    if (!runner.current) runner.current = createRunner({ data: chars!, kits: kits! });
+    if (arch && !archSent.current) {
+      runner.current.archive({ stages: Object.fromEntries(Object.entries(arch.stages).map(([id, s]) => [Number(id), { id: Number(id), ...s }])), augments: arch.augments });
+      archSent.current = true;
+    }
+    return runner.current;
+  }, [chars, kits, arch]);
+
+  const effect = useEffectNames(chars ?? ({ skills: {} } as unknown as CharacterData), lang);
+  const roster = useMemo(() => (chars && kits ? Object.keys(chars.characters).filter((c) => usable(c, chars, kits) && !spoilerUnit(c)) : []), [chars, kits, spoilerUnit]);
+  const planned = useMemo(() => roster.filter((c) => farmUnits[c]), [roster, farmUnits]);
+
+  if (error || !chars || !stages || !kits || !saved) {
+    return <LoadState loading={!error} error={error} labels={{ loading: t('loading'), error }} />;
+  }
+  const ctx: Ctx = { chars, kits, stages, icons, lang };
+  const put = (patch: Partial<Saved>) => setSaved({ ...saved, ...patch });
+  const autoPlan = (code: string): UnitPlan => {
+    const base = templatePlan(chars, code, saved.builds.template);
+    if (saved.builds.planner === 'off') return base;
+    const own = plannerPlan(chars, kits, code, farmUnits[code], saved.builds.template.love);
+    return !own ? base : saved.builds.planner === 'use' ? own : higher(base, own);
+  };
+  const planOf = (m: Member): UnitPlan => (m.plan ? clean(chars, m.code, m.plan) : autoPlan(m.code));
+  const planFor = (code: string, m: Minimum): UnitPlan => {
+    const plan = seasonPlan(chars, code, m);
+    const own = saved.inf.lift ? plannerPlan(chars, kits, code, farmUnits[code], 1) : null;
+    return own ? higher(plan, own) : plan;
+  };
+  const stageProps = (kind: 'conquest' | 'archive') => ({
+    ctx, kind, team: saved.teams[kind].filter((m) => roster.includes(m.code)), setTeam: (list: Member[]) => put({ teams: { ...saved.teams, [kind]: list } }),
+    builds: saved.builds, setBuilds: (builds: Builds) => put({ builds }), split: saved.split, setSplit: (split: boolean) => put({ split }),
+    fps: saved.fps, setFps: (fps: 30 | 60) => put({ fps }), roster, planOf, autoPlan, planned, runner: getRunner, effect,
+  });
+  const loading = <LoadState loading error={null} labels={{ loading: t('loading'), error: null }} />;
+
+  return (
+    <VStack align="stretch" spacing={4}>
+      <PageHeader title={t('navBattle')} subtitle={L(ctx, 'Conquest and Archive battles, simulated in your browser', '작전과 아카이브 전투를 브라우저에서 시뮬레이션', '制覇とアーカイブの戦闘をブラウザでシミュレーション', '在浏览器中模拟制霸与档案战斗')} />
+      <Box borderWidth="1px" borderColor="orange.300" borderRadius="md" p={3} role="note">
+        <Text fontSize="sm" fontWeight="bold">{L(ctx, 'PvE only', 'PvE 전용', 'PvE専用', '仅限PvE')}</Text>
+        <Text fontSize="sm">{L(ctx,
+          'This simulator covers Conquest and Archive battles only (Basic, Core and Infinity Archive). To prevent abuse, no PvP (Arena) simulator will be released.',
+          '이 시뮬레이터는 작전과 아카이브(베이직, 코어, 인피니티 아카이브) 전투만 다룹니다. 악용을 막기 위해 PvP(아레나) 시뮬레이터는 공개하지 않습니다.',
+          'このシミュレーターは制覇とアーカイブ（ベーシック、コア、インフィニティ・アーカイブ）の戦闘のみを扱います。悪用を防ぐため、PvP（アリーナ）のシミュレーターは公開しません。',
+          '本模拟器仅涵盖制霸与档案（基础、核心、无限档案）战斗。为防止滥用，PvP（竞技场）模拟器将不会公开。')}</Text>
+        <Text fontSize="xs" color="gray.400" mt={1}>{L(ctx,
+          'Each run follows the game’s battle rules with automatic bursts. Results are simulations and can differ from real runs: use them as a guide. Searches use several CPU cores and can take a minute or more.',
+          '각 전투는 자동 버스트로 게임의 전투 규칙을 따릅니다. 결과는 시뮬레이션이며 실제와 다를 수 있으니 참고용으로 쓰세요. 검색은 여러 CPU 코어를 쓰며 1분 이상 걸릴 수 있습니다.',
+          '各戦闘はオートバーストでゲームの戦闘ルールに従います。結果はシミュレーションで、実際とは異なる場合があります。目安としてご利用ください。検索は複数のCPUコアを使い、1分以上かかることがあります。',
+          '每场战斗按游戏的战斗规则并自动爆发。结果为模拟，可能与实战不同，请作为参考。搜索会占用多个CPU核心，可能需要一分钟以上。')}</Text>
+      </Box>
+      <UrlTabs tabs={tabs} active={tab} onChange={setTab} label={t('navBattle')} idBase="battle" />
+      <TabPanel tab={tab} idBase="battle">
+        {tab === 'conquest' && (story ? <StageSim {...stageProps('conquest')} battle={story.stages} stageId={saved.story} setStageId={(id) => put({ story: id })} /> : loading)}
+        {tab === 'archive' && (ascent ? <StageSim {...stageProps('archive')} battle={ascent.stages} stageId={saved.ascent} setStageId={(id) => put({ ascent: id })} /> : loading)}
+        {tab === 'infinity' && (arch && site ? (
+          <InfinitySim ctx={ctx} site={site} battle={arch} state={saved.inf} set={(inf) => put({ inf })} gameLang={gameLang} hide={hide} fps={saved.fps}
+            roster={(codes) => codes.filter((c) => roster.includes(c))} planFor={planFor} runner={getRunner} />
+        ) : loading)}
+      </TabPanel>
+    </VStack>
+  );
+}
